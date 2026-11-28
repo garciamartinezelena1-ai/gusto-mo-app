@@ -2,14 +2,26 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { BottomNav } from '@/components/BottomNav';
 import { TopBar } from '@/components/TopBar';
+import { createClient } from '@/lib/supabase/server';
+import { SellForm } from './SellForm';
 
-// Honest placeholder: this screen is built in the next phase (see STATUS.md). No fake content.
-export default async function Page() {
-  const t = await getTranslations('soon');
+export default async function Sell() {
+  const t = await getTranslations('sell');
+  let user = null;
+  let onboarded = false;
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    const supabase = await createClient();
+    user = (await supabase.auth.getUser()).data.user;
+    if (user) onboarded = Boolean((await supabase.from('profiles').select('onboarded').eq('id', user.id).single()).data?.onboarded);
+  }
   return (
     <div className="shell">
-      <TopBar />
-      <main className="empty"><h1 style={{ fontSize: 22, color: 'var(--ink)' }}>{t('title')}</h1><p>{t('text')}</p><Link href="/" className="btn small" style={{ textDecoration: 'none' }}>{t('back')}</Link></main>
+      <TopBar title={t('title')} />
+      {!user ? (
+        <main className="empty"><p>{t('signInNeeded')}</p><Link href="/signin" className="btn small" style={{ textDecoration: 'none' }}>{t('signInNeeded')}</Link></main>
+      ) : !onboarded ? (
+        <main className="empty"><p>{t('setupFirst')}</p><Link href="/setup" className="btn small" style={{ textDecoration: 'none' }}>{t('setupFirst')}</Link></main>
+      ) : <SellForm userId={user.id} />}
       <BottomNav />
     </div>
   );

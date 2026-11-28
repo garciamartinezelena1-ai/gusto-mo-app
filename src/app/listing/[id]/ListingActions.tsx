@@ -1,0 +1,34 @@
+'use client';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { createClient } from '@/lib/supabase/client';
+import { Icon } from '@/components/Icon';
+
+export function ListingActions({ listingId, signedIn, fav, title }: { listingId: string; signedIn: boolean; fav: boolean; title: string }) {
+  const t = useTranslations('listing');
+  const router = useRouter();
+  const [on, setOn] = useState(fav);
+  const toggle = async () => {
+    if (!signedIn) return router.push('/signin');
+    const supabase = createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return router.push('/signin');
+    const next = !on; setOn(next);
+    const { error } = next
+      ? await supabase.from('favorites').insert({ user_id: user.id, listing_id: listingId })
+      : await supabase.from('favorites').delete().eq('user_id', user.id).eq('listing_id', listingId);
+    if (error) setOn(!next);
+  };
+  const share = async () => {
+    const url = location.href;
+    if (navigator.share) { try { await navigator.share({ title, url }); } catch { /* cancelled */ } } else await navigator.clipboard?.writeText(url);
+  };
+  return (
+    <>
+      <button type="button" className="icon-btn" onClick={share} aria-label={t('share')}><Icon name="share" /></button>
+      <button type="button" className="icon-btn" onClick={toggle} aria-pressed={on} aria-label={on ? t('unfavorite') : t('favorite')}
+        style={{ color: on ? 'var(--danger)' : undefined }}><Icon name="heart" /></button>
+    </>
+  );
+}

@@ -1,0 +1,145 @@
+{
+ "common": {
+  "back": "Back",
+  "next": "Next",
+  "skip": "Skip",
+  "save": "Save",
+  "cancel": "Cancel",
+  "continue": "Continue",
+  "loading": "One moment…",
+  "close": "Close",
+  "retry": "Try again",
+  "or": "or"
+ },
+ "nav": {
+  "home": "Home",
+  "search": "Search",
+  "sell": "Sell",
+  "chat": "Chat",
+  "me": "Me"
+ },
+ "onboarding": {
+  "slides": [
+   {
+    "title": "Buy and sell, right here in your area.",
+    "text": "Find what you need from your neighbors — fast, easy and close by."
+   },
+   {
+    "title": "Post in under a minute.",
+    "text": "Take a photo, add a price and post. That simple."
+   },
+   {
+    "title": "Chat, meet up, get it!",
+    "text": "Talk directly to the seller. Delivery? Coming soon!"
+   }
+  ],
+  "next": "Next",
+  "start": "Get started",
+  "browse": "Just browse",
+  "goTo": "Go to slide {n}"
+ },
+ "auth": {
+  "title": "Sign in",
+  "subtitle": "Enter your mobile number or email. We will send you a 6-digit code.",
+  "field": "Mobile number or email",
+  "placeholder": "09XX XXX XXXX or email@example.com",
+  "sendCode": "Send code",
+  "google": "Continue with Google",
+  "codeTitle": "Enter the code",
+  "codeSent": "Sent to {to}",
+  "digit": "Digit {n}",
+  "verify": "Verify",
+  "resend": "Resend code",
+  "resendIn": "Resend in {s}s",
+  "change": "Change number/email",
+  "invalid": "That number or email is not valid. For foreign numbers, start with +.",
+  "wrongCode": "Wrong or expired code. Please try again.",
+  "error": "Something went wrong. Please try again later.",
+  "notConfigured": "The server is not connected yet. Supabase settings are missing.",
+  "terms": "By continuing you agree to the {terms} and {privacy}.",
+  "termsLink": "Terms",
+  "privacyLink": "Privacy Policy"
+ },
+ "setup": {
+  "title": "Set up your profile",
+  "name": "Name",
+  "namePlaceholder": "e.g. Ana R.",
+  "photo": "Photo",
+  "addPhoto": "Add a photo",
+  "location": "Where are you?",
+  "locationHint": "Only your town is shown to others — never your exact address.",
+  "finish": "Done",
+  "nameShort": "Name needs at least 2 characters."
+ },
+ "location": {
+  "title": "Choose a place",
+  "search": "Search town or barangay",
+  "useGps": "Use my location",
+  "markMap": "Mark on map",
+  "notListed": "Not in the list? Type your place",
+  "freeText": "Other place",
+  "useThis": "Use this",
+  "nearest": "Nearest town: {town}",
+  "gpsDenied": "Could not access your location. Pick from the list instead.",
+  "gpsWorking": "Finding your location…",
+  "privacy": "We never store or show your exact address.",
+  "none": "Nothing found",
+  "pickBarangay": "Pick a barangay (optional)",
+  "town": "Town",
+  "barangay": "Barangay",
+  "mapSoon": "Map: coming once the map provider is connected."
+ },
+ "home": {
+  "greeting": "Hello!",
+  "tagline": "What are you looking for today?",
+  "searchPlaceholder": "Search items, shops, services",
+  "categories": "Categories",
+  "fresh": "New today",
+  "emptyTitle": "Nothing posted here yet",
+  "emptyText": "Be the first — list your item in under a minute.",
+  "sellCta": "Sell now",
+  "loadError": "Could not load listings."
+ },
+ "me": {
+  "title": "Me",
+  "signedOutTitle": "Sign in to see your profile",
+  "signedOutText": "Save favourites, chat and sell.",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "language": "App language",
+  "seeIntro": "See the intro again",
+  "editProfile": "Edit profile",
+  "level": "Level {n} · {name}",
+  "sold": "{n} sold",
+  "toNext": "{n} more to the next level",
+  "maxLevel": "Top level reached!",
+  "privacy": "Privacy Policy",
+  "terms": "Terms of Service",
+  "settings": "Settings",
+  "unnamed": "New user"
+ },
+ "levels": {
+  "new": "New",
+  "first_sale": "First sale",
+  "active": "Active",
+  "hot": "Hot",
+  "pro": "Pro",
+  "gusto_mo_seller": "Gusto Mo Seller",
+  "top_seller": "Top Seller"
+ },
+ "soon": {
+  "title": "Coming soon",
+  "text": "This part is still being built.",
+  "back": "Back to Home"
+ },
+ "legal": {
+  "draftBanner": "DRAFT — needs legal review before publishing.",
+  "privacyTitle": "Privacy Policy",
+  "termsTitle": "Terms of Service"
+ },
+ "languages": {
+  "tl": "Taglish",
+  "en": "English",
+  "es": "Español"
+ }
+}

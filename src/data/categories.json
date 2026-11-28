@@ -1,0 +1,191 @@
+[
+ {
+  "id": "gadgets",
+  "icon": "phone",
+  "color": "#00C2A8",
+  "color2": "#00957F",
+  "subs": [
+   "mobiles",
+   "tablets",
+   "computers",
+   "audio",
+   "tv",
+   "cameras",
+   "gaming",
+   "acc"
+  ]
+ },
+ {
+  "id": "fashion",
+  "icon": "shirt",
+  "color": "#FF9F6B",
+  "color2": "#E8704A",
+  "subs": [
+   "women",
+   "men",
+   "kids"
+  ]
+ },
+ {
+  "id": "home",
+  "icon": "sofa",
+  "color": "#7C9CFF",
+  "color2": "#5570D8",
+  "subs": [
+   "furniture",
+   "appliances",
+   "kitchen",
+   "bedding",
+   "decor",
+   "garden",
+   "tools"
+  ]
+ },
+ {
+  "id": "vehicles",
+  "icon": "moto",
+  "color": "#1F2D2A",
+  "color2": "#3C5550",
+  "subs": [
+   "car",
+   "moto",
+   "trike",
+   "bike",
+   "ebike",
+   "boat",
+   "parts",
+   "vother"
+  ]
+ },
+ {
+  "id": "food",
+  "icon": "food",
+  "color": "#FFC24B",
+  "color2": "#E89A1C",
+  "subs": [
+   "produce",
+   "seafood",
+   "meals",
+   "baked",
+   "kakanin",
+   "snacks",
+   "drinks"
+  ]
+ },
+ {
+  "id": "sports",
+  "icon": "dumbbell",
+  "color": "#3CC1E0",
+  "color2": "#1F8FB8",
+  "subs": [
+   "water",
+   "land",
+   "gym",
+   "outdoor"
+  ]
+ },
+ {
+  "id": "baby",
+  "icon": "bottle",
+  "color": "#F58FB5",
+  "color2": "#D6668F",
+  "subs": [
+   "strollers",
+   "feeding",
+   "babyclothes",
+   "toys",
+   "school"
+  ]
+ },
+ {
+  "id": "services",
+  "icon": "bell2",
+  "color": "#9B8CF0",
+  "color2": "#7662D6",
+  "subs": [
+   "cleaning",
+   "beauty",
+   "lessons",
+   "rentals",
+   "events",
+   "transport",
+   "sother"
+  ]
+ },
+ {
+  "id": "jewelry",
+  "icon": "gem",
+  "color": "#D4AF37",
+  "color2": "#A8841A",
+  "subs": [
+   "rings",
+   "necklaces",
+   "earrings",
+   "bracelets",
+   "watches",
+   "sunglasses"
+  ]
+ },
+ {
+  "id": "beauty",
+  "icon": "lipstick",
+  "color": "#E879C6",
+  "color2": "#B4549A",
+  "subs": [
+   "makeup",
+   "nails",
+   "hair",
+   "skin",
+   "fragrance",
+   "btools"
+  ]
+ },
+ {
+  "id": "tools",
+  "icon": "hammer",
+  "color": "#8D99A6",
+  "color2": "#5D6B78",
+  "subs": [
+   "power",
+   "hand",
+   "construction",
+   "office",
+   "equipment",
+   "safety"
+  ]
+ },
+ {
+  "id": "pets",
+  "icon": "paw",
+  "color": "#B07A4F",
+  "color2": "#8A5A33",
+  "subs": [
+   "pfood",
+   "pacc",
+   "pgroom"
+  ]
+ },
+ {
+  "id": "hobbies",
+  "icon": "gamepad",
+  "color": "#5B8DEF",
+  "color2": "#3B63C4",
+  "subs": [
+   "books",
+   "music",
+   "games",
+   "tickets",
+   "art",
+   "collect"
+  ]
+ },
+ {
+  "id": "other",
+  "icon": "dots",
+  "color": "#8FA39E",
+  "color2": "#5F7470",
+  "subs": [
+   "other"
+  ]
+ }
+]

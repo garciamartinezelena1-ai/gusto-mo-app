@@ -1,0 +1,125 @@
+{
+ "categories": {
+  "gadgets": "Tecnología",
+  "fashion": "Ropa",
+  "home": "Hogar",
+  "vehicles": "Vehículos",
+  "food": "Comida",
+  "sports": "Deportes",
+  "baby": "Bebés y niños",
+  "services": "Servicios",
+  "jewelry": "Joyas y relojes",
+  "beauty": "Belleza",
+  "tools": "Herramientas y trabajo",
+  "pets": "Mascotas",
+  "hobbies": "Ocio y aficiones",
+  "other": "Otros"
+ },
+ "subcategories": {
+  "gadgets": {
+   "mobiles": "Móviles",
+   "tablets": "Tablets",
+   "computers": "Ordenadores / portátiles",
+   "audio": "Auriculares y altavoces",
+   "tv": "Televisores y monitores",
+   "cameras": "Cámaras",
+   "gaming": "Videojuegos",
+   "acc": "Accesorios"
+  },
+  "fashion": {
+   "women": "Mujer",
+   "men": "Hombre",
+   "kids": "Niños"
+  },
+  "home": {
+   "furniture": "Muebles",
+   "appliances": "Electrodomésticos",
+   "kitchen": "Cocina",
+   "bedding": "Camas y ropa de cama",
+   "decor": "Decoración",
+   "garden": "Plantas y jardín",
+   "tools": "Herramientas y ferretería"
+  },
+  "vehicles": {
+   "car": "Coches",
+   "moto": "Motos / scooters",
+   "trike": "Triciclos",
+   "bike": "Bicicletas",
+   "ebike": "Bicis y triciclos eléctricos",
+   "boat": "Bancas y barcas",
+   "parts": "Recambios y accesorios",
+   "vother": "Otros vehículos"
+  },
+  "food": {
+   "produce": "Fruta y verdura",
+   "seafood": "Pescado y marisco",
+   "meals": "Comida preparada",
+   "baked": "Tartas y repostería",
+   "kakanin": "Dulces y especialidades locales",
+   "snacks": "Snacks",
+   "drinks": "Bebidas"
+  },
+  "sports": {
+   "water": "Deportes de agua",
+   "land": "Deportes de tierra",
+   "gym": "Gimnasio y fitness",
+   "outdoor": "Camping y aire libre"
+  },
+  "baby": {
+   "strollers": "Carritos y sillas de coche",
+   "feeding": "Alimentación",
+   "babyclothes": "Ropa de bebé",
+   "toys": "Juguetes",
+   "school": "Material escolar"
+  },
+  "services": {
+   "cleaning": "Limpieza y reparaciones",
+   "beauty": "Servicios de belleza",
+   "lessons": "Clases y tutorías",
+   "rentals": "Alquileres",
+   "events": "Eventos y catering",
+   "transport": "Mudanzas y transporte",
+   "sother": "Otros servicios"
+  },
+  "jewelry": {
+   "rings": "Anillos",
+   "necklaces": "Collares",
+   "earrings": "Pendientes",
+   "bracelets": "Pulseras",
+   "watches": "Relojes",
+   "sunglasses": "Gafas de sol"
+  },
+  "beauty": {
+   "makeup": "Maquillaje",
+   "nails": "Uñas",
+   "hair": "Cabello y champús",
+   "skin": "Cuidado de la piel",
+   "fragrance": "Perfumes",
+   "btools": "Accesorios de belleza"
+  },
+  "tools": {
+   "power": "Herramientas eléctricas",
+   "hand": "Herramientas manuales",
+   "construction": "Materiales de construcción",
+   "office": "Material de oficina",
+   "equipment": "Equipo de trabajo",
+   "safety": "Equipo de seguridad"
+  },
+  "pets": {
+   "pfood": "Comida para mascotas",
+   "pacc": "Accesorios para mascotas",
+   "pgroom": "Peluquería"
+  },
+  "hobbies": {
+   "books": "Libros",
+   "music": "Instrumentos musicales",
+   "games": "Juegos de mesa",
+   "tickets": "Entradas y eventos",
+   "art": "Arte y manualidades",
+   "collect": "Coleccionables"
+  },
+  "other": {
+   "other": "Otros"
+  }
+ }
+}

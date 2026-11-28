@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+test-results
+playwright-report
+android/app/build
+ios/App/Pods
+.DS_Store
+supabase/.branches
+supabase/.temp

@@ -1,0 +1,125 @@
+{
+ "categories": {
+  "gadgets": "Gadgets",
+  "fashion": "Damit",
+  "home": "Bahay",
+  "vehicles": "Sasakyan",
+  "food": "Pagkain",
+  "sports": "Sports",
+  "baby": "Baby at kids",
+  "services": "Serbisyo",
+  "jewelry": "Alahas at relo",
+  "beauty": "Beauty",
+  "tools": "Tools at trabaho",
+  "pets": "Pet supplies",
+  "hobbies": "Libangan at hobby",
+  "other": "Iba pa"
+ },
+ "subcategories": {
+  "gadgets": {
+   "mobiles": "Cellphone",
+   "tablets": "Tablet",
+   "computers": "Computer / laptop",
+   "audio": "Headphones at speakers",
+   "tv": "TV at monitor",
+   "cameras": "Camera",
+   "gaming": "Gaming",
+   "acc": "Gadget accessories"
+  },
+  "fashion": {
+   "women": "Pambabae",
+   "men": "Panlalaki",
+   "kids": "Pambata"
+  },
+  "home": {
+   "furniture": "Furniture",
+   "appliances": "Appliances",
+   "kitchen": "Kusina",
+   "bedding": "Kama at bedding",
+   "decor": "Dekorasyon",
+   "garden": "Halaman at garden",
+   "tools": "Tools at hardware"
+  },
+  "vehicles": {
+   "car": "Kotse",
+   "moto": "Motor / scooter",
+   "trike": "Tricycle",
+   "bike": "Bisikleta",
+   "ebike": "E-bike / e-trike",
+   "boat": "Bangka at boats",
+   "parts": "Piyesa at accessories",
+   "vother": "Iba pang sasakyan"
+  },
+  "food": {
+   "produce": "Prutas at gulay",
+   "seafood": "Isda at seafood",
+   "meals": "Lutong ulam",
+   "baked": "Cakes at baked goods",
+   "kakanin": "Kakanin at delicacies",
+   "snacks": "Snacks",
+   "drinks": "Inumin"
+  },
+  "sports": {
+   "water": "Water sports",
+   "land": "Land sports",
+   "gym": "Gym at fitness",
+   "outdoor": "Camping at outdoor"
+  },
+  "baby": {
+   "strollers": "Stroller at car seat",
+   "feeding": "Pagpapakain",
+   "babyclothes": "Damit ng baby",
+   "toys": "Laruan",
+   "school": "School supplies"
+  },
+  "services": {
+   "cleaning": "Linis at repair",
+   "beauty": "Beauty services",
+   "lessons": "Lessons at tutoring",
+   "rentals": "Rentals",
+   "events": "Events at catering",
+   "transport": "Lipat-bahay at transport",
+   "sother": "Iba pang serbisyo"
+  },
+  "jewelry": {
+   "rings": "Singsing",
+   "necklaces": "Kuwintas",
+   "earrings": "Hikaw",
+   "bracelets": "Pulseras",
+   "watches": "Relo",
+   "sunglasses": "Sunglasses"
+  },
+  "beauty": {
+   "makeup": "Makeup",
+   "nails": "Nail care",
+   "hair": "Hair care",
+   "skin": "Skincare",
+   "fragrance": "Pabango",
+   "btools": "Beauty tools"
+  },
+  "tools": {
+   "power": "Power tools",
+   "hand": "Hand tools",
+   "construction": "Construction materials",
+   "office": "Office supplies",
+   "equipment": "Work equipment",
+   "safety": "Safety gear"
+  },
+  "pets": {
+   "pfood": "Pet food",
+   "pacc": "Pet accessories",
+   "pgroom": "Grooming"
+  },
+  "hobbies": {
+   "books": "Libro",
+   "music": "Music instruments",
+   "games": "Board games at laro",
+   "tickets": "Tickets at events",
+   "art": "Art at crafts",
+   "collect": "Collectibles"
+  },
+  "other": {
+   "other": "Iba pa"
+  }
+ }
+}

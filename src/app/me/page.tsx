@@ -1,0 +1,55 @@
+import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
+import { BottomNav } from '@/components/BottomNav';
+import { TopBar } from '@/components/TopBar';
+import { Icon } from '@/components/Icon';
+import { LanguageRow } from '@/components/LanguageSheet';
+import { IntroAgain, SignOut } from './Buttons';
+import { createClient } from '@/lib/supabase/server';
+import { levelFor } from '@/lib/levels';
+
+export default async function Me() {
+  const t = await getTranslations('me');
+  const l = await getTranslations('levels');
+  let profile: { display_name: string | null; sold_count: number } | null = null;
+  let signedIn = false;
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      signedIn = true;
+      const { data } = await supabase.from('profiles').select('display_name, sold_count').eq('id', user.id).single();
+      profile = data;
+    }
+  }
+  const lv = levelFor(profile?.sold_count ?? 0);
+  return (
+    <div className="shell">
+      <TopBar title={t('title')} />
+      <main className="page">
+        {signedIn ? (
+          <section className="card-box" aria-label={t('level', { n: lv.level, name: l(lv.key) })}>
+            <h2 style={{ fontSize: 20, fontWeight: 800 }}>{profile?.display_name ?? t('unnamed')}</h2>
+            <p style={{ margin: '8px 0 0', fontWeight: 700, color: 'var(--action)', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <Icon name="star" size={18} />{t('level', { n: lv.level, name: l(lv.key) })} · {t('sold', { n: profile?.sold_count ?? 0 })}
+            </p>
+            <p className="help" style={{ marginTop: 4 }}>{lv.isMax ? t('maxLevel') : t('toNext', { n: lv.soldToNext })}</p>
+          </section>
+        ) : (
+          <section className="card-box empty">
+            <h2 style={{ color: 'var(--ink)', fontSize: 19 }}>{t('signedOutTitle')}</h2><p>{t('signedOutText')}</p>
+            <Link href="/signin" className="btn small" style={{ textDecoration: 'none' }}>{t('signIn')}</Link>
+          </section>
+        )}
+        <section aria-label={t('settings')}>
+          <LanguageRow />
+          <IntroAgain label={t('seeIntro')} />
+          <Link href="/privacy" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('privacy')}</span></Link>
+          <Link href="/terms" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{t('terms')}</span></Link>
+          {signedIn && <SignOut label={t('signOut')} />}
+        </section>
+      </main>
+      <BottomNav />
+    </div>
+  );
+}

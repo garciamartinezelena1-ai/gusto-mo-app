@@ -1,0 +1,125 @@
+{
+ "categories": {
+  "gadgets": "Gadgets",
+  "fashion": "Clothes",
+  "home": "Home & living",
+  "vehicles": "Vehicles",
+  "food": "Food",
+  "sports": "Sports",
+  "baby": "Baby & kids",
+  "services": "Services",
+  "jewelry": "Jewelry & watches",
+  "beauty": "Beauty",
+  "tools": "Tools & work",
+  "pets": "Pet supplies",
+  "hobbies": "Entertainment & hobbies",
+  "other": "Other"
+ },
+ "subcategories": {
+  "gadgets": {
+   "mobiles": "Mobile phones",
+   "tablets": "Tablets",
+   "computers": "Computers / laptops",
+   "audio": "Headphones & speakers",
+   "tv": "TVs & monitors",
+   "cameras": "Cameras",
+   "gaming": "Gaming",
+   "acc": "Accessories"
+  },
+  "fashion": {
+   "women": "Women",
+   "men": "Men",
+   "kids": "Kids"
+  },
+  "home": {
+   "furniture": "Furniture",
+   "appliances": "Appliances",
+   "kitchen": "Kitchen",
+   "bedding": "Beds & bedding",
+   "decor": "Decor",
+   "garden": "Plants & garden",
+   "tools": "Tools & hardware"
+  },
+  "vehicles": {
+   "car": "Cars",
+   "moto": "Motorbikes / scooters",
+   "trike": "Tricycles",
+   "bike": "Bicycles",
+   "ebike": "E-bikes / e-trikes",
+   "boat": "Bancas & boats",
+   "parts": "Parts & accessories",
+   "vother": "Other vehicles"
+  },
+  "food": {
+   "produce": "Fruits & vegetables",
+   "seafood": "Fish & seafood",
+   "meals": "Prepared food",
+   "baked": "Cakes & baked goods",
+   "kakanin": "Local delicacies",
+   "snacks": "Snacks",
+   "drinks": "Drinks"
+  },
+  "sports": {
+   "water": "Water sports",
+   "land": "Land sports",
+   "gym": "Gym & fitness",
+   "outdoor": "Camping & outdoor"
+  },
+  "baby": {
+   "strollers": "Strollers & car seats",
+   "feeding": "Feeding",
+   "babyclothes": "Baby clothes",
+   "toys": "Toys",
+   "school": "School supplies"
+  },
+  "services": {
+   "cleaning": "Cleaning & repair",
+   "beauty": "Beauty services",
+   "lessons": "Lessons & tutoring",
+   "rentals": "Rentals",
+   "events": "Events & catering",
+   "transport": "Moving & transport",
+   "sother": "Other services"
+  },
+  "jewelry": {
+   "rings": "Rings",
+   "necklaces": "Necklaces",
+   "earrings": "Earrings",
+   "bracelets": "Bracelets",
+   "watches": "Watches",
+   "sunglasses": "Sunglasses"
+  },
+  "beauty": {
+   "makeup": "Makeup",
+   "nails": "Nail care",
+   "hair": "Hair care",
+   "skin": "Skincare",
+   "fragrance": "Fragrance",
+   "btools": "Beauty tools"
+  },
+  "tools": {
+   "power": "Power tools",
+   "hand": "Hand tools",
+   "construction": "Construction materials",
+   "office": "Office supplies",
+   "equipment": "Work equipment",
+   "safety": "Safety gear"
+  },
+  "pets": {
+   "pfood": "Pet food",
+   "pacc": "Pet accessories",
+   "pgroom": "Grooming"
+  },
+  "hobbies": {
+   "books": "Books",
+   "music": "Musical instruments",
+   "games": "Board games",
+   "tickets": "Tickets & events",
+   "art": "Arts & crafts",
+   "collect": "Collectibles"
+  },
+  "other": {
+   "other": "Other"
+  }
+ }
+}

@@ -1,0 +1,59 @@
+# Gusto Mo — estado del proyecto (Fase 1 + base de datos completa)
+
+> Este documento dice qué es **real**, qué es **mock** y qué **falta**. No hay datos, pruebas ni socios inventados.
+
+## Lo que NO se puede hacer todavía (y por qué)
+"Publicar ya" en Google Play / App Store **no es posible hoy**: faltan cuentas y claves que solo tú puedes crear
+(ver "Lo que necesito de ti"), y faltan las fases 2–7 de la app (vender, chat, ofertas, reportes, tiendas, mapa, pagos).
+Esta entrega deja la **base sólida y verificada** sobre la que se construye el resto.
+
+## Real y verificado
+| Área | Estado | Cómo se verificó |
+|---|---|---|
+| Esquema Postgres (5 migraciones) | Completo: perfiles, lugares PSGC, categorías, listings, fotos, favoritos, chat, ofertas, reseñas, reportes, bloqueos, notificaciones, tiendas, planes, pagos, créditos Boost, referidos, storage | Aplicado sin errores en PostgreSQL 16 limpio |
+| RLS | **Activado en todas las tablas** (0 tablas sin RLS) | consulta a `pg_tables` |
+| Pruebas de seguridad | 43 comprobaciones: un usuario no puede leer mensajes/ofertas/pagos/suscripciones de otro, no puede escribir pagos/suscripciones/créditos/admin, aceptar una oferta no marca vendido, solo el vendedor marca vendido, un artículo vendido no se puede contactar, bloqueos, límite de 7 listings del plan Free, reseñas solo del comprador real | `npm run test:db:local` (ver advertencia pgTAP abajo) |
+| Lógica de negocio en SQL | create_offer, respond_to_offer (accept/decline/counter/cancel), mark_sold (nivel + 1er Boost gratis), meetups, Island Break, boost_with_credit, create_shop (solo Business), límites por plan + add-on | mismas 43 pruebas |
+| App Next.js | Intro de 3 slides (dots, swipe, atrás), login con campo único teléfono/email + OTP 6 dígitos + Google, perfil inicial, selector de ubicación (24 municipios + 433 barangays de Palawan, buscador, GPS→pueblo más cercano **en el dispositivo**, texto libre), home, categorías (14 con colores), búsqueda básica, perfil propio con nivel de vendedor, cambio de idioma (Taglish/English/Español, banderas SVG), barra inferior flotante, back en todas las pantallas, sin emojis | `tsc`, `next lint`, `next build`, 34 pruebas Vitest, 4 pruebas Playwright |
+| i18n | tl/en/es con paridad de claves verificada por test; 91 etiquetas de categorías/subcategorías traducidas desde el prototipo | Vitest |
+| Funciones Edge | `checkout` (solo modo test; precio siempre leído de la BD) y `payments-webhook` (firma HMAC + reconsulta al proveedor + comparación de monto + `fulfil_payment` idempotente) | firma: Vitest. El resto: **no ejecutado** |
+
+## Mock / no verificado
+- **pgTAP real no se ejecutó aquí**: el entorno no tenía pgTAP y no pude instalarlo. Las pruebas están escritas con funciones pgTAP estándar (`plan/ok/is/finish`) y se ejecutaron con un *shim* mínimo local. El job `database` de CI corre `supabase test db` con pgTAP real: **hay que ver ese job en verde** antes de confiar en ellas.
+- Migración de Storage (`0005`) y políticas de buckets: **no ejecutadas** (requiere Supabase real).
+- Playwright corre con el endpoint OTP **mockeado**; no hay backend Supabase conectado en ningún test.
+- Edge Functions: no desplegadas ni ejecutadas (Deno). El webhook de PayMongo **nunca habló con PayMongo**; el formato de firma debe revisarse contra su documentación vigente.
+- Coordenadas de 6 municipios (Busuanga, Cuyo, Agutaya, Cagayancillo, Magsaysay, Kalayaan) son **aproximadas**. La lista de barangays viene del paquete comunitario npm `psgc@2.2.0` (no es la publicación oficial de la PSA): **hay que contrastarla con el PSGC oficial más reciente** antes de lanzar (`scripts/build-places.mjs`).
+- Páginas de Privacidad y Términos: **solo marcador** con aviso DRAFT visible. Necesitan redacción/revisión legal (Ley de Privacidad de Datos RA 10173).
+- Sell e Inbox son pantallas "Próximamente" honestas (sin contenido falso).
+
+## Cambios que hice sobre tus borradores SQL (revisa y confirma)
+1. `role` fuera de `profiles` → tabla `admin_users` (evita auto-promoción a admin).
+2. Plan `pro` → `plus` (tu brief dice Free/Plus/Business); `payment_type` añade `addon`.
+3. `business_profiles` eliminado: `shops` es la única tabla de tienda.
+4. `offers`: sin INSERT directo del cliente (el borrador permitía fijar `seller_id`, precio original y expiración). Todo pasa por `create_offer` / `respond_to_offer`.
+5. `reviews`: solo el comprador que el vendedor marcó como `sold_to`, una vez por listing (el borrador permitía reseñar a cualquiera).
+6. `reports`: "other" exige texto; un reporte abierto por usuario+objetivo.
+7. `ad_campaigns`: el cliente no puede fijar precio/estado/fechas.
+8. `listings.status = 'sold'` solo vía `mark_sold()`; `profiles.sold_count`, `notifications` (solo `read_at`) y créditos Boost solo escribibles por servidor.
+9. Nuevos: `listing_addons`, `referrals`, `push_tokens`, `meetups`, `blocks`, `places`, `categories/subcategories`, `fulfil_payment()` (solo service role).
+
+## Decisiones que necesito que confirmes (el brief pide preguntar antes)
+1. **Capacitor carga la web desplegada** (`server.url` a Vercel) en vez de empaquetar una exportación estática. Ventaja: una sola base y actualizaciones sin pasar por las tiendas; riesgo: Apple exige valor nativo real (push, cámara, ubicación — ya previstos) y depende de conexión. ¿De acuerdo?
+2. **`appId` = `ph.gustomo.app`** es un marcador; es permanente en las tiendas. ¿Cuál quieres?
+3. **Referidos "₱50 por amigo"**: ¿cómo se cobra ese valor? (¿crédito para comprar Boost/planes? ¿retiro? ) Está la tabla `referrals`, falta la regla.
+4. **Mapa**: Mapbox o Google Maps (el selector ya tiene "Marcar en el mapa" deshabilitado hasta tenerlo).
+5. **Precios de anuncios** (₱1,500 / 800 / 600 por semana) vienen del prototipo; el brief no los menciona. ¿Se mantienen los anuncios?
+6. **Reservas de 3 días** y **Island Break con descuento por compra de 2+** aparecen en el prototipo pero no en el brief: ¿entran en el MVP?
+
+## Lo que necesito de ti (nunca pegues claves en el chat)
+- **Ahora:** repositorio GitHub (para subir este código), proyecto Supabase (URL + anon key en `.env.local`/Vercel; service role solo en secretos), cuenta Vercel.
+- **Para publicar:** Google Play Console (USD 25), Apple Developer (USD 99/año + Mac o servicio de build en la nube), clave de mapa, cuenta PayMongo/Xendit, proveedor de SMS (para OTP por teléfono; el email OTP funciona solo con SMTP de Supabase), proveedor de email, credenciales OAuth de Google.
+
+## Hoja de ruta restante
+2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
+3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.
+4. Reportar/bloquear (UI), cola de moderación admin, push con Capacitor.
+5. Tiendas, seguir, mapa real y panel "Cerca de ti".
+6. Planes/Boost/referidos en modo test → proveedor real + webhooks.
+7. Release: Privacidad/Términos reales, assets de tienda, builds Android/iOS, Playwright + pgTAP en verde.

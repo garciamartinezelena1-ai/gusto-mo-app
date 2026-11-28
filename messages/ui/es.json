@@ -1,0 +1,145 @@
+{
+ "common": {
+  "back": "Atrás",
+  "next": "Siguiente",
+  "skip": "Omitir",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "continue": "Continuar",
+  "loading": "Un momento…",
+  "close": "Cerrar",
+  "retry": "Reintentar",
+  "or": "o"
+ },
+ "nav": {
+  "home": "Inicio",
+  "search": "Buscar",
+  "sell": "Vender",
+  "chat": "Chat",
+  "me": "Yo"
+ },
+ "onboarding": {
+  "slides": [
+   {
+    "title": "Compra y vende, aquí mismo en tu zona.",
+    "text": "Encuentra lo que necesitas de tus vecinos: rápido, fácil y cerca."
+   },
+   {
+    "title": "Publica en un minuto.",
+    "text": "Haz una foto, pon el precio y publica. Así de fácil."
+   },
+   {
+    "title": "Chatea, queda y ¡es tuyo!",
+    "text": "Habla directamente con el vendedor. ¿Envío? ¡Próximamente!"
+   }
+  ],
+  "next": "Siguiente",
+  "start": "Empezar",
+  "browse": "Solo mirar",
+  "goTo": "Ir a la diapositiva {n}"
+ },
+ "auth": {
+  "title": "Iniciar sesión",
+  "subtitle": "Introduce tu móvil o email. Te enviaremos un código de 6 dígitos.",
+  "field": "Móvil o email",
+  "placeholder": "09XX XXX XXXX o email@example.com",
+  "sendCode": "Enviar código",
+  "google": "Continuar con Google",
+  "codeTitle": "Introduce el código",
+  "codeSent": "Enviado a {to}",
+  "digit": "Dígito {n}",
+  "verify": "Verificar",
+  "resend": "Reenviar código",
+  "resendIn": "Reenviar en {s}s",
+  "change": "Cambiar número/email",
+  "invalid": "Ese número o email no es válido. Para números extranjeros, empieza por +.",
+  "wrongCode": "Código incorrecto o caducado. Inténtalo de nuevo.",
+  "error": "Algo salió mal. Inténtalo más tarde.",
+  "notConfigured": "El servidor aún no está conectado. Faltan los ajustes de Supabase.",
+  "terms": "Al continuar aceptas los {terms} y la {privacy}.",
+  "termsLink": "Términos",
+  "privacyLink": "Política de privacidad"
+ },
+ "setup": {
+  "title": "Configura tu perfil",
+  "name": "Nombre",
+  "namePlaceholder": "Ej. Ana R.",
+  "photo": "Foto",
+  "addPhoto": "Añadir foto",
+  "location": "¿Dónde estás?",
+  "locationHint": "Solo se muestra tu municipio a los demás, nunca tu dirección exacta.",
+  "finish": "Listo",
+  "nameShort": "El nombre necesita al menos 2 caracteres."
+ },
+ "location": {
+  "title": "Elige un lugar",
+  "search": "Buscar municipio o barangay",
+  "useGps": "Usar mi ubicación",
+  "markMap": "Marcar en el mapa",
+  "notListed": "¿No está en la lista? Escribe tu lugar",
+  "freeText": "Otro lugar",
+  "useThis": "Usar este",
+  "nearest": "Municipio más cercano: {town}",
+  "gpsDenied": "No se pudo acceder a tu ubicación. Elige de la lista.",
+  "gpsWorking": "Buscando tu ubicación…",
+  "privacy": "Nunca guardamos ni mostramos tu dirección exacta.",
+  "none": "Sin resultados",
+  "pickBarangay": "Elige un barangay (opcional)",
+  "town": "Municipio",
+  "barangay": "Barangay",
+  "mapSoon": "Mapa: disponible cuando se conecte el proveedor de mapas."
+ },
+ "home": {
+  "greeting": "¡Hola!",
+  "tagline": "¿Qué buscas hoy?",
+  "searchPlaceholder": "Busca artículos, tiendas, servicios",
+  "categories": "Categorías",
+  "fresh": "Nuevo hoy",
+  "emptyTitle": "Aún no hay nada publicado aquí",
+  "emptyText": "Sé el primero: publica tu artículo en menos de un minuto.",
+  "sellCta": "Vender ahora",
+  "loadError": "No se pudieron cargar los anuncios."
+ },
+ "me": {
+  "title": "Yo",
+  "signedOutTitle": "Inicia sesión para ver tu perfil",
+  "signedOutText": "Guarda favoritos, chatea y vende.",
+  "signIn": "Iniciar sesión",
+  "signOut": "Cerrar sesión",
+  "language": "Idioma de la app",
+  "seeIntro": "Ver la introducción otra vez",
+  "editProfile": "Editar perfil",
+  "level": "Nivel {n} · {name}",
+  "sold": "{n} vendidos",
+  "toNext": "{n} más para el siguiente nivel",
+  "maxLevel": "¡Nivel máximo!",
+  "privacy": "Política de privacidad",
+  "terms": "Términos del servicio",
+  "settings": "Ajustes",
+  "unnamed": "Usuario nuevo"
+ },
+ "levels": {
+  "new": "Nuevo",
+  "first_sale": "Primera venta",
+  "active": "Activo",
+  "hot": "Hot",
+  "pro": "Pro",
+  "gusto_mo_seller": "Gusto Mo Seller",
+  "top_seller": "Top Seller"
+ },
+ "soon": {
+  "title": "Próximamente",
+  "text": "Esta parte aún se está construyendo.",
+  "back": "Volver al inicio"
+ },
+ "legal": {
+  "draftBanner": "BORRADOR — requiere revisión legal antes de publicar.",
+  "privacyTitle": "Política de privacidad",
+  "termsTitle": "Términos del servicio"
+ },
+ "languages": {
+  "tl": "Taglish",
+  "en": "English",
+  "es": "Español"
+ }
+}

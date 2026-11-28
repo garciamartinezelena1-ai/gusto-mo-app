@@ -1,0 +1,145 @@
+{
+ "common": {
+  "back": "Bumalik",
+  "next": "Sunod",
+  "skip": "Laktawan",
+  "save": "I-save",
+  "cancel": "Kanselahin",
+  "continue": "Magpatuloy",
+  "loading": "Sandali lang…",
+  "close": "Isara",
+  "retry": "Subukan ulit",
+  "or": "o"
+ },
+ "nav": {
+  "home": "Home",
+  "search": "Hanap",
+  "sell": "Magbenta",
+  "chat": "Chat",
+  "me": "Ako"
+ },
+ "onboarding": {
+  "slides": [
+   {
+    "title": "Bili at benta, dito lang sa lugar mo.",
+    "text": "Hanapin ang kailangan mo mula sa mga kapitbahay — mabilis, madali, at malapit."
+   },
+   {
+    "title": "Mag-post sa loob ng isang minuto.",
+    "text": "Kumuha ng litrato, ilagay ang presyo, at i-post. Ganun lang kasimple."
+   },
+   {
+    "title": "Chat, meetup, makuha mo na!",
+    "text": "Makipag-usap nang direkta sa seller. Delivery? Coming soon!"
+   }
+  ],
+  "next": "Sunod",
+  "start": "Simulan",
+  "browse": "Browse muna",
+  "goTo": "Pumunta sa slide {n}"
+ },
+ "auth": {
+  "title": "Mag-sign in",
+  "subtitle": "Ilagay ang mobile number o email mo. Magpapadala kami ng 6-digit code.",
+  "field": "Mobile number o email",
+  "placeholder": "09XX XXX XXXX o email@example.com",
+  "sendCode": "Ipadala ang code",
+  "google": "Magpatuloy gamit ang Google",
+  "codeTitle": "Ilagay ang code",
+  "codeSent": "Pinadala sa {to}",
+  "digit": "Digit {n}",
+  "verify": "Kumpirmahin",
+  "resend": "Ipadala ulit ang code",
+  "resendIn": "Ipadala ulit sa {s}s",
+  "change": "Palitan ang number/email",
+  "invalid": "Hindi valid ang number o email. Para sa ibang bansa, simulan sa +.",
+  "wrongCode": "Mali o expired ang code. Subukan ulit.",
+  "error": "May problema. Subukan ulit mamaya.",
+  "notConfigured": "Hindi pa naka-connect ang server. Kulang ang Supabase settings.",
+  "terms": "Sa pagpapatuloy, sumasang-ayon ka sa {terms} at {privacy}.",
+  "termsLink": "Terms",
+  "privacyLink": "Privacy Policy"
+ },
+ "setup": {
+  "title": "I-set up ang profile mo",
+  "name": "Pangalan",
+  "namePlaceholder": "Hal. Ana R.",
+  "photo": "Litrato",
+  "addPhoto": "Magdagdag ng litrato",
+  "location": "Saan ka?",
+  "locationHint": "Bayan lang ang ipapakita sa iba — hindi ang eksaktong address mo.",
+  "finish": "Tapos na",
+  "nameShort": "Kahit 2 letra ang pangalan."
+ },
+ "location": {
+  "title": "Pumili ng lugar",
+  "search": "Hanapin ang bayan o barangay",
+  "useGps": "Gamitin ang location ko",
+  "markMap": "Markahan sa mapa",
+  "notListed": "Wala sa listahan? I-type ang lugar",
+  "freeText": "Ibang lugar",
+  "useThis": "Gamitin ito",
+  "nearest": "Pinakamalapit na bayan: {town}",
+  "gpsDenied": "Hindi ma-access ang location. Pumili na lang sa listahan.",
+  "gpsWorking": "Hinahanap ang lokasyon…",
+  "privacy": "Hindi namin sine-save o ipinapakita ang eksaktong address mo.",
+  "none": "Walang nahanap",
+  "pickBarangay": "Pumili ng barangay (opsyonal)",
+  "town": "Bayan",
+  "barangay": "Barangay",
+  "mapSoon": "Mapa: darating kapag nakakonekta na ang map provider."
+ },
+ "home": {
+  "greeting": "Kumusta!",
+  "tagline": "Ano ang hanap mo ngayon?",
+  "searchPlaceholder": "Maghanap ng gamit, shop, serbisyo",
+  "categories": "Mga category",
+  "fresh": "Bago ngayon",
+  "emptyTitle": "Wala pang naka-post dito",
+  "emptyText": "Maging una — mag-post ng gamit mo sa loob ng isang minuto.",
+  "sellCta": "Magbenta ngayon",
+  "loadError": "Hindi ma-load ang mga listing."
+ },
+ "me": {
+  "title": "Ako",
+  "signedOutTitle": "Mag-sign in para sa profile mo",
+  "signedOutText": "I-save ang favorites, mag-chat at magbenta.",
+  "signIn": "Mag-sign in",
+  "signOut": "Mag-sign out",
+  "language": "Wika ng app",
+  "seeIntro": "Panoorin ulit ang intro",
+  "editProfile": "I-edit ang profile",
+  "level": "Level {n} · {name}",
+  "sold": "{n} naibenta",
+  "toNext": "{n} pa para sa susunod na level",
+  "maxLevel": "Pinakamataas na level!",
+  "privacy": "Privacy Policy",
+  "terms": "Terms of Service",
+  "settings": "Settings",
+  "unnamed": "Bagong user"
+ },
+ "levels": {
+  "new": "Bago",
+  "first_sale": "First sale",
+  "active": "Active",
+  "hot": "Hot",
+  "pro": "Pro",
+  "gusto_mo_seller": "Gusto Mo Seller",
+  "top_seller": "Top Seller"
+ },
+ "soon": {
+  "title": "Darating na",
+  "text": "Ginagawa pa ang bahaging ito.",
+  "back": "Bumalik sa Home"
+ },
+ "legal": {
+  "draftBanner": "DRAFT — kailangan pang suriin ng abogado bago i-publish.",
+  "privacyTitle": "Privacy Policy",
+  "termsTitle": "Terms of Service"
+ },
+ "languages": {
+  "tl": "Taglish",
+  "en": "English",
+  "es": "Español"
+ }
+}

@@ -1,0 +1,14 @@
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: 'e2e',
+  use: {
+    baseURL: 'http://localhost:3100', ...devices['Pixel 7'],
+    launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM, args: ['--no-sandbox'] } : {},
+  },
+  webServer: {
+    // NEXT_PUBLIC_* values are inlined at build time, so the e2e build must carry the placeholder env too.
+    command: 'npx next build && npx next start -p 3100', port: 3100, timeout: 300_000, reuseExistingServer: !process.env.CI,
+    env: { NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:54321', NEXT_PUBLIC_SUPABASE_ANON_KEY: 'e2e-placeholder-anon-key' },
+  },
+});

@@ -1,0 +1,20 @@
+'use client';
+import { useRouter } from 'next/navigation';
+import { createClient } from '@/lib/supabase/client';
+import { Icon } from '@/components/Icon';
+
+export function IntroAgain({ label }: { label: string }) {
+  return (
+    <button type="button" className="list-row" onClick={() => { document.cookie = 'gm_intro=; path=/; max-age=0'; window.location.assign('/welcome'); }}>
+      <Icon name="play" size={20} /><span style={{ flex: 1 }}>{label}</span>
+    </button>
+  );
+}
+export function SignOut({ label }: { label: string }) {
+  const router = useRouter();
+  return (
+    <button type="button" className="list-row" onClick={async () => { await createClient().auth.signOut(); router.replace('/'); router.refresh(); }}>
+      <Icon name="logout" size={20} /><span style={{ flex: 1 }}>{label}</span>
+    </button>
+  );
+}

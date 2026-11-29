@@ -92,7 +92,7 @@ export function SignInForm() {
               {t('google')}
             </button>
             <p className="help" style={{ textAlign: 'center' }}>
-              {t.rich('terms', { terms: () => <Link href="/terms">{t('termsLink')}</Link>, privacy: () => <Link href="/privacy">{t('privacyLink')}</Link> })}
+              {t.rich('terms', { terms: (chunks) => <Link href="/terms">{chunks}</Link>, privacy: (chunks) => <Link href="/privacy">{chunks}</Link> })}
             </p>
           </form>
         ) : (

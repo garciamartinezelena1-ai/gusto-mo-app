@@ -56,9 +56,7 @@
   "wrongCode": "Código incorrecto o caducado. Inténtalo de nuevo.",
   "error": "Algo salió mal. Inténtalo más tarde.",
   "notConfigured": "El servidor aún no está conectado. Faltan los ajustes de Supabase.",
-  "terms": "Al continuar aceptas los {terms} y la {privacy}.",
-  "termsLink": "Términos",
-  "privacyLink": "Política de privacidad"
+  "terms": "Al continuar aceptas los <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>."
  },
  "setup": {
   "title": "Configura tu perfil",

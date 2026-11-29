@@ -56,9 +56,7 @@
   "wrongCode": "Mali o expired ang code. Subukan ulit.",
   "error": "May problema. Subukan ulit mamaya.",
   "notConfigured": "Hindi pa naka-connect ang server. Kulang ang Supabase settings.",
-  "terms": "Sa pagpapatuloy, sumasang-ayon ka sa {terms} at {privacy}.",
-  "termsLink": "Terms",
-  "privacyLink": "Privacy Policy"
+  "terms": "Sa pagpapatuloy, sumasang-ayon ka sa <terms>Terms</terms> at <privacy>Privacy Policy</privacy>."
  },
  "setup": {
   "title": "I-set up ang profile mo",

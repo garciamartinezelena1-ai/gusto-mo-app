@@ -56,9 +56,7 @@
   "wrongCode": "Wrong or expired code. Please try again.",
   "error": "Something went wrong. Please try again later.",
   "notConfigured": "The server is not connected yet. Supabase settings are missing.",
-  "terms": "By continuing you agree to the {terms} and {privacy}.",
-  "termsLink": "Terms",
-  "privacyLink": "Privacy Policy"
+  "terms": "By continuing you agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>."
  },
  "setup": {
   "title": "Set up your profile",

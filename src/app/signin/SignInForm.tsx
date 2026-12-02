@@ -1,11 +1,12 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { createClient, hasSupabase } from '@/lib/supabase/client';
 import { parseIdentifier, type Identifier } from '@/lib/identifier';
 import { TopBar } from '@/components/TopBar';
+import { OtpBoxes } from '@/components/OtpBoxes';
 import { Wordmark } from '@/components/Logo';
 
 type Step = 'id' | 'code';
@@ -17,11 +18,10 @@ export function SignInForm() {
   const [step, setStep] = useState<Step>('id');
   const [raw, setRaw] = useState('');
   const [ident, setIdent] = useState<Identifier>({ kind: 'invalid' });
-  const [digits, setDigits] = useState<string[]>(Array(6).fill(''));
+  const [reset, setReset] = useState(0);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [cool, setCool] = useState(0);
-  const refs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => { if (cool <= 0) return; const id = setTimeout(() => setCool(cool - 1), 1000); return () => clearTimeout(id); }, [cool]);
 
@@ -34,8 +34,7 @@ export function SignInForm() {
       id.kind === 'email' ? { email: id.value, options: { shouldCreateUser: true } } : { phone: id.value, options: { shouldCreateUser: true } });
     setBusy(false);
     if (error) return setErr(t('error'));
-    setIdent(id); setStep('code'); setCool(45); setDigits(Array(6).fill(''));
-    setTimeout(() => refs.current[0]?.focus(), 50);
+    setIdent(id); setStep('code'); setCool(45); setReset((n) => n + 1);
   };
 
   const verify = async (code: string) => {
@@ -45,22 +44,9 @@ export function SignInForm() {
     const { error } = await supabase.auth.verifyOtp(
       ident.kind === 'email' ? { email: ident.value, token: code, type: 'email' } : { phone: ident.value, token: code, type: 'sms' });
     setBusy(false);
-    if (error) { setDigits(Array(6).fill('')); refs.current[0]?.focus(); return setErr(t('wrongCode')); }
+    if (error) { setReset((n) => n + 1); return setErr(t('wrongCode')); }
     router.replace('/setup');
     router.refresh();
-  };
-
-  const onDigit = (i: number, v: string) => {
-    const clean = v.replace(/\D/g, '');
-    if (clean.length > 1) { // paste of the whole code
-      const next = clean.slice(0, 6).split('').concat(Array(6).fill('')).slice(0, 6);
-      setDigits(next);
-      if (clean.length >= 6) verify(clean.slice(0, 6));
-      return;
-    }
-    const next = [...digits]; next[i] = clean; setDigits(next);
-    if (clean && i < 5) refs.current[i + 1]?.focus();
-    if (next.every(Boolean)) verify(next.join(''));
   };
 
   const google = async () => {
@@ -99,17 +85,9 @@ export function SignInForm() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <h1 style={{ fontSize: 26, fontWeight: 800 }}>{t('codeTitle')}</h1>
             <p className="help">{t('codeSent', { to: ident.kind === 'invalid' ? '' : ident.value })}</p>
-            <div className="otp" role="group" aria-label={t('codeTitle')}>
-              {digits.map((d, i) => (
-                <input key={i} ref={(el) => { refs.current[i] = el; }} className="input" inputMode="numeric" autoComplete={i === 0 ? 'one-time-code' : 'off'}
-                  maxLength={i === 0 ? 6 : 1} value={d} aria-label={t('digit', { n: i + 1 })} disabled={busy}
-                  onChange={(e) => onDigit(i, e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Backspace' && !digits[i] && i > 0) refs.current[i - 1]?.focus(); }} />
-              ))}
-            </div>
+            <OtpBoxes onComplete={verify} disabled={busy} resetKey={reset} label={t('codeTitle')} />
             {err && <p className="error" role="alert">{err}</p>}
-            <button className="btn" disabled={busy || digits.some((x) => !x)} onClick={() => verify(digits.join(''))}>{t('verify')}</button>
-            <button className="btn ghost" disabled={cool > 0 || busy} onClick={() => send(ident)}>{cool > 0 ? t('resendIn', { s: cool }) : t('resend')}</button>
+                        <button className="btn ghost" disabled={cool > 0 || busy} onClick={() => send(ident)}>{cool > 0 ? t('resendIn', { s: cool }) : t('resend')}</button>
             <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); }}>{t('change')}</button>
           </div>
         )}

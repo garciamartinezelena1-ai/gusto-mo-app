@@ -168,7 +168,13 @@
   "needPhoto": "Magdagdag ng kahit isang litrato.",
   "invalid": "Kulang o mali ang ilang detalye.",
   "error": "Hindi na-post. Subukan ulit.",
-  "setupFirst": "Tapusin muna ang profile mo."
+  "setupFirst": "Tapusin muna ang profile mo.",
+  "verifyTitle": "I-verify ang mobile number mo para magbenta",
+  "verifyText": "Mas panatag ang mga buyer sa seller na may totoong number. Magpapadala kami ng 6-digit code sa SMS. Hindi ipinapakita ang number mo sa mga listing.",
+  "phoneLabel": "Mobile number",
+  "phonePh": "09XX XXX XXXX",
+  "sendSms": "Ipadala ang code",
+  "needPhone": "Maglagay ng mobile number, hindi email."
  },
  "listing": {
   "status": {

@@ -50,6 +50,11 @@ Esta entrega deja la **base sólida y verificada** sobre la que se construye el 
 - **Ahora:** repositorio GitHub (para subir este código), proyecto Supabase (URL + anon key en `.env.local`/Vercel; service role solo en secretos), cuenta Vercel.
 - **Para publicar:** Google Play Console (USD 25), Apple Developer (USD 99/año + Mac o servicio de build en la nube), clave de mapa, cuenta PayMongo/Xendit, proveedor de SMS (para OTP por teléfono; el email OTP funciona solo con SMTP de Supabase), proveedor de email, credenciales OAuth de Google.
 
+## Registro con móvil y email (decidido)
+Entrada con un único campo móvil/email + Google. Publicar exige móvil verificado (migración 0007 + pantalla en /sell).
+Pruebas: 47 comprobaciones en el shim (43 + 4 nuevas), 34 Vitest, 4 Playwright. **No probado contra Supabase real ni con SMS reales.**
+Ver `docs/CONFIGURACION.md` (pasos de Supabase y costes).
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

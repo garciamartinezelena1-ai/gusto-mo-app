@@ -168,7 +168,13 @@
   "needPhoto": "Añade al menos una foto.",
   "invalid": "Faltan datos o hay errores.",
   "error": "No se pudo publicar. Inténtalo de nuevo.",
-  "setupFirst": "Termina primero tu perfil."
+  "setupFirst": "Termina primero tu perfil.",
+  "verifyTitle": "Verifica tu móvil para vender",
+  "verifyText": "Los compradores confían más en vendedores con un número real. Te enviamos un código de 6 dígitos por SMS. Tu número nunca se muestra en tus anuncios.",
+  "phoneLabel": "Número de móvil",
+  "phonePh": "09XX XXX XXXX",
+  "sendSms": "Enviar código",
+  "needPhone": "Introduce un número de móvil, no un email."
  },
  "listing": {
   "status": {

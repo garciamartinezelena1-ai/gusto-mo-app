@@ -168,7 +168,13 @@
   "needPhoto": "Add at least one photo.",
   "invalid": "Some details are missing or wrong.",
   "error": "Could not post. Please try again.",
-  "setupFirst": "Finish your profile first."
+  "setupFirst": "Finish your profile first.",
+  "verifyTitle": "Verify your mobile number to sell",
+  "verifyText": "Buyers trust sellers with a real number. We send a 6-digit code by SMS. Your number is never shown on your listings.",
+  "phoneLabel": "Mobile number",
+  "phonePh": "09XX XXX XXXX",
+  "sendSms": "Send code",
+  "needPhone": "Enter a mobile number, not an email."
  },
  "listing": {
   "status": {

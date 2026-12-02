@@ -21,4 +21,12 @@ otp_length = 6
 
 [auth.sms]
 enable_signup = true
-# Phone OTP needs an SMS provider (Twilio/MessageBird/Vonage). Owner must supply one - see STATUS.md.
+# Phone OTP needs an SMS provider (Twilio Verify / MessageBird / Vonage). Configure it in the hosted dashboard
+# (Authentication > Providers > Phone) or locally by uncommenting and exporting the env vars:
+# [auth.sms.twilio_verify]
+# enabled = true
+# account_sid = "env(SUPABASE_AUTH_SMS_TWILIO_VERIFY_ACCOUNT_SID)"
+# message_service_sid = "env(SUPABASE_AUTH_SMS_TWILIO_VERIFY_MESSAGE_SERVICE_SID)"
+# auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_VERIFY_AUTH_TOKEN)"
+# Custom SMTP (Resend/Brevo) is set in the dashboard: Authentication > SMTP Settings.
+# Sellers need a verified phone to publish: see migrations/20260101000007_seller_phone.sql.

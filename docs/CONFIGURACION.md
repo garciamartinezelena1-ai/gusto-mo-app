@@ -22,15 +22,15 @@ Los precios son aproximados y cambian: confírmalos al contratar.
 | Qué | Para qué | Coste orientativo |
 |---|---|---|
 | Supabase Pro | Base de datos con copias de seguridad, sin pausas | ~25 USD/mes |
-| Alojamiento web (Vercel Pro o similar) | La web y la app | gratis solo para uso no comercial; ~20 USD/mes comercial |
-| Dominio | Tu dirección | ~10-15 USD/año (.com); .ph suele costar más |
-| Correo transaccional (Resend/Brevo) | Códigos por email | gratis al inicio |
-| SMS (Twilio u otro) | Códigos por móvil, solo vendedores | unos céntimos de dólar por SMS; se paga por uso |
+| Alojamiento web (Vercel Pro o similar) | La web y la app | Hobby gratis solo no comercial; Pro 20 USD/mes por usuario |
+| Dominio | Tu dirección | .com: unos 10-15 USD/año (no verificado); .ph: ~46-53 USD/año o ~₱4.100 el primer año |
+| Correo transaccional (Resend/Brevo) | Códigos por email | Resend gratis: 3.000/mes con tope de 100/día; Pro ~20 USD/mes |
+| SMS (Twilio u otro) | Códigos por móvil, solo vendedores | **caro en Filipinas: ~0,17-0,24 USD por SMS** (+0,05 USD por verificación en Twilio Verify). Comparar con proveedores locales |
 | Google Play | Publicar en Android | 25 USD una sola vez |
 | Firebase | Notificaciones push en Android | gratis |
 | Mapa (Mapbox o Google Maps) | Mapa real | gratis hasta cierto uso |
 | Sentry (opcional) | Avisos de errores | gratis al inicio |
-| PayMongo / Xendit | Cobros (más adelante) | sin cuota fija, comisión por operación |
+| PayMongo / Xendit | Cobros (más adelante) | sin cuota fija; tarjetas 3,125% + ₱13,39, GCash 2,23%, Maya 1,79% (sin IVA); retiros ₱10 |
 | Abogado | Privacidad y términos reales | pago único |
 | Apple Developer (más adelante) | App Store | 99 USD/año + Mac o servicio de compilación |
 

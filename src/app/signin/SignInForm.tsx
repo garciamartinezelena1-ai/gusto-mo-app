@@ -7,6 +7,7 @@ import { createClient, hasSupabase } from '@/lib/supabase/client';
 import { parseIdentifier, type Identifier } from '@/lib/identifier';
 import { TopBar } from '@/components/TopBar';
 import { OtpBoxes } from '@/components/OtpBoxes';
+import { OAUTH_REDIRECT, isNative } from '@/lib/native';
 import { Wordmark } from '@/components/Logo';
 
 type Step = 'id' | 'code';
@@ -52,6 +53,14 @@ export function SignInForm() {
   const google = async () => {
     if (!hasSupabase()) return setErr(t('notConfigured'));
     const supabase = createClient();
+    if (isNative()) {
+      // Google blocks OAuth inside embedded WebViews: open the system browser and come back through the deep link.
+      const { data, error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: OAUTH_REDIRECT, skipBrowserRedirect: true } });
+      if (error || !data.url) return setErr(t('error'));
+      const { Browser } = await import('@capacitor/browser');
+      await Browser.open({ url: data.url });
+      return;
+    }
     const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/auth/callback` } });
     if (error) setErr(t('error'));
   };

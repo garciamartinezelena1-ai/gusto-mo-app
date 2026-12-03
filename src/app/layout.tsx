@@ -3,6 +3,7 @@ import { Nunito, Plus_Jakarta_Sans, Unbounded } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import './globals.css';
+import { NativeBridge } from '@/components/NativeBridge';
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
 const unbounded = Unbounded({ subsets: ['latin'], variable: '--font-unbounded', display: 'swap', weight: ['600', '700'] });
@@ -23,7 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale === 'tl' ? 'fil' : locale} className={`${jakarta.variable} ${unbounded.variable} ${nunito.variable}`}>
       <body>
-        <NextIntlClientProvider locale={locale} messages={messages}>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider locale={locale} messages={messages}><NativeBridge />{children}</NextIntlClientProvider>
       </body>
     </html>
   );

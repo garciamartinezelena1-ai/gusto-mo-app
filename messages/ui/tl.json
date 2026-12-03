@@ -114,7 +114,12 @@
   "privacy": "Privacy Policy",
   "terms": "Terms of Service",
   "settings": "Settings",
-  "unnamed": "Bagong user"
+  "unnamed": "Bagong user",
+  "deleteAccount": "Burahin ang account ko",
+  "deleteText": "Permanenteng mabubura ang account mo, ang mga listing, litrato, mensahe at favorites mo. Hindi na ito mababawi.",
+  "deleteConfirm": "Oo, burahin ang account ko",
+  "deleteCancel": "Hindi, ibalik ako",
+  "deleteError": "Hindi mabura ang account. Subukan ulit o makipag-ugnayan sa amin."
  },
  "levels": {
   "new": "Bago",
@@ -174,7 +179,9 @@
   "phoneLabel": "Mobile number",
   "phonePh": "09XX XXX XXXX",
   "sendSms": "Ipadala ang code",
-  "needPhone": "Maglagay ng mobile number, hindi email."
+  "needPhone": "Maglagay ng mobile number, hindi email.",
+  "camera": "Kunan ng litrato",
+  "gallery": "Mula sa gallery"
  },
  "listing": {
   "status": {
@@ -196,5 +203,14 @@
   "notFound": "Hindi mahanap ang listing na ito.",
   "chatSoon": "Chat: darating sa susunod na bersyon",
   "copied": "Na-copy ang link"
+ },
+ "deletion": {
+  "title": "Burahin ang account",
+  "intro": "Maaari mong burahin ang Gusto Mo account mo anumang oras.",
+  "s1": "Buksan ang Gusto Mo app at mag-sign in.",
+  "s2": "Pumunta sa Ako, tapos pindutin ang Burahin ang account ko.",
+  "s3": "Kumpirmahin. Agad na mabubura ang account mo.",
+  "what": "Mabubura ang profile, mga listing, litrato, mensahe, favorites at mga token ng notification. Ang ilang talaan ng bayad ay maaaring itago kung kinakailangan ng batas.",
+  "contact": "Hindi mo ma-access ang app? Magpadala ng email sa support address na nakasulat sa Privacy Policy."
  }
 }

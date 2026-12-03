@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { TOWNS, nearestTown, searchPlaces } from '@/lib/geo';
+import { getApproxPosition } from '@/lib/native';
 import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 
@@ -21,18 +22,13 @@ export function LocationPicker({ open, onClose, onPick }: { open: boolean; onClo
 
   const pick = (p: PickedPlace) => { onPick(p); onClose(); setQ(''); setNote(''); };
 
-  const useGps = () => {
-    if (!('geolocation' in navigator)) return setNote(t('gpsDenied'));
+  const useGps = async () => {
     setGps(true); setNote(t('gpsWorking'));
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setGps(false);
-        const { town } = nearestTown({ lat: pos.coords.latitude, lng: pos.coords.longitude }, TOWNS);
-        setNote(t('nearest', { town: town.name }));
-        pick({ town: town.name, barangay: null, freeText: null });
-      },
-      () => { setGps(false); setNote(t('gpsDenied')); },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    try {
+      const { town } = nearestTown(await getApproxPosition(), TOWNS);
+      setGps(false); setNote(t('nearest', { town: town.name }));
+      pick({ town: town.name, barangay: null, freeText: null });
+    } catch { setGps(false); setNote(t('gpsDenied')); }
   };
 
   return (

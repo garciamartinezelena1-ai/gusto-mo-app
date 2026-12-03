@@ -55,6 +55,11 @@ Entrada con un único campo móvil/email + Google. Publicar exige móvil verific
 Pruebas: 47 comprobaciones en el shim (43 + 4 nuevas), 34 Vitest, 4 Playwright. **No probado contra Supabase real ni con SMS reales.**
 Ver `docs/CONFIGURACION.md` (pasos de Supabase y costes).
 
+## Android e iPhone (proyectos nativos preparados, NO compilados)
+`android/` e `ios/` generados con Capacitor 8; iconos y splash, permisos, deep link, firma de release, código nativo (cámara, galería, ubicación aproximada, push, Google por navegador del sistema), borrado de cuenta (función + pantalla + página pública), textos de ficha y gráficos de tienda en `store/`.
+**No se pudo compilar ni probar aquí:** el entorno bloquea el Maven de Google (sin Android SDK) y no hay Xcode. Pasan tsc, lint, 34 Vitest y 4 Playwright; el resto es sin verificar.
+Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobador: `npm run cap:doctor`.
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

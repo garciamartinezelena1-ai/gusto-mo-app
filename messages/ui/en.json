@@ -114,7 +114,12 @@
   "privacy": "Privacy Policy",
   "terms": "Terms of Service",
   "settings": "Settings",
-  "unnamed": "New user"
+  "unnamed": "New user",
+  "deleteAccount": "Delete my account",
+  "deleteText": "Your account, listings, photos, messages and favourites will be permanently deleted. This cannot be undone.",
+  "deleteConfirm": "Yes, delete my account",
+  "deleteCancel": "No, take me back",
+  "deleteError": "We could not delete the account. Try again or contact us."
  },
  "levels": {
   "new": "New",
@@ -174,7 +179,9 @@
   "phoneLabel": "Mobile number",
   "phonePh": "09XX XXX XXXX",
   "sendSms": "Send code",
-  "needPhone": "Enter a mobile number, not an email."
+  "needPhone": "Enter a mobile number, not an email.",
+  "camera": "Take photo",
+  "gallery": "From gallery"
  },
  "listing": {
   "status": {
@@ -196,5 +203,14 @@
   "notFound": "We could not find this listing.",
   "chatSoon": "Chat: coming in the next version",
   "copied": "Link copied"
+ },
+ "deletion": {
+  "title": "Delete your account",
+  "intro": "You can delete your Gusto Mo account at any time.",
+  "s1": "Open the Gusto Mo app and sign in.",
+  "s2": "Go to Me, then tap Delete my account.",
+  "s3": "Confirm. Your account is deleted straight away.",
+  "what": "Your profile, listings, photos, messages, favourites and notification tokens are removed. Some payment records may be kept if the law requires it.",
+  "contact": "Cannot access the app? Email the support address listed in the Privacy Policy."
  }
 }

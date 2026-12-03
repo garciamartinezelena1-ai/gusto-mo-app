@@ -114,7 +114,12 @@
   "privacy": "Política de privacidad",
   "terms": "Términos del servicio",
   "settings": "Ajustes",
-  "unnamed": "Usuario nuevo"
+  "unnamed": "Usuario nuevo",
+  "deleteAccount": "Eliminar mi cuenta",
+  "deleteText": "Tu cuenta, anuncios, fotos, mensajes y favoritos se eliminarán de forma permanente. No se puede deshacer.",
+  "deleteConfirm": "Sí, eliminar mi cuenta",
+  "deleteCancel": "No, volver",
+  "deleteError": "No pudimos eliminar la cuenta. Inténtalo de nuevo o contáctanos."
  },
  "levels": {
   "new": "Nuevo",
@@ -174,7 +179,9 @@
   "phoneLabel": "Número de móvil",
   "phonePh": "09XX XXX XXXX",
   "sendSms": "Enviar código",
-  "needPhone": "Introduce un número de móvil, no un email."
+  "needPhone": "Introduce un número de móvil, no un email.",
+  "camera": "Hacer foto",
+  "gallery": "Desde la galería"
  },
  "listing": {
   "status": {
@@ -196,5 +203,14 @@
   "notFound": "No encontramos este anuncio.",
   "chatSoon": "Chat: disponible en la próxima versión",
   "copied": "Enlace copiado"
+ },
+ "deletion": {
+  "title": "Elimina tu cuenta",
+  "intro": "Puedes eliminar tu cuenta de Gusto Mo en cualquier momento.",
+  "s1": "Abre la app de Gusto Mo e inicia sesión.",
+  "s2": "Ve a Yo y pulsa Eliminar mi cuenta.",
+  "s3": "Confirma. Tu cuenta se elimina al instante.",
+  "what": "Se eliminan tu perfil, anuncios, fotos, mensajes, favoritos y tokens de notificación. Algunos registros de pago pueden conservarse si la ley lo exige.",
+  "contact": "¿No puedes acceder a la app? Escribe al correo de soporte indicado en la Política de privacidad."
  }
 }

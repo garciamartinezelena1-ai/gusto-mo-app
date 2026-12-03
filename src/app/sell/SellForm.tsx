@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { toCentavos } from '@/lib/money';
+import { isNative, pickPhotos, takePhoto } from '@/lib/native';
 import { Icon } from '@/components/Icon';
 import { LocationPicker, type PickedPlace } from '@/components/LocationPicker';
 import cats from '@/data/categories.json';
@@ -83,13 +84,20 @@ export function SellForm({ userId }: { userId: string }) {
             <button key={i} type="button" className="icon-btn" style={{ background: 'var(--bg-bot)', border: '1px solid var(--line)', width: 64, height: 64 }}
               onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={`${f.name} ×`}><Icon name="x" /></button>
           ))}
-          {files.length < 10 && (
+          {files.length < 10 && (isNative() ? (
+            <>
+              <button type="button" className="chip" style={{ minHeight: 64 }} onClick={async () => { const f = await takePhoto(); if (f) setFiles((cur) => [...cur, f].slice(0, 10)); }}>
+                <Icon name="cam" size={20} />{t('camera')}</button>
+              <button type="button" className="chip" style={{ minHeight: 64 }} onClick={async () => { const fs = await pickPhotos(10 - files.length); if (fs.length) setFiles((cur) => [...cur, ...fs].slice(0, 10)); }}>
+                <Icon name="plus" size={20} />{t('gallery')}</button>
+            </>
+          ) : (
             <label className="chip" style={{ minHeight: 64, cursor: 'pointer' }}>
               <Icon name="cam" size={20} />{t('addPhotos')}
-              <input type="file" accept="image/*" multiple capture={undefined} style={{ display: 'none' }}
+              <input type="file" accept="image/*" multiple style={{ display: 'none' }}
                 onChange={(e) => setFiles([...files, ...Array.from(e.target.files ?? [])].slice(0, 10))} />
             </label>
-          )}
+          ))}
         </div>
       </div>
       <div className="field"><label htmlFor="t">{t('itemTitle')}</label><input id="t" className="input" maxLength={100} value={title} placeholder={t('itemTitlePh')} onChange={(e) => setTitle(e.target.value)} /></div>

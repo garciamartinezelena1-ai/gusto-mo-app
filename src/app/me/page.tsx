@@ -5,6 +5,7 @@ import { TopBar } from '@/components/TopBar';
 import { Icon } from '@/components/Icon';
 import { LanguageRow } from '@/components/LanguageSheet';
 import { IntroAgain, SignOut } from './Buttons';
+import { DeleteAccount } from './DeleteAccount';
 import { createClient } from '@/lib/supabase/server';
 import { levelFor } from '@/lib/levels';
 
@@ -47,6 +48,7 @@ export default async function Me() {
           <Link href="/privacy" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('privacy')}</span></Link>
           <Link href="/terms" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{t('terms')}</span></Link>
           {signedIn && <SignOut label={t('signOut')} />}
+          {signedIn && <DeleteAccount />}
         </section>
       </main>
       <BottomNav />

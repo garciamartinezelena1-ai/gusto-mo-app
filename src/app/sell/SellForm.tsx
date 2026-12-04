@@ -67,10 +67,11 @@ export function SellForm({ userId }: { userId: string }) {
       const rows = [];
       for (let i = 0; i < files.length; i++) {
         const path = `${userId}/${id}/${i}.jpg`;
-        const up = await supabase.storage.from('listing-photos').upload(path, await reencode(files[i]), { contentType: 'image/jpeg' });
+        const up = await supabase.storage.from('listing-photos').upload(path, await reencode(files[i]), { contentType: 'image/jpeg', cacheControl: '31536000' }); // unique file names: safe to cache for a year
         if (!up.error) rows.push({ listing_id: id, path, position: i });
       }
       if (rows.length) await supabase.from('listing_photos').insert(rows);
+      fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); // refresh the cached public feed
       router.replace(`/listing/${id}`);
     } catch { setBusy(false); setErr(t('error')); }
   };

@@ -33,7 +33,7 @@ export function SetupForm({ initialName, userId }: { initialName: string; userId
       // Re-encode through a canvas: strips EXIF/GPS metadata and caps the size before upload.
       const blob = await reencode(photo, 512);
       const path = `${userId}/avatar-${Date.now()}.jpg`;
-      const up = await supabase.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+      const up = await supabase.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg', upsert: true, cacheControl: '31536000' });
       if (!up.error) avatar_path = path;
     }
     // Resolve place names to DB ids (public reference data, read-only for clients).

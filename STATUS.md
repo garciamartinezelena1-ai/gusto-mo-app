@@ -60,6 +60,13 @@ Ver `docs/CONFIGURACION.md` (pasos de Supabase y costes).
 **No se pudo compilar ni probar aquí:** el entorno bloquea el Maven de Google (sin Android SDK) y no hay Xcode. Pasan tsc, lint, 34 Vitest y 4 Playwright; el resto es sin verificar.
 Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobador: `npm run cap:doctor`.
 
+## Caché (hecho y verificado con un servidor de datos simulado)
+- Listado público (portada y categorías) para visitantes SIN sesión: caché de servidor de 60 s; se purga al publicar un anuncio (`/api/revalidate`, solo usuarios con sesión).
+- Con sesión iniciada NUNCA se usa la caché compartida (los vendedores bloqueados deben seguir ocultos). Las búsquedas por texto tampoco se cachean.
+- Fotos y avatares se suben con caché de 1 año (nombres únicos).
+- Verificado: 5 visitas anónimas = 1 consulta; 3 con sesión = 3 consultas; purga sin sesión = 401; tras purga válida se vuelve a consultar. NO medido con tráfico real ni con Supabase real.
+- No hecho: caché en el móvil, modo sin conexión, límites de uso por IP, pruebas de carga, monitorización.
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

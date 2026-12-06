@@ -212,5 +212,16 @@
   "s3": "Confirma. Tu cuenta se elimina al instante.",
   "what": "Se eliminan tu perfil, anuncios, fotos, mensajes, favoritos y tokens de notificación. Algunos registros de pago pueden conservarse si la ley lo exige.",
   "contact": "¿No puedes acceder a la app? Escribe al correo de soporte indicado en la Política de privacidad."
+ },
+ "errors": {
+  "title": "Problemas de conexión",
+  "text": "No pudimos cargar esta página ahora mismo. Inténtalo de nuevo en un momento.",
+  "retry": "Reintentar",
+  "home": "Ir al inicio"
+ },
+ "notFound": {
+  "title": "Página no encontrada",
+  "text": "Lo que buscas no existe o fue eliminado.",
+  "home": "Ir al inicio"
  }
 }

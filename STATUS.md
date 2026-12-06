@@ -65,7 +65,9 @@ Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobad
 - Con sesión iniciada NUNCA se usa la caché compartida (los vendedores bloqueados deben seguir ocultos). Las búsquedas por texto tampoco se cachean.
 - Fotos y avatares se suben con caché de 1 año (nombres únicos).
 - Verificado: 5 visitas anónimas = 1 consulta; 3 con sesión = 3 consultas; purga sin sesión = 401; tras purga válida se vuelve a consultar. NO medido con tráfico real ni con Supabase real.
-- No hecho: caché en el móvil, modo sin conexión, límites de uso por IP, pruebas de carga, monitorización.
+- Resistencia a fallos hecha: `/api/health` (503 si la base de datos no responde), pantallas de error y 404 traducidas, pantalla "sin conexión" de la app nativa con botón Reintentar, protección contra avalancha de consultas con caché fría, script de prueba de carga, guía `docs/OPERACION.md`.
+- Prueba local (4 núcleos compartidos, base de datos simulada): anónimos ~700 visitas = 3 consultas; con sesión ~800 visitas = ~840 consultas. La velocidad está limitada por la CPU que renderiza, no por la base de datos.
+- No hecho: caché de la página renderizada, caché en el móvil, modo sin conexión con datos, límites de uso por IP, prueba de carga en un entorno real, monitorización configurada (hay que crearla en UptimeRobot/Sentry con tu cuenta).
 
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.

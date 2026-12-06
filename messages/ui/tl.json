@@ -212,5 +212,16 @@
   "s3": "Kumpirmahin. Agad na mabubura ang account mo.",
   "what": "Mabubura ang profile, mga listing, litrato, mensahe, favorites at mga token ng notification. Ang ilang talaan ng bayad ay maaaring itago kung kinakailangan ng batas.",
   "contact": "Hindi mo ma-access ang app? Magpadala ng email sa support address na nakasulat sa Privacy Policy."
+ },
+ "errors": {
+  "title": "May problema sa koneksyon",
+  "text": "Hindi namin ma-load ang pahinang ito ngayon. Subukan ulit sa ilang saglit.",
+  "retry": "Subukan ulit",
+  "home": "Pumunta sa Home"
+ },
+ "notFound": {
+  "title": "Hindi mahanap ang pahina",
+  "text": "Wala ang hinahanap mo, o natanggal na ito.",
+  "home": "Pumunta sa Home"
  }
 }

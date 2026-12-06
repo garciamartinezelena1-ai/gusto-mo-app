@@ -47,3 +47,18 @@ test('no emoji characters on key screens', async ({ page, context }) => {
     expect(/\p{Extended_Pictographic}/u.test(text), path).toBe(false);
   }
 });
+
+test('unknown address shows the friendly not-found page in the visitor language', async ({ page, context }) => {
+  await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }, { name: 'gm_locale', value: 'en', url: 'http://localhost:3100' }]);
+  const res = await page.goto('/this-page-does-not-exist');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await page.getByRole('link', { name: 'Go to Home' }).click();
+  await expect(page).toHaveURL(/localhost:3100\/$/);
+});
+
+test('health endpoint reports not ok (503) when the database is unreachable, without leaking details', async ({ request }) => {
+  const res = await request.get('/api/health');
+  expect(res.status()).toBe(503);
+  expect(await res.json()).toEqual({ ok: false });
+});

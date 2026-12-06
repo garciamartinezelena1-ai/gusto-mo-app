@@ -11,13 +11,14 @@
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
     "test:db": "supabase test db",
-    "cap:sync": "cap sync",
+    "cap:sync": "node scripts/cap-sync.mjs",
     "test:db:local": "scripts/test-db-local.sh",
     "seed": "node scripts/build-seed.mjs",
     "cap:doctor": "node scripts/native-doctor.mjs",
     "cap:android": "cap open android",
     "cap:ios": "cap open ios",
-    "assets:native": "capacitor-assets generate --iconBackgroundColor '#00C2A8' --iconBackgroundColorDark '#0b3b33' --splashBackgroundColor '#00C2A8' --splashBackgroundColorDark '#0b3b33'"
+    "assets:native": "capacitor-assets generate --iconBackgroundColor '#00C2A8' --iconBackgroundColorDark '#0b3b33' --splashBackgroundColor '#00C2A8' --splashBackgroundColorDark '#0b3b33'",
+    "loadtest": "node scripts/loadtest.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
@@ -45,6 +46,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "autocannon": "^9.0.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.29",
     "supabase": "^3.4.0",

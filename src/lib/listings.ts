@@ -46,12 +46,22 @@ const cachedAnonymousFeed = unstable_cache(
   { revalidate: FEED_REVALIDATE_SECONDS, tags: [FEED_CACHE_TAG] },
 );
 
+// Cold-cache stampede guard: when many visitors arrive at once before the first fill, they share ONE query.
+const inflight = new Map<string, Promise<ListingCard[]>>();
+function once(key: string, fn: () => Promise<ListingCard[]>): Promise<ListingCard[]> {
+  const running = inflight.get(key);
+  if (running) return running;
+  const p = fn().finally(() => inflight.delete(key));
+  inflight.set(key, p);
+  return p;
+}
+
 /** Returns real rows only (RLS decides what the viewer may see). Never fabricates data. */
 export async function fetchListings(opts: Opts = {}): Promise<{ items: ListingCard[]; error: boolean }> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return { items: [], error: true };
   try {
     const signedIn = hasSessionCookie((await cookies()).getAll().map((c) => c.name));
-    if (canUseSharedCache({ signedIn, q: opts.q })) return { items: await cachedAnonymousFeed(opts.cat ?? null, opts.limit ?? 40), error: false };
+    if (canUseSharedCache({ signedIn, q: opts.q })) return { items: await once(`${opts.cat ?? ''}|${opts.limit ?? 40}`, () => cachedAnonymousFeed(opts.cat ?? null, opts.limit ?? 40)), error: false };
     return { items: await query(await createClient(), opts), error: false };
   } catch { return { items: [], error: true }; }
 }

@@ -212,5 +212,16 @@
   "s3": "Confirm. Your account is deleted straight away.",
   "what": "Your profile, listings, photos, messages, favourites and notification tokens are removed. Some payment records may be kept if the law requires it.",
   "contact": "Cannot access the app? Email the support address listed in the Privacy Policy."
+ },
+ "errors": {
+  "title": "We are having trouble connecting",
+  "text": "We could not load this page right now. Please try again in a moment.",
+  "retry": "Try again",
+  "home": "Go to Home"
+ },
+ "notFound": {
+  "title": "Page not found",
+  "text": "What you are looking for does not exist or was removed.",
+  "home": "Go to Home"
  }
 }

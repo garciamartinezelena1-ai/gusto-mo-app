@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
   appName: 'Gusto Mo',
   webDir: 'cap-www',
   backgroundColor: '#F2FAF7',
-  ...(url ? { server: { url, cleartext: false, allowNavigation: [new URL(url).host, '*.supabase.co'] } } : {}),
+  ...(url ? { server: { url, errorPath: 'error.html', cleartext: false, allowNavigation: [new URL(url).host, '*.supabase.co'] } } : {}),
   android: { allowMixedContent: false },
   ios: { contentInset: 'always', limitsNavigationsToAppBoundDomains: false },
   plugins: {

@@ -1,0 +1,135 @@
+// In-memory stand-in for the parts of Supabase the chat uses (auth user, PostgREST tables and RPC functions).
+// It is NOT Supabase: it exists so the chat UI can be exercised end to end with two people (buyer and seller) without a
+// real project. The real database rules are covered by supabase/tests/*.test.sql. The actor is read from the JWT 'sub'.
+import http from 'node:http';
+import { randomUUID } from 'node:crypto';
+
+const BUYER = 'b0000000-0000-0000-0000-00000000000b';
+const SELLER = 'a0000000-0000-0000-0000-00000000000a';
+const L1 = '11111111-1111-1111-1111-111111111111';
+const C1 = '22222222-2222-2222-2222-222222222222';
+
+let s;
+const reset = () => {
+  s = {
+    listing: { id: L1, title: 'Scooter 125cc', price_centavos: 4800000, status: 'available', seller_id: SELLER, sold_to: null, category_id: 'vehicles', listing_photos: [] },
+    conv: { id: C1, listing_id: L1, buyer_id: BUYER, seller_id: SELLER },
+    profiles: { [BUYER]: { id: BUYER, display_name: 'Buyer Ana', sold_count: 0 }, [SELLER]: { id: SELLER, display_name: 'Seller Ben', sold_count: 0 } },
+    messages: [], offers: [], meetups: [], reviews: [], log: [],
+  };
+};
+reset();
+const now = () => new Date().toISOString();
+const actorOf = (req) => { try { const t = (req.headers.authorization || '').replace('Bearer ', ''); return JSON.parse(Buffer.from(t.split('.')[1], 'base64url').toString()).sub; } catch { return null; } };
+const bad = (res, code, message) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify({ message, code: '42501', details: null, hint: null })); };
+const ok = (res, body, code = 200) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(body === undefined ? '' : JSON.stringify(body)); };
+const open = () => ['available', 'reserved'].includes(s.listing.status);
+const addMsg = (sender, kind, body, ref) => s.messages.push({ id: randomUUID(), conversation_id: C1, sender_id: sender, kind, body: body ?? null, ref_id: ref ?? null, read_at: null, created_at: now() });
+
+const rpc = {
+  start_conversation: (me) => (open() ? C1 : null),
+  mark_read: (me) => { s.messages.forEach((m) => { if (m.sender_id !== me && !m.read_at) m.read_at = now(); }); return null; },
+  create_offer: (me, a) => {
+    if (me !== BUYER) throw new Error('own_listing');
+    if (!open()) throw new Error('listing_unavailable');
+    if (!(a.p_amount_centavos > 0 && a.p_amount_centavos < s.listing.price_centavos)) throw new Error('invalid_amount');
+    if (s.offers.some((o) => o.status === 'PENDING')) throw new Error('duplicate key value violates unique constraint "one_pending_offer"');
+    const o = { id: randomUUID(), listing_id: L1, buyer_id: BUYER, seller_id: SELLER, conversation_id: C1, parent_offer_id: null, made_by: 'buyer',
+      original_price_centavos: s.listing.price_centavos, offer_price_centavos: a.p_amount_centavos, message: a.p_message, status: 'PENDING', created_at: now(), expires_at: new Date(Date.now() + 48 * 3600e3).toISOString() };
+    s.offers.push(o); addMsg(me, 'offer', null, o.id); return o.id;
+  },
+  respond_to_offer: (me, a) => {
+    const o = s.offers.find((x) => x.id === a.p_offer); if (!o) throw new Error('offer_not_found');
+    const maker = o.made_by === 'buyer' ? o.buyer_id : o.seller_id; const recipient = o.made_by === 'buyer' ? o.seller_id : o.buyer_id;
+    if (o.status !== 'PENDING') throw new Error('offer_not_pending');
+    if (a.p_action === 'cancel') { if (me !== maker) throw new Error('only_maker_can_cancel'); o.status = 'CANCELLED'; return o.id; }
+    if (me !== recipient) throw new Error('only_recipient_can_respond');
+    if (a.p_action === 'accept') { o.status = 'ACCEPTED'; return o.id; }   // never touches the listing status
+    if (a.p_action === 'decline') { o.status = 'DECLINED'; return o.id; }
+    if (a.p_action === 'counter') {
+      if (!(a.p_amount_centavos > 0 && a.p_amount_centavos < s.listing.price_centavos)) throw new Error('invalid_amount');
+      o.status = 'COUNTERED';
+      const n = { ...o, id: randomUUID(), parent_offer_id: o.id, made_by: o.made_by === 'buyer' ? 'seller' : 'buyer', offer_price_centavos: a.p_amount_centavos, status: 'PENDING', created_at: now(), message: null };
+      s.offers.push(n); addMsg(me, 'offer', null, n.id); return n.id;
+    }
+    throw new Error('invalid_action');
+  },
+  propose_meetup: (me, a) => {
+    if (new Date(a.p_when).getTime() <= Date.now()) throw new Error('date_in_past');
+    const m = { id: randomUUID(), conversation_id: C1, proposed_by: me, place_text: a.p_place, scheduled_at: a.p_when, status: 'proposed', created_at: now() };
+    s.meetups.push(m); addMsg(me, 'meetup', null, m.id); return m.id;
+  },
+  respond_meetup: (me, a) => {
+    const m = s.meetups.find((x) => x.id === a.p_meetup); if (!m || m.status !== 'proposed') throw new Error('not_pending');
+    if (a.p_action === 'cancel' && me === m.proposed_by) m.status = 'cancelled';
+    else if (['accept', 'decline'].includes(a.p_action) && me !== m.proposed_by) m.status = a.p_action === 'accept' ? 'accepted' : 'declined';
+    else throw new Error('invalid_action');
+    return null;
+  },
+  mark_sold: (me, a) => {
+    if (me !== SELLER) throw new Error('not_owner');
+    if (!open()) throw new Error('not_sellable');
+    s.listing.status = 'sold'; s.listing.sold_to = a.p_buyer;
+    s.offers.filter((o) => o.status === 'PENDING').forEach((o) => (o.status = 'CANCELLED'));
+    s.profiles[SELLER].sold_count += 1; return null;
+  },
+  my_inbox: (me) => {
+    const last = s.messages.at(-1);
+    return [{ conversation_id: C1, listing_id: L1, listing_title: s.listing.title, listing_status: s.listing.status, listing_price_centavos: s.listing.price_centavos,
+      other_id: me === BUYER ? SELLER : BUYER, other_name: s.profiles[me === BUYER ? SELLER : BUYER].display_name, last_body: last?.body ?? null, last_kind: last?.kind ?? null,
+      last_at: last?.created_at ?? now(), unread: s.messages.filter((m) => m.sender_id !== me && !m.read_at).length }];
+  },
+};
+
+const table = (name, req, url) => {
+  const single = (req.headers.accept || '').includes('vnd.pgrst.object');
+  const pick = (rows) => (single ? rows[0] : rows);
+  const id = /[?&]id=eq\.([0-9a-f-]+)/.exec(url)?.[1];
+  switch (name) {
+    case 'conversations': return pick([s.conv]);
+    case 'listings': return pick([s.listing]);
+    case 'profiles': return pick([s.profiles[id] ?? s.profiles[BUYER]]);
+    case 'messages': return s.messages;
+    case 'offers': return s.offers;
+    case 'meetups': return s.meetups;
+    case 'reviews': return s.reviews.filter((r) => !/author_id=eq\./.test(url) || url.includes(r.author_id));
+    default: return [];
+  }
+};
+
+const server = http.createServer(async (req, res) => {
+  const origin = req.headers.origin || '*';
+  res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || '*'); res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Expose-Headers', '*');
+  if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+  const url = req.url; const me = actorOf(req);
+  let body = ''; for await (const c of req) body += c;
+  const json = body ? JSON.parse(body) : {};
+
+  if (url === '/__reset') { reset(); return ok(res, { ok: true }); }
+  if (url === '/__state') return ok(res, s);
+  if (url.startsWith('/auth/v1/user')) return me ? ok(res, { id: me, aud: 'authenticated', role: 'authenticated', email: 'x@y.co' }) : bad(res, 401, 'no session');
+  if (url.startsWith('/rest/v1/categories')) return ok(res, [{ id: 'gadgets' }]);
+  if (url.startsWith('/rest/v1/rpc/')) {
+    if (!me) return bad(res, 401, 'no session');
+    const fn = url.split('/rpc/')[1].split('?')[0];
+    try { return ok(res, rpc[fn](me, json)); } catch (e) { return bad(res, 400, e.message); }
+  }
+  const m = /^\/rest\/v1\/([a-z_]+)/.exec(url);
+  if (m && req.method === 'GET') return ok(res, table(m[1], req, url));
+  if (m && req.method === 'POST') {
+    if (!me) return bad(res, 401, 'no session');
+    if (m[1] === 'messages') {
+      if (!open()) return bad(res, 403, 'new row violates row-level security policy for table "messages"');
+      if (json.sender_id !== me || json.kind !== 'text') return bad(res, 403, 'new row violates row-level security policy');
+      s.messages.push({ id: randomUUID(), read_at: null, created_at: now(), ref_id: null, ...json }); return ok(res, undefined, 201);
+    }
+    if (m[1] === 'reviews') {
+      if (s.listing.sold_to !== me) return bad(res, 403, 'new row violates row-level security policy for table "reviews"');
+      s.reviews.push({ id: randomUUID(), created_at: now(), ...json }); return ok(res, undefined, 201);
+    }
+  }
+  ok(res, {});
+});
+server.listen(54321, () => console.log('fake supabase on :54321'));

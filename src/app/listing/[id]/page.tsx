@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/server';
 import { photoUrl } from '@/lib/listings';
 import { levelFor } from '@/lib/levels';
 import { ListingActions } from './ListingActions';
+import { ContactButton } from './ContactButton';
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -19,6 +20,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   const t = await getTranslations('listing');
   const lv = await getTranslations('levels');
   const tc = await getTranslations('categories');
+  const tch = await getTranslations('chat');
   const f = await getFormatter();
   const { data: { user } } = await supabase.auth.getUser();
   const photos = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position);
@@ -56,7 +58,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             <b>{seller.display_name}</b>
             <p className="help" style={{ margin: '4px 0 0' }}>{lv(level.key)} · {seller.sold_count}</p>
           </div>
-          {!sold && <p className="help">{t('chatSoon')}</p>}
+          {l.status === 'available' || l.status === 'reserved' ? (user?.id === seller.id ? <p className="help">{tch('ownListing')}</p> : <ContactButton listingId={id} signedIn={!!user} />) : null}
         </div>
       </main>
       <BottomNav />

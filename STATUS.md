@@ -25,7 +25,7 @@ Esta entrega deja la **base sólida y verificada** sobre la que se construye el 
 - Edge Functions: no desplegadas ni ejecutadas (Deno). El webhook de PayMongo **nunca habló con PayMongo**; el formato de firma debe revisarse contra su documentación vigente.
 - Coordenadas de 6 municipios (Busuanga, Cuyo, Agutaya, Cagayancillo, Magsaysay, Kalayaan) son **aproximadas**. La lista de barangays viene del paquete comunitario npm `psgc@2.2.0` (no es la publicación oficial de la PSA): **hay que contrastarla con el PSGC oficial más reciente** antes de lanzar (`scripts/build-places.mjs`).
 - Páginas de Privacidad y Términos: **solo marcador** con aviso DRAFT visible. Necesitan redacción/revisión legal (Ley de Privacidad de Datos RA 10173).
-- Sell e Inbox son pantallas "Próximamente" honestas (sin contenido falso).
+- Sell funciona (sin probar contra Supabase real). Inbox y chat: ver Fase 3.
 
 ## Cambios que hice sobre tus borradores SQL (revisa y confirma)
 1. `role` fuera de `profiles` → tabla `admin_users` (evita auto-promoción a admin).
@@ -68,6 +68,16 @@ Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobad
 - Resistencia a fallos hecha: `/api/health` (503 si la base de datos no responde), pantallas de error y 404 traducidas, pantalla "sin conexión" de la app nativa con botón Reintentar, protección contra avalancha de consultas con caché fría, script de prueba de carga, guía `docs/OPERACION.md`.
 - Prueba local (4 núcleos compartidos, base de datos simulada): anónimos ~700 visitas = 3 consultas; con sesión ~800 visitas = ~840 consultas. La velocidad está limitada por la CPU que renderiza, no por la base de datos.
 - No hecho: caché de la página renderizada, caché en el móvil, modo sin conexión con datos, límites de uso por IP, prueba de carga en un entorno real, monitorización configurada (hay que crearla en UptimeRobot/Sentry con tu cuenta).
+
+## Fase 3: chat, ofertas, meetups, vendido y reseñas (construida y probada contra un Supabase SIMULADO)
+- Bandeja `/inbox` (función `my_inbox`, sin leer, último mensaje), chat `/chat/[id]`, botón "Contactar al vendedor" en cada ficha.
+- Chat con tiempo real (con respaldo: tras cada acción se vuelve a leer, sondeo cada 12 s si el canal cae, y al volver a la app).
+- Ofertas dentro del chat (arriba, "Hacer una oferta"): tarjetas con Aceptar / Rechazar / Contraofertar / Cancelar y estados PENDING, ACCEPTED, DECLINED, COUNTERED, EXPIRED, CANCELLED. **Aceptar nunca marca vendido**; solo el vendedor con "Marcar como vendido".
+- Respuestas rápidas del brief (comprador: "Available pa po?", "Last price po?", "Pwede GCash?"; vendedor: "Available pa po", "Fixed price na po"). Meetup con su propio botón (lugar + fecha futura).
+- Marcar vendido: celebración y crédito de Boost en la primera venta; el chat se cierra. Aviso de reseña al comprador poco después (1-5 estrellas + texto).
+- Pruebas: 13 de lógica (Vitest), 15 de base de datos nuevas (chat, bandeja, meetups, bloqueo tras vendido), y 1 prueba de navegador con DOS personas (comprador y vendedor) que recorre todo el flujo. Comprobado que la prueba falla si se rompe la regla "aceptar no vende".
+- **NO verificado:** contra un Supabase real (el servidor simulado `e2e/fake-supabase.mjs` no es Supabase), tiempo real real, notificaciones push al recibir mensajes, ni en móviles.
+- Falta de esta fase: reportar/bloquear desde el chat (Fase 4), caducidad automática de ofertas (tarea programada que llame a `expire_offers`), y reservas.
 
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.

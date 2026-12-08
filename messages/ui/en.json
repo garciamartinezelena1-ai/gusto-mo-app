@@ -96,7 +96,8 @@
   "emptyTitle": "Nothing posted here yet",
   "emptyText": "Be the first — list your item in under a minute.",
   "sellCta": "Sell now",
-  "loadError": "Could not load listings."
+  "loadError": "Could not load listings.",
+  "noMatches": "No listings match these filters."
  },
  "me": {
   "title": "Me",
@@ -442,5 +443,25 @@
   "saving": "Saving…",
   "save": "Save",
   "viewPublic": "My public profile"
+ },
+ "filters": {
+  "title": "Filters",
+  "sort": "Sort by",
+  "sorts": {
+   "new": "Newest",
+   "low": "Price: low to high",
+   "high": "Price: high to low"
+  },
+  "price": "Price (₱)",
+  "min": "Min",
+  "max": "Max",
+  "condition": "Condition",
+  "town": "Place",
+  "towns": {
+   "elnido": "El Nido",
+   "portbarton": "Port Barton"
+  },
+  "apply": "Show results",
+  "clear": "Clear filters"
  }
 }

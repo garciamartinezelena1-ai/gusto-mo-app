@@ -4,24 +4,22 @@ import { TopBar } from '@/components/TopBar';
 import { CategoryGrid } from '@/components/CategoryGrid';
 import { ListingGrid } from '@/components/ListingGrid';
 import { fetchListings } from '@/lib/listings';
-import cats from '@/data/categories.json';
+import { activeFilterCount, hasAnyCriteria, parseSearch } from '@/lib/search';
+import { Filters } from './Filters';
 
-export default async function Search({ searchParams }: { searchParams: Promise<{ q?: string; cat?: string }> }) {
-  const sp = await searchParams;
-  const cat = cats.some((c) => c.id === sp.cat) ? sp.cat : undefined;
-  const q = sp.q?.slice(0, 60);
+export default async function Search({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const f = parseSearch(await searchParams);
   const t = await getTranslations('home');
   const c = await getTranslations('categories');
-  const { items, error } = q || cat ? await fetchListings({ q, cat }) : { items: [], error: false };
+  const extra = activeFilterCount(f);
+  const searching = hasAnyCriteria(f);
+  const { items, error } = searching ? await fetchListings({ q: f.q, cat: f.cat, filters: extra ? f : undefined }) : { items: [], error: false };
   return (
     <div className="shell">
-      <TopBar title={cat ? c(cat) : t('searchPlaceholder')} />
+      <TopBar title={f.cat ? c(f.cat) : t('searchPlaceholder')} />
       <main className="page">
-        <form action="/search" role="search">
-          {cat && <input type="hidden" name="cat" value={cat} />}
-          <input className="input" type="search" name="q" defaultValue={q} placeholder={t('searchPlaceholder')} aria-label={t('searchPlaceholder')} />
-        </form>
-        {!q && !cat ? <CategoryGrid /> : error ? <p className="empty">{t('loadError')}</p> : items.length === 0 ? <p className="empty">{t('emptyTitle')}</p> : <ListingGrid items={items} />}
+        <Filters filters={f} count={extra} />
+        {!searching ? <CategoryGrid /> : error ? <p className="empty">{t('loadError')}</p> : items.length === 0 ? <p className="empty" data-testid="no-results">{extra ? t('noMatches') : t('emptyTitle')}</p> : <ListingGrid items={items} />}
       </main>
       <BottomNav />
     </div>

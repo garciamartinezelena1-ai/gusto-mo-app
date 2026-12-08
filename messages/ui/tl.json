@@ -96,7 +96,8 @@
   "emptyTitle": "Wala pang naka-post dito",
   "emptyText": "Maging una — mag-post ng gamit mo sa loob ng isang minuto.",
   "sellCta": "Magbenta ngayon",
-  "loadError": "Hindi ma-load ang mga listing."
+  "loadError": "Hindi ma-load ang mga listing.",
+  "noMatches": "Walang listing na tugma sa mga filter."
  },
  "me": {
   "title": "Ako",
@@ -442,5 +443,25 @@
   "saving": "Sine-save…",
   "save": "I-save",
   "viewPublic": "Public profile ko"
+ },
+ "filters": {
+  "title": "Mga filter",
+  "sort": "Ayusin ayon sa",
+  "sorts": {
+   "new": "Pinakabago",
+   "low": "Presyo: mura muna",
+   "high": "Presyo: mahal muna"
+  },
+  "price": "Presyo (₱)",
+  "min": "Pinakamababa",
+  "max": "Pinakamataas",
+  "condition": "Kondisyon",
+  "town": "Lugar",
+  "towns": {
+   "elnido": "El Nido",
+   "portbarton": "Port Barton"
+  },
+  "apply": "Ipakita ang resulta",
+  "clear": "I-clear ang mga filter"
  }
 }

@@ -103,6 +103,13 @@ Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobad
 - Sin cambios de base de datos: usa las reglas que ya existían (perfiles legibles, reseñas públicas, favoritos propios).
 - **Pendiente / no hecho:** foto de perfil, "seguidos" (depende de tiendas), logros más allá de los niveles. **NO verificado** con Supabase real.
 
+## Búsqueda con filtros (construida; probada contra un Supabase SIMULADO)
+- `/search`: texto + categoría + subcategoría, rango de precio (₱), estado (nuevo / como nuevo / usado), lugar (El Nido o Port Barton) y orden (más recientes / precio menor / precio mayor). Botón "Filtros" con contador; "Quitar filtros" conserva texto y categoría.
+- Todo viaja en la URL (se puede compartir y funciona el botón atrás). Valores raros se ignoran; un rango invertido se corrige; subcategoría solo si pertenece a la categoría.
+- Las búsquedas con texto o filtros nunca usan la caché compartida; la portada y las categorías simples siguen cacheadas.
+- Nota: "Port Barton" filtra por el municipio de San Vicente (Port Barton es un barrio suyo), así que incluye otros barrios de San Vicente.
+- **NO verificado:** que PostgREST de un Supabase real devuelva exactamente lo esperado con el filtro de lugar (`!inner`); el servidor simulado no filtra de verdad. Pendiente: filtrar por barrio, búsqueda tolerante a faltas, y "cerca de ti".
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

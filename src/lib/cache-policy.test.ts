@@ -17,6 +17,7 @@ describe('canUseSharedCache', () => {
   it('caches the anonymous feed and category pages', () => {
     expect(canUseSharedCache({ signedIn: false })).toBe(true);
     expect(canUseSharedCache({ signedIn: false, q: '' })).toBe(true);
+    expect(canUseSharedCache({ signedIn: false, filtered: true })).toBe(false);
   });
   it('never caches for signed-in visitors (blocked sellers must stay hidden)', () => {
     expect(canUseSharedCache({ signedIn: true })).toBe(false);

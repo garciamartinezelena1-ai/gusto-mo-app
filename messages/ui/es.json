@@ -96,7 +96,8 @@
   "emptyTitle": "Aún no hay nada publicado aquí",
   "emptyText": "Sé el primero: publica tu artículo en menos de un minuto.",
   "sellCta": "Vender ahora",
-  "loadError": "No se pudieron cargar los anuncios."
+  "loadError": "No se pudieron cargar los anuncios.",
+  "noMatches": "Ningún anuncio coincide con estos filtros."
  },
  "me": {
   "title": "Yo",
@@ -442,5 +443,25 @@
   "saving": "Guardando…",
   "save": "Guardar",
   "viewPublic": "Mi perfil público"
+ },
+ "filters": {
+  "title": "Filtros",
+  "sort": "Ordenar por",
+  "sorts": {
+   "new": "Más recientes",
+   "low": "Precio: de menor a mayor",
+   "high": "Precio: de mayor a menor"
+  },
+  "price": "Precio (₱)",
+  "min": "Mínimo",
+  "max": "Máximo",
+  "condition": "Estado",
+  "town": "Lugar",
+  "towns": {
+   "elnido": "El Nido",
+   "portbarton": "Port Barton"
+  },
+  "apply": "Ver resultados",
+  "clear": "Quitar filtros"
  }
 }

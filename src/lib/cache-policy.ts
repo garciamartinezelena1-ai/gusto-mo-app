@@ -11,7 +11,7 @@ export function hasSessionCookie(names: string[]): boolean {
   return names.some((n) => n.startsWith('sb-') && n.includes('-auth-token') && !n.endsWith('code-verifier'));
 }
 
-/** Free-text searches are never cached (unbounded number of distinct keys); the plain feed and category pages are. */
-export function canUseSharedCache(opts: { signedIn: boolean; q?: string }): boolean {
-  return !opts.signedIn && !opts.q;
+/** Free-text searches and filtered searches are never cached (unbounded number of distinct keys); the plain feed and category pages are. */
+export function canUseSharedCache(opts: { signedIn: boolean; q?: string; filtered?: boolean }): boolean {
+  return !opts.signedIn && !opts.q && !opts.filtered;
 }

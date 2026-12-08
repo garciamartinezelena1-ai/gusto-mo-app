@@ -2,6 +2,7 @@ import { unstable_cache } from 'next/cache';
 import { cookies } from 'next/headers';
 import { createClient as createAnonClient, type SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
+import type { SearchFilters } from '@/lib/search';
 import { FEED_CACHE_TAG, FEED_REVALIDATE_SECONDS, canUseSharedCache, hasSessionCookie } from '@/lib/cache-policy';
 
 export type ListingCard = {
@@ -15,7 +16,7 @@ export function photoUrl(path: string | null) {
   return path ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/listing-photos/${path}` : null;
 }
 
-type Opts = { q?: string; cat?: string; limit?: number };
+type Opts = { q?: string; cat?: string; limit?: number; filters?: SearchFilters };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Db = SupabaseClient<any, any, any>;
 
@@ -29,8 +30,17 @@ function mapRows(data: Record<string, unknown>[]): ListingCard[] {
 }
 
 async function query(db: Db, opts: Opts): Promise<ListingCard[]> {
-  let qb = db.from('listings').select(SELECT).in('status', ['available', 'reserved']).order('created_at', { ascending: false }).limit(opts.limit ?? 40);
+  const fl = opts.filters;
+  // !inner turns the town embed into a filter: only listings whose town matches are returned.
+  const select = fl?.town ? SELECT.replace('town:places!listings_town_id_fkey(name)', 'town:places!listings_town_id_fkey!inner(name)') : SELECT;
+  let qb = db.from('listings').select(select).in('status', ['available', 'reserved']).limit(opts.limit ?? 40);
+  qb = fl?.sort === 'low' ? qb.order('price_centavos', { ascending: true }) : fl?.sort === 'high' ? qb.order('price_centavos', { ascending: false }) : qb.order('created_at', { ascending: false });
   if (opts.cat) qb = qb.eq('category_id', opts.cat);
+  if (fl?.sub) qb = qb.eq('subcategory_id', fl.sub);
+  if (fl?.minPesos !== undefined) qb = qb.gte('price_centavos', Math.round(fl.minPesos * 100));
+  if (fl?.maxPesos !== undefined) qb = qb.lte('price_centavos', Math.round(fl.maxPesos * 100));
+  if (fl?.cond) qb = qb.eq('condition', fl.cond);
+  if (fl?.town) qb = qb.eq('town.name', fl.town);
   if (opts.q) qb = qb.ilike('title', `%${opts.q.replace(/[%_\\]/g, '\\$&').slice(0, 60)}%`);
   const { data, error } = await qb;
   if (error || !data) throw new Error('listings_query_failed'); // thrown on purpose: unstable_cache never stores a failure
@@ -61,7 +71,7 @@ export async function fetchListings(opts: Opts = {}): Promise<{ items: ListingCa
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return { items: [], error: true };
   try {
     const signedIn = hasSessionCookie((await cookies()).getAll().map((c) => c.name));
-    if (canUseSharedCache({ signedIn, q: opts.q })) return { items: await once(`${opts.cat ?? ''}|${opts.limit ?? 40}`, () => cachedAnonymousFeed(opts.cat ?? null, opts.limit ?? 40)), error: false };
+    if (canUseSharedCache({ signedIn, q: opts.q, filtered: !!opts.filters })) return { items: await once(`${opts.cat ?? ''}|${opts.limit ?? 40}`, () => cachedAnonymousFeed(opts.cat ?? null, opts.limit ?? 40)), error: false };
     return { items: await query(await createClient(), opts), error: false };
   } catch { return { items: [], error: true }; }
 }

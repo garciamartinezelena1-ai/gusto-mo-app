@@ -20,7 +20,7 @@ Este documento es la guía completa. Estado real al escribirlo: **los proyectos 
 |---|---|
 | **Desplegar la web** (Vercel) con Supabase conectado | La app nativa carga esa web. Sin URL, la app muestra una pantalla vacía. |
 | **Chat y ofertas** (Fase 3) | Es el centro del producto. Sin ellos la app es un tablón sin contacto. |
-| **Reportar y bloquear + moderación** (Fase 4) | Apple (norma 1.2) y Google exigen filtros, reportes y bloqueo en apps con contenido de usuarios. |
+| ~~Reportar y bloquear + moderación (Fase 4)~~ | **Construido** (reportar anuncio/usuario, bloquear, panel de moderación, expulsar). Falta probarlo con Supabase real y decidir quién modera. |
 | **Política de privacidad y términos reales** | Ahora son borradores con aviso. Las dos tiendas piden una URL pública. |
 | **Cuenta de prueba para los revisores** | Ver sección 6. |
 | **Decisión de `appId`** | Es permanente una vez subido. |
@@ -144,7 +144,7 @@ Se hacen con la app funcionando con datos reales (no antes). Tamaño recomendado
 |---|---|---|
 | **4.2 Funcionalidad mínima** | Una web envuelta sin valor propio se rechaza. | Mitigado con cámara, ubicación y notificaciones nativas. Deben verse en la revisión. |
 | **4.8 Inicio de sesión** | Si ofreces Google, debes ofrecer también otra opción que limite datos y permita ocultar el correo (normalmente *Sign in with Apple*). | **Sin resolver.** Recomendado añadir Sign in with Apple antes de enviar. El acceso con email/teléfono podría contar, pero decide Apple. |
-| **1.2 Contenido de usuarios** | Filtro, reportar, bloquear, términos y contacto visible. | Reportar/bloquear/moderación **no construidos todavía** (Fase 4). |
+| **1.2 Contenido de usuarios** | Filtro, reportar, bloquear, términos y contacto visible. | Reportar, bloquear, moderación y aviso de artículos prohibidos: **hechos**. Faltan los términos reales (con tolerancia cero a contenido ofensivo), el correo de soporte visible (`NEXT_PUBLIC_SUPPORT_EMAIL`) y un compromiso de respuesta a los reportes. |
 | **5.1.1(v) Borrado de cuenta** | Debe poder hacerse dentro de la app. | Hecho (`Eliminar mi cuenta`). Probar con una cuenta real. |
 | **3.1.1 Pagos** | Bienes digitales dentro de la app deben usar la compra integrada de Apple. | **Importante:** los planes y Boost son servicios digitales; si se cobran con PayMongo dentro de la app iOS, Apple puede exigir su sistema (con comisión). Decídelo antes de activar pagos en iOS. |
 

@@ -25,6 +25,7 @@ export function SellForm({ userId }: { userId: string }) {
   const t = useTranslations('sell');
   const tc = useTranslations('categories');
   const ts = useTranslations('subcategories');
+  const ts2 = useTranslations('safety');
   const router = useRouter();
   const [files, setFiles] = useState<File[]>([]);
   const [title, setTitle] = useState('');
@@ -121,6 +122,7 @@ export function SellForm({ userId }: { userId: string }) {
       {([['pickup', pickup, setPickup], ['delivery', delivery, setDelivery], ['lot', lot, setLot]] as const).map(([k, v, set]) => (
         <button key={k} type="button" className="list-row" role="switch" aria-checked={v} onClick={() => set(!v)}>
           <span style={{ flex: 1 }}>{t(k)}</span>{v && <Icon name="check" />}</button>))}
+      <p className="help" role="note">{ts2('prohibited')}</p>
       {err && <p className="error" role="alert">{err}</p>}
       <button className="btn" disabled={busy} onClick={submit}>{busy ? t('posting') : t('post')}</button>
       <LocationPicker open={open} onClose={() => setOpen(false)} onPick={setPlace} />

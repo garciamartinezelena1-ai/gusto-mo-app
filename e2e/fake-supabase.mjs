@@ -6,22 +6,23 @@ import { randomUUID } from 'node:crypto';
 
 const BUYER = 'b0000000-0000-0000-0000-00000000000b';
 const SELLER = 'a0000000-0000-0000-0000-00000000000a';
+const ADMIN = 'ad000000-0000-0000-0000-0000000000ad';
 const L1 = '11111111-1111-1111-1111-111111111111';
 const C1 = '22222222-2222-2222-2222-222222222222';
 
 let s;
 const reset = () => {
   s = {
-    listing: { id: L1, title: 'Scooter 125cc', price_centavos: 4800000, status: 'available', seller_id: SELLER, sold_to: null, category_id: 'vehicles', listing_photos: [] },
+    listing: { id: L1, title: 'Scooter 125cc', price_centavos: 4800000, status: 'available', seller_id: SELLER, sold_to: null, category_id: 'vehicles', listing_photos: [], town: { name: 'El Nido' }, barangay: null, seller: { id: SELLER, display_name: 'Seller Ben', sold_count: 0 }, description: 'Good condition', condition: 'used', pickup_available: true, seller_delivery: false, is_lot: false, location_text: null },
     conv: { id: C1, listing_id: L1, buyer_id: BUYER, seller_id: SELLER },
     profiles: { [BUYER]: { id: BUYER, display_name: 'Buyer Ana', sold_count: 0 }, [SELLER]: { id: SELLER, display_name: 'Seller Ben', sold_count: 0 } },
-    messages: [], offers: [], meetups: [], reviews: [], log: [],
+    messages: [], offers: [], meetups: [], reviews: [], reports: [], blocks: [], log: [],
   };
 };
 reset();
 const now = () => new Date().toISOString();
 const actorOf = (req) => { try { const t = (req.headers.authorization || '').replace('Bearer ', ''); return JSON.parse(Buffer.from(t.split('.')[1], 'base64url').toString()).sub; } catch { return null; } };
-const bad = (res, code, message) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify({ message, code: '42501', details: null, hint: null })); };
+const bad = (res, code, message, pg = '42501') => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify({ message, code: pg, details: null, hint: null })); };
 const ok = (res, body, code = 200) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(body === undefined ? '' : JSON.stringify(body)); };
 const open = () => ['available', 'reserved'].includes(s.listing.status);
 const addMsg = (sender, kind, body, ref) => s.messages.push({ id: randomUUID(), conversation_id: C1, sender_id: sender, kind, body: body ?? null, ref_id: ref ?? null, read_at: null, created_at: now() });
@@ -73,6 +74,24 @@ const rpc = {
     s.offers.filter((o) => o.status === 'PENDING').forEach((o) => (o.status = 'CANCELLED'));
     s.profiles[SELLER].sold_count += 1; return null;
   },
+  is_admin: (me) => me === ADMIN,
+  my_blocked_users: (me) => s.blocks.filter((b) => b.blocker_id === me).map((b) => ({ user_id: b.blocked_id, display_name: s.profiles[b.blocked_id]?.display_name ?? null, blocked_at: b.created_at })),
+  admin_report_queue: (me) => {
+    if (me !== ADMIN) return [];
+    return s.reports.filter((r) => r.status === 'open').map((r) => ({ report_id: r.id, created_at: r.created_at, reason: r.reason, details: r.details, target_type: r.target_type, target_id: r.target_id,
+      target_label: r.target_type === 'listing' ? s.listing.title : s.profiles[r.target_id]?.display_name, owner_id: SELLER, owner_name: s.profiles[SELLER].display_name,
+      reporter_name: s.profiles[r.reporter_id]?.display_name ?? null, open_on_target: s.reports.filter((x) => x.status === 'open' && x.target_id === r.target_id).length, listing_status: s.listing.status }));
+  },
+  moderate_report: (me, a) => {
+    if (me !== ADMIN) throw new Error('not_admin');
+    const r = s.reports.find((x) => x.id === a.p_report); if (!r || r.status !== 'open') throw new Error('already_handled');
+    if (a.p_action === 'dismiss') r.status = 'dismissed';
+    else if (a.p_action === 'remove') { s.listing.status = 'removed'; r.status = 'removed'; }
+    else if (a.p_action === 'flag') { s.listing.flagged = true; r.status = 'flagged'; }
+    else if (a.p_action === 'ban') { s.profiles[SELLER].banned = true; s.listing.status = 'removed'; r.status = 'user_blocked'; }
+    else throw new Error('invalid_action');
+    return null;
+  },
   my_inbox: (me) => {
     const last = s.messages.at(-1);
     return [{ conversation_id: C1, listing_id: L1, listing_title: s.listing.title, listing_status: s.listing.status, listing_price_centavos: s.listing.price_centavos,
@@ -92,6 +111,7 @@ const table = (name, req, url) => {
     case 'messages': return s.messages;
     case 'offers': return s.offers;
     case 'meetups': return s.meetups;
+    case 'blocks': return s.blocks;
     case 'reviews': return s.reviews.filter((r) => !/author_id=eq\./.test(url) || url.includes(r.author_id));
     default: return [];
   }
@@ -125,11 +145,21 @@ const server = http.createServer(async (req, res) => {
       if (json.sender_id !== me || json.kind !== 'text') return bad(res, 403, 'new row violates row-level security policy');
       s.messages.push({ id: randomUUID(), read_at: null, created_at: now(), ref_id: null, ...json }); return ok(res, undefined, 201);
     }
+    if (m[1] === 'reports') {
+      if (json.reason === 'other' && String(json.details ?? '').trim().length < 3) return bad(res, 400, 'violates check constraint', '23514');
+      if (s.reports.some((r) => r.status === 'open' && r.reporter_id === me && r.target_type === json.target_type && r.target_id === json.target_id)) return bad(res, 409, 'duplicate key value violates unique constraint "one_open_report"', '23505');
+      s.reports.push({ id: randomUUID(), status: 'open', created_at: now(), ...json }); return ok(res, undefined, 201);
+    }
+    if (m[1] === 'blocks') {
+      if (s.blocks.some((b) => b.blocker_id === me && b.blocked_id === json.blocked_id)) return bad(res, 409, 'duplicate key', '23505');
+      s.blocks.push({ created_at: now(), ...json }); return ok(res, undefined, 201);
+    }
     if (m[1] === 'reviews') {
       if (s.listing.sold_to !== me) return bad(res, 403, 'new row violates row-level security policy for table "reviews"');
       s.reviews.push({ id: randomUUID(), created_at: now(), ...json }); return ok(res, undefined, 201);
     }
   }
+  if (m && req.method === 'DELETE' && m[1] === 'blocks') { const bid = /blocked_id=eq\.([0-9a-f-]+)/.exec(url)?.[1]; s.blocks = s.blocks.filter((b) => !(b.blocker_id === me && b.blocked_id === bid)); return ok(res, undefined, 204); }
   ok(res, {});
 });
 server.listen(54321, () => console.log('fake supabase on :54321'));

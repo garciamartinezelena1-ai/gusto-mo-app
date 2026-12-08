@@ -119,7 +119,8 @@
   "deleteText": "Permanenteng mabubura ang account mo, ang mga listing, litrato, mensahe at favorites mo. Hindi na ito mababawi.",
   "deleteConfirm": "Oo, burahin ang account ko",
   "deleteCancel": "Hindi, ibalik ako",
-  "deleteError": "Hindi mabura ang account. Subukan ulit o makipag-ugnayan sa amin."
+  "deleteError": "Hindi mabura ang account. Subukan ulit o makipag-ugnayan sa amin.",
+  "blockedUsers": "Mga na-block"
  },
  "levels": {
   "new": "Bago",
@@ -312,5 +313,63 @@
   "ownListing": "Ito ang listing mo.",
   "loadError": "Hindi ma-load ang usapang ito.",
   "offline": "Kumokonekta ulit…"
+ },
+ "safety": {
+  "menuTitle": "Mag-report o mag-block",
+  "open": "Mag-report o mag-block",
+  "reportListing": "I-report ang listing na ito",
+  "reportUser": "I-report ang user na ito",
+  "blockUser": "I-block ang user na ito",
+  "reportTitle": "Bakit mo ito ire-report?",
+  "reasons": {
+   "scam": "Scam o panloloko",
+   "fake": "Peke o imitasyon",
+   "inappropriate": "Hindi angkop na content",
+   "prohibited": "Bawal na item",
+   "spam": "Spam",
+   "other": "Iba pa"
+  },
+  "otherLabel": "Sabihin sa team namin ang nangyari",
+  "otherPh": "Ilarawan ang problema (kahit 3 letra)",
+  "detailsLabel": "Dagdag na detalye (opsyonal)",
+  "send": "Ipadala ang report",
+  "sent": "Salamat. Susuriin ng moderation team namin ang report mo.",
+  "already": "Na-report mo na ito. Sinusuri na namin.",
+  "errText": "Pakilarawan ang problema.",
+  "errSend": "Hindi naipadala ang report. Subukan ulit.",
+  "close": "Isara",
+  "blockTitle": "I-block si {name}?",
+  "blockText": "Hindi ninyo makikita ang listings o mensahe ng isa't isa. Puwede mo siyang i-unblock anumang oras sa Ako > Mga na-block.",
+  "blockConfirm": "I-block",
+  "blocked": "Na-block si {name}.",
+  "errBlock": "Hindi ma-block ang user. Subukan ulit.",
+  "blockedTitle": "Mga na-block",
+  "blockedEmpty": "Wala ka pang na-block.",
+  "blockedHelp": "Hindi makikita ng mga na-block ang listings mo at hindi ka nila mami-message.",
+  "unblock": "I-unblock",
+  "prohibited": "Bawal: protektadong hayop, korales at kabibe, armas, droga at peke. Tinatanggal ang mga listing na lumalabag sa patakaran.",
+  "support": "Kontakin ang support",
+  "moderation": "Moderation"
+ },
+ "admin": {
+  "title": "Pila ng moderation",
+  "empty": "Walang bukas na report.",
+  "count": "{n} bukas na report",
+  "reportedBy": "Nag-report: {name}",
+  "seller": "Seller: {name}",
+  "alsoReported": "{n} bukas na report dito",
+  "dismiss": "Balewalain",
+  "remove": "Tanggalin ang listing",
+  "flag": "I-flag ang listing",
+  "ban": "I-ban ang user",
+  "confirmBan": "I-ban si {name} at tanggalin ang lahat ng listing niya?",
+  "confirm": "Kumpirmahin",
+  "cancel": "Kanselahin",
+  "error": "Hindi gumana. Subukan ulit.",
+  "listing": "Listing",
+  "user": "User",
+  "status": "Status ng listing: {s}",
+  "confirmRemove": "Tanggalin ang listing na ito sa Gusto Mo?",
+  "confirmFlag": "I-flag ang listing na ito para suriin?"
  }
 }

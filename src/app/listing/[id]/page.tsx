@@ -33,7 +33,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="shell">
-      <TopBar title={tc(l.category_id)} right={<ListingActions listingId={id} signedIn={!!user} fav={fav} title={l.title} />} />
+      <TopBar title={tc(l.category_id)} right={<ListingActions listingId={id} signedIn={!!user} fav={fav} title={l.title} sellerId={seller.id} sellerName={seller.display_name ?? ''} isOwner={user?.id === seller.id} />} />
       <main style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', overflowX: 'auto', scrollSnapType: 'x mandatory', background: 'var(--bg-bot)', aspectRatio: '1 / 1' }}>
           {photos.map((p) => (

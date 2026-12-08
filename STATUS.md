@@ -79,6 +79,15 @@ Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobad
 - **NO verificado:** contra un Supabase real (el servidor simulado `e2e/fake-supabase.mjs` no es Supabase), tiempo real real, notificaciones push al recibir mensajes, ni en móviles.
 - Falta de esta fase: reportar/bloquear desde el chat (Fase 4), caducidad automática de ofertas (tarea programada que llame a `expire_offers`), y reservas.
 
+## Fase 4: reportar, bloquear y moderar (construida y probada contra un Supabase SIMULADO)
+- Reportar un anuncio o a un usuario desde la ficha y desde el chat. Motivos del brief: scam, fake, inappropriate, prohibited, spam, other; "other" abre un cuadro de texto obligatorio que llega a moderación. Un reporte abierto por persona y objetivo; no se puede reportar lo propio ni algo inexistente.
+- Bloquear/desbloquear desde el chat y la ficha; lista en Yo > Usuarios bloqueados. Funciona igual para compradores y vendedores y oculta en ambos sentidos.
+- Panel `/admin` (solo administradores; los demás ven 404): cola de reportes con texto, vendedor, cuántos reportes abiertos hay sobre lo mismo, y acciones Descartar / Quitar anuncio / Marcar anuncio / Expulsar usuario (quita todos sus anuncios y le impide publicar, escribir o contactar). Las acciones solo se ejecutan en el servidor tras comprobar que eres admin.
+- Aviso de artículos prohibidos en el formulario de vender (fauna protegida, corales y conchas, armas, drogas, falsificaciones).
+- Corregido por esta fase: los paneles inferiores abiertos desde la barra superior salían mal colocados; ahora se dibujan en la raíz de la página.
+- Pruebas nuevas: 24 de base de datos (validación de reportes, permisos de moderación, expulsión, bloqueo en ambos sentidos, un usuario no puede quitarse su expulsión), 5 de lógica y 1 prueba de navegador con tres personas (comprador, vendedor, admin).
+- **NO verificado:** con Supabase real; quién modera y en cuánto tiempo (decisión tuya); notificar al usuario reportado o al reportante; apelaciones.
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

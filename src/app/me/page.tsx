@@ -12,13 +12,16 @@ import { levelFor } from '@/lib/levels';
 export default async function Me() {
   const t = await getTranslations('me');
   const l = await getTranslations('levels');
+  const ts = await getTranslations('safety');
   let profile: { display_name: string | null; sold_count: number } | null = null;
   let signedIn = false;
+  let isAdmin = false;
   if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (user) {
       signedIn = true;
+      isAdmin = (await supabase.rpc('is_admin')).data === true;
       const { data } = await supabase.from('profiles').select('display_name, sold_count').eq('id', user.id).single();
       profile = data;
     }
@@ -45,6 +48,9 @@ export default async function Me() {
         <section aria-label={t('settings')}>
           <LanguageRow />
           <IntroAgain label={t('seeIntro')} />
+          {signedIn && <Link href="/me/blocked" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('blockedUsers')}</span></Link>}
+          {isAdmin && <Link href="/admin" className="list-row"><Icon name="flag" size={20} /><span style={{ flex: 1 }}>{ts('moderation')}</span></Link>}
+          {process.env.NEXT_PUBLIC_SUPPORT_EMAIL && <a href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL}`} className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{ts('support')}</span></a>}
           <Link href="/privacy" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('privacy')}</span></Link>
           <Link href="/terms" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{t('terms')}</span></Link>
           {signedIn && <SignOut label={t('signOut')} />}

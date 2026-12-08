@@ -119,7 +119,8 @@
   "deleteText": "Your account, listings, photos, messages and favourites will be permanently deleted. This cannot be undone.",
   "deleteConfirm": "Yes, delete my account",
   "deleteCancel": "No, take me back",
-  "deleteError": "We could not delete the account. Try again or contact us."
+  "deleteError": "We could not delete the account. Try again or contact us.",
+  "blockedUsers": "Blocked users"
  },
  "levels": {
   "new": "New",
@@ -312,5 +313,63 @@
   "ownListing": "This is your listing.",
   "loadError": "Could not load this conversation.",
   "offline": "Reconnecting…"
+ },
+ "safety": {
+  "menuTitle": "Report or block",
+  "open": "Report or block",
+  "reportListing": "Report this listing",
+  "reportUser": "Report this user",
+  "blockUser": "Block this user",
+  "reportTitle": "Why are you reporting this?",
+  "reasons": {
+   "scam": "Scam or fraud",
+   "fake": "Fake or counterfeit",
+   "inappropriate": "Inappropriate content",
+   "prohibited": "Prohibited item",
+   "spam": "Spam",
+   "other": "Other"
+  },
+  "otherLabel": "Tell our team what happened",
+  "otherPh": "Describe the problem (at least 3 characters)",
+  "detailsLabel": "Add details (optional)",
+  "send": "Send report",
+  "sent": "Thank you. Our moderation team will review your report.",
+  "already": "You already reported this. We are reviewing it.",
+  "errText": "Please describe the problem.",
+  "errSend": "We could not send the report. Please try again.",
+  "close": "Close",
+  "blockTitle": "Block {name}?",
+  "blockText": "You will not see each other's listings or messages. You can unblock them any time in Me > Blocked users.",
+  "blockConfirm": "Block",
+  "blocked": "{name} is blocked.",
+  "errBlock": "We could not block this user. Please try again.",
+  "blockedTitle": "Blocked users",
+  "blockedEmpty": "You have not blocked anyone.",
+  "blockedHelp": "Blocked people cannot see your listings or message you.",
+  "unblock": "Unblock",
+  "prohibited": "Not allowed: protected wildlife, corals and shells, weapons, drugs and counterfeit goods. Listings that break the rules are removed.",
+  "support": "Contact support",
+  "moderation": "Moderation"
+ },
+ "admin": {
+  "title": "Moderation queue",
+  "empty": "No open reports.",
+  "count": "{n, plural, one {# open report} other {# open reports}}",
+  "reportedBy": "Reported by {name}",
+  "seller": "Seller: {name}",
+  "alsoReported": "{n} open reports on this",
+  "dismiss": "Dismiss",
+  "remove": "Remove listing",
+  "flag": "Flag listing",
+  "ban": "Ban user",
+  "confirmBan": "Ban {name} and remove all their listings?",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "error": "That action failed. Please try again.",
+  "listing": "Listing",
+  "user": "User",
+  "status": "Listing status: {s}",
+  "confirmRemove": "Remove this listing from Gusto Mo?",
+  "confirmFlag": "Flag this listing for review?"
  }
 }

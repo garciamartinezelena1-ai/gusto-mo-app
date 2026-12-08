@@ -41,6 +41,7 @@ const PATHS = {
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
   share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8 11l8-5M8 13l8 5"/>',
   send: '<path d="M4 12l16-8-6 16-2-7z"/>',
+  flag: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
   play: '<path d="M8 5v14l11-7z"/>',
 } as const;
 

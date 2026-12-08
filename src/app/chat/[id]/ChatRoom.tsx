@@ -1,11 +1,13 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { TopBar } from '@/components/TopBar';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
+import { SafetyMenu } from '@/components/SafetyMenu';
 import { formatPeso } from '@/lib/money';
 import {
   QUICK_REPLIES, discountPercent, effectiveStatus, isOpenForChat, mergeById, offerActions, parsePesos,
@@ -27,6 +29,7 @@ export function ChatRoom(props: {
   const t = useTranslations('chat');
   const fmt = useFormatter();
   const supabase = useMemo(() => createClient(), []);
+  const router = useRouter();
   const [messages, setMessages] = useState(props.initial.messages);
   const [offers, setOffers] = useState(props.initial.offers);
   const [meetups, setMeetups] = useState(props.initial.meetups);
@@ -108,7 +111,7 @@ export function ChatRoom(props: {
 
   return (
     <div className="chat">
-      <TopBar title={otherName} fallbackHref="/inbox" />
+      <TopBar title={otherName} fallbackHref="/inbox" right={<SafetyMenu listingId={props.listing.id} userId={props.otherId} userName={otherName} onBlocked={() => router.push('/inbox')} />} />
       {!live && <p className="help" role="status" style={{ textAlign: 'center', padding: '4px 0', background: 'var(--bg-bot)' }}>{t('offline')}</p>}
       <div className="strip">
         <Link href={`/listing/${listing.id}`} className="thumb" aria-hidden tabIndex={-1}>

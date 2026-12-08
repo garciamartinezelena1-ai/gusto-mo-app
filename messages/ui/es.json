@@ -119,7 +119,8 @@
   "deleteText": "Tu cuenta, anuncios, fotos, mensajes y favoritos se eliminarán de forma permanente. No se puede deshacer.",
   "deleteConfirm": "Sí, eliminar mi cuenta",
   "deleteCancel": "No, volver",
-  "deleteError": "No pudimos eliminar la cuenta. Inténtalo de nuevo o contáctanos."
+  "deleteError": "No pudimos eliminar la cuenta. Inténtalo de nuevo o contáctanos.",
+  "blockedUsers": "Usuarios bloqueados"
  },
  "levels": {
   "new": "Nuevo",
@@ -312,5 +313,63 @@
   "ownListing": "Este es tu anuncio.",
   "loadError": "No se pudo cargar esta conversación.",
   "offline": "Reconectando…"
+ },
+ "safety": {
+  "menuTitle": "Denunciar o bloquear",
+  "open": "Denunciar o bloquear",
+  "reportListing": "Denunciar este anuncio",
+  "reportUser": "Denunciar a este usuario",
+  "blockUser": "Bloquear a este usuario",
+  "reportTitle": "¿Por qué lo denuncias?",
+  "reasons": {
+   "scam": "Estafa o fraude",
+   "fake": "Falsificación",
+   "inappropriate": "Contenido inapropiado",
+   "prohibited": "Artículo prohibido",
+   "spam": "Spam",
+   "other": "Otro"
+  },
+  "otherLabel": "Cuenta a nuestro equipo qué pasó",
+  "otherPh": "Describe el problema (mínimo 3 caracteres)",
+  "detailsLabel": "Añade detalles (opcional)",
+  "send": "Enviar denuncia",
+  "sent": "Gracias. Nuestro equipo de moderación revisará tu denuncia.",
+  "already": "Ya lo denunciaste. Lo estamos revisando.",
+  "errText": "Describe el problema, por favor.",
+  "errSend": "No pudimos enviar la denuncia. Inténtalo de nuevo.",
+  "close": "Cerrar",
+  "blockTitle": "¿Bloquear a {name}?",
+  "blockText": "No veréis los anuncios ni los mensajes del otro. Puedes desbloquearlo cuando quieras en Yo > Usuarios bloqueados.",
+  "blockConfirm": "Bloquear",
+  "blocked": "{name} está bloqueado.",
+  "errBlock": "No pudimos bloquear al usuario. Inténtalo de nuevo.",
+  "blockedTitle": "Usuarios bloqueados",
+  "blockedEmpty": "No has bloqueado a nadie.",
+  "blockedHelp": "Las personas bloqueadas no ven tus anuncios ni pueden escribirte.",
+  "unblock": "Desbloquear",
+  "prohibited": "No permitido: fauna protegida, corales y conchas, armas, drogas y falsificaciones. Los anuncios que incumplen las normas se eliminan.",
+  "support": "Contactar con soporte",
+  "moderation": "Moderación"
+ },
+ "admin": {
+  "title": "Cola de moderación",
+  "empty": "No hay denuncias abiertas.",
+  "count": "{n, plural, one {# denuncia abierta} other {# denuncias abiertas}}",
+  "reportedBy": "Denunciado por {name}",
+  "seller": "Vendedor: {name}",
+  "alsoReported": "{n} denuncias abiertas sobre esto",
+  "dismiss": "Descartar",
+  "remove": "Eliminar anuncio",
+  "flag": "Marcar anuncio",
+  "ban": "Expulsar usuario",
+  "confirmBan": "¿Expulsar a {name} y eliminar todos sus anuncios?",
+  "confirm": "Confirmar",
+  "cancel": "Cancelar",
+  "error": "La acción falló. Inténtalo de nuevo.",
+  "listing": "Anuncio",
+  "user": "Usuario",
+  "status": "Estado del anuncio: {s}",
+  "confirmRemove": "¿Eliminar este anuncio de Gusto Mo?",
+  "confirmFlag": "¿Marcar este anuncio para revisión?"
  }
 }

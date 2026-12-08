@@ -182,7 +182,14 @@
   "sendSms": "Send code",
   "needPhone": "Enter a mobile number, not an email.",
   "camera": "Take photo",
-  "gallery": "From gallery"
+  "gallery": "From gallery",
+  "editTitle": "Edit listing",
+  "save": "Save changes",
+  "saving": "Saving…",
+  "editListing": "Edit listing",
+  "manage": "My listings",
+  "was": "was {price}",
+  "removePhoto": "Remove photo"
  },
  "listing": {
   "status": {
@@ -371,5 +378,47 @@
   "status": "Listing status: {s}",
   "confirmRemove": "Remove this listing from Gusto Mo?",
   "confirmFlag": "Flag this listing for review?"
+ },
+ "mine": {
+  "title": "My listings",
+  "tabs": {
+   "active": "Active",
+   "paused": "Paused",
+   "sold": "Sold"
+  },
+  "empty": {
+   "active": "You have no active listings.",
+   "paused": "Nothing is paused.",
+   "sold": "Nothing sold yet."
+  },
+  "sellCta": "Sell something",
+  "usage": "{used} of {limit} active listings",
+  "limitHint": "You reached your limit. Pause or sell something to free a place.",
+  "actions": {
+   "edit": "Edit",
+   "reserve": "Mark as reserved",
+   "unreserve": "Make available again",
+   "pause": "Pause",
+   "resume": "Make active",
+   "sold": "Mark as sold",
+   "remove": "Remove listing",
+   "more": "More actions for {title}"
+  },
+  "status": {
+   "available": "Available",
+   "reserved": "Reserved",
+   "paused": "Paused",
+   "sold": "Sold"
+  },
+  "soldTitle": "Who bought it?",
+  "soldText": "Choose the buyer from your chats so they can review you, or say it sold outside Gusto Mo.",
+  "soldOutside": "Sold outside Gusto Mo",
+  "noChats": "Nobody has messaged you about this item yet.",
+  "removeTitle": "Remove this listing?",
+  "removeText": "It disappears from Gusto Mo and the chats about it close. This cannot be undone.",
+  "removeConfirm": "Yes, remove it",
+  "errAction": "That did not work. Please try again.",
+  "errLimit": "You reached your active listing limit. Pause or sell another one first.",
+  "openListing": "Open listing"
  }
 }

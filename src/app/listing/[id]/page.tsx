@@ -8,6 +8,8 @@ import { photoUrl } from '@/lib/listings';
 import { levelFor } from '@/lib/levels';
 import { ListingActions } from './ListingActions';
 import { ContactButton } from './ContactButton';
+import Link from 'next/link';
+import { wasPrice } from '@/lib/mylistings';
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -21,6 +23,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   const lv = await getTranslations('levels');
   const tc = await getTranslations('categories');
   const tch = await getTranslations('chat');
+  const ts = await getTranslations('sell');
   const f = await getFormatter();
   const { data: { user } } = await supabase.auth.getUser();
   const photos = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position);
@@ -43,7 +46,8 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
         </div>
         <div className="page">
           <span className="chip" style={{ alignSelf: 'flex-start' }}>{t(`status.${l.status}`)}</span>
-          <div className="brand-font" style={{ fontSize: 28, fontWeight: 700 }}>{f.number(l.price_centavos / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 })}</div>
+          <div className="brand-font" style={{ fontSize: 28, fontWeight: 700 }}>{f.number(l.price_centavos / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 })}
+            {wasPrice(l) && <s className="help" style={{ fontSize: 16, fontWeight: 400, marginLeft: 8 }}>{f.number(wasPrice(l)! / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 })}</s>}</div>
           <h1 style={{ fontSize: 20, fontWeight: 800 }}>{l.title}</h1>
           <p className="help" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon name="pin" size={16} />{place || l.location_text}</p>
           {sold && <p className="error" role="status">{t('soldNote')}</p>}
@@ -58,6 +62,8 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             <b>{seller.display_name}</b>
             <p className="help" style={{ margin: '4px 0 0' }}>{lv(level.key)} · {seller.sold_count}</p>
           </div>
+          {user?.id === seller.id && ['available', 'reserved', 'paused'].includes(l.status) && (
+            <Link href={`/listing/${id}/edit`} className="btn small" style={{ textDecoration: 'none', alignSelf: 'flex-start' }}>{ts('editListing')}</Link>)}
           {l.status === 'available' || l.status === 'reserved' ? (user?.id === seller.id ? <p className="help">{tch('ownListing')}</p> : <ContactButton listingId={id} signedIn={!!user} />) : null}
         </div>
       </main>

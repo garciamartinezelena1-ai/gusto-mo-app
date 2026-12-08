@@ -182,7 +182,14 @@
   "sendSms": "Ipadala ang code",
   "needPhone": "Maglagay ng mobile number, hindi email.",
   "camera": "Kunan ng litrato",
-  "gallery": "Mula sa gallery"
+  "gallery": "Mula sa gallery",
+  "editTitle": "I-edit ang listing",
+  "save": "I-save ang mga pagbabago",
+  "saving": "Sine-save…",
+  "editListing": "I-edit ang listing",
+  "manage": "Mga listing ko",
+  "was": "dati {price}",
+  "removePhoto": "Alisin ang litrato"
  },
  "listing": {
   "status": {
@@ -371,5 +378,47 @@
   "status": "Status ng listing: {s}",
   "confirmRemove": "Tanggalin ang listing na ito sa Gusto Mo?",
   "confirmFlag": "I-flag ang listing na ito para suriin?"
+ },
+ "mine": {
+  "title": "Mga listing ko",
+  "tabs": {
+   "active": "Active",
+   "paused": "Naka-pause",
+   "sold": "Naibenta"
+  },
+  "empty": {
+   "active": "Wala kang active na listing.",
+   "paused": "Walang naka-pause.",
+   "sold": "Wala pang naibenta."
+  },
+  "sellCta": "Magbenta ng gamit",
+  "usage": "{used} sa {limit} na active listings",
+  "limitHint": "Naabot mo na ang limit. I-pause o ibenta ang isa para magkaroon ng espasyo.",
+  "actions": {
+   "edit": "I-edit",
+   "reserve": "I-mark na reserved",
+   "unreserve": "Gawing available ulit",
+   "pause": "I-pause",
+   "resume": "Gawing active",
+   "sold": "I-mark na naibenta",
+   "remove": "Tanggalin ang listing",
+   "more": "Iba pang aksyon para sa {title}"
+  },
+  "status": {
+   "available": "Available",
+   "reserved": "Reserved",
+   "paused": "Naka-pause",
+   "sold": "Naibenta"
+  },
+  "soldTitle": "Sino ang bumili?",
+  "soldText": "Piliin ang buyer mula sa mga chat mo para makapag-review siya, o sabihing naibenta ito sa labas ng Gusto Mo.",
+  "soldOutside": "Naibenta sa labas ng Gusto Mo",
+  "noChats": "Wala pang nag-message sa iyo tungkol sa item na ito.",
+  "removeTitle": "Tanggalin ang listing na ito?",
+  "removeText": "Mawawala ito sa Gusto Mo at magsasara ang mga chat tungkol dito. Hindi na ito mababawi.",
+  "removeConfirm": "Oo, tanggalin",
+  "errAction": "Hindi gumana. Subukan ulit.",
+  "errLimit": "Naabot mo na ang limit ng active listings. I-pause o ibenta muna ang isa.",
+  "openListing": "Buksan ang listing"
  }
 }

@@ -13,6 +13,7 @@ export default async function Me() {
   const t = await getTranslations('me');
   const l = await getTranslations('levels');
   const ts = await getTranslations('safety');
+  const tm = await getTranslations('mine');
   let profile: { display_name: string | null; sold_count: number } | null = null;
   let signedIn = false;
   let isAdmin = false;
@@ -48,6 +49,7 @@ export default async function Me() {
         <section aria-label={t('settings')}>
           <LanguageRow />
           <IntroAgain label={t('seeIntro')} />
+          {signedIn && <Link href="/me/listings" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{tm('title')}</span></Link>}
           {signedIn && <Link href="/me/blocked" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('blockedUsers')}</span></Link>}
           {isAdmin && <Link href="/admin" className="list-row"><Icon name="flag" size={20} /><span style={{ flex: 1 }}>{ts('moderation')}</span></Link>}
           {process.env.NEXT_PUBLIC_SUPPORT_EMAIL && <a href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL}`} className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{ts('support')}</span></a>}

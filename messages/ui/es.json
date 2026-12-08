@@ -182,7 +182,14 @@
   "sendSms": "Enviar código",
   "needPhone": "Introduce un número de móvil, no un email.",
   "camera": "Hacer foto",
-  "gallery": "Desde la galería"
+  "gallery": "Desde la galería",
+  "editTitle": "Editar anuncio",
+  "save": "Guardar cambios",
+  "saving": "Guardando…",
+  "editListing": "Editar anuncio",
+  "manage": "Mis anuncios",
+  "was": "antes {price}",
+  "removePhoto": "Quitar foto"
  },
  "listing": {
   "status": {
@@ -371,5 +378,47 @@
   "status": "Estado del anuncio: {s}",
   "confirmRemove": "¿Eliminar este anuncio de Gusto Mo?",
   "confirmFlag": "¿Marcar este anuncio para revisión?"
+ },
+ "mine": {
+  "title": "Mis anuncios",
+  "tabs": {
+   "active": "Activos",
+   "paused": "En pausa",
+   "sold": "Vendidos"
+  },
+  "empty": {
+   "active": "No tienes anuncios activos.",
+   "paused": "No hay nada en pausa.",
+   "sold": "Aún no has vendido nada."
+  },
+  "sellCta": "Vender algo",
+  "usage": "{used} de {limit} anuncios activos",
+  "limitHint": "Llegaste a tu límite. Pausa o vende algo para liberar un hueco.",
+  "actions": {
+   "edit": "Editar",
+   "reserve": "Marcar como reservado",
+   "unreserve": "Volver a disponible",
+   "pause": "Pausar",
+   "resume": "Activar",
+   "sold": "Marcar como vendido",
+   "remove": "Eliminar anuncio",
+   "more": "Más acciones para {title}"
+  },
+  "status": {
+   "available": "Disponible",
+   "reserved": "Reservado",
+   "paused": "En pausa",
+   "sold": "Vendido"
+  },
+  "soldTitle": "¿Quién lo compró?",
+  "soldText": "Elige al comprador entre tus chats para que pueda valorarte, o indica que se vendió fuera de Gusto Mo.",
+  "soldOutside": "Vendido fuera de Gusto Mo",
+  "noChats": "Nadie te ha escrito todavía por este artículo.",
+  "removeTitle": "¿Eliminar este anuncio?",
+  "removeText": "Desaparece de Gusto Mo y se cierran los chats sobre él. No se puede deshacer.",
+  "removeConfirm": "Sí, eliminarlo",
+  "errAction": "No funcionó. Inténtalo de nuevo.",
+  "errLimit": "Llegaste al límite de anuncios activos. Pausa o vende otro primero.",
+  "openListing": "Abrir anuncio"
  }
 }

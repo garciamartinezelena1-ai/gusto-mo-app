@@ -21,23 +21,30 @@ async function reencode(file: File, max = 1280): Promise<Blob> {
   return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', 0.82));
 }
 
-export function SellForm({ userId }: { userId: string }) {
+export type EditInitial = {
+  id: string; title: string; description: string; price: number; cat: string; sub: string; cond: (typeof CONDITIONS)[number] | '';
+  place: PickedPlace; pickup: boolean; delivery: boolean; lot: boolean; photos: { path: string; position: number; url: string }[];
+};
+
+export function SellForm({ userId, initial }: { userId: string; initial?: EditInitial }) {
   const t = useTranslations('sell');
   const tc = useTranslations('categories');
   const ts = useTranslations('subcategories');
   const ts2 = useTranslations('safety');
   const router = useRouter();
+  const editing = !!initial;
   const [files, setFiles] = useState<File[]>([]);
-  const [title, setTitle] = useState('');
-  const [desc, setDesc] = useState('');
-  const [price, setPrice] = useState('');
-  const [cat, setCat] = useState('');
-  const [sub, setSub] = useState('');
-  const [cond, setCond] = useState<(typeof CONDITIONS)[number] | ''>('');
-  const [place, setPlace] = useState<PickedPlace | null>(null);
-  const [pickup, setPickup] = useState(true);
-  const [delivery, setDelivery] = useState(false);
-  const [lot, setLot] = useState(false);
+  const [kept, setKept] = useState(initial?.photos ?? []);
+  const [title, setTitle] = useState(initial?.title ?? '');
+  const [desc, setDesc] = useState(initial?.description ?? '');
+  const [price, setPrice] = useState(initial ? String(initial.price) : '');
+  const [cat, setCat] = useState(initial?.cat ?? '');
+  const [sub, setSub] = useState(initial?.sub ?? '');
+  const [cond, setCond] = useState<(typeof CONDITIONS)[number] | ''>(initial?.cond ?? '');
+  const [place, setPlace] = useState<PickedPlace | null>(initial?.place ?? null);
+  const [pickup, setPickup] = useState(initial?.pickup ?? true);
+  const [delivery, setDelivery] = useState(initial?.delivery ?? false);
+  const [lot, setLot] = useState(initial?.lot ?? false);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -47,33 +54,45 @@ export function SellForm({ userId }: { userId: string }) {
   const valid = title.trim().length >= 3 && pesos >= 0 && price !== '' && cat && sub && place?.town;
 
   const submit = async () => {
-    if (files.length === 0) return setErr(t('needPhoto'));
+    if (files.length + kept.length === 0) return setErr(t('needPhoto'));
     if (!valid || !place?.town) return setErr(t('invalid'));
     setBusy(true); setErr('');
     const supabase = createClient();
-    const id = crypto.randomUUID();
+    const id = initial?.id ?? crypto.randomUUID();
     try {
       const { data: m } = await supabase.from('places').select('id').eq('level', 'municipality').eq('name', place.town).single();
       if (!m) throw new Error('place');
       let barangay_id: number | null = null;
       if (place.barangay) barangay_id = (await supabase.from('places').select('id').eq('level', 'barangay').eq('parent_id', m.id).eq('name', place.barangay).maybeSingle()).data?.id ?? null;
 
-      const { error } = await supabase.from('listings').insert({
-        id, seller_id: userId, title: title.trim(), description: desc.trim() || null, price_centavos: toCentavos(pesos),
+      const fields = {
+        title: title.trim(), description: desc.trim() || null, price_centavos: toCentavos(pesos),
         category_id: cat, subcategory_id: sub, condition: cond || null, town_id: m.id, barangay_id,
         pickup_available: pickup, seller_delivery: delivery, is_lot: lot,
-      });
+      };
+      const { error } = initial
+        ? await supabase.from('listings').update(fields).eq('id', id)
+        : await supabase.from('listings').insert({ id, seller_id: userId, ...fields });
       if (error) { setBusy(false); return setErr(error.message.includes('listing_limit_reached') ? t('limit') : t('error')); }
 
+      if (initial) {
+        const gone = initial.photos.filter((p) => !kept.some((k) => k.path === p.path));
+        if (gone.length) {
+          await supabase.from('listing_photos').delete().eq('listing_id', id).in('path', gone.map((p) => p.path));
+          await supabase.storage.from('listing-photos').remove(gone.map((p) => p.path));
+        }
+      }
+      const start = kept.reduce((mx, p) => Math.max(mx, p.position + 1), 0);
+      const stamp = Date.now();
       const rows = [];
       for (let i = 0; i < files.length; i++) {
-        const path = `${userId}/${id}/${i}.jpg`;
+        const path = `${userId}/${id}/${editing ? `${stamp}-` : ''}${i}.jpg`;
         const up = await supabase.storage.from('listing-photos').upload(path, await reencode(files[i]), { contentType: 'image/jpeg', cacheControl: '31536000' }); // unique file names: safe to cache for a year
-        if (!up.error) rows.push({ listing_id: id, path, position: i });
+        if (!up.error) rows.push({ listing_id: id, path, position: start + i });
       }
       if (rows.length) await supabase.from('listing_photos').insert(rows);
       fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); // refresh the cached public feed
-      router.replace(`/listing/${id}`);
+      router.replace(`/listing/${id}`); router.refresh();
     } catch { setBusy(false); setErr(t('error')); }
   };
 
@@ -82,22 +101,26 @@ export function SellForm({ userId }: { userId: string }) {
       <div className="field">
         <label>{t('photos')}</label>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {kept.map((p) => (
+            <button key={p.path} type="button" className="icon-btn" data-testid="kept-photo" style={{ background: `var(--bg-bot) center/cover url(${p.url})`, border: '1px solid var(--line)', width: 64, height: 64 }}
+              onClick={() => setKept(kept.filter((k) => k.path !== p.path))} aria-label={t('removePhoto')}><Icon name="x" /></button>
+          ))}
           {files.map((f, i) => (
             <button key={i} type="button" className="icon-btn" style={{ background: 'var(--bg-bot)', border: '1px solid var(--line)', width: 64, height: 64 }}
               onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={`${f.name} ×`}><Icon name="x" /></button>
           ))}
-          {files.length < 10 && (isNative() ? (
+          {files.length + kept.length < 10 && (isNative() ? (
             <>
-              <button type="button" className="chip" style={{ minHeight: 64 }} onClick={async () => { const f = await takePhoto(); if (f) setFiles((cur) => [...cur, f].slice(0, 10)); }}>
+              <button type="button" className="chip" style={{ minHeight: 64 }} onClick={async () => { const f = await takePhoto(); if (f) setFiles((cur) => [...cur, f].slice(0, 10 - kept.length)); }}>
                 <Icon name="cam" size={20} />{t('camera')}</button>
-              <button type="button" className="chip" style={{ minHeight: 64 }} onClick={async () => { const fs = await pickPhotos(10 - files.length); if (fs.length) setFiles((cur) => [...cur, ...fs].slice(0, 10)); }}>
+              <button type="button" className="chip" style={{ minHeight: 64 }} onClick={async () => { const fs = await pickPhotos(10 - files.length - kept.length); if (fs.length) setFiles((cur) => [...cur, ...fs].slice(0, 10 - kept.length)); }}>
                 <Icon name="plus" size={20} />{t('gallery')}</button>
             </>
           ) : (
             <label className="chip" style={{ minHeight: 64, cursor: 'pointer' }}>
               <Icon name="cam" size={20} />{t('addPhotos')}
               <input type="file" accept="image/*" multiple style={{ display: 'none' }}
-                onChange={(e) => setFiles([...files, ...Array.from(e.target.files ?? [])].slice(0, 10))} />
+                onChange={(e) => setFiles([...files, ...Array.from(e.target.files ?? [])].slice(0, 10 - kept.length))} />
             </label>
           ))}
         </div>
@@ -124,7 +147,7 @@ export function SellForm({ userId }: { userId: string }) {
           <span style={{ flex: 1 }}>{t(k)}</span>{v && <Icon name="check" />}</button>))}
       <p className="help" role="note">{ts2('prohibited')}</p>
       {err && <p className="error" role="alert">{err}</p>}
-      <button className="btn" disabled={busy} onClick={submit}>{busy ? t('posting') : t('post')}</button>
+      <button className="btn" disabled={busy} onClick={submit}>{busy ? (editing ? t('saving') : t('posting')) : (editing ? t('save') : t('post'))}</button>
       <LocationPicker open={open} onClose={() => setOpen(false)} onPick={setPlace} />
     </main>
   );

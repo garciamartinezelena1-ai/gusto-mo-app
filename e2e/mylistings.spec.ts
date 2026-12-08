@@ -1,0 +1,89 @@
+import { expect, test, type BrowserContext } from '@playwright/test';
+
+// "My listings": tabs, plan limit, pause/resume, reserve, sold, remove and edit, against the in-memory Supabase stand-in.
+const BASE = 'http://localhost:3100';
+const API = 'http://127.0.0.1:54321';
+const SELLER = 'a0000000-0000-0000-0000-00000000000a';
+const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const cookie = (sub: string) => 'base64-' + b64({ access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub, exp: 4102444800, role: 'authenticated' })}.sig`, refresh_token: 'r', expires_in: 3600, expires_at: 4102444800, token_type: 'bearer', user: { id: sub, aud: 'authenticated' } });
+async function login(ctx: BrowserContext, sub: string) {
+  await ctx.addCookies([{ name: 'sb-127-auth-token', value: cookie(sub), url: BASE }, { name: 'gm_intro', value: '1', url: BASE }, { name: 'gm_locale', value: 'en', url: BASE }]);
+}
+
+test('manage my listings: limit, pause, resume, reserve, sold, remove and edit', async ({ browser }) => {
+  const errors: string[] = [];
+  const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 412, height: 915 } });
+  await login(ctx, SELLER);
+  const p = await ctx.newPage(); p.on('pageerror', (e) => errors.push(e.message));
+  await p.request.post(`${API}/__reset`);
+  const dialog = p.getByRole('dialog');
+  const rows = p.getByTestId('my-listing');
+
+  await p.goto('/me');
+  await p.getByRole('link', { name: 'My listings' }).click();
+  await expect(p.getByTestId('usage')).toHaveText('2 of 3 active listings');
+  await expect(rows).toHaveCount(2);
+  await expect(p.getByRole('button', { name: 'Paused · 2' })).toBeVisible();
+  await expect(p.getByRole('button', { name: 'Sold · 1' })).toBeVisible();
+
+  // sold listings are closed: no actions menu
+  await p.getByRole('button', { name: 'Sold · 1' }).click();
+  await expect(rows).toHaveCount(1);
+  await expect(p.getByRole('button', { name: /More actions/ })).toHaveCount(0);
+
+  // resume one paused listing: fits the plan (3 of 3), then the next one is refused
+  await p.getByRole('button', { name: 'Paused · 2' }).click();
+  await p.getByRole('button', { name: 'More actions for Standing fan' }).click();
+  await dialog.getByRole('button', { name: 'Make active' }).click();
+  await expect(p.getByTestId('usage')).toHaveText('3 of 3 active listings');
+  await expect(p.getByText('You reached your limit')).toBeVisible();
+  await p.getByRole('button', { name: 'Paused · 1' }).click();
+  await p.getByRole('button', { name: 'More actions for Desk lamp' }).click();
+  await dialog.getByRole('button', { name: 'Make active' }).click();
+  await expect(p.getByRole('alert').first()).toContainText('reached your active listing limit');
+  await p.keyboard.press('Escape');
+
+  // pause frees a place; reserve changes the label
+  await p.getByRole('button', { name: /^Active/ }).click();
+  await p.getByRole('button', { name: 'More actions for Surfboard 6ft' }).click();
+  await dialog.getByRole('button', { name: 'Pause', exact: true }).click();
+  await expect(p.getByTestId('usage')).toHaveText('2 of 3 active listings');
+  await p.getByRole('button', { name: 'More actions for Standing fan' }).click();
+  await dialog.getByRole('button', { name: 'Mark as reserved' }).click();
+  await expect(rows.filter({ hasText: 'Standing fan' }).getByTestId('status')).toHaveText('Reserved');
+
+  // sold: choose "outside Gusto Mo" -> moves to Sold tab
+  await p.getByRole('button', { name: 'More actions for Rice cooker' }).click();
+  await dialog.getByRole('button', { name: 'Mark as sold' }).click();
+  await expect(dialog).toContainText('Who bought it?');
+  await expect(dialog.getByRole('button', { name: 'Buyer Ana' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Sold outside Gusto Mo' }).click();
+  await expect(p.getByRole('button', { name: 'Sold · 2' })).toBeVisible();
+
+  // remove asks for confirmation and disappears
+  await p.getByRole('button', { name: 'Paused · 2' }).click();
+  await p.getByRole('button', { name: 'More actions for Desk lamp' }).click();
+  await dialog.getByRole('button', { name: 'Remove listing' }).click();
+  await expect(dialog).toContainText('Remove this listing?');
+  await dialog.getByRole('button', { name: 'Yes, remove it' }).click();
+  await expect(p.getByRole('button', { name: 'Paused · 1' })).toBeVisible();
+
+  // edit: lowering the price shows the old one crossed out
+  await p.goto('/listing/f1000000-0000-0000-0000-000000000001/edit');
+  await expect(p.getByLabel('Title')).toHaveValue('Surfboard 6ft');
+  await p.getByLabel('Price (₱)').fill('2800');
+  await p.getByRole('button', { name: 'Save changes' }).click();
+  await expect(p).toHaveURL(/f1000000-0000-0000-0000-000000000001$/);
+  await expect(p.locator('s')).toContainText('₱3,500');
+  await expect(p.getByRole('link', { name: 'Edit listing' })).toBeVisible();
+  const st = await (await p.request.get(`${API}/__state`)).json();
+  const m1 = st.mine.find((l: { id: string }) => l.id.startsWith('f1'));
+  expect(m1.price_centavos).toBe(280000);
+  expect(m1.previous_price_centavos).toBe(350000);
+
+  // sold listings cannot be opened for editing
+  const closed = await p.goto('/listing/f4000000-0000-0000-0000-000000000004/edit');
+  expect(closed?.status()).toBe(404);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});

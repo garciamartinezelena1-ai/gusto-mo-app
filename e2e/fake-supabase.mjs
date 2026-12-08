@@ -11,11 +11,21 @@ const L1 = '11111111-1111-1111-1111-111111111111';
 const C1 = '22222222-2222-2222-2222-222222222222';
 
 let s;
+const mk = (id, title, price, status, created) => ({ id, title, description: 'x', price_centavos: price, previous_price_centavos: null, status, created_at: created, seller_id: SELLER, category_id: 'sports', subcategory_id: 'surf',
+  seller: { id: SELLER, display_name: 'Seller Ben', sold_count: 0 }, condition: 'used', pickup_available: true, seller_delivery: false, is_lot: false, town: { name: 'El Nido' }, barangay: null, listing_photos: [{ path: 'u/l/0.jpg', position: 0 }] });
+const activeMine = () => s.mine.filter((l) => ['available', 'reserved'].includes(l.status)).length;
 const reset = () => {
   s = {
     listing: { id: L1, title: 'Scooter 125cc', price_centavos: 4800000, status: 'available', seller_id: SELLER, sold_to: null, category_id: 'vehicles', listing_photos: [], town: { name: 'El Nido' }, barangay: null, seller: { id: SELLER, display_name: 'Seller Ben', sold_count: 0 }, description: 'Good condition', condition: 'used', pickup_available: true, seller_delivery: false, is_lot: false, location_text: null },
     conv: { id: C1, listing_id: L1, buyer_id: BUYER, seller_id: SELLER },
     profiles: { [BUYER]: { id: BUYER, display_name: 'Buyer Ana', sold_count: 0 }, [SELLER]: { id: SELLER, display_name: 'Seller Ben', sold_count: 0 } },
+    mine: [
+      mk('f1000000-0000-0000-0000-000000000001', 'Surfboard 6ft', 350000, 'available', '2026-03-05'),
+      mk('f2000000-0000-0000-0000-000000000002', 'Rice cooker', 90000, 'reserved', '2026-03-04'),
+      mk('f3000000-0000-0000-0000-000000000003', 'Standing fan', 120000, 'paused', '2026-03-03'),
+      mk('f4000000-0000-0000-0000-000000000004', 'Old phone', 500000, 'sold', '2026-03-02'),
+      mk('f5000000-0000-0000-0000-000000000005', 'Desk lamp', 40000, 'paused', '2026-03-01'),
+    ], mineLimit: 3,
     messages: [], offers: [], meetups: [], reviews: [], reports: [], blocks: [], log: [],
   };
 };
@@ -67,7 +77,15 @@ const rpc = {
     else throw new Error('invalid_action');
     return null;
   },
+  my_entitlements: () => [{ plan: 'free', listing_limit: s.mineLimit, active_listings: activeMine(), credits: 0 }],
+  remove_my_listing: (me, a) => {
+    const l = s.mine.find((x) => x.id === a.p_listing); if (!l || l.seller_id !== me) throw new Error('not_owner');
+    if (!['available', 'reserved', 'paused'].includes(l.status)) throw new Error('not_removable');
+    l.status = 'removed'; return null;
+  },
   mark_sold: (me, a) => {
+    const mine = s.mine.find((x) => x.id === a.p_listing);
+    if (mine) { if (!['available', 'reserved'].includes(mine.status)) throw new Error('not_sellable'); mine.status = 'sold'; mine.sold_to = a.p_buyer; return null; }
     if (me !== SELLER) throw new Error('not_owner');
     if (!open()) throw new Error('not_sellable');
     s.listing.status = 'sold'; s.listing.sold_to = a.p_buyer;
@@ -106,7 +124,12 @@ const table = (name, req, url) => {
   const id = /[?&]id=eq\.([0-9a-f-]+)/.exec(url)?.[1];
   switch (name) {
     case 'conversations': return pick([s.conv]);
-    case 'listings': return pick([s.listing]);
+    case 'listings': {
+      if (/seller_id=eq\./.test(url)) return s.mine.filter((l) => l.status !== 'removed');
+      const m = s.mine.find((l) => l.id === id); if (m) return pick([m]);
+      return pick([s.listing]);
+    }
+    case 'places': return pick([{ id: 1 }]);
     case 'profiles': return pick([s.profiles[id] ?? s.profiles[BUYER]]);
     case 'messages': return s.messages;
     case 'offers': return s.offers;
@@ -158,6 +181,19 @@ const server = http.createServer(async (req, res) => {
       if (s.listing.sold_to !== me) return bad(res, 403, 'new row violates row-level security policy for table "reviews"');
       s.reviews.push({ id: randomUUID(), created_at: now(), ...json }); return ok(res, undefined, 201);
     }
+  }
+  if (m && req.method === 'PATCH' && m[1] === 'listings') {
+    const lid = /id=eq\.([0-9a-f-]+)/.exec(url)?.[1]; const l = s.mine.find((x) => x.id === lid);
+    if (!l || l.seller_id !== me) return bad(res, 404, 'not found', 'PGRST116');
+    if (['sold', 'removed'].includes(l.status)) return bad(res, 403, 'sold or removed listings cannot be edited');
+    const wasActive = ['available', 'reserved'].includes(l.status);
+    if (json.status && ['available', 'reserved'].includes(json.status) && !wasActive && activeMine() >= s.mineLimit) return bad(res, 400, 'listing_limit_reached', 'P0001');
+    if (typeof json.price_centavos === 'number') {
+      if (json.price_centavos < l.price_centavos) json.previous_price_centavos = l.price_centavos;
+      else if (json.price_centavos > l.price_centavos) json.previous_price_centavos = null;
+    }
+    const { town_id, barangay_id, category_id, ...rest } = json; Object.assign(l, rest, category_id ? { category_id } : {});
+    return ok(res, undefined, 204);
   }
   if (m && req.method === 'DELETE' && m[1] === 'blocks') { const bid = /blocked_id=eq\.([0-9a-f-]+)/.exec(url)?.[1]; s.blocks = s.blocks.filter((b) => !(b.blocker_id === me && b.blocked_id === bid)); return ok(res, undefined, 204); }
   ok(res, {});

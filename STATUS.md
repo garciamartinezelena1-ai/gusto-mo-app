@@ -88,6 +88,15 @@ Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobad
 - Pruebas nuevas: 24 de base de datos (validación de reportes, permisos de moderación, expulsión, bloqueo en ambos sentidos, un usuario no puede quitarse su expulsión), 5 de lógica y 1 prueba de navegador con tres personas (comprador, vendedor, admin).
 - **NO verificado:** con Supabase real; quién modera y en cuánto tiempo (decisión tuya); notificar al usuario reportado o al reportante; apelaciones.
 
+## Mis anuncios (construido y probado contra un Supabase SIMULADO)
+- Yo > **Mis anuncios** (`/me/listings`): pestañas Activos (disponibles + reservados) / En pausa / Vendidos, contador "X de Y anuncios activos" según tu plan y aviso al llegar al límite.
+- Por anuncio: Editar, Pausar / Activar, Marcar reservado / volver a disponible, Marcar vendido (eliges al comprador entre tus chats, o "vendido fuera de Gusto Mo") y Eliminar (con confirmación; cancela ofertas pendientes y cierra el anuncio). Los vendidos quedan cerrados: no se editan, ni pausan ni borran.
+- Editar (`/listing/[id]/edit`): mismo formulario que vender; quitar y añadir fotos, cambiar precio, lugar, etc. Solo el dueño y solo anuncios abiertos.
+- Precio anterior tachado: lo calcula la base de datos al BAJAR el precio (el cliente no puede inventarlo); al subirlo desaparece.
+- Reactivar un anuncio con el plan lleno da el mensaje de límite (lo impone la base de datos, no solo la pantalla).
+- Pruebas: 15 de base de datos (pausa, historial de precio, permisos, vendidos cerrados, eliminar, límite al reactivar), 5 de lógica y 1 de navegador (límite, pausar, reservar, vendido, eliminar, editar con precio anterior).
+- **NO verificado:** con Supabase real, subida/borrado real de fotos al editar, en móviles. Las 15 pruebas de base de datos pasaron antes de escribir la pantalla; no cambiaron después.
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

@@ -59,7 +59,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             {l.is_lot && <span><Icon name="check" size={16} /> {t('lot')}</span>}
           </div>
           <div className="card-box">
-            <b>{seller.display_name}</b>
+            <Link href={`/u/${seller.id}`} style={{ fontWeight: 700, color: 'inherit' }}>{seller.display_name}</Link>
             <p className="help" style={{ margin: '4px 0 0' }}>{lv(level.key)} · {seller.sold_count}</p>
           </div>
           {user?.id === seller.id && ['available', 'reserved', 'paused'].includes(l.status) && (

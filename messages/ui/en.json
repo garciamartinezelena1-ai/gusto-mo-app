@@ -420,5 +420,27 @@
   "errAction": "That did not work. Please try again.",
   "errLimit": "You reached your active listing limit. Pause or sell another one first.",
   "openListing": "Open listing"
+ },
+ "profile": {
+  "title": "Profile",
+  "unnamed": "Unnamed",
+  "sold": "{n} sold",
+  "rating": "{avg} ★ from {n} reviews",
+  "noReviews": "No reviews yet",
+  "since": "Member since {date}",
+  "edit": "Edit profile",
+  "listings": "Listings ({n})",
+  "noListings": "No active listings.",
+  "reviews": "Reviews",
+  "favorites": "Favourites",
+  "noFavorites": "Tap the heart on a listing to save it here.",
+  "name": "Name",
+  "about": "About you",
+  "aboutPh": "Tell buyers a little about you",
+  "badName": "Use a name of 2 to 50 characters.",
+  "error": "Could not save. Please try again.",
+  "saving": "Saving…",
+  "save": "Save",
+  "viewPublic": "My public profile"
  }
 }

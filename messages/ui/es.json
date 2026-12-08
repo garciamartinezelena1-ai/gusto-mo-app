@@ -420,5 +420,27 @@
   "errAction": "No funcionó. Inténtalo de nuevo.",
   "errLimit": "Llegaste al límite de anuncios activos. Pausa o vende otro primero.",
   "openListing": "Abrir anuncio"
+ },
+ "profile": {
+  "title": "Perfil",
+  "unnamed": "Sin nombre",
+  "sold": "{n} vendidos",
+  "rating": "{avg} ★ de {n} valoraciones",
+  "noReviews": "Aún no hay valoraciones",
+  "since": "Miembro desde {date}",
+  "edit": "Editar perfil",
+  "listings": "Anuncios ({n})",
+  "noListings": "No hay anuncios activos.",
+  "reviews": "Valoraciones",
+  "favorites": "Favoritos",
+  "noFavorites": "Toca el corazón de un anuncio para guardarlo aquí.",
+  "name": "Nombre",
+  "about": "Sobre ti",
+  "aboutPh": "Cuéntales algo a los compradores",
+  "badName": "Usa un nombre de 2 a 50 caracteres.",
+  "error": "No se pudo guardar. Inténtalo de nuevo.",
+  "saving": "Guardando…",
+  "save": "Guardar",
+  "viewPublic": "Mi perfil público"
  }
 }

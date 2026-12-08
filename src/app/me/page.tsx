@@ -14,14 +14,16 @@ export default async function Me() {
   const l = await getTranslations('levels');
   const ts = await getTranslations('safety');
   const tm = await getTranslations('mine');
+  const tp = await getTranslations('profile');
   let profile: { display_name: string | null; sold_count: number } | null = null;
   let signedIn = false;
+  let uid = '';
   let isAdmin = false;
   if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (user) {
-      signedIn = true;
+      signedIn = true; uid = user.id;
       isAdmin = (await supabase.rpc('is_admin')).data === true;
       const { data } = await supabase.from('profiles').select('display_name, sold_count').eq('id', user.id).single();
       profile = data;
@@ -49,6 +51,8 @@ export default async function Me() {
         <section aria-label={t('settings')}>
           <LanguageRow />
           <IntroAgain label={t('seeIntro')} />
+          {signedIn && <Link href={`/u/${uid}`} className="list-row"><Icon name="user" size={20} /><span style={{ flex: 1 }}>{tp('viewPublic')}</span></Link>}
+          {signedIn && <Link href="/me/favorites" className="list-row"><Icon name="heart" size={20} /><span style={{ flex: 1 }}>{tp('favorites')}</span></Link>}
           {signedIn && <Link href="/me/listings" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{tm('title')}</span></Link>}
           {signedIn && <Link href="/me/blocked" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('blockedUsers')}</span></Link>}
           {isAdmin && <Link href="/admin" className="list-row"><Icon name="flag" size={20} /><span style={{ flex: 1 }}>{ts('moderation')}</span></Link>}

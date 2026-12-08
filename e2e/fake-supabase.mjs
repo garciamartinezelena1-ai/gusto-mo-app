@@ -18,7 +18,7 @@ const reset = () => {
   s = {
     listing: { id: L1, title: 'Scooter 125cc', price_centavos: 4800000, status: 'available', seller_id: SELLER, sold_to: null, category_id: 'vehicles', listing_photos: [], town: { name: 'El Nido' }, barangay: null, seller: { id: SELLER, display_name: 'Seller Ben', sold_count: 0 }, description: 'Good condition', condition: 'used', pickup_available: true, seller_delivery: false, is_lot: false, location_text: null },
     conv: { id: C1, listing_id: L1, buyer_id: BUYER, seller_id: SELLER },
-    profiles: { [BUYER]: { id: BUYER, display_name: 'Buyer Ana', sold_count: 0 }, [SELLER]: { id: SELLER, display_name: 'Seller Ben', sold_count: 0 } },
+    profiles: { [BUYER]: { id: BUYER, display_name: 'Buyer Ana', sold_count: 0, created_at: '2026-01-10T00:00:00Z' }, [SELLER]: { id: SELLER, display_name: 'Seller Ben', sold_count: 0, created_at: '2026-01-10T00:00:00Z' } },
     mine: [
       mk('f1000000-0000-0000-0000-000000000001', 'Surfboard 6ft', 350000, 'available', '2026-03-05'),
       mk('f2000000-0000-0000-0000-000000000002', 'Rice cooker', 90000, 'reserved', '2026-03-04'),

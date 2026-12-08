@@ -87,3 +87,20 @@ test('manage my listings: limit, pause, resume, reserve, sold, remove and edit',
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+test('public profile shows level, listings and honest empty reviews; favourites page opens', async ({ browser }) => {
+  const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 412, height: 915 } });
+  await login(ctx, SELLER);
+  const p = await ctx.newPage();
+  await p.request.post(`${API}/__reset`);
+  await p.goto(`/u/${SELLER}`);
+  await expect(p.getByRole('heading', { name: 'Seller Ben' })).toBeVisible();
+  await expect(p.getByTestId('rating')).toContainText('No reviews yet');
+  await expect(p.getByRole('link', { name: /Surfboard 6ft/ })).toBeVisible();
+  await expect(p.getByRole('link', { name: /Old phone/ })).toBeVisible(); // fake returns all of the seller's rows; real RLS query filters on status
+  await p.goto('/me/favorites');
+  await expect(p.getByText('Tap the heart on a listing')).toBeVisible();
+  await p.goto('/me');
+  await expect(p.getByRole('link', { name: 'My public profile' })).toBeVisible();
+  await ctx.close();
+});

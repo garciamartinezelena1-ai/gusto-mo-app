@@ -97,6 +97,12 @@ Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobad
 - Pruebas: 15 de base de datos (pausa, historial de precio, permisos, vendidos cerrados, eliminar, límite al reactivar), 5 de lógica y 1 de navegador (límite, pausar, reservar, vendido, eliminar, editar con precio anterior).
 - **NO verificado:** con Supabase real, subida/borrado real de fotos al editar, en móviles. Las 15 pruebas de base de datos pasaron antes de escribir la pantalla; no cambiaron después.
 
+## Perfil (construido y probado contra un Supabase SIMULADO)
+- Perfil público `/u/[id]`: nombre, nivel, vendidos, miembro desde, valoración media solo con reseñas reales (sin reseñas: "Aún no hay valoraciones"), sobre mí, anuncios activos y reseñas. Se llega desde el vendedor en cada ficha. Un usuario bloqueado ve 404 (lo oculta la base de datos).
+- Editar perfil `/me/edit` (nombre y "sobre ti"); Yo > Mi perfil público y Favoritos (`/me/favorites`).
+- Sin cambios de base de datos: usa las reglas que ya existían (perfiles legibles, reseñas públicas, favoritos propios).
+- **Pendiente / no hecho:** foto de perfil, "seguidos" (depende de tiendas), logros más allá de los niveles. **NO verificado** con Supabase real.
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

@@ -420,5 +420,27 @@
   "errAction": "Hindi gumana. Subukan ulit.",
   "errLimit": "Naabot mo na ang limit ng active listings. I-pause o ibenta muna ang isa.",
   "openListing": "Buksan ang listing"
+ },
+ "profile": {
+  "title": "Profile",
+  "unnamed": "Walang pangalan",
+  "sold": "{n} naibenta",
+  "rating": "{avg} ★ mula sa {n} review",
+  "noReviews": "Wala pang review",
+  "since": "Miyembro mula {date}",
+  "edit": "I-edit ang profile",
+  "listings": "Mga listing ({n})",
+  "noListings": "Walang active na listing.",
+  "reviews": "Mga review",
+  "favorites": "Mga paborito",
+  "noFavorites": "I-tap ang puso sa listing para i-save dito.",
+  "name": "Pangalan",
+  "about": "Tungkol sa iyo",
+  "aboutPh": "Magkuwento nang kaunti sa mga buyer",
+  "badName": "Gumamit ng pangalang 2 hanggang 50 letra.",
+  "error": "Hindi ma-save. Subukan ulit.",
+  "saving": "Sine-save…",
+  "save": "I-save",
+  "viewPublic": "Public profile ko"
  }
 }

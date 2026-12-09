@@ -463,5 +463,28 @@
   },
   "apply": "Ipakita ang resulta",
   "clear": "I-clear ang mga filter"
+ },
+ "notifs": {
+  "title": "Mga abiso",
+  "signIn": "Mag-sign in para makita ang mga abiso mo.",
+  "signInCta": "Mag-sign in",
+  "empty": "Wala pa. Sasabihan ka namin kapag may nag-message o nag-offer.",
+  "unread": "{n} hindi pa nababasa",
+  "allRead": "Nabasa mo na lahat",
+  "markAll": "Markahan lahat na nabasa",
+  "error": "Hindi ma-update. Subukan ulit.",
+  "types": {
+   "new_message": "Bagong mensahe",
+   "new_offer": "Bagong offer",
+   "offer_accepted": "Tinanggap ang offer",
+   "offer_declined": "Tinanggihan ang offer",
+   "counter_offer": "Counter-offer",
+   "product_sold": "Naibenta sa iyo ang item",
+   "new_follower": "Bagong follower",
+   "shop_update": "Balita mula sa shop",
+   "boost_expiring": "Matatapos na ang Boost mo",
+   "meetup": "May mungkahing meetup",
+   "other": "Abiso"
+  }
  }
 }

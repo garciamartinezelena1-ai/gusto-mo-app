@@ -26,6 +26,11 @@ const reset = () => {
       mk('f4000000-0000-0000-0000-000000000004', 'Old phone', 500000, 'sold', '2026-03-02'),
       mk('f5000000-0000-0000-0000-000000000005', 'Desk lamp', 40000, 'paused', '2026-03-01'),
     ], mineLimit: 3,
+    notifs: [
+      { id: 'f0000000-0000-0000-0000-000000000001', user_id: SELLER, type: 'new_offer', body: 'Surfboard 6ft', link: '/chat/22222222-2222-2222-2222-222222222222', read_at: null, created_at: '2026-03-05T10:00:00Z' },
+      { id: 'f0000000-0000-0000-0000-000000000002', user_id: SELLER, type: 'new_message', body: 'Available pa po?', link: 'https://evil.example', read_at: null, created_at: '2026-03-05T09:00:00Z' },
+      { id: 'f0000000-0000-0000-0000-000000000003', user_id: SELLER, type: 'meetup', body: 'Beach', link: '/inbox', read_at: '2026-03-04T10:00:00Z', created_at: '2026-03-04T09:00:00Z' },
+    ],
     messages: [], offers: [], meetups: [], reviews: [], reports: [], blocks: [], log: [],
   };
 };
@@ -129,6 +134,7 @@ const table = (name, req, url) => {
       const m = s.mine.find((l) => l.id === id); if (m) return pick([m]);
       return pick([s.listing]);
     }
+    case 'notifications': return s.notifs.filter((n) => n.user_id === actorOf(req) );
     case 'places': return pick([{ id: 1 }]);
     case 'profiles': return pick([s.profiles[id] ?? s.profiles[BUYER]]);
     case 'messages': return s.messages;
@@ -143,7 +149,7 @@ const table = (name, req, url) => {
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '*';
   res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || '*'); res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || '*'); res.setHeader('Access-Control-Allow-Methods', 'GET,HEAD,POST,PATCH,DELETE,OPTIONS');
   res.setHeader('Access-Control-Expose-Headers', '*');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
   const url = req.url; const me = actorOf(req);
@@ -160,6 +166,16 @@ const server = http.createServer(async (req, res) => {
     try { return ok(res, rpc[fn](me, json)); } catch (e) { return bad(res, 400, e.message); }
   }
   const m = /^\/rest\/v1\/([a-z_]+)/.exec(url);
+  if (m && req.method === 'HEAD' && m[1] === 'notifications') {
+    const n = s.notifs.filter((x) => x.user_id === me && (!/read_at=is\.null/.test(url) || !x.read_at)).length;
+    res.writeHead(200, { 'content-range': `*/${n}` }); return res.end();
+  }
+  if (m && req.method === 'PATCH' && m[1] === 'notifications') {
+    if (!me) return bad(res, 401, 'no session');
+    const nid = /id=eq\.([0-9a-f-]+)/.exec(url)?.[1];
+    s.notifs.filter((x) => x.user_id === me && (nid ? x.id === nid : !x.read_at)).forEach((x) => { x.read_at = json.read_at; });
+    return ok(res, undefined, 204);
+  }
   if (m && req.method === 'GET') return ok(res, table(m[1], req, url));
   if (m && req.method === 'POST') {
     if (!me) return bad(res, 401, 'no session');

@@ -463,5 +463,28 @@
   },
   "apply": "Ver resultados",
   "clear": "Quitar filtros"
+ },
+ "notifs": {
+  "title": "Notificaciones",
+  "signIn": "Inicia sesión para ver tus notificaciones.",
+  "signInCta": "Iniciar sesión",
+  "empty": "Nada todavía. Te avisaremos cuando alguien escriba o haga una oferta.",
+  "unread": "{n} sin leer",
+  "allRead": "Todo al día",
+  "markAll": "Marcar todo como leído",
+  "error": "No se pudo actualizar. Inténtalo de nuevo.",
+  "types": {
+   "new_message": "Mensaje nuevo",
+   "new_offer": "Oferta nueva",
+   "offer_accepted": "Oferta aceptada",
+   "offer_declined": "Oferta rechazada",
+   "counter_offer": "Contraoferta",
+   "product_sold": "Artículo vendido a ti",
+   "new_follower": "Nuevo seguidor",
+   "shop_update": "Novedad de una tienda",
+   "boost_expiring": "Tu Boost termina",
+   "meetup": "Propuesta de encuentro",
+   "other": "Notificación"
+  }
  }
 }

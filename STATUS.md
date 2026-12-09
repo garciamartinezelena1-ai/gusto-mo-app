@@ -110,6 +110,12 @@ Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobad
 - Nota: "Port Barton" filtra por el municipio de San Vicente (Port Barton es un barrio suyo), así que incluye otros barrios de San Vicente.
 - **NO verificado:** que PostgREST de un Supabase real devuelva exactamente lo esperado con el filtro de lugar (`!inner`); el servidor simulado no filtra de verdad. Pendiente: filtrar por barrio, búsqueda tolerante a faltas, y "cerca de ti".
 
+## Notificaciones (pantalla probada con servidor SIMULADO; envío al móvil SIN probar)
+- `/notifications`: lista (más nuevas primero), punto de no leídas, "Marcar todo como leído", al tocar se marca leída y abre la pantalla correspondiente. Solo se siguen enlaces internos de la app. Yo > Notificaciones muestra el número de no leídas. Los avisos los crea la base de datos (mensajes, ofertas, contraofertas, vendido, meetup).
+- `send-push` (función de Edge): envía el aviso a los dispositivos del usuario con Firebase en su idioma, prioridad alta para ofertas, y borra tokens muertos. Pasos en docs/CONFIGURACION.md.
+- Pruebas: 5 de lógica nuevas (títulos, enlaces seguros, tokens muertos) y 1 de navegador. **NO verificado:** nada de Firebase ni de recibir un aviso en un móvil real; requiere tu proyecto de Firebase.
+- Pendiente: contador en la barra inferior, ofertas que caducan solas (punto 5).
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

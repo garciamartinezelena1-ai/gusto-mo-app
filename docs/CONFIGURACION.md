@@ -35,3 +35,13 @@ Los precios son aproximados y cambian: confírmalos al contratar.
 | Apple Developer (más adelante) | App Store | 99 USD/año + Mac o servicio de compilación |
 
 Orden de magnitud al lanzar: **25-50 USD/mes + SMS por uso**, más el dominio y la cuenta de Google Play.
+
+## Avisos al móvil (push) — paso a paso
+La pantalla de notificaciones dentro de la app funciona sin nada de esto. Los avisos que suenan en el móvil necesitan Firebase:
+1. En Firebase (console.firebase.google.com) crea un proyecto y añade la app Android con el appId definitivo. Descarga `google-services.json` y ponlo en `android/app/`. Para iPhone, sube tu clave APNs (cuenta Apple Developer) en Project settings > Cloud Messaging.
+2. En Firebase: Project settings > Service accounts > Generate new private key. Se descarga un archivo JSON. **No lo compartas por chat ni lo subas a GitHub.**
+3. En Supabase > Edge Functions > Secrets añade `FCM_SERVICE_ACCOUNT` (todo el contenido del JSON) y `PUSH_WEBHOOK_SECRET` (un texto largo inventado por ti).
+4. Despliega la función: `supabase functions deploy send-push --no-verify-jwt`.
+5. En Supabase > Database > Webhooks crea uno: tabla `notifications`, evento INSERT, tipo "Supabase Edge Functions" > `send-push`, y añade la cabecera `x-webhook-secret` con el mismo texto del paso 3.
+6. Prueba: con dos cuentas y la app instalada en un móvil real, manda un mensaje y comprueba que llega el aviso. Si no llega, mira Edge Functions > send-push > Logs.
+Los tokens que Firebase marca como inválidos se borran solos. **Sin probar contra Firebase real.**

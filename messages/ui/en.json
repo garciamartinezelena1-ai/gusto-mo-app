@@ -463,5 +463,28 @@
   },
   "apply": "Show results",
   "clear": "Clear filters"
+ },
+ "notifs": {
+  "title": "Notifications",
+  "signIn": "Sign in to see your notifications.",
+  "signInCta": "Sign in",
+  "empty": "Nothing yet. We will tell you when someone writes or makes an offer.",
+  "unread": "{n} unread",
+  "allRead": "All caught up",
+  "markAll": "Mark all as read",
+  "error": "Could not update. Please try again.",
+  "types": {
+   "new_message": "New message",
+   "new_offer": "New offer",
+   "offer_accepted": "Offer accepted",
+   "offer_declined": "Offer declined",
+   "counter_offer": "Counter-offer",
+   "product_sold": "Item sold to you",
+   "new_follower": "New follower",
+   "shop_update": "Shop update",
+   "boost_expiring": "Your Boost is ending",
+   "meetup": "Meetup proposed",
+   "other": "Notification"
+  }
  }
 }

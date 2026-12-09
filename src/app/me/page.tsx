@@ -15,6 +15,8 @@ export default async function Me() {
   const ts = await getTranslations('safety');
   const tm = await getTranslations('mine');
   const tp = await getTranslations('profile');
+  const tn = await getTranslations('notifs');
+  let unreadN = 0;
   let profile: { display_name: string | null; sold_count: number } | null = null;
   let signedIn = false;
   let uid = '';
@@ -24,6 +26,7 @@ export default async function Me() {
     const { data: { user } } = await supabase.auth.getUser();
     if (user) {
       signedIn = true; uid = user.id;
+      unreadN = (await supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null)).count ?? 0;
       isAdmin = (await supabase.rpc('is_admin')).data === true;
       const { data } = await supabase.from('profiles').select('display_name, sold_count').eq('id', user.id).single();
       profile = data;
@@ -51,6 +54,7 @@ export default async function Me() {
         <section aria-label={t('settings')}>
           <LanguageRow />
           <IntroAgain label={t('seeIntro')} />
+          {signedIn && <Link href="/notifications" className="list-row"><Icon name="bell2" size={20} /><span style={{ flex: 1 }}>{tn('title')}</span>{unreadN > 0 && <b data-testid="me-unread">{unreadN}</b>}</Link>}
           {signedIn && <Link href={`/u/${uid}`} className="list-row"><Icon name="user" size={20} /><span style={{ flex: 1 }}>{tp('viewPublic')}</span></Link>}
           {signedIn && <Link href="/me/favorites" className="list-row"><Icon name="heart" size={20} /><span style={{ flex: 1 }}>{tp('favorites')}</span></Link>}
           {signedIn && <Link href="/me/listings" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{tm('title')}</span></Link>}

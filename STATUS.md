@@ -116,6 +116,12 @@ Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobad
 - Pruebas: 5 de lógica nuevas (títulos, enlaces seguros, tokens muertos) y 1 de navegador. **NO verificado:** nada de Firebase ni de recibir un aviso en un móvil real; requiere tu proyecto de Firebase.
 - Pendiente: contador en la barra inferior, ofertas que caducan solas (punto 5).
 
+## Ofertas que caducan (probado en Postgres local)
+- `expire_offers()` marca como caducadas las ofertas pendientes pasadas de 48 h y avisa SOLO a quien la hizo (nuevo tipo `offer_expired`, con texto en los 3 idiomas y en los avisos push). Se programa cada 10 min con pg_cron (migración 0011; si la extensión no existe, la migración no falla y docs/OPERACION.md dice cómo hacerlo a mano).
+- Antes ya: la app muestra caducada una oferta vencida y la base de datos rechaza contestarla.
+- Pruebas: 9 de base de datos nuevas (nada caduca antes de tiempo, solo la vencida, repetir no cambia nada, un solo aviso al comprador, ninguno al vendedor, los clientes no pueden ejecutar el trabajo).
+- **NO verificado:** que pg_cron esté activo en tu Supabase real (comprobación en docs/OPERACION.md).
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

@@ -46,3 +46,8 @@ Entorno: portátil con 4 núcleos compartidos, base de datos simulada con 40 ms 
 | Con sesión (consulta en directo) | ~100 | ~840 consultas para ~800 visitas |
 
 Lectura honesta: la caché evita casi todas las consultas a la base de datos, pero la velocidad aquí la limita la CPU que genera cada página, no la base de datos. En producción Vercel reparte las visitas entre varios servidores. Un siguiente paso, si hace falta, es cachear también la página ya generada para visitantes anónimos.
+
+## Ofertas que caducan solas
+Una oferta sin respuesta caduca a las 48 h. La app ya la muestra como caducada y la base de datos rechaza contestarla; además la función `expire_offers()` la marca como caducada y avisa a quien la hizo. La migración 0011 la programa cada 10 minutos con pg_cron.
+- Comprueba que está activa: en Supabase > SQL Editor ejecuta `select jobname, schedule, active from cron.job;` (debe salir `expire-offers`).
+- Si no sale (la extensión pg_cron no estaba activada): Database > Extensions > activa `pg_cron` y ejecuta `select cron.schedule('expire-offers', '*/10 * * * *', 'select public.expire_offers()');`.

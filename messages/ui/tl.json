@@ -484,7 +484,8 @@
    "shop_update": "Balita mula sa shop",
    "boost_expiring": "Matatapos na ang Boost mo",
    "meetup": "May mungkahing meetup",
-   "other": "Abiso"
+   "other": "Abiso",
+   "offer_expired": "Nag-expire ang offer mo"
   }
  }
 }

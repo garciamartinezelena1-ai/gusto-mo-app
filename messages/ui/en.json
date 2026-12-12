@@ -484,7 +484,8 @@
    "shop_update": "Shop update",
    "boost_expiring": "Your Boost is ending",
    "meetup": "Meetup proposed",
-   "other": "Notification"
+   "other": "Notification",
+   "offer_expired": "Your offer expired"
   }
  }
 }

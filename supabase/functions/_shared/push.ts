@@ -5,6 +5,7 @@ const TITLES: Record<string, Record<Locale, string>> = {
   new_offer: { en: 'New offer', tl: 'Bagong offer', es: 'Oferta nueva' },
   offer_accepted: { en: 'Offer accepted', tl: 'Tinanggap ang offer', es: 'Oferta aceptada' },
   offer_declined: { en: 'Offer declined', tl: 'Tinanggihan ang offer', es: 'Oferta rechazada' },
+  offer_expired: { en: 'Offer expired', tl: 'Nag-expire ang offer', es: 'Oferta caducada' },
   counter_offer: { en: 'Counter-offer', tl: 'Counter-offer', es: 'Contraoferta' },
   product_sold: { en: 'Item sold to you', tl: 'Naibenta sa iyo ang item', es: 'Artículo vendido a ti' },
   new_follower: { en: 'New follower', tl: 'Bagong follower', es: 'Nuevo seguidor' },

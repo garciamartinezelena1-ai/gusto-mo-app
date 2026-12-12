@@ -1,4 +1,4 @@
-export const NOTIF_TYPES = ['new_message', 'new_offer', 'offer_accepted', 'offer_declined', 'counter_offer', 'product_sold', 'new_follower', 'shop_update', 'boost_expiring', 'meetup'] as const;
+export const NOTIF_TYPES = ['new_message', 'new_offer', 'offer_accepted', 'offer_declined', 'offer_expired', 'counter_offer', 'product_sold', 'new_follower', 'shop_update', 'boost_expiring', 'meetup'] as const;
 export type NotifType = (typeof NOTIF_TYPES)[number];
 export type Notif = { id: string; type: string; body: string | null; link: string | null; read_at: string | null; created_at: string };
 

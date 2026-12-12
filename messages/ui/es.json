@@ -484,7 +484,8 @@
    "shop_update": "Novedad de una tienda",
    "boost_expiring": "Tu Boost termina",
    "meetup": "Propuesta de encuentro",
-   "other": "Notificación"
+   "other": "Notificación",
+   "offer_expired": "Tu oferta caducó"
   }
  }
 }

@@ -15,7 +15,7 @@ export function NativeBridge() {
     if (!isNative() || !hasSupabase()) return;
     const supabase = createClient();
     const cleanups: Array<() => void> = [];
-    let registered = false;
+    let granted = false;
 
     (async () => {
       const [{ App }, { Browser }, { PushNotifications }, { StatusBar, Style }] = await Promise.all([
@@ -37,20 +37,23 @@ export function NativeBridge() {
       cleanups.push(() => urlL.remove());
 
       // (2) push registration, once there is a session
-      const register = async (userId: string) => {
-        if (registered) return;
-        const perm = await PushNotifications.requestPermissions();
-        if (perm.receive !== 'granted') return;
-        registered = true;
+      // Runs at every sign-in: the device token is (re)claimed for whoever is signed in now.
+      const register = async () => {
+        if (!granted) {
+          const perm = await PushNotifications.requestPermissions();
+          if (perm.receive !== 'granted') return;
+          granted = true;
+          const regL = await PushNotifications.addListener('registration', async ({ value }) => {
+            try { localStorage.setItem('gm_push_token', value); } catch { /* private mode: sign-out cleanup is then best effort */ }
+            await supabase.rpc('claim_push_token', { p_token: value, p_platform: nativePlatform() }); // a device belongs to whoever is signed in on it
+          });
+          cleanups.push(() => regL.remove());
+        }
         await PushNotifications.register();
-        const regL = await PushNotifications.addListener('registration', async ({ value }) => {
-          await supabase.from('push_tokens').upsert({ token: value, user_id: userId, platform: nativePlatform(), updated_at: new Date().toISOString() });
-        });
-        cleanups.push(() => regL.remove());
       };
       const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user) register(session.user.id);
-      const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => { if (s?.user) register(s.user.id); });
+      if (session?.user) register();
+      const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => { if (s?.user) register(); });
       cleanups.push(() => sub.subscription.unsubscribe());
 
       // (3) tapped notification opens its screen (only same-app relative links)

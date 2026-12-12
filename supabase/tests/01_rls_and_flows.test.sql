@@ -45,7 +45,7 @@ select is((select count(*) from public.conversations)::int, 0, 'C cannot read A-
 select is((select count(*) from public.payments)::int, 0, 'C cannot read A payments');
 select is((select count(*) from public.subscriptions)::int, 0, 'C cannot read A subscriptions');
 select is((select count(*) from public.promotion_credits)::int, 0, 'C cannot read credits');
-select is((select count(*) from public.admin_users)::int, 0, 'C cannot read admin list');
+select ok(public.t_raises($$select * from public.admin_users$$, '42501'), 'C cannot read admin list (no privilege at all)');
 select ok(public.t_raises($$insert into public.messages (conversation_id, sender_id, kind, body) values ('22222222-2222-2222-2222-222222222222','c0000000-0000-0000-0000-00000000000c','text','hi')$$, '42501'),
   'C cannot post into A-B conversation');
 select ok(public.t_raises($$insert into public.messages (conversation_id, sender_id, kind, body) values ('22222222-2222-2222-2222-222222222222','b0000000-0000-0000-0000-00000000000b','text','spoof')$$, '42501'),

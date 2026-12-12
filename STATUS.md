@@ -122,6 +122,17 @@ Guía completa y lista de bloqueantes: `docs/PUBLICAR_ANDROID_IOS.md`. Comprobad
 - Pruebas: 9 de base de datos nuevas (nada caduca antes de tiempo, solo la vencida, repetir no cambia nada, un solo aviso al comprador, ninguno al vendedor, los clientes no pueden ejecutar el trabajo).
 - **NO verificado:** que pg_cron esté activo en tu Supabase real (comprobación en docs/OPERACION.md).
 
+## Revisión de seguridad (probada en Postgres local con ataques)
+Encontrado y corregido (migración 0012 + app):
+1. **Cualquiera podía averiguar quién ha bloqueado a quién** llamando a `blocked_between` con cualquier pareja de ids. Ahora solo responde a una de las dos personas.
+2. **Permisos de tabla demasiado amplios** (los de Supabase por defecto): se quitan TRUNCATE/REFERENCES/TRIGGER a todos, escritura a visitantes anónimos (salvo la lista de espera), y todo acceso a `admin_users`; los clientes ya no pueden insertar ni borrar notificaciones.
+3. **Fotos**: se podía asociar a tu anuncio una foto de otra carpeta o añadir fotos a un anuncio vendido. Ahora solo dentro de `{tu id}/{id del anuncio}/` y mientras el anuncio sea editable.
+4. **Avisos push al móvil equivocado**: tras cerrar sesión o cambiar de cuenta en el mismo teléfono, el dueño anterior seguía recibiendo avisos. Ahora el teléfono pasa a quien inicia sesión (`claim_push_token`) y al cerrar sesión se borra su token.
+5. **/api/revalidate** podía usarse para vaciar la caché sin parar: ahora 1 vez cada 10 s por persona y 1 cada 2 s en total.
+6. Cabeceras: añadidos HSTS, COOP y una política que impide meter la web en marcos y secuestrar formularios. **Falta** una política completa de scripts (CSP con nonce): lo dejé fuera porque puede romper la app sin pruebas en navegadores reales.
+- Pruebas: 19 de base de datos de ataques (anónimo, atacante con sesión, fotos, teléfono que cambia de manos); comprobado que 10 de ellas FALLAN sin la migración 0012. La prueba 01 se ajustó (leer `admin_users` ahora da error de permiso en vez de 0 filas).
+- **No revisado / no verificable aquí:** las políticas de Storage contra un Supabase real (la migración 0005 no corre en el Postgres local), los límites de SMS/OTP de Supabase Auth (actívalos: Authentication > Rate limits), CAPTCHA en el registro, y pentest externo antes de cobrar pagos.
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

@@ -420,7 +420,8 @@
   "removeConfirm": "Sí, eliminarlo",
   "errAction": "No funcionó. Inténtalo de nuevo.",
   "errLimit": "Llegaste al límite de anuncios activos. Pausa o vende otro primero.",
-  "openListing": "Abrir anuncio"
+  "openListing": "Abrir anuncio",
+  "upgrade": "Ver planes"
  },
  "profile": {
   "title": "Perfil",
@@ -487,5 +488,27 @@
    "other": "Notificación",
    "offer_expired": "Tu oferta caducó"
   }
+ },
+ "plans": {
+  "title": "Planes",
+  "intro": "Vende gratis en Gusto Mo. Mejora solo si necesitas más espacio.",
+  "names": {
+   "free": "Gratis",
+   "plus": "Plus",
+   "business": "Business"
+  },
+  "free": "Gratis",
+  "perMonth": "{price} / mes",
+  "listings": "Hasta {n} anuncios activos",
+  "credits": "{n} Boosts gratis al mes",
+  "storefront": "Tu propia página de tienda",
+  "yourPlan": "Tu plan",
+  "choose": "Elegir",
+  "working": "Un momento…",
+  "notOpen": "Los pagos aún no están abiertos. Tu plan no ha cambiado y no se cobró nada.",
+  "testDone": "Modo de prueba: plan activado, no se cobró nada.",
+  "signIn": "Inicia sesión para elegir un plan",
+  "loadError": "No se pudieron cargar los planes.",
+  "fine": "Precios en pesos filipinos. Vender un artículo hoy no tiene comisión."
  }
 }

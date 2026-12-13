@@ -420,7 +420,8 @@
   "removeConfirm": "Yes, remove it",
   "errAction": "That did not work. Please try again.",
   "errLimit": "You reached your active listing limit. Pause or sell another one first.",
-  "openListing": "Open listing"
+  "openListing": "Open listing",
+  "upgrade": "See plans"
  },
  "profile": {
   "title": "Profile",
@@ -487,5 +488,27 @@
    "other": "Notification",
    "offer_expired": "Your offer expired"
   }
+ },
+ "plans": {
+  "title": "Plans",
+  "intro": "Sell on Gusto Mo for free. Upgrade only if you need more room.",
+  "names": {
+   "free": "Free",
+   "plus": "Plus",
+   "business": "Business"
+  },
+  "free": "Free",
+  "perMonth": "{price} / month",
+  "listings": "Up to {n} active listings",
+  "credits": "{n} free Boosts every month",
+  "storefront": "Your own shop page",
+  "yourPlan": "Your plan",
+  "choose": "Choose",
+  "working": "One moment…",
+  "notOpen": "Payments are not open yet. Your plan has not changed and nothing was charged.",
+  "testDone": "Test mode: plan activated, nothing was charged.",
+  "signIn": "Sign in to choose a plan",
+  "loadError": "Could not load the plans.",
+  "fine": "Prices in Philippine pesos. Selling an item never costs you a commission today."
  }
 }

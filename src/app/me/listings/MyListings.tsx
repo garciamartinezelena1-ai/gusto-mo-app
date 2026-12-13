@@ -68,7 +68,7 @@ export function MyListings({ initial, limit }: { initial: MyListing[]; limit: nu
         <div style={{ height: 6, borderRadius: 3, background: 'var(--bg-bot)', marginTop: 8, overflow: 'hidden' }}>
           <div style={{ width: `${u.percent}%`, height: '100%', background: 'var(--accent, currentColor)' }} />
         </div>
-        {u.atLimit && <p className="help" style={{ margin: '8px 0 0' }}>{t('limitHint')}</p>}
+        {u.atLimit && <p className="help" style={{ margin: '8px 0 0' }}>{t('limitHint')} <Link href="/plans">{t('upgrade')}</Link></p>}
       </div>
 
       <div style={{ display: 'flex', gap: 8 }}>

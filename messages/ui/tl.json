@@ -420,7 +420,8 @@
   "removeConfirm": "Oo, tanggalin",
   "errAction": "Hindi gumana. Subukan ulit.",
   "errLimit": "Naabot mo na ang limit ng active listings. I-pause o ibenta muna ang isa.",
-  "openListing": "Buksan ang listing"
+  "openListing": "Buksan ang listing",
+  "upgrade": "Tingnan ang mga plan"
  },
  "profile": {
   "title": "Profile",
@@ -487,5 +488,27 @@
    "other": "Abiso",
    "offer_expired": "Nag-expire ang offer mo"
   }
+ },
+ "plans": {
+  "title": "Mga plan",
+  "intro": "Magbenta sa Gusto Mo nang libre. Mag-upgrade lang kung kailangan mo ng mas maraming espasyo.",
+  "names": {
+   "free": "Libre",
+   "plus": "Plus",
+   "business": "Business"
+  },
+  "free": "Libre",
+  "perMonth": "{price} / buwan",
+  "listings": "Hanggang {n} active na listing",
+  "credits": "{n} libreng Boost bawat buwan",
+  "storefront": "Sarili mong shop page",
+  "yourPlan": "Ang plan mo",
+  "choose": "Piliin",
+  "working": "Sandali lang…",
+  "notOpen": "Hindi pa bukas ang bayad. Hindi nagbago ang plan mo at walang siningil.",
+  "testDone": "Test mode: na-activate ang plan, walang siningil.",
+  "signIn": "Mag-sign in para pumili ng plan",
+  "loadError": "Hindi ma-load ang mga plan.",
+  "fine": "Presyo sa Philippine pesos. Ngayon, walang komisyon sa pagbebenta ng item."
  }
 }

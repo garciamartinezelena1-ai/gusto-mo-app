@@ -19,12 +19,12 @@ Este documento es la guía completa. Estado real al escribirlo: **los proyectos 
 | Falta | Por qué bloquea |
 |---|---|
 | **Desplegar la web** (Vercel) con Supabase conectado | La app nativa carga esa web. Sin URL, la app muestra una pantalla vacía. |
-| **Chat y ofertas** (Fase 3) | Es el centro del producto. Sin ellos la app es un tablón sin contacto. |
+| ~~Chat y ofertas~~ | **Construido** (chat, ofertas, meetup, reseñas, caducidad). Falta probarlo con Supabase real. |
 | ~~Reportar y bloquear + moderación (Fase 4)~~ | **Construido** (reportar anuncio/usuario, bloquear, panel de moderación, expulsar). Falta probarlo con Supabase real y decidir quién modera. |
-| **Política de privacidad y términos reales** | Ahora son borradores con aviso. Las dos tiendas piden una URL pública. |
+| **Política de privacidad y términos** | Ya hay texto real en `/privacy` y `/terms`; falta que lo revise un abogado filipino. |
 | **Cuenta de prueba para los revisores** | Ver sección 6. |
 | **Decisión de `appId`** | Es permanente una vez subido. |
-| **Servidor de notificaciones** | Los tokens se guardan, pero falta la función que envía los avisos (FCM/APNs). |
+| **Servidor de notificaciones** | La función `send-push` está escrita; falta Firebase y probarla (ver `docs/CONFIGURACION.md`). |
 | **Firebase, Google Play y Apple Developer** | Cuentas tuyas. |
 | **Revisar "Sign in with Apple"** (sección 5) | Apple puede exigirlo al ofrecer Google. |
 

@@ -104,3 +104,22 @@ test('public profile shows level, listings and honest empty reviews; favourites 
   await expect(p.getByRole('link', { name: 'My public profile' })).toBeVisible();
   await ctx.close();
 });
+
+test('plans page lists the plans; payments closed message; legal pages have real text', async ({ browser }) => {
+  const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 412, height: 915 } });
+  await login(ctx, SELLER);
+  const p = await ctx.newPage();
+  await p.goto('/plans');
+  await expect(p.getByTestId('plan-free')).toContainText('Up to 7 active listings');
+  await expect(p.getByTestId('plan-plus')).toContainText('₱149 / month');
+  await expect(p.getByTestId('plan-free')).toContainText('Your plan');
+  await p.route('**/functions/v1/checkout', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"payments_disabled"}' }));
+  await p.getByTestId('plan-plus').getByRole('button', { name: 'Choose' }).click();
+  await expect(p.getByText('Payments are not open yet')).toBeVisible();
+  await p.goto('/privacy');
+  await expect(p.getByText('Who we are')).toBeVisible();
+  await expect(p.getByText(/DRAFT/)).toHaveCount(0);
+  await p.goto('/terms');
+  await expect(p.getByText('What you may list')).toBeVisible();
+  await ctx.close();
+});

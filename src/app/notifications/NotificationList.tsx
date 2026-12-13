@@ -11,6 +11,7 @@ export function NotificationList({ initial }: { initial: Notif[] }) {
   const router = useRouter();
   const [list, setList] = useState(initial);
   const [err, setErr] = useState('');
+  const [now] = useState(() => new Date());
   const unread = unreadCount(list);
   const stamp = () => new Date().toISOString();
 
@@ -43,7 +44,7 @@ export function NotificationList({ initial }: { initial: Notif[] }) {
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: 'block', fontWeight: n.read_at ? 500 : 800 }}>{knownType(n.type) ? t(`types.${n.type}`) : t('types.other')}</span>
             {n.body && <span className="help" style={{ display: 'block', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{n.body}</span>}
-            <span className="help" style={{ display: 'block', margin: 0, fontSize: 12 }}>{f.relativeTime(new Date(n.created_at))}</span>
+            <span className="help" suppressHydrationWarning style={{ display: 'block', margin: 0, fontSize: 12 }}>{f.relativeTime(new Date(n.created_at), now)}</span>
           </span>
         </button>))}
     </main>

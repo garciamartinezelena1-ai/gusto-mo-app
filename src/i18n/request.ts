@@ -11,5 +11,5 @@ export default getRequestConfig(async () => {
   const locale = (locales as readonly string[]).includes(c ?? '') ? (c as Locale) : defaultLocale;
   const ui = (await import(`../../messages/ui/${locale}.json`)).default;
   const catalog = (await import(`../../messages/catalog/${locale}.json`)).default;
-  return { locale, messages: { ...ui, ...catalog } };
+  return { locale, timeZone: 'Asia/Manila', messages: { ...ui, ...catalog } }; // one fixed zone: server and phone format dates the same
 });

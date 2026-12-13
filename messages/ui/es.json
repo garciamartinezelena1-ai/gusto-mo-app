@@ -138,9 +138,98 @@
   "back": "Volver al inicio"
  },
  "legal": {
-  "draftBanner": "BORRADOR — requiere revisión legal antes de publicar.",
   "privacyTitle": "Política de privacidad",
-  "termsTitle": "Términos del servicio"
+  "termsTitle": "Términos del servicio",
+  "updated": "Última actualización: {date}",
+  "noEmail": "usa la opción de ayuda en la app (Yo > Ayuda)",
+  "privacy": [
+   {
+    "h": "Quiénes somos",
+    "p": "Gusto Mo es un marketplace local para El Nido y Port Barton, Palawan, Filipinas. Esta política explica qué datos personales usa la app y para qué, según la Ley de Privacidad de Datos de 2012 (RA 10173)."
+   },
+   {
+    "h": "Qué datos recogemos",
+    "p": "Tu número de móvil o correo (para iniciar sesión); el nombre y la breve descripción que elijas; los anuncios que publicas (título, descripción, precio, categoría, estado, el pueblo o barrio que eliges y fotos); tus chats, ofertas, propuestas de encuentro, valoraciones, favoritos, reportes y bloqueos; y un identificador del dispositivo si permites notificaciones."
+   },
+   {
+    "h": "Fotos y ubicación",
+    "p": "Las fotos se recodifican en tu móvil antes de subirlas, lo que elimina datos ocultos como el GPS. Si tocas \"usar mi ubicación\", tu móvil calcula el pueblo más cercano en el propio dispositivo; las coordenadas nunca se nos envían ni se guardan. Los anuncios solo muestran el pueblo o barrio que eliges."
+   },
+   {
+    "h": "Para qué los usamos",
+    "p": "Para gestionar tu cuenta, mostrar tus anuncios, permitir que compradores y vendedores hablen, enviar las notificaciones que permitas, mantener el marketplace seguro (reportes, bloqueos, moderación) y resolver problemas. No vendemos tus datos personales ni los usamos para perfiles publicitarios."
+   },
+   {
+    "h": "Quién más los trata",
+    "p": "Usamos proveedores de confianza: Supabase (base de datos, inicio de sesión y almacenamiento de fotos), Vercel (alojamiento web), un proveedor de SMS (códigos de acceso) y Google Firebase (notificaciones push). Tratan los datos solo para prestar esos servicios. Si inicias sesión con Google, Google nos comparte tu nombre y correo."
+   },
+   {
+    "h": "Qué ven los demás",
+    "p": "Tu nombre, descripción, nivel, valoraciones y anuncios activos son públicos. Tu teléfono y correo nunca se muestran a otros usuarios. Los chats solo los ven las dos personas."
+   },
+   {
+    "h": "Cuánto tiempo los guardamos",
+    "p": "Mientras exista tu cuenta. Al eliminar tu cuenta en la app (Yo > Eliminar mi cuenta) se borran de forma permanente tu perfil, anuncios, fotos, mensajes, favoritos e identificadores de notificaciones. Algunos registros de pagos pueden conservarse si la ley lo exige."
+   },
+   {
+    "h": "Tus derechos",
+    "p": "Puedes pedir ver, corregir o borrar tus datos, oponerte a su uso y recibir una copia. También puedes reclamar ante la Comisión Nacional de Privacidad (privacy.gov.ph). Escríbenos con el contacto de abajo."
+   },
+   {
+    "h": "Menores",
+    "p": "Gusto Mo es para mayores de 18 años. Si crees que un menor tiene una cuenta, avísanos y la eliminaremos."
+   },
+   {
+    "h": "Cambios",
+    "p": "Si cambiamos esta política de forma importante, te lo diremos en la app antes de aplicarla."
+   },
+   {
+    "h": "Contacto",
+    "p": "Preguntas o solicitudes sobre tus datos: {email}."
+   }
+  ],
+  "terms": [
+   {
+    "h": "Uso de Gusto Mo",
+    "p": "Gusto Mo permite a las personas de El Nido y Port Barton publicar artículos y servicios y contactar entre sí. Debes tener 18 años o más y dar información verdadera. Eres responsable de tu cuenta y de lo que publicas."
+   },
+   {
+    "h": "Qué puedes publicar",
+    "p": "Solo cosas que son tuyas o que puedes vender. No se permite: fauna protegida, corales y conchas, armas, drogas, falsificaciones, objetos robados, nada ilegal en Filipinas ni anuncios engañosos. Podemos quitar anuncios y suspender cuentas que incumplan estas normas."
+   },
+   {
+    "h": "Los tratos son entre personas",
+    "p": "Gusto Mo es un punto de encuentro. No somos comprador, vendedor ni agente, y no custodiamos dinero. Una oferta aceptada es un acuerdo entre las dos personas. Revisa el artículo y paga en persona. Queda en lugares públicos y avisa a alguien de dónde vas."
+   },
+   {
+    "h": "Respeto y seguridad",
+    "p": "No se permite acoso, amenazas, spam ni estafas. Puedes reportar o bloquear a cualquiera en cualquier momento. Los reportes los revisan personas y pueden llevar a retirar contenido o cuentas."
+   },
+   {
+    "h": "Tu contenido",
+    "p": "Sigues siendo dueño de lo que publicas. Permites que Gusto Mo lo muestre dentro de la app para que el servicio funcione. No publiques datos personales ni fotos de otras personas sin permiso."
+   },
+   {
+    "h": "Planes y Boosts",
+    "p": "Vender es gratis dentro del límite de tu plan. Los planes de pago, Boosts y complementos son opcionales y tienen precio en pesos filipinos dentro de la app. Mientras los pagos no estén abiertos, no se cobra nada."
+   },
+   {
+    "h": "Disponibilidad y responsabilidad",
+    "p": "Trabajamos para que la app funcione, pero no podemos prometer que esté siempre disponible o sin errores. En la medida que permita la ley, no somos responsables de los tratos entre usuarios, de los artículos o anuncios que publican ni de las pérdidas que de ellos se deriven."
+   },
+   {
+    "h": "Cierre de la cuenta",
+    "p": "Puedes eliminar tu cuenta en cualquier momento desde la app. Podemos suspender o cerrar cuentas que incumplan estos términos."
+   },
+   {
+    "h": "Cambios y ley aplicable",
+    "p": "Podemos actualizar estos términos y te lo diremos en la app cuando sea importante. Estos términos se rigen por las leyes de la República de Filipinas."
+   },
+   {
+    "h": "Contacto",
+    "p": "Preguntas: {email}."
+   }
+  ]
  },
  "languages": {
   "tl": "Taglish",

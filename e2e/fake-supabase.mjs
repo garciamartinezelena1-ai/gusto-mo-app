@@ -82,7 +82,7 @@ const rpc = {
     else throw new Error('invalid_action');
     return null;
   },
-  my_entitlements: () => [{ plan: 'free', listing_limit: s.mineLimit, active_listings: activeMine(), credits: 0 }],
+  my_entitlements: () => [{ plan: s.plan ?? 'free', listing_limit: s.mineLimit, active_listings: activeMine(), credits: 0 }],
   remove_my_listing: (me, a) => {
     const l = s.mine.find((x) => x.id === a.p_listing); if (!l || l.seller_id !== me) throw new Error('not_owner');
     if (!['available', 'reserved', 'paused'].includes(l.status)) throw new Error('not_removable');
@@ -135,6 +135,7 @@ const table = (name, req, url) => {
       return pick([s.listing]);
     }
     case 'notifications': return s.notifs.filter((n) => n.user_id === actorOf(req) );
+    case 'plans': return [{ code: 'free', price_centavos: 0, monthly_credits: 0, listing_limit: 7, has_storefront: false }, { code: 'plus', price_centavos: 14900, monthly_credits: 2, listing_limit: 20, has_storefront: false }, { code: 'business', price_centavos: 89900, monthly_credits: 4, listing_limit: 30, has_storefront: true }];
     case 'places': return pick([{ id: 1 }]);
     case 'profiles': return pick([s.profiles[id] ?? s.profiles[BUYER]]);
     case 'messages': return s.messages;

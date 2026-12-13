@@ -2,10 +2,9 @@
 
 > Este documento dice qué es **real**, qué es **mock** y qué **falta**. No hay datos, pruebas ni socios inventados.
 
-## Lo que NO se puede hacer todavía (y por qué)
-"Publicar ya" en Google Play / App Store **no es posible hoy**: faltan cuentas y claves que solo tú puedes crear
-(ver "Lo que necesito de ti"), y faltan las fases 2–7 de la app (vender, chat, ofertas, reportes, tiendas, mapa, pagos).
-Esta entrega deja la **base sólida y verificada** sobre la que se construye el resto.
+## Dónde estamos
+La app está **completa en código** para lanzar la web: registro (móvil y email), vender, mis anuncios, buscar con filtros, chat, ofertas (caducan solas), meetup, reseñas, perfiles, favoritos, notificaciones, reportar/bloquear/moderar, planes (pagos cerrados), privacidad y términos reales, borrado de cuenta. Los proyectos Android e iOS están generados.
+Lo que falta son cuentas, claves y decisiones tuyas y la **prueba contra un Supabase real y móviles reales** (nada se ha probado ahí todavía). Ver `docs/LANZAMIENTO.md`: es la lista ordenada para publicar.
 
 ## Real y verificado
 | Área | Estado | Cómo se verificó |
@@ -132,6 +131,13 @@ Encontrado y corregido (migración 0012 + app):
 6. Cabeceras: añadidos HSTS, COOP y una política que impide meter la web en marcos y secuestrar formularios. **Falta** una política completa de scripts (CSP con nonce): lo dejé fuera porque puede romper la app sin pruebas en navegadores reales.
 - Pruebas: 19 de base de datos de ataques (anónimo, atacante con sesión, fotos, teléfono que cambia de manos); comprobado que 10 de ellas FALLAN sin la migración 0012. La prueba 01 se ajustó (leer `admin_users` ahora da error de permiso en vez de 0 filas).
 - **No revisado / no verificable aquí:** las políticas de Storage contra un Supabase real (la migración 0005 no corre en el Postgres local), los límites de SMS/OTP de Supabase Auth (actívalos: Authentication > Rate limits), CAPTCHA en el registro, y pentest externo antes de cobrar pagos.
+
+## Repaso final de cabos sueltos
+- Privacidad y Términos: ya no son un aviso de "borrador": texto real en 3 idiomas que describe lo que la app hace (revísalo con un abogado; edad mínima puesta a 18, decisión tuya).
+- Dependencias: `next-intl` actualizado de 3 a 4 (arregla una redirección abierta); quedan 2 avisos de `postcss` dentro de `next` (solo afecta al compilar CSS propio; se arreglan al pasar a Next 16, que no he hecho sin probarlo).
+- Fechas con zona horaria fija (Asia/Manila) para que servidor y móvil coincidan; arreglado un error de formato en las horas relativas de las notificaciones.
+- Página de Planes (`/plans`): lee los planes de la base de datos; con los pagos cerrados dice claramente que no se cobró nada.
+- Guía única de lanzamiento: `docs/LANZAMIENTO.md`.
 
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.

@@ -138,9 +138,98 @@
   "back": "Bumalik sa Home"
  },
  "legal": {
-  "draftBanner": "DRAFT — kailangan pang suriin ng abogado bago i-publish.",
   "privacyTitle": "Privacy Policy",
-  "termsTitle": "Terms of Service"
+  "termsTitle": "Terms of Service",
+  "updated": "Huling update: {date}",
+  "noEmail": "gamitin ang support option sa app (Ako > Tulong)",
+  "privacy": [
+   {
+    "h": "Sino kami",
+    "p": "Ang Gusto Mo ay lokal na marketplace para sa El Nido at Port Barton, Palawan, Pilipinas. Ipinapaliwanag ng patakarang ito kung anong personal na datos ang ginagamit ng app at bakit, alinsunod sa Data Privacy Act of 2012 (RA 10173)."
+   },
+   {
+    "h": "Ano ang kinokolekta namin",
+    "p": "Ang mobile number o email mo (para makapag-sign in); ang pangalan at maikling bio na pinili mo; ang mga listing mo (pamagat, deskripsyon, presyo, kategorya, kondisyon, bayan o barangay na pinili mo, at mga litrato); ang mga chat, offer, meetup, review, paborito, report at block mo; at device token kung pinayagan mo ang mga notification."
+   },
+   {
+    "h": "Litrato at lokasyon",
+    "p": "Nire-re-encode ang mga litrato sa phone mo bago i-upload, kaya natatanggal ang nakatagong datos tulad ng GPS. Kapag pinindot mo ang \"gamitin ang lokasyon ko\", ang phone mo mismo ang nagtutukoy ng pinakamalapit na bayan; hindi namin natatanggap o iniimbak ang coordinates. Ang bayan o barangay lang na pinili mo ang makikita sa listing."
+   },
+   {
+    "h": "Bakit namin ito ginagamit",
+    "p": "Para patakbuhin ang account mo, ipakita ang mga listing mo, hayaang mag-usap ang buyer at seller, magpadala ng mga notification na pinayagan mo, panatilihing ligtas ang marketplace (report, block, moderation) at ayusin ang mga problema. Hindi namin ibinebenta ang personal na datos mo at hindi ginagamit para sa ad profile."
+   },
+   {
+    "h": "Sino pa ang humahawak",
+    "p": "Gumagamit kami ng mapagkakatiwalaang provider: Supabase (database, sign-in at storage ng litrato), Vercel (web hosting), isang SMS provider (para sa sign-in code) at Google Firebase (push notification). Pinoproseso lang nila ang datos para sa mga serbisyong iyon. Kung nag-sign in ka gamit ang Google, ibinabahagi nito sa amin ang pangalan at email mo."
+   },
+   {
+    "h": "Ano ang nakikita ng iba",
+    "p": "Pampubliko ang pangalan, bio, level, review at active na listing mo. Hindi kailanman ipinapakita sa ibang user ang phone number at email mo. Ang chat ay nakikita lang ng dalawang tao rito."
+   },
+   {
+    "h": "Gaano katagal namin itong itinatago",
+    "p": "Habang may account ka. Kapag binura mo ang account sa app (Ako > Burahin ang account ko), permanenteng matatanggal ang profile, listing, litrato, mensahe, paborito at notification token mo. Maaaring itago ang ilang record ng bayad kung hinihingi ng batas."
+   },
+   {
+    "h": "Mga karapatan mo",
+    "p": "Maaari mong hilingin na makita, itama o burahin ang datos mo, tumutol sa paggamit nito, at humingi ng kopya. Maaari ka ring magreklamo sa National Privacy Commission (privacy.gov.ph). Sumulat sa amin gamit ang contact sa ibaba."
+   },
+   {
+    "h": "Mga bata",
+    "p": "Ang Gusto Mo ay para sa mga edad 18 pataas. Kung sa tingin mo ay may account ang bata, sabihin sa amin at aalisin namin ito."
+   },
+   {
+    "h": "Mga pagbabago",
+    "p": "Kung may mahalagang pagbabago sa patakarang ito, sasabihin namin sa app bago ito ipatupad."
+   },
+   {
+    "h": "Contact",
+    "p": "Mga tanong o hiling tungkol sa datos mo: {email}."
+   }
+  ],
+  "terms": [
+   {
+    "h": "Paggamit ng Gusto Mo",
+    "p": "Pinapahintulutan ng Gusto Mo ang mga tao sa El Nido at Port Barton na mag-post ng item at serbisyo at makipag-ugnayan. Dapat 18 taong gulang pataas ka at totoo ang ibibigay mong impormasyon. Ikaw ang responsable sa account mo at sa ipino-post mo."
+   },
+   {
+    "h": "Ano ang puwedeng i-list",
+    "p": "Mga bagay na pag-aari mo o puwede mong ibenta. Bawal: protektadong wildlife, coral at shell, armas, droga, peke at nakaw na gamit, anumang ilegal sa Pilipinas, at mapanlinlang na listing. Maaari naming alisin ang listing at i-suspend ang account na lumalabag."
+   },
+   {
+    "h": "Sa pagitan ng mga tao ang deal",
+    "p": "Lugar ng pagkikita ang Gusto Mo. Hindi kami buyer, seller o ahente, at hindi kami humahawak ng pera. Ang tinanggap na offer ay kasunduan ng dalawang tao. Tingnan ang item at magbayad nang personal. Magkita sa pampublikong lugar at sabihin sa iba kung saan ka pupunta."
+   },
+   {
+    "h": "Respeto at kaligtasan",
+    "p": "Bawal ang harassment, banta, spam at scam. Puwede mong i-report o i-block ang sinuman anumang oras. Tinitingnan ng mga tao ang mga report at maaaring humantong sa pagtanggal ng content o account."
+   },
+   {
+    "h": "Ang content mo",
+    "p": "Ikaw pa rin ang may-ari ng ipino-post mo. Pinapayagan mo ang Gusto Mo na ipakita ito sa loob ng app para gumana ang serbisyo. Huwag mag-post ng personal na datos o litrato ng iba nang walang pahintulot."
+   },
+   {
+    "h": "Mga plan at Boost",
+    "p": "Libre ang magbenta hanggang sa limit ng plan mo. Opsyonal ang bayad na plan, Boost at add-on at nakapresyo sa Philippine pesos sa app. Kung hindi pa bukas ang bayad, walang siningil."
+   },
+   {
+    "h": "Availability at responsibilidad",
+    "p": "Pinagsisikapan naming gumana ang app ngunit hindi namin maipapangako na lagi itong available o walang mali. Hangga't pinapayagan ng batas, hindi kami responsable sa mga deal ng users, sa mga item o listing na ipino-post nila, o sa pagkalugi mula rito."
+   },
+   {
+    "h": "Pagtatapos ng account",
+    "p": "Puwede mong burahin ang account anumang oras sa app. Maaari naming i-suspend o isara ang account na lumalabag sa mga tuntuning ito."
+   },
+   {
+    "h": "Pagbabago at batas",
+    "p": "Maaari naming baguhin ang mga tuntuning ito at sasabihin namin sa app kung mahalaga. Alinsunod ang mga tuntunin sa mga batas ng Republika ng Pilipinas."
+   },
+   {
+    "h": "Contact",
+    "p": "Mga tanong: {email}."
+   }
+  ]
  },
  "languages": {
   "tl": "Taglish",

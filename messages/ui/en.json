@@ -138,9 +138,98 @@
   "back": "Back to Home"
  },
  "legal": {
-  "draftBanner": "DRAFT — needs legal review before publishing.",
   "privacyTitle": "Privacy Policy",
-  "termsTitle": "Terms of Service"
+  "termsTitle": "Terms of Service",
+  "updated": "Last updated: {date}",
+  "noEmail": "use the support option in the app (Me > Help)",
+  "privacy": [
+   {
+    "h": "Who we are",
+    "p": "Gusto Mo is a local marketplace for El Nido and Port Barton, Palawan, Philippines. This policy explains what personal data the app uses and why, under the Data Privacy Act of 2012 (RA 10173)."
+   },
+   {
+    "h": "What we collect",
+    "p": "Your mobile number or email (to sign you in); the name and short bio you choose; the listings you post (title, description, price, category, condition, the town or barangay you pick, and photos); your chats, offers, meetup proposals, reviews, favourites, reports and blocks; and a device token if you allow notifications."
+   },
+   {
+    "h": "Photos and location",
+    "p": "Photos are re-encoded on your phone before upload, which removes hidden data such as GPS coordinates. If you tap \"use my location\", your phone works out the nearest town on the device; the coordinates are never sent to us or stored. Listings show only the town or barangay you pick."
+   },
+   {
+    "h": "Why we use it",
+    "p": "To run your account, show your listings, let buyers and sellers talk, send the notifications you allow, keep the marketplace safe (reports, blocks, moderation) and fix problems. We do not sell your personal data and we do not use it for advertising profiles."
+   },
+   {
+    "h": "Who else handles it",
+    "p": "We use trusted providers to run the app: Supabase (database, sign-in and photo storage), Vercel (web hosting), an SMS provider (to send sign-in codes) and Google Firebase (push notifications). They process data only to provide those services. If you sign in with Google, Google shares your name and email with us."
+   },
+   {
+    "h": "What other people see",
+    "p": "Your name, bio, level, reviews and active listings are public. Your phone number and email are never shown to other users. Chats are visible only to the two people in them."
+   },
+   {
+    "h": "How long we keep it",
+    "p": "While your account exists. When you delete your account in the app (Me > Delete my account), your profile, listings, photos, messages, favourites and notification tokens are permanently removed. Some payment records may be kept if the law requires it."
+   },
+   {
+    "h": "Your rights",
+    "p": "You may ask to see, correct or delete your data, object to how it is used, and receive a copy. You can also complain to the National Privacy Commission (privacy.gov.ph). Write to us using the contact below."
+   },
+   {
+    "h": "Children",
+    "p": "Gusto Mo is for people aged 18 and over. If you think a child has an account, tell us and we will remove it."
+   },
+   {
+    "h": "Changes",
+    "p": "If we change this policy in a way that matters, we will tell you in the app before it applies."
+   },
+   {
+    "h": "Contact",
+    "p": "Questions or requests about your data: {email}."
+   }
+  ],
+  "terms": [
+   {
+    "h": "Using Gusto Mo",
+    "p": "Gusto Mo lets people in El Nido and Port Barton list items and services and contact each other. You must be 18 or older and give true information. You are responsible for your account and what you post."
+   },
+   {
+    "h": "What you may list",
+    "p": "Only things you own or may sell. Not allowed: protected wildlife, corals and shells, weapons, drugs, counterfeit goods, stolen goods, anything illegal in the Philippines, and misleading listings. We may remove listings and suspend accounts that break these rules."
+   },
+   {
+    "h": "Deals happen between people",
+    "p": "Gusto Mo is a meeting place. We are not the buyer, the seller or an agent, and we do not hold money. An accepted offer is an agreement between the two people. Inspect the item and pay in person. Meet in public places and tell someone where you are going."
+   },
+   {
+    "h": "Respect and safety",
+    "p": "No harassment, threats, spam or scams. You can report or block anyone at any time. Reports are reviewed by people and may lead to removal of content or accounts."
+   },
+   {
+    "h": "Your content",
+    "p": "You keep ownership of what you post. You allow Gusto Mo to show it inside the app so the service can work. Do not post other people's personal data or photos without permission."
+   },
+   {
+    "h": "Plans and Boosts",
+    "p": "Selling is free within the limit of your plan. Paid plans, Boosts and add-ons are optional and priced in Philippine pesos inside the app. If payments are not yet open, nothing is charged."
+   },
+   {
+    "h": "Availability and responsibility",
+    "p": "We work to keep the app running but cannot promise it will always be available or error free. To the extent the law allows, we are not responsible for deals between users, for items or listings posted by users, or for losses that come from them."
+   },
+   {
+    "h": "Ending your account",
+    "p": "You can delete your account at any time in the app. We may suspend or close accounts that break these terms."
+   },
+   {
+    "h": "Changes and law",
+    "p": "We may update these terms and will tell you in the app when it matters. These terms follow the laws of the Republic of the Philippines."
+   },
+   {
+    "h": "Contact",
+    "p": "Questions: {email}."
+   }
+  ]
  },
  "languages": {
   "tl": "Taglish",

@@ -53,13 +53,13 @@ export default async function Me() {
           </section>
         )}
         <section aria-label={t('settings')}>
-          <LanguageRow />
-          <IntroAgain label={t('seeIntro')} />
+          {signedIn && <Link href="/me/listings" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{tm('title')}</span></Link>}
+          {signedIn && <Link href="/me/favorites" className="list-row"><Icon name="heart" size={20} /><span style={{ flex: 1 }}>{tp('favorites')}</span></Link>}
           {signedIn && <Link href="/notifications" className="list-row"><Icon name="bell2" size={20} /><span style={{ flex: 1 }}>{tn('title')}</span>{unreadN > 0 && <b data-testid="me-unread">{unreadN}</b>}</Link>}
           {signedIn && <Link href={`/u/${uid}`} className="list-row"><Icon name="user" size={20} /><span style={{ flex: 1 }}>{tp('viewPublic')}</span></Link>}
           <Link href="/plans" className="list-row"><Icon name="gem" size={20} /><span style={{ flex: 1 }}>{tpl('title')}</span></Link>
-          {signedIn && <Link href="/me/favorites" className="list-row"><Icon name="heart" size={20} /><span style={{ flex: 1 }}>{tp('favorites')}</span></Link>}
-          {signedIn && <Link href="/me/listings" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{tm('title')}</span></Link>}
+          <LanguageRow />
+          <IntroAgain label={t('seeIntro')} />
           {signedIn && <Link href="/me/blocked" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('blockedUsers')}</span></Link>}
           {isAdmin && <Link href="/admin" className="list-row"><Icon name="flag" size={20} /><span style={{ flex: 1 }}>{ts('moderation')}</span></Link>}
           {process.env.NEXT_PUBLIC_SUPPORT_EMAIL && <a href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL}`} className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{ts('support')}</span></a>}

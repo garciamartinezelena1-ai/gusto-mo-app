@@ -1,14 +1,14 @@
 # Textos de la ficha (Google Play y App Store)
 
-Ajusta los textos a lo que EXISTA el día del envío. No prometas funciones que aún no estén en la app.
+Ajusta los textos a lo que EXISTA el día del envío (revisado el 2026-12-13: tiendas/storefront aún NO existen en la app, por eso no se mencionan). No prometas funciones que aún no estén en la app.
 Sin emojis (norma de marca). Límites: Google Play nombre 30, descripción corta 80, larga 4000. App Store nombre 30, subtítulo 30, texto promocional 170, palabras clave 100.
 
 ## English (idioma principal)
 - **Name:** Gusto Mo
 - **Subtitle (App Store, max 30):** Buy and sell in El Nido
 - **Short description (Play, max 80):** Local marketplace for El Nido and Port Barton. Buy, sell, chat, meet.
-- **Promotional text (App Store, max 170):** Post your items for free, chat and make offers with people nearby, and find local shops and services in El Nido and Port Barton.
-- **Keywords (App Store, max 100):** marketplace,second hand,El Nido,Port Barton,Palawan,buy,sell,local,shops,services
+- **Promotional text (App Store, max 170):** Post your items for free, chat and make offers with people nearby, and find items and services in El Nido and Port Barton.
+- **Keywords (App Store, max 100):** marketplace,second hand,El Nido,Port Barton,Palawan,buy,sell,local,services
 - **Long description:**
   Gusto Mo is the local marketplace for El Nido and Port Barton, Palawan.
 
@@ -20,8 +20,8 @@ Sin emojis (norma de marca). Límites: Google Play nombre 30, descripción corta
   CHAT AND MAKE OFFERS
   Message sellers, make an offer, counter or accept, then agree a place and time to meet.
 
-  LOCAL SHOPS AND SERVICES
-  Find electricians, cleaners, tutors, transport and local businesses. Businesses can open a storefront.
+  ITEMS AND SERVICES
+  Sell second-hand things or offer a service: cleaning and repairs, lessons, rentals, events and more.
 
   FOR LOCALS AND TRAVELLERS
   Sign in with a mobile number, email or Google. Available in English, Taglish and Spanish.
@@ -43,8 +43,8 @@ Sin emojis (norma de marca). Límites: Google Play nombre 30, descripción corta
   MAG-CHAT AT MAG-OFFER
   I-message ang seller, mag-offer, mag-counter o mag-accept, tapos magkasundo sa lugar at oras ng meetup.
 
-  LOCAL NA SHOPS AT SERBISYO
-  Hanapin ang electrician, naglilinis, tutor, transport at mga lokal na negosyo.
+  GAMIT AT SERBISYO
+  Magbenta ng second-hand o mag-alok ng serbisyo: linis at ayos, lessons, rentals, events at iba pa.
 
   PARA SA LOCALS AT TRAVELLERS
   Mag-sign in gamit ang mobile number, email o Google. Available sa English, Taglish at Español.
@@ -66,8 +66,8 @@ Sin emojis (norma de marca). Límites: Google Play nombre 30, descripción corta
   CHATEA Y HAZ OFERTAS
   Escribe a los vendedores, haz una oferta, contraofrece o acepta, y acordad lugar y hora para quedar.
 
-  TIENDAS Y SERVICIOS LOCALES
-  Encuentra electricistas, limpieza, profesores, transporte y negocios locales.
+  ARTÍCULOS Y SERVICIOS
+  Vende cosas de segunda mano u ofrece un servicio: limpieza y reparaciones, clases, alquileres, eventos y más.
 
   PARA LOCALES Y VIAJEROS
   Entra con tu móvil, email o Google. Disponible en English, Taglish y Español.

@@ -23,7 +23,7 @@ export default async function Favorites() {
       created_at: r.created_at as string, town: (r.town as { name: string } | null)?.name ?? null, photo: photoUrl(ph?.path ?? null) }];
   });
   return (
-    <div className="shell"><TopBar title={t('favorites')} />
+    <div className="shell wide"><TopBar title={t('favorites')} />
       <main className="page">{items.length ? <ListingGrid items={items} /> : <div className="empty"><p>{t('noFavorites')}</p></div>}</main>
       <BottomNav /></div>
   );

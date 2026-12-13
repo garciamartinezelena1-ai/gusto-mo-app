@@ -139,6 +139,11 @@ Encontrado y corregido (migración 0012 + app):
 - Página de Planes (`/plans`): lee los planes de la base de datos; con los pagos cerrados dice claramente que no se cobró nada.
 - Guía única de lanzamiento: `docs/LANZAMIENTO.md`.
 
+## Versión web de escritorio
+- Desde 900 px de ancho: navegación arriba (Inicio, Buscar, Chat, Yo y el botón +) en lugar de la barra flotante del móvil, y catálogo en 4 columnas en Inicio, Buscar, Perfil público y Favoritos (ancho máximo 1120 px). El resto de pantallas (vender, chat, ajustes, textos legales) siguen en columna estrecha, que es lo cómodo para formularios.
+- La app ya es la misma en móvil, navegador y "Añadir a pantalla de inicio" (PWA con iconos PNG). Es una sola base de código: lo que cambies sirve para todas.
+- Pendiente: diseño de escritorio específico para el chat (lista + conversación a la vez) y para Mis anuncios (tabla). No lo hice sin ver tu prototipo.
+
 ## Hoja de ruta restante
 2. Vender (fotos, formulario, edición, lotes), página de producto, favoritos, perfil público, filtros completos.
 3. Chat en tiempo real, tarjetas de oferta, meetup, marcar vendido, reseñas, celebración del 1er sale.

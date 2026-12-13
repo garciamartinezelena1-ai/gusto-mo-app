@@ -34,7 +34,7 @@ export default async function PublicProfile({ params }: { params: Promise<{ id: 
   const level = levelFor(p.sold_count);
 
   return (
-    <div className="shell">
+    <div className="shell wide">
       <TopBar title={t('title')} />
       <main className="page">
         <section className="card-box">

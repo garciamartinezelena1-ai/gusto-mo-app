@@ -15,7 +15,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<R
   const searching = hasAnyCriteria(f);
   const { items, error } = searching ? await fetchListings({ q: f.q, cat: f.cat, filters: extra ? f : undefined }) : { items: [], error: false };
   return (
-    <div className="shell">
+    <div className="shell wide">
       <TopBar title={f.cat ? c(f.cat) : t('searchPlaceholder')} />
       <main className="page">
         <Filters filters={f} count={extra} />

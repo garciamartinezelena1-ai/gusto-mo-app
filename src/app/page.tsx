@@ -14,7 +14,7 @@ export default async function Home() {
   const t = await getTranslations('home');
   const { items, error } = await fetchListings({ limit: 12 });
   return (
-    <div className="shell">
+    <div className="shell wide">
       <header style={{ padding: 'calc(16px + env(safe-area-inset-top)) 16px 8px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <Wordmark size={22} />
         <h1 className="brand-font" style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.15 }}>{t('greeting')}<br />{t('tagline')}</h1>

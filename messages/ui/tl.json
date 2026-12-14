@@ -599,5 +599,45 @@
   "signIn": "Mag-sign in para pumili ng plan",
   "loadError": "Hindi ma-load ang mga plan.",
   "fine": "Presyo sa Philippine pesos. Ngayon, walang komisyon sa pagbebenta ng item."
+ },
+ "help": {
+  "title": "Tulong",
+  "intro": "Mabilis na sagot. Bago pa ang Gusto Mo, kaya ang nakasulat lang ay ang gumagana ngayon.",
+  "contact": "May tanong pa? Sumulat sa {email}.",
+  "noEmail": "Malapit nang magkaroon ng contact email.",
+  "items": [
+   {
+    "h": "Hindi dumating ang code sa pag-sign in",
+    "p": "Maghintay ng 60 segundo at humingi ng bagong code. Siguraduhing tama ang numero, kasama ang country code."
+   },
+   {
+    "h": "Paano gumagana ang mga alok?",
+    "p": "Buksan ang chat at pindutin ang Mag-alok. Maaaring tanggapin o tanggihan ng nagbebenta. Hindi nito minamarkahang nabenta ang item, at kusa itong mawawalan ng bisa kung walang sasagot."
+   },
+   {
+    "h": "Paano magbayad?",
+    "p": "Magbabayad ka sa nagbebenta nang personal kapag nagkita kayo. Hindi tumatanggap o humahawak ng pera ang Gusto Mo ngayon."
+   },
+   {
+    "h": "May humihiling na magbayad nang maaga",
+    "p": "Huwag magpadala ng anuman. Magkita sa pampublikong lugar, tingnan muna ang item, at saka lang magbayad. I-report ang listing o ang user at i-block siya sa chat."
+   },
+   {
+    "h": "Hindi sumipot ang nagbebenta",
+    "p": "I-report ang user mula sa chat para ma-review namin. Huwag kailanman magbayad nang maaga."
+   },
+   {
+    "h": "Paano mag-edit, mag-pause o magtanggal ng listing?",
+    "p": "Ako › Mga listing ko. Doon puwedeng i-edit, i-pause, markahang nakareserba o nabenta, o alisin."
+   },
+   {
+    "h": "Naabot ko na ang limit ng listing",
+    "p": "Mag-pause o magtanggal ng isa, o tingnan ang Ako › Mga plano kapag bukas na ang bayad na plano."
+   },
+   {
+    "h": "Paano burahin ang account ko?",
+    "p": "Ako › Burahin ang account ko. Permanenteng mabubura ang account, listing, larawan, mensahe at favourite mo."
+   }
+  ]
  }
 }

@@ -599,5 +599,45 @@
   "signIn": "Inicia sesión para elegir un plan",
   "loadError": "No se pudieron cargar los planes.",
   "fine": "Precios en pesos filipinos. Vender un artículo hoy no tiene comisión."
+ },
+ "help": {
+  "title": "Ayuda",
+  "intro": "Respuestas rápidas. Gusto Mo es nueva, así que solo describimos lo que funciona hoy.",
+  "contact": "¿Sigues con dudas? Escríbenos a {email}.",
+  "noEmail": "El correo de contacto estará disponible pronto.",
+  "items": [
+   {
+    "h": "No me llegó el código de acceso",
+    "p": "Espera 60 segundos y pide un código nuevo. Comprueba que el número es correcto y lleva el prefijo del país."
+   },
+   {
+    "h": "¿Cómo funcionan las ofertas?",
+    "p": "Abre el chat y pulsa Hacer una oferta. El vendedor puede aceptarla o rechazarla. Una oferta no marca el artículo como vendido y caduca sola si nadie responde."
+   },
+   {
+    "h": "¿Cómo se paga?",
+    "p": "Pagas al vendedor en persona cuando os veis. Gusto Mo hoy no cobra ni retiene dinero."
+   },
+   {
+    "h": "Alguien me pide pagar por adelantado",
+    "p": "No envíes nada. Quedad en un lugar público, revisa el artículo y paga solo entonces. Denuncia el anuncio o al usuario y bloquéalo desde el chat."
+   },
+   {
+    "h": "El vendedor no apareció",
+    "p": "Denuncia al usuario desde el chat para que lo revisemos. Nunca pagues por adelantado."
+   },
+   {
+    "h": "¿Cómo edito, pauso o borro un anuncio?",
+    "p": "Yo › Mis anuncios. Ahí puedes editarlo, pausarlo, marcarlo como reservado o vendido, o eliminarlo."
+   },
+   {
+    "h": "Llegué al límite de anuncios",
+    "p": "Pausa o elimina uno, o mira Yo › Planes para tener más espacio cuando se abran los planes de pago."
+   },
+   {
+    "h": "¿Cómo borro mi cuenta?",
+    "p": "Yo › Borrar mi cuenta. Tu cuenta, anuncios, fotos, mensajes y favoritos se eliminan para siempre."
+   }
+  ]
  }
 }

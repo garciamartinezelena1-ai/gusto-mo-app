@@ -599,5 +599,45 @@
   "signIn": "Sign in to choose a plan",
   "loadError": "Could not load the plans.",
   "fine": "Prices in Philippine pesos. Selling an item never costs you a commission today."
+ },
+ "help": {
+  "title": "Help",
+  "intro": "Quick answers. Gusto Mo is new, so we only describe what works today.",
+  "contact": "Still stuck? Write to {email}.",
+  "noEmail": "Contact email coming soon.",
+  "items": [
+   {
+    "h": "The sign-in code did not arrive",
+    "p": "Wait 60 seconds and ask for a new code. Check the phone number is correct, with the country code."
+   },
+   {
+    "h": "How do offers work?",
+    "p": "Open the chat and tap Make an offer. The seller can accept or decline. An offer does not mark the item as sold, and it expires on its own if nobody answers."
+   },
+   {
+    "h": "How do I pay?",
+    "p": "You pay the seller in person when you meet. Gusto Mo does not take payments or hold money today."
+   },
+   {
+    "h": "Someone asks me to pay in advance",
+    "p": "Do not send anything. Meet in a public place, check the item first, and pay only then. Report the listing or the user and block them from the chat."
+   },
+   {
+    "h": "The seller did not show up",
+    "p": "Report the user from the chat so we can review it. Never pay in advance."
+   },
+   {
+    "h": "How do I edit, pause or delete a listing?",
+    "p": "Me › My listings. From there you can edit, pause, mark as reserved or sold, or remove it."
+   },
+   {
+    "h": "I reached my listing limit",
+    "p": "Pause or remove a listing, or look at Me › Plans for more room when paid plans open."
+   },
+   {
+    "h": "How do I delete my account?",
+    "p": "Me › Delete my account. Your account, listings, photos, messages and favourites are removed for good."
+   }
+  ]
  }
 }

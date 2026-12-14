@@ -28,3 +28,13 @@ test('search filters: apply, share by URL, ignore junk, clear', async ({ page, c
   await page.getByRole('dialog').getByRole('button', { name: 'Clear filters' }).click();
   await expect(page).toHaveURL(/\/search\?(q=phone&cat=gadgets|cat=gadgets&q=phone)$/);
 });
+
+test('help centre opens from Me and answers in the chosen language', async ({ browser }) => {
+  const ctx = await browser.newContext({ baseURL: 'http://localhost:3100' });
+  await ctx.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }, { name: 'gm_locale', value: 'es', url: 'http://localhost:3100' }]);
+  const p = await ctx.newPage();
+  await p.goto('/help');
+  await expect(p.getByRole('heading', { name: 'Ayuda' })).toBeVisible();
+  await p.getByText('¿Cómo se paga?').click();
+  await expect(p.getByText('Pagas al vendedor en persona')).toBeVisible();
+});

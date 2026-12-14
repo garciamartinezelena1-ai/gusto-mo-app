@@ -17,6 +17,7 @@ export default async function Me() {
   const tp = await getTranslations('profile');
   const tn = await getTranslations('notifs');
   const tpl = await getTranslations('plans');
+  const th = await getTranslations('help');
   let unreadN = 0;
   let profile: { display_name: string | null; sold_count: number } | null = null;
   let signedIn = false;
@@ -62,6 +63,7 @@ export default async function Me() {
           <IntroAgain label={t('seeIntro')} />
           {signedIn && <Link href="/me/blocked" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('blockedUsers')}</span></Link>}
           {isAdmin && <Link href="/admin" className="list-row"><Icon name="flag" size={20} /><span style={{ flex: 1 }}>{ts('moderation')}</span></Link>}
+          <Link href="/help" className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{th('title')}</span></Link>
           {process.env.NEXT_PUBLIC_SUPPORT_EMAIL && <a href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL}`} className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{ts('support')}</span></a>}
           <Link href="/privacy" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('privacy')}</span></Link>
           <Link href="/terms" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{t('terms')}</span></Link>

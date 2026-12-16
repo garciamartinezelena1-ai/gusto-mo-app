@@ -409,7 +409,8 @@
   "contactError": "Hindi mabuksan ang chat. Subukan ulit.",
   "ownListing": "Ito ang listing mo.",
   "loadError": "Hindi ma-load ang usapang ito.",
-  "offline": "Kumokonekta ulit…"
+  "offline": "Kumokonekta ulit…",
+  "pickConversation": "Pumili ng usapan para mabasa ito."
  },
  "safety": {
   "menuTitle": "Mag-report o mag-block",

@@ -409,7 +409,8 @@
   "contactError": "Could not open the chat. Please try again.",
   "ownListing": "This is your listing.",
   "loadError": "Could not load this conversation.",
-  "offline": "Reconnecting…"
+  "offline": "Reconnecting…",
+  "pickConversation": "Pick a conversation to read it."
  },
  "safety": {
   "menuTitle": "Report or block",

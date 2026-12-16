@@ -2,6 +2,8 @@ import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { photoUrl } from '@/lib/listings';
 import type { Message, Meetup, Offer } from '@/lib/chat';
+import { BottomNav } from '@/components/BottomNav';
+import { InboxList } from '@/components/InboxList';
 import { ChatRoom } from './ChatRoom';
 
 export default async function ChatPage({ params }: { params: Promise<{ id: string }> }) {
@@ -31,11 +33,15 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
   const photos = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position);
 
   return (
+    <div className="chat-split">
+      <aside className="chat-split-list" aria-label="Conversations"><InboxList active={id} /></aside>
+      <div className="desk-only"><BottomNav /></div>
     <ChatRoom
       me={user.id} convId={id} role={user.id === conv.seller_id ? 'seller' : 'buyer'} otherId={otherId} otherName={otherRes.data?.display_name ?? ''}
       listing={{ id: l.id, title: l.title, price_centavos: l.price_centavos, status: l.status, seller_id: l.seller_id, sold_to: l.sold_to, photo: photoUrl(photos[0]?.path ?? null) }}
       initial={{ messages: (msgRes.data ?? []) as Message[], offers: (offerRes.data ?? []) as Offer[], meetups: (meetRes.data ?? []) as Meetup[] }}
       reviewed={reviewed}
     />
+    </div>
   );
 }

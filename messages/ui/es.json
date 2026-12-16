@@ -409,7 +409,8 @@
   "contactError": "No se pudo abrir el chat. Inténtalo de nuevo.",
   "ownListing": "Este es tu anuncio.",
   "loadError": "No se pudo cargar esta conversación.",
-  "offline": "Reconectando…"
+  "offline": "Reconectando…",
+  "pickConversation": "Elige una conversación para leerla."
  },
  "safety": {
   "menuTitle": "Denunciar o bloquear",

@@ -178,6 +178,9 @@ h1, h2, h3 { font-family: var(--font-ui); letter-spacing: -0.02em; margin: 0; }
 .send-btn { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--action); color: #fff; display: grid; place-items: center; flex: none; transition: transform var(--dur) var(--ease-out); }
 .send-btn:active { transform: scale(0.94); } .send-btn:disabled { opacity: 0.45; }
 .closed { padding: 14px; text-align: center; font-size: 14px; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line); padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+.chat-split-list, .desk-only { display: none; }
+.inbox-hint { display: none; }
+.conv-row.active { background: var(--bg-bot); }
 .stars { display: flex; gap: 6px; justify-content: center; }
 .stars button { border: 0; background: none; padding: 4px; color: #c8d6d1; transition: transform var(--dur) var(--ease-out); }
 .stars button.on { color: #f4b400; } .stars button:active { transform: scale(0.9); }
@@ -201,4 +204,16 @@ h1, h2, h3 { font-family: var(--font-ui); letter-spacing: -0.02em; margin: 0; }
   .nav .sell { flex: 0 0 auto; height: 40px; margin-top: 0; padding: 0 18px; border-radius: 12px; order: 6; margin-left: 12px; }
   .shell:not(.no-nav) .topbar { top: 60px; }
   .topbar { border-radius: 0; }
+}
+
+/* desktop chat: conversation list on the left, open conversation on the right; inbox shows the list + a hint */
+@media (min-width: 900px) {
+  .desk-only { display: contents; }
+  .chat-split { display: flex; max-width: 1120px; margin: 0 auto; padding-top: 60px; height: 100dvh; }
+  .chat-split-list { display: block; width: 340px; flex: none; overflow-y: auto; border-right: 1px solid var(--line); background: var(--surface); }
+  .chat-split .chat { flex: 1; min-width: 0; height: 100%; max-width: none; margin: 0; }
+  .chat-split .topbar { top: 60px; }
+  .inbox-main { display: flex; min-height: calc(100dvh - 92px); }
+  .inbox-list { width: 340px; flex: none; border-right: 1px solid var(--line); background: var(--surface); }
+  .inbox-hint { display: grid; place-items: center; flex: 1; color: var(--muted); }
 }

@@ -35,7 +35,7 @@ test('buyer and seller: quick replies, offer, counter, accept, meetup, mark sold
   // --- buyer opens the chat: listing strip, buyer quick replies, no seller replies
   await buyer.goto(CHAT);
   await expect(buyer.getByRole('heading', { level: 1, name: 'Seller Ben' })).toBeVisible();
-  await expect(buyer.getByText('Scooter 125cc')).toBeVisible();
+  await expect(buyer.locator('.strip').getByText('Scooter 125cc')).toBeVisible();
   for (const q of ['Available pa po?', 'Last price po?', 'Pwede GCash?']) await expect(buyer.getByRole('button', { name: q, exact: true })).toBeVisible();
   await expect(buyer.getByRole('button', { name: 'Fixed price na po' })).toHaveCount(0);
   await expect(buyer.getByRole('button', { name: 'Make an offer' })).toBeVisible();
@@ -138,4 +138,29 @@ test('buyer and seller: quick replies, offer, counter, accept, meetup, mark sold
 
   expect(errors, 'no uncaught page errors').toEqual([]);
   await bCtx.close(); await sCtx.close();
+});
+
+test('desktop: conversation list sits beside the open chat; phone keeps a single column', async ({ browser }) => {
+  const d = await browser.newContext({ baseURL: BASE, viewport: { width: 1280, height: 800 } });
+  await login(d, BUYER);
+  const p = await d.newPage();
+  await p.request.post(`${API}/__reset`);
+  await p.goto(CHAT);
+  const list = p.getByRole('complementary', { name: 'Conversations' });
+  await expect(list).toBeVisible();
+  await expect(list.locator('a.conv-row.active')).toHaveCount(1);
+  await expect(p.getByRole('textbox')).toBeVisible();           // the composer is still there
+  const lw = (await list.boundingBox())!.width;
+  expect(lw).toBeGreaterThan(300); expect(lw).toBeLessThan(400);
+  expect(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  await p.screenshot({ path: '/tmp/claude-0/-home-user/b6d96f2a-6efa-5c79-819f-27acb896ef71/scratchpad/desktop-chat.png' });
+  await d.close();
+
+  const m = await browser.newContext({ baseURL: BASE, viewport: { width: 390, height: 800 } });
+  await login(m, BUYER);
+  const q = await m.newPage();
+  await q.goto(CHAT);
+  await expect(q.getByRole('complementary', { name: 'Conversations' })).toBeHidden();
+  await expect(q.getByRole('textbox')).toBeVisible();
+  await m.close();
 });

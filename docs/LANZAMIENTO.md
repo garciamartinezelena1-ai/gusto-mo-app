@@ -6,8 +6,8 @@ Lo que queda son **cuentas, claves y decisiones que solo puedes hacer tú**. Ord
 ## A. Web en vivo (la vía más rápida: 1 tarde)
 | # | Qué | Quién | Detalle |
 |---|---|---|---|
-| 1 | Crear el proyecto **Supabase "Gusto Mo"** (solo para esta app) | Tú | supabase.com > New project. Región cercana (Singapur o Tokio). Guarda la contraseña de la base de datos en un gestor, no en el chat. |
-| 2 | Aplicar las 12 migraciones + datos iniciales | Yo (con el conector de Supabase) o tú con `npx supabase db push` | Orden: `supabase/migrations/*.sql` y luego `supabase/seed.sql`. |
+| 1 | ✅ HECHO · Proyecto Supabase `gusto-mo` (ref `lhmryexyeocupiplugrk`, Singapur) en la organización GUSTO M | Hecho | supabase.com > New project. Región cercana (Singapur o Tokio). Guarda la contraseña de la base de datos en un gestor, no en el chat. |
+| 2 | ✅ HECHO · 14 migraciones + datos iniciales aplicados (457 lugares, 14 categorías, 78 subcategorías) | Hecho | Orden: `supabase/migrations/*.sql` y luego `supabase/seed.sql`. |
 | 3 | Authentication > Providers: activar **Teléfono** (con proveedor SMS) y **Email** | Tú | Ver `docs/CONFIGURACION.md`. Activa también los límites de intentos y el captcha (Authentication > Rate limits / Attack protection). |
 | 4 | Crear repo **`gusto-mo-app`** en GitHub y subir esta carpeta | Tú | Es el código de la app. No subas `.env.local` ni claves. |
 | 5 | **Vercel**: importar el repo y poner las variables `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPPORT_EMAIL` | Tú | La anon key es pública por diseño. NUNCA pongas la `service_role` en Vercel. |

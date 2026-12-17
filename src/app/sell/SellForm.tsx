@@ -56,7 +56,10 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
 
   const submit = async () => {
     if (files.length + kept.length === 0) return setErr(t('needPhoto'));
-    if (!valid || !place?.town) return setErr(t('invalid'));
+    if (!valid || !place?.town) {
+      const miss = [title.trim().length < 3 && t('itemTitle'), (price === '' || !(pesos >= 0)) && t('price'), !cat && t('category'), cat && !sub && t('subcategory'), !place?.town && t('place')].filter(Boolean);
+      return setErr(miss.length ? t('missing', { list: miss.join(', ') }) : t('invalid'));
+    }
     setBusy(true); setErr('');
     const supabase = createClient();
     const id = initial?.id ?? crypto.randomUUID();

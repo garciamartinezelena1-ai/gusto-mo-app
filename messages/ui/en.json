@@ -288,6 +288,7 @@
   "limit": "You reached your active listings limit. Mark one as sold, pause one, or upgrade.",
   "needPhoto": "Add at least one photo.",
   "invalid": "Some details are missing or wrong.",
+  "missing": "Please complete: {list}.",
   "error": "Could not post. Please try again.",
   "setupFirst": "Finish your profile first.",
   "verifyTitle": "Verify your mobile number to sell",

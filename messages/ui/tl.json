@@ -288,6 +288,7 @@
   "limit": "Naabot mo na ang limit ng active listings. I-mark na naibenta o i-pause ang isa, o mag-upgrade.",
   "needPhoto": "Magdagdag ng kahit isang litrato.",
   "invalid": "Kulang o mali ang ilang detalye.",
+  "missing": "Kumpletuhin ito: {list}.",
   "error": "Hindi na-post. Subukan ulit.",
   "setupFirst": "Tapusin muna ang profile mo.",
   "verifyTitle": "I-verify ang mobile number mo para magbenta",

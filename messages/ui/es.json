@@ -288,6 +288,7 @@
   "limit": "Alcanzaste el límite de anuncios activos. Marca uno como vendido, pausa uno o mejora tu plan.",
   "needPhoto": "Añade al menos una foto.",
   "invalid": "Faltan datos o hay errores.",
+  "missing": "Falta completar: {list}.",
   "error": "No se pudo publicar. Inténtalo de nuevo.",
   "setupFirst": "Termina primero tu perfil.",
   "verifyTitle": "Verifica tu móvil para vender",

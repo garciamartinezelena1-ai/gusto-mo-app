@@ -20,12 +20,18 @@ test('sign-in auto-detects phone/email, rejects junk, and reaches the code step 
   await page.route('**/auth/v1/otp**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await page.goto('/signin');
   await page.getByLabel('Mobile number o email').fill('hello');
-  await page.getByRole('button', { name: 'Ipadala ang code' }).click();
+  await page.getByRole('button', { name: 'Ipadala', exact: true }).click();
   await expect(page.locator('p.error')).toContainText('Hindi valid');
   await page.getByLabel('Mobile number o email').fill('0917 123 4567');
-  await page.getByRole('button', { name: 'Ipadala ang code' }).click();
+  await page.getByRole('button', { name: 'Ipadala', exact: true }).click();
   await expect(page.getByText('Pinadala sa +639171234567')).toBeVisible();
   await expect(page.getByLabel('Digit 6')).toBeVisible();
+  // email: a sign-in link is sent, so there are no code boxes
+  await page.getByRole('button', { name: 'Palitan ang number/email' }).click();
+  await page.getByLabel('Mobile number o email').fill('ana@example.com');
+  await page.getByRole('button', { name: 'Ipadala', exact: true }).click();
+  await expect(page.getByTestId('email-link-note')).toContainText('ana@example.com');
+  await expect(page.getByLabel('Digit 1')).toHaveCount(0);
 });
 
 test('Profile and Search have a back button; language switches to English', async ({ page, context }) => {

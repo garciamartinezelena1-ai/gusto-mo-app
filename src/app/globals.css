@@ -323,3 +323,9 @@ h1, h2, h3 { font-family: var(--font-ui); letter-spacing: -0.02em; margin: 0; }
 .site-footer p { margin: 8px 0 0; }
 @media (min-width: 900px) { .site-footer { grid-template-columns: 2fr 1fr 1fr; padding-bottom: 32px; } .site-footer-legal { grid-column: 1 / -1; } }
 .cat-strip svg { flex: none; min-width: 16px; }
+
+/* top progress bar while a page loads */
+.gm-bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#00C2A8,#008F7A);transform-origin:left;animation:gmbar 1.6s ease-out infinite;z-index:300}
+@keyframes gmbar{0%{transform:scaleX(0)}70%{transform:scaleX(.85)}100%{transform:scaleX(.95);opacity:.6}}
+.gm-spin{width:34px;height:34px;border-radius:50%;border:4px solid #CFE9E4;border-top-color:#00A38C;animation:gmspin .8s linear infinite}
+@keyframes gmspin{to{transform:rotate(360deg)}}

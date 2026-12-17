@@ -8,6 +8,7 @@ import { IntroAgain, SignOut } from './Buttons';
 import { DeleteAccount } from './DeleteAccount';
 import { createClient } from '@/lib/supabase/server';
 import { levelFor } from '@/lib/levels';
+import { Avatar } from '@/components/Avatar';
 
 export default async function Me() {
   const t = await getTranslations('me');
@@ -20,7 +21,7 @@ export default async function Me() {
   const th = await getTranslations('help');
   const tsh = await getTranslations('shop');
   let unreadN = 0;
-  let profile: { display_name: string | null; sold_count: number } | null = null;
+  let profile: { display_name: string | null; sold_count: number; avatar_path: string | null } | null = null;
   let signedIn = false;
   let uid = '';
   let isAdmin = false;
@@ -35,7 +36,7 @@ export default async function Me() {
       isAdmin = (await supabase.rpc('is_admin')).data === true;
       shopId = (await supabase.from('shops').select('id').eq('owner_id', user.id).maybeSingle()).data?.id ?? null;
       canOpenShop = !shopId && ((await supabase.rpc('my_entitlements')).data as { plan: string }[] | null)?.[0]?.plan === 'business';
-      const { data } = await supabase.from('profiles').select('display_name, sold_count').eq('id', user.id).single();
+      const { data } = await supabase.from('profiles').select('display_name, sold_count, avatar_path').eq('id', user.id).single();
       profile = data;
     }
   }
@@ -46,7 +47,10 @@ export default async function Me() {
       <main className="page">
         {signedIn ? (
           <section className="card-box" aria-label={t('level', { n: lv.level, name: l(lv.key) })}>
-            <h2 style={{ fontSize: 20, fontWeight: 800 }}>{profile?.display_name ?? t('unnamed')}</h2>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <Avatar path={profile?.avatar_path} name={profile?.display_name} size={64} />
+              <h2 style={{ fontSize: 20, fontWeight: 800 }}>{profile?.display_name ?? t('unnamed')}</h2>
+            </div>
             <p style={{ margin: '8px 0 0', fontWeight: 700, color: 'var(--action)', display: 'flex', alignItems: 'center', gap: 6 }}>
               <Icon name="star" size={18} />{t('level', { n: lv.level, name: l(lv.key) })} · {t('sold', { n: profile?.sold_count ?? 0 })}
             </p>

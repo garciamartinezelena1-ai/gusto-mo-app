@@ -9,12 +9,13 @@ import { createClient } from '@/lib/supabase/server';
 import { photoUrl, type ListingCard } from '@/lib/listings';
 import { levelFor } from '@/lib/levels';
 import { ratingSummary } from '@/lib/profile';
+import { Avatar } from '@/components/Avatar';
 
 export default async function PublicProfile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id) || !process.env.NEXT_PUBLIC_SUPABASE_URL) notFound();
   const supabase = await createClient();
-  const { data: p } = await supabase.from('profiles').select('id,display_name,about,sold_count,created_at').eq('id', id).maybeSingle();
+  const { data: p } = await supabase.from('profiles').select('id,display_name,about,sold_count,created_at,avatar_path').eq('id', id).maybeSingle();
   if (!p) notFound(); // also what a blocked person sees: the profile is hidden by the database
   const t = await getTranslations('profile');
   const lv = await getTranslations('levels');
@@ -38,7 +39,10 @@ export default async function PublicProfile({ params }: { params: Promise<{ id: 
       <TopBar title={t('title')} />
       <main className="page">
         <section className="card-box">
-          <h1 style={{ fontSize: 22, fontWeight: 800 }}>{p.display_name ?? t('unnamed')}</h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <Avatar path={p.avatar_path} name={p.display_name} size={72} />
+            <h1 style={{ fontSize: 22, fontWeight: 800 }}>{p.display_name ?? t('unnamed')}</h1>
+          </div>
           <p style={{ margin: '8px 0 0', fontWeight: 700, color: 'var(--action)', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Icon name="star" size={18} />{lv(level.key)} · {t('sold', { n: p.sold_count })}</p>
           <p className="help" style={{ margin: '4px 0 0' }} data-testid="rating">

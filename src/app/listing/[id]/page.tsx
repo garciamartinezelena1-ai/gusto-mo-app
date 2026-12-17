@@ -9,6 +9,7 @@ import { levelFor } from '@/lib/levels';
 import { ListingActions } from './ListingActions';
 import { ContactButton } from './ContactButton';
 import Link from 'next/link';
+import { Avatar } from '@/components/Avatar';
 import { wasPrice } from '@/lib/mylistings';
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
@@ -16,7 +17,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   if (!/^[0-9a-f-]{36}$/i.test(id) || !process.env.NEXT_PUBLIC_SUPABASE_URL) notFound();
   const supabase = await createClient();
   const { data: l } = await supabase.from('listings')
-    .select('*, town:places!listings_town_id_fkey(name), barangay:places!listings_barangay_id_fkey(name), listing_photos(path,position), seller:profiles!listings_seller_id_fkey(id,display_name,sold_count)')
+    .select('*, town:places!listings_town_id_fkey(name), barangay:places!listings_barangay_id_fkey(name), listing_photos(path,position), seller:profiles!listings_seller_id_fkey(id,display_name,sold_count,avatar_path)')
     .eq('id', id).maybeSingle();
   if (!l) notFound();
   const t = await getTranslations('listing');
@@ -27,7 +28,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   const f = await getFormatter();
   const { data: { user } } = await supabase.auth.getUser();
   const photos = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position);
-  const seller = l.seller as { id: string; display_name: string | null; sold_count: number };
+  const seller = l.seller as { id: string; display_name: string | null; sold_count: number; avatar_path?: string | null };
   const sold = l.status === 'sold';
   const place = [(l.barangay as { name: string } | null)?.name, (l.town as { name: string } | null)?.name].filter(Boolean).join(', ');
   const level = levelFor(seller.sold_count);
@@ -60,10 +61,13 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             {l.seller_delivery && <span><Icon name="check" size={16} /> {t('delivery')}</span>}
             {l.is_lot && <span><Icon name="check" size={16} /> {t('lot')}</span>}
           </div>
-          <div className="card-box">
+          <div className="card-box" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <Avatar path={seller.avatar_path} name={seller.display_name} size={48} />
+            <div>
             <Link href={`/u/${seller.id}`} style={{ fontWeight: 700, color: 'inherit' }}>{seller.display_name}</Link>
             <p className="help" style={{ margin: '4px 0 0' }}>{lv(level.key)} · {seller.sold_count}</p>
             {shop && <Link href={`/shop/${shop.id}`} style={{ display: 'inline-block', marginTop: 6, fontWeight: 700, color: 'var(--action)' }}>{tsh('visit', { name: shop.name })}</Link>}
+            </div>
           </div>
           {user?.id === seller.id && ['available', 'reserved', 'paused'].includes(l.status) && (
             <Link href={`/listing/${id}/edit`} className="btn small" style={{ textDecoration: 'none', alignSelf: 'flex-start' }}>{ts('editListing')}</Link>)}

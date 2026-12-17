@@ -9,3 +9,6 @@ export function ratingSummary(reviews: { stars: number }[]) {
 
 export const cleanAbout = (s: string) => s.replace(/\s+\n/g, '\n').trim().slice(0, 300);
 export const validName = (s: string) => { const n = s.trim(); return n.length >= 2 && n.length <= 50; };
+export function avatarUrl(path: string | null | undefined) {
+  return path ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${path}` : null;
+}

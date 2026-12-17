@@ -34,7 +34,7 @@ test('sign-in auto-detects phone/email, rejects junk, and reaches the code step 
   await expect(page.getByLabel('Digit 1')).toHaveCount(0);
 });
 
-test('Profile and Search have a back button; language switches to English', async ({ page, context }) => {
+test('Profile has a back button; language switches to English', async ({ page, context }) => {
   await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }]);
   await page.goto('/me');
   await expect(page.getByRole('button', { name: 'Bumalik' })).toBeVisible();
@@ -42,7 +42,7 @@ test('Profile and Search have a back button; language switches to English', asyn
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.getByText('Sign in to see your profile')).toBeVisible();
   await page.goto('/search');
-  await expect(page.getByRole('button', { name: 'Back' })).toBeVisible();
+  await expect(page.getByRole('complementary').getByRole('button', { name: 'Gadgets' })).toBeVisible();
 });
 
 test('no emoji characters on key screens', async ({ page, context }) => {

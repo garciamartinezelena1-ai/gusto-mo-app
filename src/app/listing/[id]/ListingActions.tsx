@@ -27,9 +27,9 @@ export function ListingActions({ listingId, signedIn, fav, title, sellerId, sell
   };
   return (
     <>
-      <button type="button" className="icon-btn" onClick={share} aria-label={t('share')}><Icon name="share" /></button>
-      <button type="button" className="icon-btn" onClick={toggle} aria-pressed={on} aria-label={on ? t('unfavorite') : t('favorite')}
-        style={{ color: on ? 'var(--danger)' : undefined }}><Icon name="heart" /></button>
+      <button type="button" className="btn ghost" style={{ height: 54 }} onClick={share} aria-label={t('share')}><Icon name="share" size={20} /></button>
+      <button type="button" className="btn ghost" onClick={toggle} aria-pressed={on} aria-label={on ? t('unfavorite') : t('favorite')}
+        style={{ height: 54, color: on ? 'var(--danger)' : undefined }}><Icon name="heart" size={20} /></button>
       {!isOwner && <SafetyMenu listingId={listingId} userId={sellerId} userName={sellerName} />}
     </>
   );

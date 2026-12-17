@@ -811,5 +811,31 @@
    "Jewellery",
    "Fun"
   ]
+ },
+ "pgs": {
+  "category": "Category",
+  "allCats": "All",
+  "reset": "Reset filters",
+  "results": "results",
+  "nothing": "Nothing found",
+  "tryAnother": "Try another word or reset the filters.",
+  "pick": "Pick a category or type in the search box.",
+  "products": "Products",
+  "sort": "Sort",
+  "used": "Used",
+  "desc": "Description",
+  "save": "Save",
+  "chat": "Chat with seller",
+  "similar": "Similar items",
+  "meet": "Meet in a public place and check the item before paying. Never send money in advance.",
+  "verified": "Verified phone",
+  "noReviews": "No reviews yet",
+  "listings": "listings",
+  "listing": "listing",
+  "yourListing": "Your listing",
+  "edit": "Edit listing",
+  "anywhere": "Anywhere in Palawan",
+  "town": "Location",
+  "seller": "Seller"
  }
 }

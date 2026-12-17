@@ -1,7 +1,11 @@
 import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgShell } from '@/components/proto/PgShell';
+import { PgCard } from '@/components/proto/PgCards';
+import { PgGallery } from './PgGallery';
+import cats from '@/data/categories.json';
+import { fetchListings } from '@/lib/listings';
+import type { IconName } from '@/components/Icon';
 import { Icon } from '@/components/Icon';
 import { createClient } from '@/lib/supabase/server';
 import { photoUrl } from '@/lib/listings';
@@ -34,47 +38,68 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   const level = levelFor(seller.sold_count);
   const { data: shop } = await supabase.from('shops').select('id,name').eq('owner_id', seller.id).maybeSingle();
   const tsh = await getTranslations('shop');
+  const tp = await getTranslations('pgs');
+  const tcond = await getTranslations('sell');
+  const cat = cats.find((c) => c.id === l.category_id);
+  const similar = (await fetchListings({ cat: l.category_id, limit: 8 })).items.filter((i) => i.id !== id).slice(0, 5);
   let fav = false;
   if (user) fav = Boolean((await supabase.from('favorites').select('listing_id').eq('user_id', user.id).eq('listing_id', id).maybeSingle()).data);
 
+  const price = (n: number) => f.number(n / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 });
+  const was = wasPrice(l);
+  const isOwner = user?.id === seller.id;
+  const stClass = l.status === 'available' ? 'ok' : l.status === 'sold' ? 'bad' : 'wait';
   return (
-    <div className="shell">
-      <TopBar title={tc(l.category_id)} right={<ListingActions listingId={id} signedIn={!!user} fav={fav} title={l.title} sellerId={seller.id} sellerName={seller.display_name ?? ''} isOwner={user?.id === seller.id} />} />
-      <main style={{ display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', touchAction: 'pan-x pan-y', overscrollBehaviorX: 'contain', overflowX: 'auto', scrollSnapType: 'x mandatory', background: 'var(--bg-bot)', aspectRatio: '1 / 1' }}>
-          {photos.map((p) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.path} src={photoUrl(p.path)!} alt={l.title} style={{ flex: '0 0 100%', scrollSnapAlign: 'start', objectFit: 'cover', width: '100%', height: '100%', opacity: sold ? 0.6 : 1 }} />
-          ))}
-        </div>
-        <div className="page">
-          <span className="chip" style={{ alignSelf: 'flex-start' }}>{t(`status.${l.status}`)}</span>
-          <div className="brand-font" style={{ fontSize: 28, fontWeight: 700 }}>{f.number(l.price_centavos / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 })}
-            {wasPrice(l) && <s className="help" style={{ fontSize: 16, fontWeight: 400, marginLeft: 8 }}>{f.number(wasPrice(l)! / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 })}</s>}</div>
-          <h1 style={{ fontSize: 20, fontWeight: 800 }}>{l.title}</h1>
-          <p className="help" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon name="pin" size={16} />{place || l.location_text}</p>
-          {sold && <p className="error" role="status">{t('soldNote')}</p>}
-          {l.description && <p style={{ margin: 0, whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>{l.description}</p>}
-          <div className="card-box" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {l.condition && <span>{t('condition')}: <b>{{ brand_new: 'Brand new', like_new: 'Like new', used: 'Used' }[l.condition as string]}</b></span>}
-            {l.pickup_available && <span><Icon name="check" size={16} /> {t('pickup')}</span>}
-            {l.seller_delivery && <span><Icon name="check" size={16} /> {t('delivery')}</span>}
-            {l.is_lot && <span><Icon name="check" size={16} /> {t('lot')}</span>}
+    <PgShell activeCat={l.category_id}>
+      <div className="wrap">
+        <div className="pdp">
+          <div>
+            <PgGallery photos={photos.map((p) => photoUrl(p.path)!).filter(Boolean)} title={l.title} icon={(cat?.icon ?? 'box') as IconName} dim={sold} />
+            {l.description && <div className="box" style={{ marginTop: 22 }}><h3 style={{ fontSize: 18, marginBottom: 8 }}>{tp('desc')}</h3><p style={{ margin: 0, lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{l.description}</p></div>}
           </div>
-          <div className="card-box" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <Avatar path={seller.avatar_path} name={seller.display_name} size={48} />
-            <div>
-            <Link href={`/u/${seller.id}`} style={{ fontWeight: 700, color: 'inherit' }}>{seller.display_name}</Link>
-            <p className="help" style={{ margin: '4px 0 0' }}>{lv(level.key)} · {seller.sold_count}</p>
-            {shop && <Link href={`/shop/${shop.id}`} style={{ display: 'inline-block', marginTop: 6, fontWeight: 700, color: 'var(--action)' }}>{tsh('visit', { name: shop.name })}</Link>}
+          <div style={{ position: 'sticky', top: 140, display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <Link className="chip" href={`/search?cat=${l.category_id}`} style={{ textDecoration: 'none' }}>{cat && <Icon name={cat.icon as IconName} size={16} />}{tc(l.category_id)}</Link>
+              <span className={`st ${stClass}`}>{t(`status.${l.status}`)}</span>
             </div>
+            <h1 style={{ fontSize: 32, lineHeight: 1.1 }}>{l.title}</h1>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
+              <b className="disp" style={{ fontSize: 42 }}>{price(l.price_centavos)}</b>
+              {was && <><s className="muted" style={{ fontSize: 18 }}>{price(was)}</s><span className="st bad">−{Math.round((1 - l.price_centavos / was) * 100)}%</span></>}
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {l.condition && <span className="chip">{tcond(l.condition as string)}</span>}
+              <span className="chip"><Icon name="pin" size={16} />{place || l.location_text}</span>
+              {l.pickup_available && <span className="chip"><Icon name="hand" size={16} />{t('pickup')}</span>}
+              {l.seller_delivery && <span className="chip"><Icon name="truck" size={16} />{t('delivery')}</span>}
+              {l.is_lot && <span className="chip"><Icon name="box" size={16} />{t('lot')}</span>}
+            </div>
+            {sold && <p className="error" role="status">{t('soldNote')}</p>}
+            {isOwner ? (
+              <div className="box"><b>{tp('yourListing')}</b>
+                {['available', 'reserved', 'paused'].includes(l.status) && <div style={{ marginTop: 12 }}><Link href={`/listing/${id}/edit`} className="btn" style={{ textDecoration: 'none' }}>{tp('edit')}</Link></div>}
+                <p className="muted" style={{ margin: '10px 0 0', fontSize: 14 }}>{tch('ownListing')}</p>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', gap: 10 }}>
+                {l.status === 'available' || l.status === 'reserved' ? <ContactButton listingId={id} signedIn={!!user} /> : <button className="btn" style={{ flex: 1 }} disabled>{t('status.sold')}</button>}
+                <ListingActions listingId={id} signedIn={!!user} fav={fav} title={l.title} sellerId={seller.id} sellerName={seller.display_name ?? ''} isOwner={false} />
+              </div>
+            )}
+            {isOwner && <div style={{ display: 'flex', gap: 10 }}><ListingActions listingId={id} signedIn={!!user} fav={fav} title={l.title} sellerId={seller.id} sellerName={seller.display_name ?? ''} isOwner /></div>}
+            <div className="box" style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+              <Avatar path={seller.avatar_path} name={seller.display_name} size={54} />
+              <span style={{ flex: 1 }}>
+                <Link href={`/u/${seller.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'inherit', textDecoration: 'none' }}>{seller.display_name}</Link>
+                <br /><span className="muted" style={{ fontSize: 13 }}>{lv(level.key)} · {seller.sold_count} · {tp('noReviews')}</span>
+                {shop && <><br /><Link href={`/shop/${shop.id}`} style={{ fontWeight: 700, color: 'var(--b)', textDecoration: 'none', fontSize: 14 }}>{tsh('visit', { name: shop.name })}</Link></>}
+              </span>
+            </div>
+            {!isOwner && <div style={{ display: 'flex', gap: 10, fontSize: 13, color: 'var(--warn)', background: 'var(--warn-l)', padding: '12px 14px', borderRadius: 14 }}><Icon name="shield" size={18} /><span>{tp('meet')}</span></div>}
           </div>
-          {user?.id === seller.id && ['available', 'reserved', 'paused'].includes(l.status) && (
-            <Link href={`/listing/${id}/edit`} className="btn small" style={{ textDecoration: 'none', alignSelf: 'flex-start' }}>{ts('editListing')}</Link>)}
-          {l.status === 'available' || l.status === 'reserved' ? (user?.id === seller.id ? <p className="help">{tch('ownListing')}</p> : <ContactButton listingId={id} signedIn={!!user} />) : null}
         </div>
-      </main>
-      <BottomNav />
-    </div>
+        {similar.length > 0 && <><div className="sec"><h2>{tp('similar')}</h2></div><div className="grid">{await Promise.all(similar.map((it, i) => <PgCard key={it.id} it={it} si={i} />))}</div></>}
+      </div>
+    </PgShell>
   );
 }

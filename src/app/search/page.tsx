@@ -1,27 +1,55 @@
+import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
-import { CategoryGrid } from '@/components/CategoryGrid';
-import { ListingGrid } from '@/components/ListingGrid';
+import cats from '@/data/categories.json';
+import { Icon, type IconName } from '@/components/Icon';
+import { PgShell } from '@/components/proto/PgShell';
+import { PgCard } from '@/components/proto/PgCards';
 import { fetchListings } from '@/lib/listings';
 import { activeFilterCount, hasAnyCriteria, parseSearch } from '@/lib/search';
-import { Filters } from './Filters';
+import { PgSide } from './PgSide';
 
 export default async function Search({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const f = parseSearch(await searchParams);
-  const t = await getTranslations('home');
-  const c = await getTranslations('categories');
+  const t = await getTranslations('pgs');
+  const th = await getTranslations('home');
+  const tc = await getTranslations('categories');
+  const tsub = await getTranslations('subcategories');
   const extra = activeFilterCount(f);
   const searching = hasAnyCriteria(f);
   const { items, error } = searching ? await fetchListings({ q: f.q, cat: f.cat, filters: extra ? f : undefined }) : { items: [], error: false };
   return (
-    <div className="shell wide">
-      <TopBar title={f.cat ? c(f.cat) : t('searchPlaceholder')} />
-      <main className="page">
-        <Filters filters={f} count={extra} />
-        {!searching ? <CategoryGrid /> : error ? <p className="empty">{t('loadError')}</p> : items.length === 0 ? <p className="empty" data-testid="no-results">{extra ? t('noMatches') : t('emptyTitle')}</p> : <ListingGrid items={items} />}
-      </main>
-      <BottomNav />
-    </div>
+    <PgShell activeCat={f.cat}>
+      <div className="wrap two">
+        <PgSide f={f} />
+        <section>
+          <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', marginBottom: 18 }}>
+            <div className="tabs"><button className="on" type="button">{t('products')} <span className="muted" style={{ color: 'inherit', opacity: 0.7 }} data-testid="result-count">{searching ? items.length : 0}</span></button></div>
+            {f.cat && <h1 style={{ fontSize: 22, margin: 0 }}>{tc(f.cat)}{f.sub ? ` · ${tsub(`${f.cat}.${f.sub}`)}` : ''}</h1>}
+            {extra > 0 && <b data-testid="filter-count" className="chip sel" style={{ height: 30, fontSize: 13 }}>· {extra}</b>}
+          </div>
+          {!searching ? (
+            <>
+              <p className="muted" style={{ marginTop: 0 }}>{t('pick')}</p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 14 }}>
+                {cats.map((c) => (
+                  <Link key={c.id} href={`/search?cat=${c.id}`} className="catc" style={{ ['--tb' as string]: c.color, ['--tf' as string]: c.color2, minHeight: 150, textDecoration: 'none' }}>
+                    <span className="ci"><Icon name={c.icon as IconName} size={22} /></span>
+                    <span><b>{tc(c.id)}</b></span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          ) : error ? <div className="empty">{th('loadError')}</div>
+            : items.length === 0 ? (
+              <div className="empty" data-testid="no-results"><Icon name="search" size={44} stroke={1.5} /><p><b>{t('nothing')}</b><br />{extra ? th('noMatches') : t('tryAnother')}</p></div>
+            ) : (
+              <>
+                <p className="muted" style={{ marginTop: 0 }}>{items.length} {t('results')}{f.q ? ` · “${f.q}”` : ''}</p>
+                <div className="grid">{await Promise.all(items.map((it, i) => <PgCard key={it.id} it={it} si={i} />))}</div>
+              </>
+            )}
+        </section>
+      </div>
+    </PgShell>
   );
 }

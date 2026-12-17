@@ -20,8 +20,8 @@ export function ContactButton({ listingId, signedIn }: { listingId: string; sign
     router.push(`/chat/${data}`);
   };
   return (
-    <div style={{ display: 'grid', gap: 8 }}>
-      <button className="btn" onClick={go} disabled={busy}><Icon name="chat" size={20} />{signedIn ? t('contact') : t('contactSignIn')}</button>
+    <div style={{ display: 'grid', gap: 8, flex: 1 }}>
+      <button className="btn" style={{ height: 54, fontSize: 16 }} onClick={go} disabled={busy}><Icon name="chat" size={20} />{signedIn ? t('contact') : t('contactSignIn')}</button>
       {err && <p className="error" role="alert">{err}</p>}
     </div>
   );

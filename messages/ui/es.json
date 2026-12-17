@@ -811,5 +811,31 @@
    "Joyas",
    "Ocio"
   ]
+ },
+ "pgs": {
+  "category": "Categoría",
+  "allCats": "Todas",
+  "reset": "Quitar filtros",
+  "results": "resultados",
+  "nothing": "No se encontró nada",
+  "tryAnother": "Prueba otra palabra o quita los filtros.",
+  "pick": "Elige una categoría o escribe en el buscador.",
+  "products": "Productos",
+  "sort": "Ordenar",
+  "used": "Usado",
+  "desc": "Descripción",
+  "save": "Guardar",
+  "chat": "Chatear con el vendedor",
+  "similar": "Artículos parecidos",
+  "meet": "Quedad en un lugar público y revisa el artículo antes de pagar. Nunca envíes dinero por adelantado.",
+  "verified": "Teléfono verificado",
+  "noReviews": "Aún sin reseñas",
+  "listings": "anuncios",
+  "listing": "anuncio",
+  "yourListing": "Tu anuncio",
+  "edit": "Editar anuncio",
+  "anywhere": "Cualquier lugar de Palawan",
+  "town": "Ubicación",
+  "seller": "Vendedor"
  }
 }

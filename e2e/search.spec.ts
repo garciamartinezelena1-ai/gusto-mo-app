@@ -4,16 +4,21 @@ import { expect, test } from '@playwright/test';
 test('search filters: apply, share by URL, ignore junk, clear', async ({ page, context }) => {
   await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }, { name: 'gm_locale', value: 'en', url: 'http://localhost:3100' }]);
   await page.goto('/search?cat=gadgets');
-  await page.getByTestId('open-filters').click();
-  const dlg = page.getByRole('dialog');
-  await dlg.getByRole('button', { name: 'Price: low to high' }).click();
-  await dlg.getByLabel('Min').fill('100');
-  await dlg.getByLabel('Max').fill('5000');
-  await dlg.getByRole('button', { name: 'Used' }).click();
-  await dlg.getByRole('button', { name: 'Port Barton' }).click();
-  await dlg.getByRole('button', { name: 'Mobile phones' }).click();
-  await dlg.getByRole('button', { name: 'Show results' }).click();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.reload();
+  const side = page.getByRole('complementary');
+  await side.getByRole('button', { name: 'Price: low to high' }).click();
   await expect(page).toHaveURL(/sort=low/);
+  await side.getByLabel('Min').fill('100');
+  await side.getByLabel('Max').fill('5000');
+  await side.getByLabel('Max').blur();
+  await expect(page).toHaveURL(/max=5000/);
+  await side.getByRole('button', { name: 'Used', exact: true }).click();
+  await expect(page).toHaveURL(/cond=used/);
+  await side.getByLabel('Location').selectOption('San Vicente');
+  await expect(page).toHaveURL(/town=San\+Vicente|town=San%20Vicente/);
+  await side.getByRole('button', { name: 'Mobile phones' }).click();
+  await expect(page).toHaveURL(/sub=mobiles/);
   const url = new URL(page.url());
   expect(Object.fromEntries(url.searchParams)).toMatchObject({ cat: 'gadgets', sub: 'mobiles', min: '100', max: '5000', cond: 'used', town: 'San Vicente', sort: 'low' });
   await expect(page.getByTestId('filter-count')).toHaveText('· 5');
@@ -24,8 +29,9 @@ test('search filters: apply, share by URL, ignore junk, clear', async ({ page, c
 
   // clear keeps text and category
   await page.goto('/search?cat=gadgets&q=phone&min=100');
-  await page.getByTestId('open-filters').click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Clear filters' }).click();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.reload();
+  await page.getByTestId('clear-filters').click();
   await expect(page).toHaveURL(/\/search\?(q=phone&cat=gadgets|cat=gadgets&q=phone)$/);
 });
 

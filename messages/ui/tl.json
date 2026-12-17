@@ -811,5 +811,31 @@
    "Alahas",
    "Saya"
   ]
+ },
+ "pgs": {
+  "category": "Kategorya",
+  "allCats": "Lahat",
+  "reset": "I-reset ang filter",
+  "results": "resulta",
+  "nothing": "Walang nahanap",
+  "tryAnother": "Subukan ang ibang salita o i-reset ang filter.",
+  "pick": "Pumili ng kategorya o mag-type sa search box.",
+  "products": "Mga produkto",
+  "sort": "Ayusin",
+  "used": "Used",
+  "desc": "Paglalarawan",
+  "save": "I-save",
+  "chat": "Kausapin ang seller",
+  "similar": "Mga kahawig na item",
+  "meet": "Magkita sa pampublikong lugar at suriin ang item bago magbayad. Huwag magpadala ng pera nang maaga.",
+  "verified": "Verified ang phone",
+  "noReviews": "Wala pang review",
+  "listings": "listing",
+  "listing": "listing",
+  "yourListing": "Ang listing mo",
+  "edit": "I-edit ang listing",
+  "anywhere": "Kahit saan sa Palawan",
+  "town": "Lokasyon",
+  "seller": "Seller"
  }
 }

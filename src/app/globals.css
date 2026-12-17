@@ -263,3 +263,5 @@ h1, h2, h3 { font-family: var(--font-ui); letter-spacing: -0.02em; margin: 0; }
   .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .plans-grid .card-box { padding: 24px; border-radius: 24px; }
 }
+.place-hero .town-card { justify-self: start; min-width: 220px; }
+.place-hero h1 { font-size: clamp(30px, 4vw, 44px); }

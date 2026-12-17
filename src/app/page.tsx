@@ -10,7 +10,7 @@ import { Wordmark } from '@/components/Logo';
 import { fetchListings } from '@/lib/listings';
 import { fetchHomeStats } from '@/lib/homestats';
 
-const TOWN_CARDS = [{ key: 'elnido', town: 'El Nido' }, { key: 'portbarton', town: 'San Vicente' }] as const;
+const TOWN_CARDS = [{ key: 'elnido', town: 'El Nido', slug: 'el-nido' }, { key: 'portbarton', town: 'San Vicente', slug: 'port-barton' }] as const;
 const STEPS: { icon: IconName; key: 'find' | 'chat' | 'meet' }[] = [{ icon: 'search', key: 'find' }, { icon: 'chat', key: 'chat' }, { icon: 'user', key: 'meet' }];
 
 export default async function Home() {
@@ -39,7 +39,7 @@ export default async function Home() {
         </div>
         <div className="hero-towns" aria-label={t('towns')}>
           {TOWN_CARDS.map((c) => (
-            <Link key={c.key} href={`/search?town=${encodeURIComponent(c.town)}`} className="town-card">
+            <Link key={c.key} href={`/place/${c.slug}`} className="town-card">
               <Icon name="pin" size={22} />
               <b className="brand-font">{tf(`towns.${c.key}`)}</b>
               <span>{stats.byTown[c.town] ? t('count', { n: stats.byTown[c.town] }) : t('townEmpty')}</span>

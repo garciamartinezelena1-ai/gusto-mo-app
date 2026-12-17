@@ -665,5 +665,18 @@
     "p": "Ako › Burahin ang account ko. Permanenteng mabubura ang account, listing, larawan, mensahe at favourite mo."
    }
   ]
+ },
+ "place": {
+  "title": "Bumili at magbenta sa {name}",
+  "intro": {
+   "elnido": "El Nido, hilagang Palawan: mga taga-rito at bisitang nagbebenta at bumibili ng mga gamit na hindi na nila kailangan, mula surf gear hanggang muwebles. Lahat ay napagkakasunduan nang personal, walang komisyon.",
+   "portbarton": "Port Barton, San Vicente, Palawan: mga kapitbahay na nagbebenta at bumibili sa lugar. Ang mga listing dito ay nakalista sa San Vicente. Lahat ay napagkakasunduan nang personal, walang komisyon."
+  },
+  "seeAll": "Tingnan ang lahat ng listing",
+  "latest": "Pinakabago sa {name}",
+  "emptyTitle": "Wala pang listing sa {name}",
+  "emptyText": "Ikaw ang una: isang minuto lang at libre.",
+  "safety": "Magkita sa pampublikong lugar at magbayad lang kapag hawak mo na ang item.",
+  "helpLink": "Basahin ang mga tip sa kaligtasan"
  }
 }

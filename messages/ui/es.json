@@ -665,5 +665,18 @@
     "p": "Yo › Borrar mi cuenta. Tu cuenta, anuncios, fotos, mensajes y favoritos se eliminan para siempre."
    }
   ]
+ },
+ "place": {
+  "title": "Compra y vende en {name}",
+  "intro": {
+   "elnido": "El Nido, en el norte de Palawan: vecinos y visitantes que venden y compran lo que ya no usan, desde material de surf hasta muebles. Todo se acuerda en persona y sin comisión.",
+   "portbarton": "Port Barton, en San Vicente (Palawan): vecinos que compran y venden en la zona. Los anuncios de aquí figuran bajo San Vicente. Todo se acuerda en persona y sin comisión."
+  },
+  "seeAll": "Ver todos los anuncios",
+  "latest": "Lo último en {name}",
+  "emptyTitle": "Aún no hay anuncios en {name}",
+  "emptyText": "Sé el primero: lleva un minuto y es gratis.",
+  "safety": "Queda en un lugar público y paga solo cuando tengas el artículo en la mano.",
+  "helpLink": "Consejos de seguridad"
  }
 }

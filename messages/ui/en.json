@@ -665,5 +665,18 @@
     "p": "Me › Delete my account. Your account, listings, photos, messages and favourites are removed for good."
    }
   ]
+ },
+ "place": {
+  "title": "Buy and sell in {name}",
+  "intro": {
+   "elnido": "El Nido, in northern Palawan: locals and visitors selling and buying what they no longer need, from surf gear to furniture. Everything is arranged in person, with no commission.",
+   "portbarton": "Port Barton, in San Vicente, Palawan: neighbours selling and buying locally. Listings here are filed under San Vicente. Everything is arranged in person, with no commission."
+  },
+  "seeAll": "See all listings",
+  "latest": "Latest in {name}",
+  "emptyTitle": "Nothing listed in {name} yet",
+  "emptyText": "Be the first: it takes a minute and it is free.",
+  "safety": "Meet in a public place and pay only when you have the item in your hands.",
+  "helpLink": "Read the safety tips"
  }
 }

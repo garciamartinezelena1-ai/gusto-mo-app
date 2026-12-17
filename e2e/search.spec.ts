@@ -38,3 +38,19 @@ test('help centre opens from Me and answers in the chosen language', async ({ br
   await p.getByText('¿Cómo se paga?').click();
   await expect(p.getByText('Pagas al vendedor en persona')).toBeVisible();
 });
+
+// Place pages: the home town cards lead to them; unknown places are 404.
+test('place pages: home card opens El Nido; Port Barton is filed under San Vicente; unknown slug is 404', async ({ page, context }) => {
+  await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }, { name: 'gm_locale', value: 'en', url: 'http://localhost:3100' }]);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await page.locator('.town-card', { hasText: 'El Nido' }).click();
+  await expect(page).toHaveURL(/\/place\/el-nido$/);
+  await expect(page.locator('.hero h1')).toHaveText('Buy and sell in El Nido');
+  await page.screenshot({ path: '/tmp/claude-0/-home-user/b6d96f2a-6efa-5c79-819f-27acb896ef71/scratchpad/place-desk.png' });
+  await page.getByRole('link', { name: 'See all listings' }).click();
+  await expect(page).toHaveURL(/\/search\?town=El%20Nido/);
+  await page.goto('/place/port-barton');
+  await expect(page.getByText('Listings here are filed under San Vicente', { exact: false })).toBeVisible();
+  expect((await page.goto('/place/manila'))?.status()).toBe(404);
+});

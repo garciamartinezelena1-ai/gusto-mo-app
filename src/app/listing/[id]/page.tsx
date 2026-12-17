@@ -31,6 +31,8 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   const sold = l.status === 'sold';
   const place = [(l.barangay as { name: string } | null)?.name, (l.town as { name: string } | null)?.name].filter(Boolean).join(', ');
   const level = levelFor(seller.sold_count);
+  const { data: shop } = await supabase.from('shops').select('id,name').eq('owner_id', seller.id).maybeSingle();
+  const tsh = await getTranslations('shop');
   let fav = false;
   if (user) fav = Boolean((await supabase.from('favorites').select('listing_id').eq('user_id', user.id).eq('listing_id', id).maybeSingle()).data);
 
@@ -61,6 +63,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
           <div className="card-box">
             <Link href={`/u/${seller.id}`} style={{ fontWeight: 700, color: 'inherit' }}>{seller.display_name}</Link>
             <p className="help" style={{ margin: '4px 0 0' }}>{lv(level.key)} · {seller.sold_count}</p>
+            {shop && <Link href={`/shop/${shop.id}`} style={{ display: 'inline-block', marginTop: 6, fontWeight: 700, color: 'var(--action)' }}>{tsh('visit', { name: shop.name })}</Link>}
           </div>
           {user?.id === seller.id && ['available', 'reserved', 'paused'].includes(l.status) && (
             <Link href={`/listing/${id}/edit`} className="btn small" style={{ textDecoration: 'none', alignSelf: 'flex-start' }}>{ts('editListing')}</Link>)}

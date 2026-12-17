@@ -678,5 +678,29 @@
   "emptyText": "Ikaw ang una: isang minuto lang at libre.",
   "safety": "Magkita sa pampublikong lugar at magbayad lang kapag hawak mo na ang item.",
   "helpLink": "Basahin ang mga tip sa kaligtasan"
+ },
+ "shop": {
+  "mine": "Ang aking shop",
+  "create": "Magbukas ng shop",
+  "planNeeded": "Ang mga shop ay bahagi ng Business plan, na hindi pa bukas.",
+  "name": "Pangalan ng shop",
+  "description": "Tungkol sa shop",
+  "area": "Lugar",
+  "areaPh": "hal. malapit sa palengke",
+  "areaHelp": "Pangkalahatang lugar lang, hindi eksaktong address.",
+  "hours": "Oras ng bukas",
+  "contact": "Contact",
+  "badName": "Dapat 2 hanggang 60 character ang pangalan.",
+  "error": "Hindi na-save. Subukan ulit.",
+  "saving": "Sine-save…",
+  "save": "I-save",
+  "edit": "I-edit ang shop",
+  "follow": "I-follow",
+  "following": "Finofollow",
+  "followers": "{n, plural, one {# follower} other {# followers}}",
+  "listings": "{n, plural, one {# listing} other {# listing}}",
+  "noListings": "Walang ibinebenta ang shop na ito ngayon.",
+  "seller": "Tingnan ang profile at reviews ng nagbebenta",
+  "visit": "Bisitahin ang {name}"
  }
 }

@@ -678,5 +678,29 @@
   "emptyText": "Sé el primero: lleva un minuto y es gratis.",
   "safety": "Queda en un lugar público y paga solo cuando tengas el artículo en la mano.",
   "helpLink": "Consejos de seguridad"
+ },
+ "shop": {
+  "mine": "Mi tienda",
+  "create": "Abrir mi tienda",
+  "planNeeded": "Las tiendas forman parte del plan Business, que aún no está abierto.",
+  "name": "Nombre de la tienda",
+  "description": "Sobre la tienda",
+  "area": "Zona",
+  "areaPh": "p. ej. cerca del mercado",
+  "areaHelp": "Solo la zona general, no la dirección exacta.",
+  "hours": "Horario",
+  "contact": "Contacto",
+  "badName": "El nombre debe tener de 2 a 60 caracteres.",
+  "error": "No se pudo guardar. Inténtalo de nuevo.",
+  "saving": "Guardando…",
+  "save": "Guardar",
+  "edit": "Editar tienda",
+  "follow": "Seguir",
+  "following": "Siguiendo",
+  "followers": "{n, plural, one {# seguidor} other {# seguidores}}",
+  "listings": "{n, plural, one {# anuncio} other {# anuncios}}",
+  "noListings": "Esta tienda no tiene nada a la venta ahora mismo.",
+  "seller": "Ver el perfil y las reseñas del vendedor",
+  "visit": "Visitar {name}"
  }
 }

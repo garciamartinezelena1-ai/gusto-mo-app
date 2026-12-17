@@ -678,5 +678,29 @@
   "emptyText": "Be the first: it takes a minute and it is free.",
   "safety": "Meet in a public place and pay only when you have the item in your hands.",
   "helpLink": "Read the safety tips"
+ },
+ "shop": {
+  "mine": "My shop",
+  "create": "Open my shop",
+  "planNeeded": "Shops are part of the Business plan, which is not open yet.",
+  "name": "Shop name",
+  "description": "About the shop",
+  "area": "Area",
+  "areaPh": "e.g. near the market",
+  "areaHelp": "General area only, not an exact address.",
+  "hours": "Opening hours",
+  "contact": "Contact",
+  "badName": "The name needs 2 to 60 characters.",
+  "error": "Could not save. Try again.",
+  "saving": "Saving…",
+  "save": "Save",
+  "edit": "Edit shop",
+  "follow": "Follow",
+  "following": "Following",
+  "followers": "{n, plural, one {# follower} other {# followers}}",
+  "listings": "{n, plural, one {# listing} other {# listings}}",
+  "noListings": "This shop has nothing for sale right now.",
+  "seller": "See the seller's profile and reviews",
+  "visit": "Visit {name}"
  }
 }

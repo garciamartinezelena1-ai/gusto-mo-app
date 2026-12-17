@@ -8,6 +8,7 @@ const BUYER = 'b0000000-0000-0000-0000-00000000000b';
 const SELLER = 'a0000000-0000-0000-0000-00000000000a';
 const ADMIN = 'ad000000-0000-0000-0000-0000000000ad';
 const L1 = '11111111-1111-1111-1111-111111111111';
+const SH1 = '33333333-3333-3333-3333-333333333333';
 const C1 = '22222222-2222-2222-2222-222222222222';
 
 let s;
@@ -31,6 +32,8 @@ const reset = () => {
       { id: 'f0000000-0000-0000-0000-000000000002', user_id: SELLER, type: 'new_message', body: 'Available pa po?', link: 'https://evil.example', read_at: null, created_at: '2026-03-05T09:00:00Z' },
       { id: 'f0000000-0000-0000-0000-000000000003', user_id: SELLER, type: 'meetup', body: 'Beach', link: '/inbox', read_at: '2026-03-04T10:00:00Z', created_at: '2026-03-04T09:00:00Z' },
     ],
+    shop: { id: SH1, owner_id: SELLER, name: 'Surf Shack', description: 'Boards and repairs', location_text: 'Near the market', opening_hours: '9-5', contact: null, logo_path: null, cover_path: null, town: { name: 'El Nido' } },
+    follows: [],
     messages: [], offers: [], meetups: [], reviews: [], reports: [], blocks: [], log: [],
   };
 };
@@ -134,6 +137,8 @@ const table = (name, req, url) => {
       const m = s.mine.find((l) => l.id === id); if (m) return pick([m]);
       return pick([s.listing]);
     }
+    case 'shops': return pick(id === SH1 || /owner_id=eq\./.test(url) && url.includes(SELLER) ? [s.shop] : []);
+    case 'shop_follows': return pick(s.follows.filter((f) => !/user_id=eq\./.test(url) || url.includes(f.user_id)));
     case 'notifications': return s.notifs.filter((n) => n.user_id === actorOf(req) );
     case 'plans': return [{ code: 'free', price_centavos: 0, monthly_credits: 0, listing_limit: 7, has_storefront: false }, { code: 'plus', price_centavos: 14900, monthly_credits: 2, listing_limit: 20, has_storefront: false }, { code: 'business', price_centavos: 89900, monthly_credits: 4, listing_limit: 30, has_storefront: true }];
     case 'places': return pick([{ id: 1 }]);
@@ -190,6 +195,7 @@ const server = http.createServer(async (req, res) => {
       if (s.reports.some((r) => r.status === 'open' && r.reporter_id === me && r.target_type === json.target_type && r.target_id === json.target_id)) return bad(res, 409, 'duplicate key value violates unique constraint "one_open_report"', '23505');
       s.reports.push({ id: randomUUID(), status: 'open', created_at: now(), ...json }); return ok(res, undefined, 201);
     }
+    if (m[1] === 'shop_follows') { s.follows.push({ ...json }); return ok(res, undefined, 201); }
     if (m[1] === 'blocks') {
       if (s.blocks.some((b) => b.blocker_id === me && b.blocked_id === json.blocked_id)) return bad(res, 409, 'duplicate key', '23505');
       s.blocks.push({ created_at: now(), ...json }); return ok(res, undefined, 201);
@@ -212,6 +218,8 @@ const server = http.createServer(async (req, res) => {
     const { town_id, barangay_id, category_id, ...rest } = json; Object.assign(l, rest, category_id ? { category_id } : {});
     return ok(res, undefined, 204);
   }
+  if (m && req.method === 'DELETE' && m[1] === 'shop_follows') { s.follows = s.follows.filter((f) => f.user_id !== me); return ok(res, undefined, 204); }
+  if (m && req.method === 'PATCH' && m[1] === 'shops') { if (me !== SELLER) return bad(res, 404, 'not found', 'PGRST116'); Object.assign(s.shop, json); return ok(res, undefined, 204); }
   if (m && req.method === 'DELETE' && m[1] === 'blocks') { const bid = /blocked_id=eq\.([0-9a-f-]+)/.exec(url)?.[1]; s.blocks = s.blocks.filter((b) => !(b.blocker_id === me && b.blocked_id === bid)); return ok(res, undefined, 204); }
   ok(res, {});
 });

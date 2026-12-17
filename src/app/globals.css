@@ -265,3 +265,10 @@ h1, h2, h3 { font-family: var(--font-ui); letter-spacing: -0.02em; margin: 0; }
 }
 .place-hero .town-card { justify-self: start; min-width: 220px; }
 .place-hero h1 { font-size: clamp(30px, 4vw, 44px); }
+/* ---------- shop storefront ---------- */
+.shop-cover { height: 120px; background: linear-gradient(135deg, var(--action, #00a48c), #0b7f6e) center / cover; }
+.shop-info { display: flex; align-items: center; gap: 14px; padding: 0 16px 12px; margin-top: -28px; flex-wrap: wrap; }
+.shop-logo { width: 72px; height: 72px; border-radius: 20px; background: #fff; border: 3px solid #fff; box-shadow: var(--shadow, 0 2px 10px rgba(0,0,0,.12)); object-fit: cover; display: grid; place-items: center; color: var(--action); flex: none; }
+.shop-info > div { padding-top: 30px; }
+.shop-details { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+@media (min-width: 900px) { .shop-cover { height: 180px; } }

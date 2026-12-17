@@ -32,7 +32,7 @@ export function SignInForm() {
     setBusy(true); setErr('');
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithOtp(
-      id.kind === 'email' ? { email: id.value, options: { shouldCreateUser: true } } : { phone: id.value, options: { shouldCreateUser: true } });
+      id.kind === 'email' ? { email: id.value, options: { shouldCreateUser: true, emailRedirectTo: `${location.origin}/auth/callback` } } : { phone: id.value, options: { shouldCreateUser: true } });
     setBusy(false);
     if (error) return setErr(t('error'));
     setIdent(id); setStep('code'); setCool(45); setReset((n) => n + 1);
@@ -94,6 +94,7 @@ export function SignInForm() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <h1 style={{ fontSize: 26, fontWeight: 800 }}>{t('codeTitle')}</h1>
             <p className="help">{t('codeSent', { to: ident.kind === 'invalid' ? '' : ident.value })}</p>
+            {ident.kind === 'email' && <p className="help">{t('linkHint')}</p>}
             <OtpBoxes onComplete={verify} disabled={busy} resetKey={reset} label={t('codeTitle')} />
             {err && <p className="error" role="alert">{err}</p>}
                         <button className="btn ghost" disabled={cool > 0 || busy} onClick={() => send(ident)}>{cool > 0 ? t('resendIn', { s: cool }) : t('resend')}</button>

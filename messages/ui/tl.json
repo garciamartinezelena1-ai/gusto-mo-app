@@ -47,6 +47,7 @@
   "google": "Magpatuloy gamit ang Google",
   "codeTitle": "Ilagay ang code",
   "codeSent": "Pinadala sa {to}",
+  "linkHint": "Kung link ang laman ng email at hindi code, buksan ito sa parehong browser na ito.",
   "digit": "Digit {n}",
   "verify": "Kumpirmahin",
   "resend": "Ipadala ulit ang code",

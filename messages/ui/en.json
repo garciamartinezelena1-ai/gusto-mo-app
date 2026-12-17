@@ -47,6 +47,7 @@
   "google": "Continue with Google",
   "codeTitle": "Enter the code",
   "codeSent": "Sent to {to}",
+  "linkHint": "If the email has a link instead of a code, open it in this same browser.",
   "digit": "Digit {n}",
   "verify": "Verify",
   "resend": "Resend code",

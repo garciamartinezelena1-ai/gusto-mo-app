@@ -302,7 +302,9 @@
   "editListing": "I-edit ang listing",
   "manage": "Mga listing ko",
   "was": "dati {price}",
-  "removePhoto": "Alisin ang litrato"
+  "removePhoto": "Alisin ang litrato",
+  "previewTitle": "Preview",
+  "previewNote": "Ganito makikita ng mga mamimili ang listing mo."
  },
  "listing": {
   "status": {

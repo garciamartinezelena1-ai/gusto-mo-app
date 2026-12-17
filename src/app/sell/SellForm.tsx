@@ -1,7 +1,7 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { toCentavos } from '@/lib/money';
 import { isNative, pickPhotos, takePhoto } from '@/lib/native';
@@ -31,6 +31,7 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
   const tc = useTranslations('categories');
   const ts = useTranslations('subcategories');
   const ts2 = useTranslations('safety');
+  const f = useFormatter();
   const router = useRouter();
   const editing = !!initial;
   const [files, setFiles] = useState<File[]>([]);
@@ -96,7 +97,17 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
     } catch { setBusy(false); setErr(t('error')); }
   };
 
+  // Live preview of the card as buyers will see it. Local object URLs only; revoked when the photo changes.
+  const firstFile = files[0];
+  const previewUrl = useMemo(() => (firstFile ? URL.createObjectURL(firstFile) : null), [firstFile]);
+  useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
+  const pPhoto = kept[0]?.url ?? previewUrl;
+  const pCat = cats.find((c) => c.id === cat);
+  const pPrice = Number(price);
+  const pPlace = place ? [place.barangay, place.town].filter(Boolean).join(', ') : '';
+
   return (
+    <div className="sell-layout">
     <main className="page rise">
       <div className="field">
         <label>{t('photos')}</label>
@@ -150,5 +161,21 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
       <button className="btn" disabled={busy} onClick={submit}>{busy ? (editing ? t('saving') : t('posting')) : (editing ? t('save') : t('post'))}</button>
       <LocationPicker open={open} onClose={() => setOpen(false)} onPick={setPlace} />
     </main>
+    <aside className="sell-preview" aria-label={t('previewTitle')}>
+      <h2 className="sec-h">{t('previewTitle')}</h2>
+      <div className="card-box" style={{ padding: 0, overflow: 'hidden' }} data-testid="sell-preview">
+        <div style={{ aspectRatio: '1 / 1', background: `linear-gradient(135deg, ${pCat?.color ?? '#00C2A8'}, ${pCat?.color2 ?? '#008F7A'})`, display: 'grid', placeItems: 'center', color: '#fff', overflow: 'hidden' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {pPhoto ? <img src={pPhoto} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Icon name={(pCat?.icon ?? 'cam') as 'cam'} size={44} stroke={1.6} />}
+        </div>
+        <div style={{ padding: '12px 14px 14px' }}>
+          <div className="brand-font" style={{ fontSize: 18, fontWeight: 700 }}>{pPrice > 0 ? f.number(pPrice, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 }) : '—'}</div>
+          <div style={{ fontSize: 15, overflowWrap: 'anywhere' }}>{title || t('itemTitlePh')}</div>
+          {pPlace && <div className="help" style={{ fontSize: 13 }}>{pPlace}</div>}
+        </div>
+      </div>
+      <p className="help">{t('previewNote')}</p>
+    </aside>
+    </div>
   );
 }

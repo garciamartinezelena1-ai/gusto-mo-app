@@ -123,3 +123,26 @@ test('plans page lists the plans; payments closed message; legal pages have real
   await expect(p.getByText('What you may list')).toBeVisible();
   await ctx.close();
 });
+
+test('desktop sell page shows a live preview of the card; phone does not', async ({ browser }) => {
+  const d = await browser.newContext({ baseURL: BASE, viewport: { width: 1280, height: 900 } });
+  await login(d, SELLER);
+  const p = await d.newPage(); await p.request.post(`${API}/__reset`);
+  await p.goto('/listing/f1000000-0000-0000-0000-000000000001/edit');
+  const prev = p.getByTestId('sell-preview');
+  await expect(prev).toBeVisible();
+  await expect(prev).toContainText('Surfboard 6ft');
+  await p.locator('#t').fill('Brand new title');
+  await p.locator('#p').fill('1234');
+  await expect(prev).toContainText('Brand new title');
+  await expect(prev).toContainText('1,234');
+  await p.screenshot({ path: '/tmp/claude-0/-home-user/b6d96f2a-6efa-5c79-819f-27acb896ef71/scratchpad/sell-desk.png' });
+  await p.goto('/plans'); await p.screenshot({ path: '/tmp/claude-0/-home-user/b6d96f2a-6efa-5c79-819f-27acb896ef71/scratchpad/plans-desk.png' });
+  await d.close();
+  const m = await browser.newContext({ baseURL: BASE, viewport: { width: 390, height: 800 } });
+  await login(m, SELLER);
+  const q = await m.newPage();
+  await q.goto('/listing/f1000000-0000-0000-0000-000000000001/edit');
+  await expect(q.getByTestId('sell-preview')).toBeHidden();
+  await m.close();
+});

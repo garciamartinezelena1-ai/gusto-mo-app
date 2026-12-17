@@ -302,7 +302,9 @@
   "editListing": "Edit listing",
   "manage": "My listings",
   "was": "was {price}",
-  "removePhoto": "Remove photo"
+  "removePhoto": "Remove photo",
+  "previewTitle": "Preview",
+  "previewNote": "This is how your listing will look to buyers."
  },
  "listing": {
   "status": {

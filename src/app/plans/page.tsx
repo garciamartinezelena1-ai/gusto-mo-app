@@ -17,7 +17,7 @@ export default async function PlansPage() {
     if (signedIn) current = ((await supabase.rpc('my_entitlements')).data as { plan: string }[] | null)?.[0]?.plan ?? null;
   }
   return (
-    <div className="shell">
+    <div className="shell wide">
       <TopBar title={t('title')} />
       <main className="page">
         <p className="help">{t('intro')}</p>

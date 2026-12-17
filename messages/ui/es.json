@@ -302,7 +302,9 @@
   "editListing": "Editar anuncio",
   "manage": "Mis anuncios",
   "was": "antes {price}",
-  "removePhoto": "Quitar foto"
+  "removePhoto": "Quitar foto",
+  "previewTitle": "Vista previa",
+  "previewNote": "Así verán tu anuncio los compradores."
  },
  "listing": {
   "status": {

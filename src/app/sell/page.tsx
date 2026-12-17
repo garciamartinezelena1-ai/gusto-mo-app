@@ -18,7 +18,7 @@ export default async function Sell() {
     if (user) onboarded = Boolean((await supabase.from('profiles').select('onboarded').eq('id', user.id).single()).data?.onboarded);
   }
   return (
-    <div className="shell">
+    <div className="shell wide">
       <TopBar title={t('title')} />
       {!user ? (
         <main className="empty"><p>{t('signInNeeded')}</p><Link href="/signin" className="btn small" style={{ textDecoration: 'none' }}>{t('signInNeeded')}</Link></main>

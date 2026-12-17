@@ -22,6 +22,7 @@ export function Plans({ plans, current, signedIn }: { plans: PlanRow[]; current:
 
   return (
     <>
+      <div className="plans-grid">
       {plans.map((p) => (
         <section key={p.code} className="card-box" aria-label={t(`names.${p.code}`)} data-testid={`plan-${p.code}`} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
@@ -34,6 +35,7 @@ export function Plans({ plans, current, signedIn }: { plans: PlanRow[]; current:
           {p.code === current ? <span className="chip" style={{ alignSelf: 'flex-start' }}>{t('yourPlan')}</span>
             : p.code !== 'free' && signedIn && <button className="btn small" disabled={!!busy} onClick={() => choose(p.code)}>{busy === p.code ? t('working') : t('choose')}</button>}
         </section>))}
+      </div>
       {msg && <p className={msg.ok ? 'help' : 'error'} role="status">{msg.text}</p>}
       <p className="help">{t('fine')}</p>
     </>

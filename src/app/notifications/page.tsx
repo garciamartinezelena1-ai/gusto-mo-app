@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgPage } from '@/components/proto/PgPage';
 import { createClient } from '@/lib/supabase/server';
 import type { Notif } from '@/lib/notifications';
 import { NotificationList } from './NotificationList';
@@ -15,10 +14,9 @@ export default async function Notifications() {
     if (user) rows = ((await supabase.from('notifications').select('id,type,body,link,read_at,created_at').order('created_at', { ascending: false }).limit(60)).data as Notif[] | null) ?? [];
   }
   return (
-    <div className="shell">
-      <TopBar title={t('title')} />
-      {!user ? <main className="empty"><p>{t('signIn')}</p><Link href="/signin" className="btn small" style={{ textDecoration: 'none' }}>{t('signInCta')}</Link></main> : <NotificationList initial={rows} />}
-      <BottomNav />
-    </div>
+    <PgPage title={t('title')}>
+      {!user ? <div className="empty"><p>{t('signIn')}</p><Link href="/signin" className="btn small" style={{ textDecoration: 'none' }}>{t('signInCta')}</Link></div> : <NotificationList initial={rows} />}
+      
+    </PgPage>
   );
 }

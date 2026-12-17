@@ -1,6 +1,6 @@
 import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { TopBar } from '@/components/TopBar';
+import { PgPage } from '@/components/proto/PgPage';
 import { createClient } from '@/lib/supabase/server';
 import { ModerationQueue, type QueueRow } from './ModerationQueue';
 
@@ -15,12 +15,11 @@ export default async function Admin() {
   if (isAdmin !== true) notFound();
   const rows = ((await supabase.rpc('admin_report_queue')).data as QueueRow[] | null) ?? [];
   return (
-    <div className="shell no-nav">
-      <TopBar title={t('title')} fallbackHref="/me" />
-      <main className="page">
+    <PgPage title={t('title')}>
+      <div className="page">
         <p className="help" data-testid="queue-count">{t('count', { n: rows.length })}</p>
         <ModerationQueue rows={rows} />
-      </main>
-    </div>
+      </div>
+    </PgPage>
   );
 }

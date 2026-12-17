@@ -1,15 +1,13 @@
 import { getTranslations } from 'next-intl/server';
-import { TopBar } from '@/components/TopBar';
-import { BottomNav } from '@/components/BottomNav';
+import { PgPage } from '@/components/proto/PgPage';
 
 export default async function HelpPage() {
   const t = await getTranslations('help');
   const email = process.env.NEXT_PUBLIC_SUPPORT_EMAIL;
   const items = t.raw('items') as { h: string; p: string }[];
   return (
-    <div className="shell">
-      <TopBar title={t('title')} fallbackHref="/me" />
-      <main className="page">
+    <PgPage title={t('title')}>
+      <div className="page">
         <p className="help">{t('intro')}</p>
         {items.map((it, i) => (
           <details key={i} className="card-box" style={{ padding: '12px 14px', marginBottom: 8 }}>
@@ -17,8 +15,8 @@ export default async function HelpPage() {
             <p style={{ margin: '8px 0 0', lineHeight: 1.55 }}>{it.p}</p>
           </details>))}
         <p className="help">{email ? <>{t('contact', { email })}</> : t('noEmail')}</p>
-      </main>
-      <BottomNav />
-    </div>
+      </div>
+      
+    </PgPage>
   );
 }

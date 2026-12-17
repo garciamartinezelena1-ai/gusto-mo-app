@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { TopBar } from '@/components/TopBar';
+import { PgPage } from '@/components/proto/PgPage';
 import { createClient } from '@/lib/supabase/server';
 import { UnblockButton } from './UnblockButton';
 
@@ -12,9 +12,8 @@ export default async function BlockedUsers() {
   if (!user) redirect('/signin');
   const rows = ((await supabase.rpc('my_blocked_users')).data as { user_id: string; display_name: string | null }[] | null) ?? [];
   return (
-    <div className="shell no-nav">
-      <TopBar title={t('blockedTitle')} fallbackHref="/me" />
-      <main className="page">
+    <PgPage title={t('blockedTitle')}>
+      <div className="page">
         <p className="help">{t('blockedHelp')}</p>
         {rows.length === 0 ? <p className="empty">{t('blockedEmpty')}</p> : rows.map((r) => (
           <div key={r.user_id} className="list-row" data-testid="blocked-row">
@@ -23,7 +22,7 @@ export default async function BlockedUsers() {
             <UnblockButton me={user.id} blockedId={r.user_id} label={t('unblock')} />
           </div>
         ))}
-      </main>
-    </div>
+      </div>
+    </PgPage>
   );
 }

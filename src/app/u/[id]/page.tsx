@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgPage } from '@/components/proto/PgPage';
 import { Icon } from '@/components/Icon';
 import { ListingGrid } from '@/components/ListingGrid';
 import { createClient } from '@/lib/supabase/server';
@@ -35,9 +34,8 @@ export default async function PublicProfile({ params }: { params: Promise<{ id: 
   const level = levelFor(p.sold_count);
 
   return (
-    <div className="shell wide">
-      <TopBar title={t('title')} />
-      <main className="page">
+    <PgPage title={t('title')} wide>
+      <div className="page">
         <section className="card-box">
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <Avatar path={p.avatar_path} name={p.display_name} size={72} />
@@ -58,8 +56,8 @@ export default async function PublicProfile({ params }: { params: Promise<{ id: 
             <b>{'★'.repeat(r.stars)}{'☆'.repeat(5 - r.stars)}</b> <span className="help">{r.author ?? t('unnamed')}</span>
             {r.body && <p style={{ margin: '6px 0 0' }}>{r.body}</p>}
           </article>))}
-      </main>
-      <BottomNav />
-    </div>
+      </div>
+      
+    </PgPage>
   );
 }

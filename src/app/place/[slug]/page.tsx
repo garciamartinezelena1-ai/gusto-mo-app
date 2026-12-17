@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { CategoryGrid } from '@/components/CategoryGrid';
-import { ListingGrid } from '@/components/ListingGrid';
-import { Icon } from '@/components/Icon';
-import { TopBar } from '@/components/TopBar';
+import { PgShell } from '@/components/proto/PgShell';
+import { PgCard } from '@/components/proto/PgCards';
+import cats from '@/data/categories.json';
+import { Icon as PIcon, type IconName } from '@/components/Icon';
+import { getTranslations as gt } from 'next-intl/server';
 import { fetchListings } from '@/lib/listings';
 import { tally } from '@/lib/homestats';
 
@@ -24,39 +24,40 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const { items, error } = await fetchListings({ limit: 60, filters: { town: place.town, sort: 'new' } });
   const stats = tally(items.map((i) => ({ category_id: i.category_id, town: i.town ? { name: i.town } : null })));
   const name = tf(`towns.${place.key}`);
+  const tcat = await gt('categories');
   return (
-    <div className="shell wide">
-      <TopBar title={name} />
-      <header className="hero place-hero">
-        <div className="hero-copy">
-          <h1 className="brand-font">{t('title', { name })}</h1>
-          <p className="lead">{t(`intro.${place.key}`)}</p>
-          <div className="hero-ctas">
-            <Link href={`/search?town=${encodeURIComponent(place.town)}`} className="btn small" style={{ textDecoration: 'none' }}>{t('seeAll')}</Link>
-            <Link href="/sell" className="chip-link">{th('sellCta')}</Link>
-          </div>
+    <PgShell>
+      <div className="wrap" style={{ paddingTop: 36, paddingBottom: 48 }}>
+        <h1 style={{ fontSize: 'clamp(32px,4vw,52px)' }}>{t('title', { name })}</h1>
+        <p className="muted" style={{ fontSize: 18, maxWidth: 640 }}>{t(`intro.${place.key}`)}</p>
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', margin: '8px 0 28px' }}>
+          <Link href={`/search?town=${encodeURIComponent(place.town)}`} className="btn" style={{ textDecoration: 'none' }}>{t('seeAll')}</Link>
+          <Link href="/sell" className="btn ghost" style={{ textDecoration: 'none' }}>{th('sellCta')}</Link>
+          <span className="muted">{items.length ? th('count', { n: items.length }) : th('townEmpty')}</span>
         </div>
-        <div className="town-card" style={{ cursor: 'default' }}>
-          <Icon name="pin" size={22} />
-          <b className="brand-font">{name}</b>
-          <span>{items.length ? th('count', { n: items.length }) : th('townEmpty')}</span>
-        </div>
-      </header>
-      <main className="page" style={{ gap: 32 }}>
-        {items.length > 0 && <section aria-labelledby="pc"><h2 id="pc" className="sec-h">{th('categories')}</h2><CategoryGrid counts={stats.byCategory} town={place.town} /></section>}
-        <section aria-labelledby="pf">
-          <h2 id="pf" className="sec-h">{t('latest', { name })}</h2>
-          {error ? <p className="empty">{th('loadError')}</p> : items.length === 0 ? (
-            <div className="empty card-box">
-              <h3 style={{ color: 'var(--ink)', fontSize: 17, fontWeight: 800 }}>{t('emptyTitle', { name })}</h3>
-              <p>{t('emptyText')}</p>
-              <Link href="/sell" className="btn small" style={{ textDecoration: 'none' }}>{th('sellCta')}</Link>
+        {items.length > 0 && (
+          <>
+            <div className="sec"><h2>{th('categories')}</h2></div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(180px,1fr))', gap: 12 }}>
+              {cats.map((c) => (
+                <Link key={c.id} href={`/search?cat=${c.id}&town=${encodeURIComponent(place.town)}`} className="catc" style={{ ['--tb' as string]: c.color, ['--tf' as string]: c.color2, textDecoration: 'none' }}>
+                  <span className="ci"><PIcon name={c.icon as IconName} size={22} /></span>
+                  <span><b>{tcat(c.id)}</b><small>{stats.byCategory[c.id] ?? 0}</small></span>
+                </Link>
+              ))}
             </div>
-          ) : <ListingGrid items={items.slice(0, 24)} />}
-        </section>
-        <p className="muted" style={{ fontSize: 13 }}>{t('safety')} <Link href="/help" style={{ color: 'var(--brand-d, inherit)', fontWeight: 700 }}>{t('helpLink')}</Link></p>
-      </main>
-      <BottomNav />
-    </div>
+          </>
+        )}
+        <div className="sec"><h2>{t('latest', { name })}</h2></div>
+        {error ? <p className="empty">{th('loadError')}</p> : items.length === 0 ? (
+          <div className="empty box">
+            <h3 style={{ fontSize: 17 }}>{t('emptyTitle', { name })}</h3>
+            <p>{t('emptyText')}</p>
+            <Link href="/sell" className="btn" style={{ textDecoration: 'none' }}>{th('sellCta')}</Link>
+          </div>
+        ) : <div className="grid">{await Promise.all(items.slice(0, 24).map((it, i) => <PgCard key={it.id} it={it} si={i} />))}</div>}
+        <p className="muted" style={{ fontSize: 13, marginTop: 28 }}>{t('safety')} <Link href="/help" style={{ color: 'var(--b)', fontWeight: 700 }}>{t('helpLink')}</Link></p>
+      </div>
+    </PgShell>
   );
 }

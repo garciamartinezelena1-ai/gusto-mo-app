@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgPage } from '@/components/proto/PgPage';
 import { createClient } from '@/lib/supabase/server';
 import { NewShop } from './NewShop';
 
@@ -14,6 +13,6 @@ export default async function NewShopPage() {
   const { data: s } = await supabase.from('shops').select('id').eq('owner_id', user.id).maybeSingle();
   if (s) redirect(`/shop/${s.id}`);
   const plan = ((await supabase.rpc('my_entitlements')).data as { plan: string }[] | null)?.[0]?.plan;
-  return (<div className="shell"><TopBar title={t('create')} />{plan === 'business' ? <NewShop /> : (
-    <main className="page"><p className="card-box">{t('planNeeded')}</p></main>)}<BottomNav /></div>);
+  return (<PgPage title={t('create')}>{plan === 'business' ? <NewShop /> : (
+    <div className="page"><p className="card-box">{t('planNeeded')}</p></div>)}</PgPage>);
 }

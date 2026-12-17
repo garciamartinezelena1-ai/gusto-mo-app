@@ -1,8 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
-import { ListingGrid } from '@/components/ListingGrid';
+import { PgPage } from '@/components/proto/PgPage';
+import { PgCard } from '@/components/proto/PgCards';
 import { createClient } from '@/lib/supabase/server';
 import { photoUrl, type ListingCard } from '@/lib/listings';
 
@@ -23,8 +22,8 @@ export default async function Favorites() {
       created_at: r.created_at as string, town: (r.town as { name: string } | null)?.name ?? null, photo: photoUrl(ph?.path ?? null) }];
   });
   return (
-    <div className="shell wide"><TopBar title={t('favorites')} />
-      <main className="page">{items.length ? <ListingGrid items={items} /> : <div className="empty"><p>{t('noFavorites')}</p></div>}</main>
-      <BottomNav /></div>
+    <PgPage title={t('favorites')} wide>
+      {items.length ? <div className="grid">{await Promise.all(items.map((it, i) => <PgCard key={it.id} it={it} si={i} />))}</div> : <div className="empty"><p>{t('noFavorites')}</p></div>}
+      </PgPage>
   );
 }

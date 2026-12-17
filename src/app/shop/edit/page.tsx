@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgPage } from '@/components/proto/PgPage';
 import { createClient } from '@/lib/supabase/server';
 import { EditShop } from './EditShop';
 
@@ -13,5 +12,5 @@ export default async function EditShopPage() {
   if (!user) redirect('/signin');
   const { data: s } = await supabase.from('shops').select('id,name,description,location_text,opening_hours,contact').eq('owner_id', user.id).maybeSingle();
   if (!s) redirect('/me');
-  return (<div className="shell"><TopBar title={t('edit')} /><EditShop shop={s} /><BottomNav /></div>);
+  return (<PgPage title={t('edit')}><EditShop shop={s} /></PgPage>);
 }

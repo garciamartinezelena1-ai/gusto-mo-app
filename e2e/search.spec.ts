@@ -52,7 +52,7 @@ test('place pages: home card opens El Nido; Port Barton is filed under San Vicen
   await page.goto('/');
   await page.locator('a.cty', { hasText: 'El Nido' }).first().click();
   await expect(page).toHaveURL(/\/place\/el-nido$/);
-  await expect(page.locator('.hero h1')).toHaveText('Buy and sell in El Nido');
+  await expect(page.locator('main h1')).toHaveText('Buy and sell in El Nido');
   await page.screenshot({ path: '/tmp/claude-0/-home-user/b6d96f2a-6efa-5c79-819f-27acb896ef71/scratchpad/place-desk.png' });
   await page.getByRole('link', { name: 'See all listings' }).click();
   await expect(page).toHaveURL(/\/search\?town=El%20Nido/);

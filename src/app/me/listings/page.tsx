@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgPage } from '@/components/proto/PgPage';
 import { createClient } from '@/lib/supabase/server';
 import { photoUrl } from '@/lib/listings';
 import { MyListings } from './MyListings';
@@ -22,10 +21,9 @@ export default async function MyListingsPage() {
     return { id: l.id, title: l.title, price_centavos: l.price_centavos, previous_price_centavos: l.previous_price_centavos, status: l.status, created_at: l.created_at, category_id: l.category_id, photo: ph ? photoUrl(ph.path) : null };
   });
   return (
-    <div className="shell">
-      <TopBar title={t('title')} />
+    <PgPage title={t('title')}>
       <MyListings initial={rows} limit={ent?.[0]?.listing_limit ?? 7} />
-      <BottomNav />
-    </div>
+      
+    </PgPage>
   );
 }

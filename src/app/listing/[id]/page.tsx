@@ -28,7 +28,6 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   const lv = await getTranslations('levels');
   const tc = await getTranslations('categories');
   const tch = await getTranslations('chat');
-  const ts = await getTranslations('sell');
   const f = await getFormatter();
   const { data: { user } } = await supabase.auth.getUser();
   const photos = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position);

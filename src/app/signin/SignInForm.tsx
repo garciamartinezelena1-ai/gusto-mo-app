@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { createClient, hasSupabase } from '@/lib/supabase/client';
 import { parseIdentifier, type Identifier } from '@/lib/identifier';
-import { TopBar } from '@/components/TopBar';
 import { OtpBoxes } from '@/components/OtpBoxes';
 import { OAUTH_REDIRECT, isNative } from '@/lib/native';
 import { Wordmark } from '@/components/Logo';
@@ -66,9 +65,8 @@ export function SignInForm() {
   };
 
   return (
-    <div className="shell no-nav">
-      <TopBar fallbackHref="/welcome" />
-      <main className="page rise" style={{ gap: 20 }}>
+    <div className="box" style={{ maxWidth: 480, margin: '0 auto' }}>
+      <div className="page rise" style={{ gap: 20, display: 'flex', flexDirection: 'column', padding: 0 }}>
         <Wordmark size={26} />
         {step === 'id' ? (
           <form onSubmit={(e) => { e.preventDefault(); send(parseIdentifier(raw)); }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -104,7 +102,7 @@ export function SignInForm() {
             <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); }}>{t('change')}</button>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

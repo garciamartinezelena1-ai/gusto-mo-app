@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
-import { TopBar } from '@/components/TopBar';
 import { Icon } from '@/components/Icon';
 import { LocationPicker, type PickedPlace } from '@/components/LocationPicker';
 
@@ -58,9 +57,9 @@ export function SetupForm({ initialName, userId }: { initialName: string; userId
   };
 
   return (
-    <div className="shell no-nav">
-      <TopBar title={t('title')} fallbackHref="/signin" />
-      <main className="page rise">
+    <div className="box" style={{ maxWidth: 520, margin: '0 auto' }}>
+      <h1 style={{ fontSize: 28, marginBottom: 16 }}>{t('title')}</h1>
+      <div className="page rise" style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <label style={{ width: 88, height: 88, borderRadius: 28, background: 'var(--bg-bot)', border: '1px dashed var(--brand-deep)', display: 'grid', placeItems: 'center', overflow: 'hidden', cursor: 'pointer', position: 'relative' }}>
             {preview ? <Image src={preview} alt="" fill unoptimized style={{ objectFit: 'cover' }} /> : <Icon name="cam" size={30} />}
@@ -82,7 +81,7 @@ export function SetupForm({ initialName, userId }: { initialName: string; userId
         </div>
         {err && <p className="error" role="alert">{err}</p>}
         <button className="btn" disabled={!valid || busy} onClick={submit}>{t('finish')}</button>
-      </main>
+      </div>
       <LocationPicker open={open} onClose={() => setOpen(false)} onPick={setPlace} />
     </div>
   );

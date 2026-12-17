@@ -536,3 +536,7 @@
 @media (min-width:900px){.pg .inbox-list{flex:none;width:360px}}
 .pg .chat .msgs{min-height:0;height:auto;flex:1;overflow-y:auto;background:var(--bg);border:0;border-radius:0}
 .pg .composer textarea{min-height:46px;max-height:120px;padding:11px 14px;border-radius:18px;resize:none}
+.pg .pgbody .page{padding:0;max-width:none}
+.pg .pgbody .page.rise{animation:none}
+.pg .pgbody>main.empty,.pg .pgbody>.empty{padding:40px 0}
+.pg .card-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}

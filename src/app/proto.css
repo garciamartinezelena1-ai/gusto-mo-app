@@ -543,3 +543,20 @@
 @media (max-width:700px){.pg .hdr .row1{height:auto;flex-wrap:wrap;padding:8px 0 10px;row-gap:8px}.pg .hdr .row1 .logo{margin-right:auto}.pg .hdr .row1 .sbox{order:5;flex:1 1 100%;max-width:none;min-width:0}.pg .sbox input{height:44px}}
 .pg .sidebtn{display:none}
 @media (max-width:980px){.pg .sidebtn{display:inline-flex;align-self:flex-start}.pg .sidewrap .side{display:none}.pg .sidewrap.open .side{display:flex}.pg .sidewrap{display:flex;flex-direction:column;gap:12px}}
+
+/* home map v2 */
+.pg .isle{padding:0!important;overflow:hidden;background:radial-gradient(90% 70% at 70% 15%,#1F6E7A 0%,#0F3D4A 45%,#08222B 100%)!important;border:1px solid rgba(127,214,198,.25)!important;box-shadow:0 40px 90px -30px rgba(0,165,143,.45),inset 0 0 80px rgba(0,0,0,.35)!important}
+.pg .isle svg{position:absolute;inset:0}
+.pg .isle svg .m-glow{fill:#2EE6C0;opacity:.55}
+.pg .isle svg .m-land{fill:url(#landg);opacity:.9}
+.pg .isle svg .m-pal{fill:url(#palg)}
+.pg .isle svg .m-coast{fill:none;stroke:#D9FFF4;stroke-width:.9;stroke-linejoin:round;opacity:.9}
+.pg .isle svg .m-route{fill:none;stroke:#FFD166;stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round;animation:mdash 1.6s linear infinite}
+@keyframes mdash{to{stroke-dashoffset:-18}}
+.pg .isle svg .m-pin{fill:#FFD166;stroke:#fff;stroke-width:2.5}
+.pg .isle svg .m-dot{fill:#fff;opacity:.7}
+.pg .isle svg .m-name{font:800 11px var(--font-nunito),sans-serif;fill:#fff;paint-order:stroke;stroke:#08222B;stroke-width:3px}
+.pg .isle svg .m-sea{font:800 15px var(--font-bricolage),sans-serif;letter-spacing:.35em;fill:#BFEFE6;opacity:.35}
+.pg .isle svg .pulse{animation:mpulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mpulse{from{transform:scale(.8);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pg .isle svg .m-route,.pg .isle svg .pulse{animation:none}}

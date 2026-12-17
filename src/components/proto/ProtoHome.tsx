@@ -5,7 +5,7 @@ import { fetchListings, type ListingCard } from '@/lib/listings';
 import { fetchHomeStats } from '@/lib/homestats';
 import { avatarUrl } from '@/lib/profile';
 import { shopImageUrl } from '@/lib/shop';
-import ISL from '@/data/ph-islands';
+import ISL, { PALAWAN } from '@/data/ph-islands';
 import '@/app/proto.css';
 import { Icon, type IconName } from '../Icon';
 import { PgHeader } from './PgHeader';
@@ -102,21 +102,36 @@ export async function ProtoHome() {
               </div>
             </div>
             <div className="isle">
-              <svg viewBox="20 20 980 1360" preserveAspectRatio="xMidYMid meet" role="img" aria-label={t('mapLabel')}>
-                <defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#13201D" floodOpacity=".14" /></filter></defs>
-                <path d={ISL} fill="var(--land)" filter="url(#sh)" /><path d={ISL} fill="none" stroke="#CFCBC2" strokeWidth="2.4" />
-                {pins.map((p, k) => p.n === 0
-                  ? <circle key={p.slug} cx={p.xy[0]} cy={p.xy[1]} r="6" fill="#B9B5AC" />
-                  : (
-                    <a key={p.slug} href={`/place/${p.slug}`} className="pin pinpop" aria-label={`${p.name}: ${t('listingsN', { n: p.n })}`} style={{ ['--k' as string]: k }}>
-                      <circle className="pulse" cx={p.xy[0]} cy={p.xy[1]} r="16" fill="none" stroke="#00826F" strokeWidth="4" />
-                      <circle cx={p.xy[0]} cy={p.xy[1]} r={20 + Math.min(p.n, 6) * 3} fill="#00A58F" stroke="#fff" strokeWidth="6" />
-                      <text x={p.xy[0]} y={p.xy[1] + 10} textAnchor="middle" fontFamily="Nunito" fontWeight="900" fontSize="28" fill="#fff">{p.n}</text>
-                    </a>))}
+              <svg viewBox="90 690 330 456" preserveAspectRatio="xMidYMid slice" role="img" aria-label={t('mapLabel')}>
+                <defs>
+                  <linearGradient id="landg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5FE3C8" /><stop offset="1" stopColor="#13A58C" /></linearGradient>
+                  <linearGradient id="palg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE9A8" /><stop offset=".5" stopColor="#7DF0D3" /><stop offset="1" stopColor="#1CC5A6" /></linearGradient>
+                  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7FD6C6" opacity=".22" /></pattern>
+                  <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5" /></filter>
+                </defs>
+                <rect x="60" y="660" width="400" height="520" fill="url(#dots)" />
+                <path className="m-glow" d={ISL} filter="url(#glow)" />
+                <path className="m-land" d={ISL} />
+                <path className="m-pal" d={PALAWAN} />
+                <path className="m-coast" d={ISL} />
+                {pins.length > 1 && <path className="m-route" d={`M${pins[0].xy[0]},${pins[0].xy[1]}L${pins[1].xy[0]},${pins[1].xy[1]}`} />}
+                {pins.map((p, k) => (
+                  <g key={p.slug}>
+                    {p.n === 0
+                      ? <circle className="m-dot" cx={p.xy[0]} cy={p.xy[1]} r="3.5" />
+                      : (
+                        <a href={`/place/${p.slug}`} className="pin pinpop" aria-label={`${p.name}: ${t('listingsN', { n: p.n })}`} style={{ ['--k' as string]: k }}>
+                          <circle className="pulse" cx={p.xy[0]} cy={p.xy[1]} r="9" fill="none" stroke="#FFD166" strokeWidth="2" />
+                          <circle className="m-pin" cx={p.xy[0]} cy={p.xy[1]} r={9 + Math.min(p.n, 6) * 1.2} />
+                          <text x={p.xy[0]} y={p.xy[1] + 4.5} textAnchor="middle" fontFamily="Nunito" fontWeight="900" fontSize="13" fill="#0F2830">{p.n}</text>
+                        </a>)}
+                    <text className="m-name" x={p.xy[0] + 18} y={p.xy[1] + 4}>{p.name}</text>
+                  </g>))}
+                <text className="m-sea" x="100" y="1130">PALAWAN</text>
               </svg>
               {cards.map(({ p, it }, k) => (
                 <Link key={it.id} href={`/listing/${it.id}`} className={`fc ${k === 2 ? 'k' : ''}`} aria-label={it.title}
-                  style={{ left: `${6 + ((p.xy[0] - 20) / 980) * 88}%`, top: `${4 + ((p.xy[1] - 20) / 1360) * 92}%`, animationDelay: `${0.3 + k * 0.18}s` }}>
+                  style={{ left: `${((p.xy[0] - 90) / 330) * 100}%`, top: `${((p.xy[1] - 690) / 456) * 100 - 3}%`, animationDelay: `${0.3 + k * 0.18}s` }}>
                   <span className="th">{it.photo
                     // eslint-disable-next-line @next/next/no-img-element
                     ? <img src={it.photo} alt="" width={44} height={44} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />

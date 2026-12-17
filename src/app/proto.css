@@ -560,3 +560,34 @@
 .pg .isle svg .pulse{animation:mpulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes mpulse{from{transform:scale(.8);opacity:.9}to{transform:scale(2.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pg .isle svg .m-route,.pg .isle svg .pulse{animation:none}}
+
+/* ===== Coming-soon look (gustomoph.com): mint/turquoise, Unbounded + Plus Jakarta Sans, mountain photo, wave, night green ===== */
+.pg{--font-bricolage:var(--font-unbounded);--font-instrument:var(--font-jakarta);--p:#00C2A8;--d:#008F7A;--b:#008F7A;--bb:#005C4F;--l:#E3F4EF;--l2:#F2FAF7;--t:#12241F;--m:#46605A;--bg:#F2FAF7;--line:#D4E6E0;--ink:#12241F;--night:#0B3B33;--night2:#0F4A40}
+.pg,.pg input,.pg select,.pg textarea,.pg button{font-family:var(--font-jakarta),system-ui,sans-serif}
+.pg h1,.pg h2,.pg h3{font-family:var(--font-unbounded),var(--font-jakarta),sans-serif;font-weight:700;letter-spacing:-.025em}
+.pg .h2o h1{font-size:clamp(32px,4.2vw,60px);line-height:1.05;letter-spacing:-.04em}
+.pg .sec h2,.pg .phhead h2{font-size:clamp(22px,3vw,34px);line-height:1.12}
+.pg .h2o{background:linear-gradient(180deg,#E3F4EF 0%,#F2FAF7 100%)!important;border-bottom:0}
+.pg .h2o:before{opacity:0}
+.pg .h2o:after{display:block!important;content:"";position:absolute;inset:0;z-index:0;background:url(/brand/hero.webp) 50% 62%/cover no-repeat;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 95%);mask-image:linear-gradient(180deg,transparent 30%,#000 95%);pointer-events:none}
+.pg .h2o .in{z-index:2}
+.pg .h2o .rot{color:#008F7A}
+.pg .h2o .stats b{color:#005C4F;font-family:var(--font-unbounded),sans-serif;font-weight:700;font-size:30px}
+.pg .h2o .wavebtm{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(40px,6vw,84px);z-index:3;display:block;color:#F2FAF7}
+.pg .hdr{background:rgba(242,250,247,.9)!important;border-bottom:1px solid #D4E6E0!important;backdrop-filter:blur(10px)}
+.pg .btn:not(.ghost){background:#008F7A!important;color:#fff!important;border-radius:14px}
+.pg .btn:not(.ghost):hover{background:#007A68!important}
+.pg .bigs{border-radius:16px;border:1.5px solid #D4E6E0;box-shadow:0 18px 40px -24px rgba(0,92,79,.45)}
+.pg .kband{background:#0B3B33!important;transform:none!important;margin:0 0 56px!important;box-shadow:none!important;padding:22px 0}
+.pg .kband .kw{font-family:var(--font-unbounded),sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em}
+.pg .kband .kw:nth-child(3n+1) em{color:#19D3B9}
+.pg .card{border-radius:18px;border-color:#D4E6E0}
+.pg .catc{border-radius:20px}
+.pg .isle{border-radius:28px!important}
+.pg .foot,.pg footer{background:#0B3B33;color:#E8FBF6}
+.pg .foot a,.pg footer a{color:#A9D6CC}
+.pg .pill,.pg .chip{border-radius:999px}
+.pg .h2o:after{left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;border-radius:0!important;transform:none!important;filter:none!important;animation:none!important}
+.pg .h2o h1{font-size:clamp(28px,3.4vw,48px);line-height:1.1;letter-spacing:-.035em}
+@media (max-width:700px){.pg .h2o h1{font-size:clamp(26px,8vw,36px)}}
+.pg .h2o .stats span{color:#12241F;font-weight:600}.pg .h2o .stats{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);padding:14px 20px;border-radius:16px;width:max-content}

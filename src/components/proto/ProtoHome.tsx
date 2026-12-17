@@ -76,6 +76,7 @@ export async function ProtoHome() {
       <main id="main">
         <section className="h2o">
           <span className="blob a" /><span className="blob b" /><span className="blob c" />
+          <svg className="wavebtm" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C160 90 320 90 520 60S900 0 1140 30 1360 70 1440 50V90H0Z" fill="currentColor" /></svg>
           <div className="wrap in">
             <div>
               <h1>

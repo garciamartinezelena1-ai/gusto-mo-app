@@ -26,5 +26,5 @@ export default async function EditListing({ params }: { params: Promise<{ id: st
     pickup: l.pickup_available, delivery: l.seller_delivery, lot: l.is_lot,
     photos: ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position).map((p) => ({ ...p, url: photoUrl(p.path)! })),
   };
-  return (<div className="shell"><TopBar title={t('editTitle')} /><SellForm userId={user.id} initial={initial} /><BottomNav /></div>);
+  return (<div className="shell wide"><TopBar title={t('editTitle')} /><SellForm userId={user.id} initial={initial} /><BottomNav /></div>);
 }

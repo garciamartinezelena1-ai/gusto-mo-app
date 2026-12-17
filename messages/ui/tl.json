@@ -97,7 +97,30 @@
   "emptyText": "Maging una — mag-post ng gamit mo sa loob ng isang minuto.",
   "sellCta": "Magbenta ngayon",
   "loadError": "Hindi ma-load ang mga listing.",
-  "noMatches": "Walang listing na tugma sa mga filter."
+  "noMatches": "Walang listing na tugma sa mga filter.",
+  "heroTitle": "Bumili. Magbenta. Lokal.",
+  "lead": "Hanapin ang kailangan mo at ibenta ang hindi mo na kailangan, kasama ang mga taga-El Nido at Port Barton.",
+  "searchBtn": "Hanapin",
+  "browseAll": "Tingnan lahat",
+  "towns": "Maghanap ayon sa lugar",
+  "count": "{n, plural, one {# listing} other {# listing}}",
+  "townEmpty": "Maging una dito",
+  "deals": "Mga deal",
+  "howTitle": "Paano gumagana ang Gusto Mo",
+  "how": {
+   "find": {
+    "h": "Hanapin malapit sa iyo",
+    "p": "Maghanap ng listing sa bayan mo, ayon sa kategorya o presyo."
+   },
+   "chat": {
+    "h": "Mag-chat at mag-alok",
+    "p": "Magtanong o magpadala ng alok mismo sa chat."
+   },
+   "meet": {
+    "h": "Magkita at magbayad nang personal",
+    "p": "Magkita sa pampublikong lugar, tingnan muna ang item, saka magbayad."
+   }
+  }
  },
  "me": {
   "title": "Ako",

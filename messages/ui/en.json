@@ -97,7 +97,30 @@
   "emptyText": "Be the first — list your item in under a minute.",
   "sellCta": "Sell now",
   "loadError": "Could not load listings.",
-  "noMatches": "No listings match these filters."
+  "noMatches": "No listings match these filters.",
+  "heroTitle": "Buy. Sell. Locally.",
+  "lead": "Find what you need, and sell what you do not, with people in El Nido and Port Barton.",
+  "searchBtn": "Search",
+  "browseAll": "Browse everything",
+  "towns": "Browse by place",
+  "count": "{n, plural, one {# listing} other {# listings}}",
+  "townEmpty": "Be the first to list here",
+  "deals": "Deals",
+  "howTitle": "How Gusto Mo works",
+  "how": {
+   "find": {
+    "h": "Find it near you",
+    "p": "Search listings in your town, by category or by price."
+   },
+   "chat": {
+    "h": "Chat and make an offer",
+    "p": "Ask questions or send an offer right in the chat."
+   },
+   "meet": {
+    "h": "Meet up and pay in person",
+    "p": "Meet in a public place, check the item first, then pay."
+   }
+  }
  },
  "me": {
   "title": "Me",

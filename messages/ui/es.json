@@ -97,7 +97,30 @@
   "emptyText": "Sé el primero: publica tu artículo en menos de un minuto.",
   "sellCta": "Vender ahora",
   "loadError": "No se pudieron cargar los anuncios.",
-  "noMatches": "Ningún anuncio coincide con estos filtros."
+  "noMatches": "Ningún anuncio coincide con estos filtros.",
+  "heroTitle": "Compra. Vende. Local.",
+  "lead": "Encuentra lo que necesitas y vende lo que no, con gente de El Nido y Port Barton.",
+  "searchBtn": "Buscar",
+  "browseAll": "Ver todo",
+  "towns": "Explorar por lugar",
+  "count": "{n, plural, one {# anuncio} other {# anuncios}}",
+  "townEmpty": "Sé el primero en publicar aquí",
+  "deals": "Ofertas",
+  "howTitle": "Cómo funciona Gusto Mo",
+  "how": {
+   "find": {
+    "h": "Encuéntralo cerca",
+    "p": "Busca anuncios en tu pueblo, por categoría o por precio."
+   },
+   "chat": {
+    "h": "Chatea y haz una oferta",
+    "p": "Pregunta lo que quieras o envía una oferta desde el chat."
+   },
+   "meet": {
+    "h": "Quedad y pagad en persona",
+    "p": "Quedad en un lugar público, revisa el artículo y luego paga."
+   }
+  }
  },
  "me": {
   "title": "Yo",

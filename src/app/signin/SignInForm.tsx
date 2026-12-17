@@ -92,12 +92,15 @@ export function SignInForm() {
           </form>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h1 style={{ fontSize: 26, fontWeight: 800 }}>{t('codeTitle')}</h1>
-            <p className="help">{t('codeSent', { to: ident.kind === 'invalid' ? '' : ident.value })}</p>
-            {ident.kind === 'email' && <p className="help">{t('linkHint')}</p>}
-            <OtpBoxes onComplete={verify} disabled={busy} resetKey={reset} label={t('codeTitle')} />
+            <h1 style={{ fontSize: 26, fontWeight: 800 }}>{ident.kind === 'email' ? t('emailTitle') : t('codeTitle')}</h1>
+            {ident.kind === 'email'
+              ? <p className="help" data-testid="email-link-note">{t('emailText', { to: ident.value })}</p>
+              : <>
+                <p className="help">{t('codeSent', { to: ident.kind === 'invalid' ? '' : ident.value })}</p>
+                <OtpBoxes onComplete={verify} disabled={busy} resetKey={reset} label={t('codeTitle')} />
+              </>}
             {err && <p className="error" role="alert">{err}</p>}
-                        <button className="btn ghost" disabled={cool > 0 || busy} onClick={() => send(ident)}>{cool > 0 ? t('resendIn', { s: cool }) : t('resend')}</button>
+            <button className="btn ghost" disabled={cool > 0 || busy} onClick={() => send(ident)}>{cool > 0 ? t('resendIn', { s: cool }) : t('resend')}</button>
             <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); }}>{t('change')}</button>
           </div>
         )}

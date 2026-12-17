@@ -20,10 +20,10 @@ export function NewShop() {
     router.replace('/shop/edit'); router.refresh();
   };
   return (
-    <main className="page rise">
+    <div className="page rise">
       <div className="field"><label htmlFor="nn">{t('name')}</label><input id="nn" className="input" maxLength={SHOP_LIMITS.name} value={name} onChange={(e) => setName(e.target.value)} /></div>
       {err && <p className="error" role="alert">{err}</p>}
       <button className="btn" disabled={busy} onClick={go}>{busy ? t('saving') : t('create')}</button>
-    </main>
+    </div>
   );
 }

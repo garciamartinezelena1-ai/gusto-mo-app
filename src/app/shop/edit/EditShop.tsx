@@ -25,7 +25,7 @@ export function EditShop({ shop }: { shop: Shop }) {
     router.replace(`/shop/${shop.id}`); router.refresh();
   };
   return (
-    <main className="page rise">
+    <div className="page rise">
       <div className="field"><label htmlFor="sn">{t('name')}</label><input id="sn" className="input" maxLength={SHOP_LIMITS.name} value={v.name} onChange={set('name')} /></div>
       <div className="field"><label htmlFor="sd">{t('description')}</label><textarea id="sd" className="input" rows={5} maxLength={SHOP_LIMITS.description} value={v.description} onChange={set('description')} /></div>
       <div className="field"><label htmlFor="sl">{t('area')}</label><input id="sl" className="input" maxLength={SHOP_LIMITS.location} value={v.location} placeholder={t('areaPh')} onChange={set('location')} /><p className="help">{t('areaHelp')}</p></div>
@@ -33,6 +33,6 @@ export function EditShop({ shop }: { shop: Shop }) {
       <div className="field"><label htmlFor="sc">{t('contact')}</label><input id="sc" className="input" maxLength={SHOP_LIMITS.contact} value={v.contact} onChange={set('contact')} /></div>
       {err && <p className="error" role="alert">{err}</p>}
       <button className="btn" disabled={busy} onClick={save}>{busy ? t('saving') : t('save')}</button>
-    </main>
+    </div>
   );
 }

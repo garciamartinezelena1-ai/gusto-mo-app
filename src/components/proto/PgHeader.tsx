@@ -1,5 +1,5 @@
 'use client';
-import { useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
@@ -21,6 +21,14 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [, start] = useTransition();
+  const menuRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const onDown = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener('keydown', onKey); document.addEventListener('mousedown', onDown);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDown); };
+  }, [open]);
   const choose = (l: string) => start(async () => { await setLocale(l); setOpen(false); router.refresh(); });
   return (
     <header className="hdr">
@@ -33,14 +41,14 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
             <input id="gq" name="q" type="search" autoComplete="off" maxLength={60} placeholder={t('searchPh')} />
           </form>
           <Link className="pill hide-s" href="/search" aria-label={t('myTown')}><Icon name="pin" size={16} />{town}<Icon name="down" size={14} /></Link>
-          <span style={{ position: 'relative' }}>
-            <button className="hbtn" type="button" aria-label={t('language')} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span ref={menuRef} style={{ position: 'relative' }}>
+            <button className="hbtn" type="button" aria-label={t('language')} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
               <Flag code={locale} size={22} /><span className="hide-s" style={{ fontWeight: 700, fontSize: 13 }}>{locale.toUpperCase()}</span>
             </button>
             {open && (
-              <div role="menu" style={{ position: 'absolute', right: 0, top: 48, minWidth: 180, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, boxShadow: '0 18px 40px rgba(16,40,35,.16)', padding: 6, zIndex: 60 }}>
+              <div style={{ position: 'absolute', right: 0, top: 48, minWidth: 180, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, boxShadow: '0 18px 40px rgba(16,40,35,.16)', padding: 6, zIndex: 60 }}>
                 {LANGS.map((l) => (
-                  <button key={l} role="menuitem" type="button" onClick={() => choose(l)} aria-pressed={l === locale}
+                  <button key={l} type="button" onClick={() => choose(l)} aria-current={l === locale ? 'true' : undefined}
                     style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', border: 0, background: l === locale ? 'var(--l2)' : 'none', borderRadius: 10, padding: '10px 12px', fontWeight: 600 }}>
                     <Flag code={l} size={22} />{tl(l)}
                   </button>))}

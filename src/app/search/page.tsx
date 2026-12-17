@@ -22,9 +22,10 @@ export default async function Search({ searchParams }: { searchParams: Promise<R
       <div className="wrap two">
         <PgSide f={f} />
         <section>
+          <h1 className="sr">{f.cat ? tc(f.cat) : t('products')}</h1>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', marginBottom: 18 }}>
             <div className="tabs"><button className="on" type="button">{t('products')} <span className="muted" style={{ color: 'inherit', opacity: 0.7 }} data-testid="result-count">{searching ? items.length : 0}</span></button></div>
-            {f.cat && <h1 style={{ fontSize: 22, margin: 0 }}>{tc(f.cat)}{f.sub ? ` · ${tsub(`${f.cat}.${f.sub}`)}` : ''}</h1>}
+            {f.cat && <b style={{ fontSize: 22 }}>{tc(f.cat)}{f.sub ? ` · ${tsub(`${f.cat}.${f.sub}`)}` : ''}</b>}
             {extra > 0 && <b data-testid="filter-count" className="chip sel" style={{ height: 30, fontSize: 13 }}>· {extra}</b>}
           </div>
           {!searching ? (

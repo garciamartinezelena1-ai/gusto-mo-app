@@ -18,7 +18,7 @@ export async function PgFooter() {
         </div>
         <div className="wrap" style={{ borderTop: '1px solid var(--line)', paddingTop: 18, paddingBottom: 26, color: 'var(--m)', fontSize: 13 }}>Gusto Mo {new Date().getFullYear()}</div>
       </footer>
-      <nav className="mbar" aria-label="Mobile">
+      <nav className="mbar" aria-label={t('mHome')}>
         <Link href="/"><Icon name="home" size={22} />{t('mHome')}</Link>
         <Link href="/search"><Icon name="search" size={22} />{t('mSearch')}</Link>
         <Link href="/sell"><Icon name="plus" size={22} />{t('mSell')}</Link>

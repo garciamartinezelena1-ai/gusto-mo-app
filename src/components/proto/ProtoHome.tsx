@@ -25,16 +25,17 @@ const TONES = ['#5570D8', '#00957F', '#E8704A', '#7662D6', '#1F8FB8', '#E89A1C']
 export async function ProtoHome() {
   const t = await getTranslations('pg');
   const f = await getFormatter();
-  const [{ items }, stats] = await Promise.all([fetchListings({ limit: 40 }), fetchHomeStats()]);
+  const listingsP = Promise.all([fetchListings({ limit: 40 }), fetchHomeStats()]);
 
-  // viewer + live counters for the header
+  // viewer + live counters for the header; everything below runs in parallel with the listings
   let signedIn = false; let initial = '?'; let avatar: string | null = null; let unread = 0; let chatUnread = 0;
   const supabase = await createClient().catch(() => null);
   let shops: { id: string; name: string; description: string | null; logo_path: string | null; town: { name: string } | null }[] = [];
   let feed: { id: string; title: string; created_at: string; town: { name: string } | null; seller: { display_name: string | null } | null }[] = [];
   if (supabase) {
-    const user = (await supabase.auth.getUser()).data.user;
-    if (user) {
+    const viewerP = (async () => {
+      const user = (await supabase.auth.getUser()).data.user;
+      if (!user) return;
       signedIn = true;
       const [p, n, inbox] = await Promise.all([
         supabase.from('profiles').select('display_name,avatar_path').eq('id', user.id).maybeSingle(),
@@ -45,14 +46,16 @@ export async function ProtoHome() {
       avatar = avatarUrl(p.data?.avatar_path);
       unread = n.count ?? 0;
       chatUnread = ((inbox.data as { unread: number }[] | null) ?? []).reduce((a, r) => a + (r.unread ?? 0), 0);
-    }
-    const [s, fd] = await Promise.all([
+    })();
+    const [, s, fd] = await Promise.all([
+      viewerP,
       supabase.from('shops').select('id,name,description,logo_path,town:places!shops_town_id_fkey(name)').order('created_at', { ascending: false }).limit(8),
       supabase.from('listings').select('id,title,created_at,town:places!listings_town_id_fkey(name),seller:profiles!listings_seller_id_fkey(display_name)').in('status', ['available', 'reserved']).order('created_at', { ascending: false }).limit(10),
     ]);
     shops = (s.data ?? []) as unknown as typeof shops;
     feed = (fd.data ?? []) as unknown as typeof feed;
   }
+  const [{ items }, stats] = await listingsP;
 
   const byTown: Record<string, number> = stats.byTown;
   const pins = TOWNS.map((x) => ({ ...x, n: byTown[x.db] ?? 0, xy: prj(x.lo, x.la) }));

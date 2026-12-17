@@ -21,11 +21,11 @@ export function EditProfile({ userId, name: n0, about: a0 }: { userId: string; n
     router.replace(`/u/${userId}`); router.refresh();
   };
   return (
-    <main className="page rise">
+    <div className="page rise">
       <div className="field"><label htmlFor="n">{t('name')}</label><input id="n" className="input" maxLength={50} value={name} onChange={(e) => setName(e.target.value)} /></div>
       <div className="field"><label htmlFor="a">{t('about')}</label><textarea id="a" className="input" rows={4} maxLength={300} value={about} placeholder={t('aboutPh')} onChange={(e) => setAbout(e.target.value)} /></div>
       {err && <p className="error" role="alert">{err}</p>}
       <button className="btn" disabled={busy} onClick={save}>{busy ? t('saving') : t('save')}</button>
-    </main>
+    </div>
   );
 }

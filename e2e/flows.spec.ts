@@ -41,6 +41,7 @@ test('Profile: language switches to English', async ({ page, context }) => {
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.getByText('Sign in to see your profile')).toBeVisible();
   await page.goto('/search');
+  await page.getByRole('button', { name: 'Filters' }).click();
   await expect(page.getByRole('complementary').getByRole('button', { name: 'Gadgets' })).toBeVisible();
 });
 

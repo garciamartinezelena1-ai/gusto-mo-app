@@ -62,7 +62,7 @@ export function MyListings({ initial, limit }: { initial: MyListing[]; limit: nu
 
   const rows = groups[tab];
   return (
-    <main className="page rise">
+    <div className="page rise">
       <div className="card-box" aria-live="polite">
         <b data-testid="usage">{t('usage', { used: u.active, limit: u.limit })}</b>
         <div style={{ height: 6, borderRadius: 3, background: 'var(--bg-bot)', marginTop: 8, overflow: 'hidden' }}>
@@ -127,6 +127,6 @@ export function MyListings({ initial, limit }: { initial: MyListing[]; limit: nu
         <button className="btn" disabled={busy} onClick={confirmRemove}>{t('removeConfirm')}</button>
         {err && <p className="error" role="alert">{err}</p>}
       </Sheet>
-    </main>
+    </div>
   );
 }

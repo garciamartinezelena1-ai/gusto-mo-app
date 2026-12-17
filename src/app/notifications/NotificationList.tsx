@@ -30,9 +30,9 @@ export function NotificationList({ initial }: { initial: Notif[] }) {
     setList((cur) => cur.map((x) => (x.read_at ? x : { ...x, read_at: stamp() })));
   };
 
-  if (list.length === 0) return <main className="empty"><p>{t('empty')}</p></main>;
+  if (list.length === 0) return <div className="empty"><p>{t('empty')}</p></div>;
   return (
-    <main className="page">
+    <div className="page">
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <b style={{ flex: 1 }} data-testid="unread">{unread > 0 ? t('unread', { n: unread }) : t('allRead')}</b>
         {unread > 0 && <button className="chip" onClick={readAll}>{t('markAll')}</button>}
@@ -47,6 +47,6 @@ export function NotificationList({ initial }: { initial: Notif[] }) {
             <span className="help" suppressHydrationWarning style={{ display: 'block', margin: 0, fontSize: 12 }}>{f.relativeTime(new Date(n.created_at), now)}</span>
           </span>
         </button>))}
-    </main>
+    </div>
   );
 }

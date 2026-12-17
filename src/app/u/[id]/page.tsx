@@ -39,7 +39,7 @@ export default async function PublicProfile({ params }: { params: Promise<{ id: 
         <section className="card-box">
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <Avatar path={p.avatar_path} name={p.display_name} size={72} />
-            <h1 style={{ fontSize: 22, fontWeight: 800 }}>{p.display_name ?? t('unnamed')}</h1>
+            <h2 style={{ fontSize: 22, fontWeight: 800 }}>{p.display_name ?? t('unnamed')}</h2>
           </div>
           <p style={{ margin: '8px 0 0', fontWeight: 700, color: 'var(--action)', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Icon name="star" size={18} />{lv(level.key)} · {t('sold', { n: p.sold_count })}</p>

@@ -541,3 +541,5 @@
 .pg .pgbody>main.empty,.pg .pgbody>.empty{padding:40px 0}
 .pg .card-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 @media (max-width:700px){.pg .hdr .row1{height:auto;flex-wrap:wrap;padding:8px 0 10px;row-gap:8px}.pg .hdr .row1 .logo{margin-right:auto}.pg .hdr .row1 .sbox{order:5;flex:1 1 100%;max-width:none;min-width:0}.pg .sbox input{height:44px}}
+.pg .sidebtn{display:none}
+@media (max-width:980px){.pg .sidebtn{display:inline-flex;align-self:flex-start}.pg .sidewrap .side{display:none}.pg .sidewrap.open .side{display:flex}.pg .sidewrap{display:flex;flex-direction:column;gap:12px}}

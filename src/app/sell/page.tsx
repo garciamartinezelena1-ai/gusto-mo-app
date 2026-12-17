@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgShell } from '@/components/proto/PgShell';
 import { createClient } from '@/lib/supabase/server';
 import { SellForm } from './SellForm';
 import { VerifyPhone } from './VerifyPhone';
@@ -18,14 +17,12 @@ export default async function Sell() {
     if (user) onboarded = Boolean((await supabase.from('profiles').select('onboarded').eq('id', user.id).single()).data?.onboarded);
   }
   return (
-    <div className="shell wide">
-      <TopBar title={t('title')} />
+    <PgShell>
       {!user ? (
-        <main className="empty"><p>{t('signInNeeded')}</p><Link href="/signin" className="btn small" style={{ textDecoration: 'none' }}>{t('signInNeeded')}</Link></main>
+        <div className="wrap empty"><p>{t('signInNeeded')}</p><Link href="/signin" className="btn" style={{ textDecoration: 'none' }}>{t('signInNeeded')}</Link></div>
       ) : !onboarded ? (
-        <main className="empty"><p>{t('setupFirst')}</p><Link href="/setup" className="btn small" style={{ textDecoration: 'none' }}>{t('setupFirst')}</Link></main>
-      ) : !phoneOk ? <VerifyPhone /> : <SellForm userId={user.id} />}
-      <BottomNav />
-    </div>
+        <div className="wrap empty"><p>{t('setupFirst')}</p><Link href="/setup" className="btn" style={{ textDecoration: 'none' }}>{t('setupFirst')}</Link></div>
+      ) : !phoneOk ? <div className="wrap" style={{ paddingTop: 28, maxWidth: 560 }}><VerifyPhone /></div> : <SellForm userId={user.id} />}
+    </PgShell>
   );
 }

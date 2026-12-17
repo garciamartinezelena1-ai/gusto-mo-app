@@ -110,8 +110,11 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
   const pPlace = place ? [place.barangay, place.town].filter(Boolean).join(', ') : '';
 
   return (
-    <div className="sell-layout">
-    <main className="page rise">
+    <div className="wrap">
+    <div className="pdp">
+    <div>
+    <h1 style={{ fontSize: 34, marginBottom: 18 }}>{editing ? t('editTitle') : t('title')}</h1>
+    <div className="box" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div className="field">
         <label>{t('photos')}</label>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -150,35 +153,37 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
           <option value="">{t('pick')}</option>{subs.map((s) => <option key={s} value={s}>{ts(`${cat}.${s}`)}</option>)}</select></div>}
       <div className="field"><label>{t('condition')}</label>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {CONDITIONS.map((c) => <button key={c} type="button" className="chip" aria-pressed={cond === c} onClick={() => setCond(c)}>{t(c)}</button>)}
-          <button type="button" className="chip" aria-pressed={cond === ''} onClick={() => setCond('')}>{t('noCondition')}</button>
+          {CONDITIONS.map((c) => <button key={c} type="button" className={`chip ${cond === c ? 'sel' : ''}`} aria-pressed={cond === c} onClick={() => setCond(c)}>{t(c)}</button>)}
+          <button type="button" className={`chip ${cond === '' ? 'sel' : ''}`} aria-pressed={cond === ''} onClick={() => setCond('')}>{t('noCondition')}</button>
         </div></div>
       <div className="field"><label htmlFor="pl">{t('place')}</label>
         <button id="pl" type="button" className="input" style={{ textAlign: 'left', display: 'flex', gap: 8, alignItems: 'center' }} onClick={() => setOpen(true)}>
           <Icon name="pin" size={18} /><span style={{ flex: 1 }}>{place ? [place.barangay, place.town].filter(Boolean).join(', ') : t('pick')}</span></button></div>
       {([['pickup', pickup, setPickup], ['delivery', delivery, setDelivery], ['lot', lot, setLot]] as const).map(([k, v, set]) => (
-        <button key={k} type="button" className="list-row" role="switch" aria-checked={v} onClick={() => set(!v)}>
-          <span style={{ flex: 1 }}>{t(k)}</span>{v && <Icon name="check" />}</button>))}
+        <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>{t(k)}</span>
+          <button type="button" className={`toggle ${v ? 'on' : ''}`} role="switch" aria-checked={v} aria-label={t(k)} onClick={() => set(!v)}><i /></button></div>))}
       <p className="help" role="note">{ts2('prohibited')}</p>
       {err && <p className="error" role="alert">{err}</p>}
-      <button className="btn" disabled={busy} onClick={submit}>{busy ? (editing ? t('saving') : t('posting')) : (editing ? t('save') : t('post'))}</button>
+      <button className="btn" style={{ height: 54, fontSize: 16 }} disabled={busy} onClick={submit}>{busy ? (editing ? t('saving') : t('posting')) : (editing ? t('save') : t('post'))}</button>
       <LocationPicker open={open} onClose={() => setOpen(false)} onPick={setPlace} />
-    </main>
-    <aside className="sell-preview" aria-label={t('previewTitle')}>
-      <h2 className="sec-h">{t('previewTitle')}</h2>
-      <div className="card-box" style={{ padding: 0, overflow: 'hidden' }} data-testid="sell-preview">
-        <div style={{ aspectRatio: '1 / 1', background: `linear-gradient(135deg, ${pCat?.color ?? '#00C2A8'}, ${pCat?.color2 ?? '#008F7A'})`, display: 'grid', placeItems: 'center', color: '#fff', overflow: 'hidden' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {pPhoto ? <img src={pPhoto} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Icon name={(pCat?.icon ?? 'cam') as 'cam'} size={44} stroke={1.6} />}
+    </div>
+    </div>
+    <aside className="sell-preview" aria-label={t('previewTitle')} style={{ position: 'sticky', top: 140 }}>
+      <p className="muted" style={{ fontWeight: 700 }}>{t('previewTitle')}</p>
+      <div className="card" data-testid="sell-preview" style={{ maxWidth: 300 }}>
+        <div className="art" style={{ height: 180, background: pPhoto ? `#DCE6E3 url(${pPhoto}) center/cover` : '#F2F1ED', display: 'grid', placeItems: 'center', color: '#0F1D1A' }}>
+          {!pPhoto && <Icon name={(pCat?.icon ?? 'cam') as 'cam'} size={65} stroke={0.9} />}
         </div>
-        <div style={{ padding: '12px 14px 14px' }}>
-          <div className="brand-font" style={{ fontSize: 18, fontWeight: 700 }}>{pPrice > 0 ? f.number(pPrice, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 }) : '—'}</div>
-          <div style={{ fontSize: 15, overflowWrap: 'anywhere' }}>{title || t('itemTitlePh')}</div>
-          {pPlace && <div className="help" style={{ fontSize: 13 }}>{pPlace}</div>}
+        <div className="info">
+          <div className="pr">{pPrice > 0 ? f.number(pPrice, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 }) : '—'}</div>
+          <div className="ti">{title || t('itemTitlePh')}</div>
+          {pPlace && <div className="lo">{pPlace}</div>}
         </div>
       </div>
-      <p className="help">{t('previewNote')}</p>
+      <p className="muted" style={{ fontSize: 13 }}>{t('previewNote')}</p>
     </aside>
+    </div>
     </div>
   );
 }

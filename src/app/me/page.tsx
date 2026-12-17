@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgShell } from '@/components/proto/PgShell';
 import { Icon } from '@/components/Icon';
 import { LanguageRow } from '@/components/LanguageSheet';
 import { IntroAgain, SignOut } from './Buttons';
@@ -41,48 +40,55 @@ export default async function Me() {
     }
   }
   const lv = levelFor(profile?.sold_count ?? 0);
+  const nav = (href: string, icon: 'list', label: string, extra?: React.ReactNode) => <Link key={href} href={href} className="dlink"><Icon name={icon} size={20} /><span style={{ flex: 1 }}>{label}</span>{extra}</Link>;
   return (
-    <div className="shell">
-      <TopBar title={t('title')} />
-      <main className="page">
-        {signedIn ? (
-          <section className="card-box" aria-label={t('level', { n: lv.level, name: l(lv.key) })}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <Avatar path={profile?.avatar_path} name={profile?.display_name} size={64} />
-              <h2 style={{ fontSize: 20, fontWeight: 800 }}>{profile?.display_name ?? t('unnamed')}</h2>
+    <PgShell>
+      <div className="wrap dash">
+        <nav className="dnav" aria-label={t('settings')}>
+          {signedIn && nav('/me/listings', 'list', tm('title'))}
+          {signedIn && nav('/me/favorites', 'heart' as 'list', tp('favorites'))}
+          {signedIn && nav('/notifications', 'bell2' as 'list', tn('title'), unreadN > 0 ? <b data-testid="me-unread">{unreadN}</b> : null)}
+          {signedIn && nav(`/u/${uid}`, 'user' as 'list', tp('viewPublic'))}
+          {shopId && nav(`/shop/${shopId}`, 'store' as 'list', tsh('mine'))}
+          {canOpenShop && nav('/shop/new', 'store' as 'list', tsh('create'))}
+          {nav('/plans', 'chart' as 'list', tpl('title'))}
+          {signedIn && nav('/me/blocked', 'shield' as 'list', t('blockedUsers'))}
+          {isAdmin && nav('/admin', 'flag' as 'list', ts('moderation'))}
+        </nav>
+        <section style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <h1 style={{ fontSize: 34 }}>{t('title')}</h1>
+          {signedIn ? (
+            <div className="box" aria-label={t('level', { n: lv.level, name: l(lv.key) })}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                <Avatar path={profile?.avatar_path} name={profile?.display_name} size={72} />
+                <div style={{ flex: 1 }}>
+                  <h2 className="disp" style={{ fontSize: 24 }}>{profile?.display_name ?? t('unnamed')}</h2>
+                  <p style={{ margin: '6px 0 0', fontWeight: 700, color: 'var(--b)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Icon name="star" size={18} />{t('level', { n: lv.level, name: l(lv.key) })} · {t('sold', { n: profile?.sold_count ?? 0 })}
+                  </p>
+                  <p className="help" style={{ marginTop: 4 }}>{lv.isMax ? t('maxLevel') : t('toNext', { n: lv.soldToNext })}</p>
+                </div>
+                <Link href="/me/edit" className="btn ghost" style={{ textDecoration: 'none' }}>{tp('edit')}</Link>
+              </div>
             </div>
-            <p style={{ margin: '8px 0 0', fontWeight: 700, color: 'var(--action)', display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Icon name="star" size={18} />{t('level', { n: lv.level, name: l(lv.key) })} · {t('sold', { n: profile?.sold_count ?? 0 })}
-            </p>
-            <p className="help" style={{ marginTop: 4 }}>{lv.isMax ? t('maxLevel') : t('toNext', { n: lv.soldToNext })}</p>
-          </section>
-        ) : (
-          <section className="card-box empty">
-            <h2 style={{ color: 'var(--ink)', fontSize: 19 }}>{t('signedOutTitle')}</h2><p>{t('signedOutText')}</p>
-            <Link href="/signin" className="btn small" style={{ textDecoration: 'none' }}>{t('signIn')}</Link>
-          </section>
-        )}
-        <section aria-label={t('settings')}>
-          {signedIn && <Link href="/me/listings" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{tm('title')}</span></Link>}
-          {signedIn && <Link href="/me/favorites" className="list-row"><Icon name="heart" size={20} /><span style={{ flex: 1 }}>{tp('favorites')}</span></Link>}
-          {signedIn && <Link href="/notifications" className="list-row"><Icon name="bell2" size={20} /><span style={{ flex: 1 }}>{tn('title')}</span>{unreadN > 0 && <b data-testid="me-unread">{unreadN}</b>}</Link>}
-          {signedIn && <Link href={`/u/${uid}`} className="list-row"><Icon name="user" size={20} /><span style={{ flex: 1 }}>{tp('viewPublic')}</span></Link>}
-          {shopId && <Link href={`/shop/${shopId}`} className="list-row"><Icon name="gem" size={20} /><span style={{ flex: 1 }}>{tsh('mine')}</span></Link>}
-          {canOpenShop && <Link href="/shop/new" className="list-row"><Icon name="gem" size={20} /><span style={{ flex: 1 }}>{tsh('create')}</span></Link>}
-          <Link href="/plans" className="list-row"><Icon name="gem" size={20} /><span style={{ flex: 1 }}>{tpl('title')}</span></Link>
-          <LanguageRow />
-          <IntroAgain label={t('seeIntro')} />
-          {signedIn && <Link href="/me/blocked" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('blockedUsers')}</span></Link>}
-          {isAdmin && <Link href="/admin" className="list-row"><Icon name="flag" size={20} /><span style={{ flex: 1 }}>{ts('moderation')}</span></Link>}
-          <Link href="/help" className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{th('title')}</span></Link>
-          {process.env.NEXT_PUBLIC_SUPPORT_EMAIL && <a href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL}`} className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{ts('support')}</span></a>}
-          <Link href="/privacy" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('privacy')}</span></Link>
-          <Link href="/terms" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{t('terms')}</span></Link>
-          {signedIn && <SignOut label={t('signOut')} />}
-          {signedIn && <DeleteAccount />}
+          ) : (
+            <div className="box empty">
+              <h2 style={{ fontSize: 19 }}>{t('signedOutTitle')}</h2><p>{t('signedOutText')}</p>
+              <Link href="/signin" className="btn" style={{ textDecoration: 'none' }}>{t('signIn')}</Link>
+            </div>
+          )}
+          <div className="box" aria-label={t('settings')}>
+            <LanguageRow />
+            <IntroAgain label={t('seeIntro')} />
+            <Link href="/help" className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{th('title')}</span></Link>
+            {process.env.NEXT_PUBLIC_SUPPORT_EMAIL && <a href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL}`} className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{ts('support')}</span></a>}
+            <Link href="/privacy" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('privacy')}</span></Link>
+            <Link href="/terms" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{t('terms')}</span></Link>
+            {signedIn && <SignOut label={t('signOut')} />}
+            {signedIn && <DeleteAccount />}
+          </div>
         </section>
-      </main>
-      <BottomNav />
-    </div>
+      </div>
+    </PgShell>
   );
 }

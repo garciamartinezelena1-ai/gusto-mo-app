@@ -20,7 +20,7 @@ test('manage my listings: limit, pause, resume, reserve, sold, remove and edit',
   const rows = p.getByTestId('my-listing');
 
   await p.goto('/me');
-  await p.getByRole('link', { name: 'My listings' }).click();
+  await p.locator('.dnav').getByRole('link', { name: 'My listings' }).click();
   await expect(p.getByTestId('usage')).toHaveText('2 of 3 active listings');
   await expect(rows).toHaveCount(2);
   await expect(p.getByRole('button', { name: 'Paused · 2' })).toBeVisible();

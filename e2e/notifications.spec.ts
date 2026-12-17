@@ -14,7 +14,7 @@ test('notifications: unread count, open marks read and follows, unsafe links are
 
   await p.goto('/me');
   await expect(p.getByTestId('me-unread')).toHaveText('2');
-  await p.getByRole('link', { name: /Notifications/ }).click();
+  await p.locator('.dnav').getByRole('link', { name: /Notifications/ }).click();
   await expect(p.getByTestId('unread')).toHaveText('2 unread');
   await expect(p.getByTestId('notif')).toHaveCount(3);
 

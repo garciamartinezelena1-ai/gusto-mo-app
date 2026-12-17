@@ -1,7 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgShell } from '@/components/proto/PgShell';
 import { createClient } from '@/lib/supabase/server';
 import { photoUrl } from '@/lib/listings';
 import { fromCentavos } from '@/lib/money';
@@ -18,7 +16,6 @@ export default async function EditListing({ params }: { params: Promise<{ id: st
     .eq('id', id).maybeSingle();
   // Only the owner edits, and only listings that are still open (sold/removed are closed in the database too).
   if (!l || l.seller_id !== user.id || !['available', 'reserved', 'paused'].includes(l.status)) notFound();
-  const t = await getTranslations('sell');
   const initial: EditInitial = {
     id, title: l.title, description: l.description ?? '', price: fromCentavos(l.price_centavos), cat: l.category_id, sub: l.subcategory_id ?? '',
     cond: (l.condition ?? '') as EditInitial['cond'],
@@ -26,5 +23,5 @@ export default async function EditListing({ params }: { params: Promise<{ id: st
     pickup: l.pickup_available, delivery: l.seller_delivery, lot: l.is_lot,
     photos: ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position).map((p) => ({ ...p, url: photoUrl(p.path)! })),
   };
-  return (<div className="shell wide"><TopBar title={t('editTitle')} /><SellForm userId={user.id} initial={initial} /><BottomNav /></div>);
+  return (<PgShell><SellForm userId={user.id} initial={initial} /></PgShell>);
 }

@@ -518,3 +518,21 @@
 @media (max-width:700px){.pg .bigs .btn{width:100%}.pg header .btn{padding:0 12px;height:40px;font-size:14px}.pg header .logo span{font-size:19px}}
 @media (max-width:700px){.pg header .btn{flex:none;width:auto}.pg .sbox{flex:0 0 48px;min-width:0}.pg header .hbtn{min-width:36px;padding:0 4px}}
 @media (max-width:700px){.pg .sbox{flex:0 0 40px}.pg header .btn{padding:0 10px;font-size:13px}}
+/* forms from the app inside the prototype frame */
+.pg .field{display:flex;flex-direction:column;gap:6px}
+.pg .field>label{font-size:14px;font-weight:700}
+.pg button.input{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--t);padding:10px 14px;width:100%;font:inherit;font-size:16px}
+.pg .help{color:var(--m);font-size:13px;margin:0}
+.pg .error{color:var(--bad);font-size:14px;font-weight:600;margin:0}
+.pg .wrap.empty{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pg .dnav a.dlink{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;font-weight:500;color:var(--t);text-decoration:none}
+.pg .dnav a.dlink:hover{background:var(--l2)}
+.pg .list-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 4px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--t);text-decoration:none;text-align:left;font:inherit}
+.pg .list-row:last-child{border-bottom:0}
+.pg .inbox-main{display:flex;min-height:50dvh;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pg .inbox-list{flex:1}
+.pg .chat-split{display:flex;padding-top:0;height:calc(100dvh - 122px);max-width:1280px;margin:0 auto}
+@media (max-width:899px){.pg .chat-split{display:block;height:calc(100dvh - 130px)}.pg .chat-split-list{display:none}.pg .chat{height:100%}}
+@media (min-width:900px){.pg .inbox-list{flex:none;width:360px}}
+.pg .chat .msgs{min-height:0;height:auto;flex:1;overflow-y:auto;background:var(--bg);border:0;border-radius:0}
+.pg .composer textarea{min-height:46px;max-height:120px;padding:11px 14px;border-radius:18px;resize:none}

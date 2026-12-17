@@ -1,18 +1,18 @@
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
 import { InboxList } from '@/components/InboxList';
-import { TopBar } from '@/components/TopBar';
+import { PgShell } from '@/components/proto/PgShell';
 
 export default async function Inbox() {
   const t = await getTranslations('chat');
   return (
-    <div className="shell wide">
-      <TopBar title={t('inboxTitle')} />
-      <main className="inbox-main">
-        <div className="inbox-list"><InboxList /></div>
-        <aside className="inbox-hint" aria-hidden><p>{t('pickConversation')}</p></aside>
-      </main>
-      <BottomNav />
-    </div>
+    <PgShell>
+      <div className="wrap" style={{ paddingTop: 28, paddingBottom: 40 }}>
+        <h1 style={{ fontSize: 34, marginBottom: 18 }}>{t('inboxTitle')}</h1>
+        <div className="inbox-main">
+          <div className="inbox-list"><InboxList /></div>
+          <aside className="inbox-hint" aria-hidden><p>{t('pickConversation')}</p></aside>
+        </div>
+      </div>
+    </PgShell>
   );
 }

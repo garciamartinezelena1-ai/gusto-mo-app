@@ -5,7 +5,7 @@ import { PgHeader } from './PgHeader';
 import { PgFooter } from './PgFooter';
 
 /** The prototype's page frame (header with live counters, content, footer) for every inner page. */
-export async function PgShell({ children, activeCat }: { children: React.ReactNode; activeCat?: string }) {
+export async function PgShell({ children, activeCat, bare }: { children: React.ReactNode; activeCat?: string; bare?: boolean }) {
   let signedIn = false; let initial = '?'; let avatar: string | null = null; let unread = 0; let chatUnread = 0;
   const supabase = await createClient().catch(() => null);
   if (supabase) {
@@ -27,7 +27,7 @@ export async function PgShell({ children, activeCat }: { children: React.ReactNo
     <div className="pg" style={{ minHeight: '100dvh' }}>
       <PgHeader signedIn={signedIn} initial={initial} avatar={avatar} unread={unread} chatUnread={chatUnread} town="El Nido" activeCat={activeCat} />
       <main id="main">{children}</main>
-      <PgFooter />
+      {!bare && <PgFooter />}
     </div>
   );
 }

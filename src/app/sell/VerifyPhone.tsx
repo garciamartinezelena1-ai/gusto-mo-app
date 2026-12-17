@@ -47,7 +47,7 @@ export function VerifyPhone() {
   };
 
   return (
-    <main className="page rise" style={{ gap: 18 }}>
+    <div className="page rise" style={{ gap: 18, display: "flex", flexDirection: "column" }}>
       <span style={{ width: 56, height: 56, borderRadius: 16, background: 'var(--bg-bot)', color: 'var(--brand-deep)', display: 'grid', placeItems: 'center' }}><Icon name="shield" size={28} /></span>
       <h1 style={{ fontSize: 24, fontWeight: 800 }}>{t('verifyTitle')}</h1>
       <p className="help">{t('verifyText')}</p>
@@ -69,6 +69,6 @@ export function VerifyPhone() {
           <button className="btn ghost" onClick={() => { setStep('phone'); setErr(''); }}>{a('change')}</button>
         </div>
       )}
-    </main>
+    </div>
   );
 }

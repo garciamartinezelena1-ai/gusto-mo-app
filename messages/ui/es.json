@@ -612,7 +612,7 @@
   }
  },
  "plans": {
-  "title": "Planes",
+  "title": "Elige cómo quieres usar Gusto Mo",
   "intro": "Vende gratis en Gusto Mo. Mejora solo si necesitas más espacio.",
   "names": {
    "free": "Gratis",
@@ -631,7 +631,20 @@
   "testDone": "Modo de prueba: plan activado, no se cobró nada.",
   "signIn": "Inicia sesión para elegir un plan",
   "loadError": "No se pudieron cargar los planes.",
-  "fine": "Precios en pesos filipinos. Vender un artículo hoy no tiene comisión."
+  "fine": "Precios en pesos filipinos. Vender un artículo hoy no tiene comisión.",
+  "ph": {
+   "free": "Quiero vender algunas cosas.",
+   "plus": "Quiero vender más.",
+   "business": "Quiero mi propia tienda."
+  },
+  "de": {
+   "free": "Para comprar y vender en tu zona, sin complicaciones.",
+   "plus": "Para vendedores que quieren vender más y gestionar mejor sus anuncios.",
+   "business": "Tu tienda local dentro de Gusto Mo."
+  },
+  "popular": "POPULAR",
+  "startSelling": "Empezar a vender",
+  "createShop": "Crear mi tienda"
  },
  "help": {
   "title": "Ayuda",

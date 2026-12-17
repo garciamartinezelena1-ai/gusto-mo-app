@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgShell } from '@/components/proto/PgShell';
+import { PgCard } from '@/components/proto/PgCards';
 import { Icon } from '@/components/Icon';
-import { ListingGrid } from '@/components/ListingGrid';
 import { createClient } from '@/lib/supabase/server';
 import { photoUrl, type ListingCard } from '@/lib/listings';
 import { isUuid, shopImageUrl } from '@/lib/shop';
@@ -34,35 +33,39 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
   const cover = shopImageUrl(s.cover_path); const logo = shopImageUrl(s.logo_path);
   const mine = user?.id === s.owner_id;
   return (
-    <div className="shell wide">
-      <TopBar title={s.name} />
-      <main className="page" style={{ gap: 24 }}>
-        <section className="card-box shop-head" data-testid="shop-head" style={{ padding: 0, overflow: 'hidden' }}>
-          <div className="shop-cover" style={cover ? { backgroundImage: `url(${cover})` } : undefined} />
-          <div className="shop-info">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {logo ? <img src={logo} alt="" className="shop-logo" /> : <span className="shop-logo"><Icon name="user" size={28} /></span>}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <h1 className="brand-font" style={{ fontSize: 24 }}>{s.name}</h1>
-              <p className="help" style={{ margin: '2px 0 0' }}>{[town, s.location_text].filter(Boolean).join(' · ')}{count ? ` · ${t('followers', { n: count })}` : ''}</p>
+    <PgShell>
+      <div data-testid="shop-head" className="shop-head">
+        <div style={{ height: 240, background: cover ? `url(${cover}) center/cover` : 'linear-gradient(110deg,#DDEBE7,#E4E0D7)' }} />
+        <div className="wrap">
+          <div style={{ display: 'flex', gap: 22, alignItems: 'flex-end', marginTop: -56, flexWrap: 'wrap' }}>
+            <span className="av" style={{ width: 120, height: 120, fontSize: 48, border: '5px solid var(--bg)', background: logo ? `url(${logo}) center/cover` : 'var(--biz)' }}>{logo ? '' : s.name.slice(0, 1).toUpperCase()}</span>
+            <div style={{ flex: 1, paddingBottom: 6 }}>
+              <h1 style={{ fontSize: 34 }}>{s.name}</h1>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginTop: 6 }}><span className="bzb"><Icon name="store" size={10} stroke={2.6} />BUSINESS</span></div>
             </div>
-            {mine ? <Link href="/shop/edit" className="btn small" style={{ textDecoration: 'none' }}>{t('edit')}</Link>
+            {mine ? <Link href="/shop/edit" className="btn" style={{ textDecoration: 'none' }}>{t('edit')}</Link>
               : <FollowButton shopId={id} userId={user?.id ?? null} following={Boolean(fol.data)} />}
           </div>
-          {(s.description || s.opening_hours || s.contact) && (
-            <div className="shop-details">
-              {s.description && <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{s.description}</p>}
-              {s.opening_hours && <p className="help" style={{ margin: 0 }}><b>{t('hours')}:</b> {s.opening_hours}</p>}
-              {s.contact && <p className="help" style={{ margin: 0 }}><b>{t('contact')}:</b> {s.contact}</p>}
-            </div>)}
-        </section>
-        <section aria-labelledby="sl">
-          <h2 id="sl" className="sec-h">{t('listings', { n: items.length })}</h2>
-          {items.length ? <ListingGrid items={items} /> : <p className="help">{t('noListings')}</p>}
-        </section>
-        <p className="help"><Link href={`/u/${s.owner_id}`} style={{ color: 'inherit', fontWeight: 700 }}>{t('seller')}</Link></p>
-      </main>
-      <BottomNav />
-    </div>
+          <div className="pdp" style={{ gridTemplateColumns: '2fr 1fr', marginTop: 22 }}>
+            <div>
+              {s.description && <p style={{ fontSize: 17, margin: 0, whiteSpace: 'pre-wrap' }}>{s.description}</p>}
+              <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', marginTop: 12, fontSize: 14 }}>
+                <span><Icon name="pin" size={16} /> {[town, s.location_text].filter(Boolean).join(' · ')}</span>
+                <span><Icon name="box" size={16} /> {t('listings', { n: items.length })}</span>
+                <span><Icon name="user" size={16} /> {t('followers', { n: count ?? 0 })}</span>
+              </div>
+            </div>
+            {(s.opening_hours || s.contact) && (
+              <div className="box" style={{ fontSize: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {s.opening_hours && <span><Icon name="clock" size={16} /> {s.opening_hours}</span>}
+                {s.contact && <span><Icon name="phone" size={16} /> {s.contact}</span>}
+              </div>)}
+          </div>
+          <div className="sec"><h2>{t('listings', { n: items.length })}</h2></div>
+          {items.length ? <div className="grid">{await Promise.all(items.map((it, i) => <PgCard key={it.id} it={it} si={i} />))}</div> : <p className="muted">{t('noListings')}</p>}
+          <p style={{ marginTop: 28 }}><Link href={`/u/${s.owner_id}`} style={{ fontWeight: 700, color: 'var(--b)', textDecoration: 'none' }}>{t('seller')}</Link></p>
+        </div>
+      </div>
+    </PgShell>
   );
 }

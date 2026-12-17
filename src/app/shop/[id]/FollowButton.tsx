@@ -19,5 +19,5 @@ export function FollowButton({ shopId, userId, following: f0 }: { shopId: string
     setBusy(false);
     if (!error) setF(!following);
   };
-  return <button type="button" className={following ? 'btn small ghost' : 'btn small'} disabled={busy} aria-pressed={following} onClick={toggle}>{following ? t('following') : t('follow')}</button>;
+  return <button type="button" className={following ? 'btn ghost' : 'btn biz'} disabled={busy} aria-pressed={following} onClick={toggle}>{following ? t('following') : t('follow')}</button>;
 }

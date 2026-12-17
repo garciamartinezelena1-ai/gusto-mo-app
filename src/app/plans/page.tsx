@@ -1,7 +1,5 @@
-import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { BottomNav } from '@/components/BottomNav';
-import { TopBar } from '@/components/TopBar';
+import { PgShell } from '@/components/proto/PgShell';
 import { createClient } from '@/lib/supabase/server';
 import { Plans } from './Plans';
 
@@ -17,14 +15,12 @@ export default async function PlansPage() {
     if (signedIn) current = ((await supabase.rpc('my_entitlements')).data as { plan: string }[] | null)?.[0]?.plan ?? null;
   }
   return (
-    <div className="shell wide">
-      <TopBar title={t('title')} />
-      <main className="page">
-        <p className="help">{t('intro')}</p>
+    <PgShell>
+      <div className="wrap" style={{ paddingTop: 36, paddingBottom: 40 }}>
+        <h1 style={{ fontSize: 'clamp(32px,4vw,48px)', textAlign: 'center', marginBottom: 12 }}>{t('title')}</h1>
+        <p className="muted" style={{ textAlign: 'center', marginTop: 0, marginBottom: 28 }}>{t('intro')}</p>
         {plans.length === 0 ? <p className="empty">{t('loadError')}</p> : <Plans plans={plans} current={current} signedIn={signedIn} />}
-        {!signedIn && <Link href="/signin" className="btn small" style={{ textDecoration: 'none' }}>{t('signIn')}</Link>}
-      </main>
-      <BottomNav />
-    </div>
+      </div>
+    </PgShell>
   );
 }

@@ -612,7 +612,7 @@
   }
  },
  "plans": {
-  "title": "Plans",
+  "title": "Choose how you want to use Gusto Mo",
   "intro": "Sell on Gusto Mo for free. Upgrade only if you need more room.",
   "names": {
    "free": "Free",
@@ -631,7 +631,20 @@
   "testDone": "Test mode: plan activated, nothing was charged.",
   "signIn": "Sign in to choose a plan",
   "loadError": "Could not load the plans.",
-  "fine": "Prices in Philippine pesos. Selling an item never costs you a commission today."
+  "fine": "Prices in Philippine pesos. Selling an item never costs you a commission today.",
+  "ph": {
+   "free": "I want to sell a few things.",
+   "plus": "I want to sell more.",
+   "business": "I want my own store."
+  },
+  "de": {
+   "free": "To buy and sell locally, simply.",
+   "plus": "For sellers who want to sell more and manage listings better.",
+   "business": "Your local store inside Gusto Mo."
+  },
+  "popular": "POPULAR",
+  "startSelling": "Start selling",
+  "createShop": "Create my store"
  },
  "help": {
   "title": "Help",

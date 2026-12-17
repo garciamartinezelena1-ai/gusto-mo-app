@@ -612,7 +612,7 @@
   }
  },
  "plans": {
-  "title": "Mga plan",
+  "title": "Piliin kung paano mo gagamitin ang Gusto Mo",
   "intro": "Magbenta sa Gusto Mo nang libre. Mag-upgrade lang kung kailangan mo ng mas maraming espasyo.",
   "names": {
    "free": "Libre",
@@ -631,7 +631,20 @@
   "testDone": "Test mode: na-activate ang plan, walang siningil.",
   "signIn": "Mag-sign in para pumili ng plan",
   "loadError": "Hindi ma-load ang mga plan.",
-  "fine": "Presyo sa Philippine pesos. Ngayon, walang komisyon sa pagbebenta ng item."
+  "fine": "Presyo sa Philippine pesos. Ngayon, walang komisyon sa pagbebenta ng item.",
+  "ph": {
+   "free": "Gusto kong magbenta ng ilang gamit.",
+   "plus": "Gusto kong magbenta pa.",
+   "business": "Gusto ko ng sarili kong tindahan."
+  },
+  "de": {
+   "free": "Para bumili at magbenta nang lokal, simple lang.",
+   "plus": "Para sa mga sellers na gustong magbenta pa at ayusin ang mga listing.",
+   "business": "Ang lokal mong tindahan sa loob ng Gusto Mo."
+  },
+  "popular": "POPULAR",
+  "startSelling": "Magsimulang magbenta",
+  "createShop": "Gawin ang tindahan ko"
  },
  "help": {
   "title": "Tulong",

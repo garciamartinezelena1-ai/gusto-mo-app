@@ -11,7 +11,7 @@ const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', display: 
 
 export const metadata: Metadata = {
   title: { default: 'Gusto Mo', template: '%s · Gusto Mo' },
-  description: 'Bili at benta sa Palawan. Buy and sell locally in El Nido and Puerto Princesa.',
+  description: 'Bili at benta sa Palawan. Buy and sell locally in El Nido and Port Barton.',
   manifest: '/manifest.webmanifest',
   applicationName: 'Gusto Mo',
   appleWebApp: { capable: true, title: 'Gusto Mo', statusBarStyle: 'default' },

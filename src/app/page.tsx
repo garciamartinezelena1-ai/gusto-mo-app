@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getFormatter, getTranslations } from 'next-intl/server';
 import { BottomNav } from '@/components/BottomNav';
 import { CategoryGrid } from '@/components/CategoryGrid';
 import { ListingGrid } from '@/components/ListingGrid';
@@ -9,6 +9,10 @@ import { Icon, type IconName } from '@/components/Icon';
 import { Wordmark } from '@/components/Logo';
 import { fetchListings } from '@/lib/listings';
 import { fetchHomeStats } from '@/lib/homestats';
+import { CategoryStrip } from '@/components/CategoryStrip';
+import { SiteFooter } from '@/components/SiteFooter';
+import { createClient } from '@/lib/supabase/server';
+import cats from '@/data/categories.json';
 
 const TOWN_CARDS = [{ key: 'elnido', town: 'El Nido', slug: 'el-nido' }, { key: 'portbarton', town: 'San Vicente', slug: 'port-barton' }] as const;
 const STEPS: { icon: IconName; key: 'find' | 'chat' | 'meet' }[] = [{ icon: 'search', key: 'find' }, { icon: 'chat', key: 'chat' }, { icon: 'user', key: 'meet' }];
@@ -16,12 +20,18 @@ const STEPS: { icon: IconName; key: 'find' | 'chat' | 'meet' }[] = [{ icon: 'sea
 export default async function Home() {
   if (!(await cookies()).get('gm_intro')) redirect('/welcome');
   const t = await getTranslations('home');
+  const tc = await getTranslations('categories');
+  const fm = await getFormatter();
   const tf = await getTranslations('filters');
   const [{ items, error }, stats] = await Promise.all([fetchListings({ limit: 24 }), fetchHomeStats()]);
   const fresh = items.slice(0, 12);
+  const panel = items.slice(0, 3);
+  let shops = 0;
+  try { shops = (await (await createClient()).from('shops').select('id', { count: 'exact', head: true })).count ?? 0; } catch { /* stats are optional */ }
   const deals = items.filter((i) => i.was && i.was > i.price_centavos).slice(0, 8);
   return (
     <div className="shell wide">
+      <CategoryStrip />
       <header className="hero">
         <div className="hero-copy">
           <span className="hero-logo"><Wordmark size={22} /></span>
@@ -36,8 +46,13 @@ export default async function Home() {
             <Link href="/sell" className="btn small" style={{ textDecoration: 'none' }}>{t('sellCta')}</Link>
             <Link href="/search" className="chip-link">{t('browseAll')}</Link>
           </div>
+          {stats.total > 0 && (
+            <dl className="hero-stats" data-testid="hero-stats">
+              <div><dt>{t('count', { n: stats.total })}</dt></div>
+              {shops > 0 && <div><dt>{t('statShops', { n: shops })}</dt></div>}
+            </dl>)}
         </div>
-        <div className="hero-towns" aria-label={t('towns')}>
+        <div className="hero-towns hero-panel" aria-label={t('towns')}>
           {TOWN_CARDS.map((c) => (
             <Link key={c.key} href={`/place/${c.slug}`} className="town-card">
               <Icon name="pin" size={22} />
@@ -45,8 +60,23 @@ export default async function Home() {
               <span>{stats.byTown[c.town] ? t('count', { n: stats.byTown[c.town] }) : t('townEmpty')}</span>
             </Link>
           ))}
+          {panel.length > 0 && (
+            <div className="panel-latest">
+              <h2>{t('latest')}</h2>
+              {panel.map((i) => (
+                <Link key={i.id} href={`/listing/${i.id}`} className="panel-item">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {i.photo ? <img src={i.photo} alt="" /> : <span className="panel-ph" aria-hidden />}
+                  <span><b>{fm.number(i.price_centavos / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 })}</b><small>{i.title}{i.town ? ` · ${i.town}` : ''}</small></span>
+                </Link>))}
+            </div>)}
         </div>
       </header>
+      <div className="marquee" aria-hidden>
+        <div className="marquee-track">
+          {[0, 1].map((k) => <span key={k}>{cats.slice(0, 8).map((c) => <em key={c.id}>{tc(c.id)}</em>)}</span>)}
+        </div>
+      </div>
       <main className="page" style={{ gap: 32 }}>
         <section aria-labelledby="cats"><h2 id="cats" className="sec-h">{t('categories')}</h2><CategoryGrid counts={stats.byCategory} /></section>
         {deals.length > 0 && <section aria-labelledby="deals"><h2 id="deals" className="sec-h">{t('deals')}</h2><ListingGrid items={deals} /></section>}
@@ -68,6 +98,7 @@ export default async function Home() {
           </ol>
         </section>
       </main>
+      <SiteFooter />
       <BottomNav />
     </div>
   );

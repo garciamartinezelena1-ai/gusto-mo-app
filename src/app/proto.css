@@ -516,8 +516,8 @@
 .pg .bigs select{min-height:56px}
 .pg .hbtn{flex:none}
 @media (max-width:700px){.pg .bigs .btn{width:100%}.pg header .btn{padding:0 12px;height:40px;font-size:14px}.pg header .logo span{font-size:19px}}
-@media (max-width:700px){.pg header .btn{flex:none;width:auto}.pg .sbox{flex:0 0 48px;min-width:0}.pg header .hbtn{min-width:36px;padding:0 4px}}
-@media (max-width:700px){.pg .sbox{flex:0 0 40px}.pg header .btn{padding:0 10px;font-size:13px}}
+@media (max-width:700px){.pg header .btn{flex:none;width:auto}.pg header .hbtn{min-width:36px;padding:0 4px}}
+@media (max-width:700px){.pg header .btn{padding:0 10px;font-size:13px}}
 /* forms from the app inside the prototype frame */
 .pg .field{display:flex;flex-direction:column;gap:6px}
 .pg .field>label{font-size:14px;font-weight:700}
@@ -540,3 +540,4 @@
 .pg .pgbody .page.rise{animation:none}
 .pg .pgbody>main.empty,.pg .pgbody>.empty{padding:40px 0}
 .pg .card-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+@media (max-width:700px){.pg .hdr .row1{height:auto;flex-wrap:wrap;padding:8px 0 10px;row-gap:8px}.pg .hdr .row1 .logo{margin-right:auto}.pg .hdr .row1 .sbox{order:5;flex:1 1 100%;max-width:none;min-width:0}.pg .sbox input{height:44px}}

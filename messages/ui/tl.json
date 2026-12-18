@@ -871,7 +871,10 @@
     "bizFirstText": "Buksan ang shop mo at lalabas ito rito para sa lahat ng bumibisita.",
     "business": "Negosyo",
     "openMap": "Buksan ang mapa",
-    "menu": "Menu"
+    "menu": "Menu",
+    "help": "Tulong",
+    "signUp": "Mag-sign up",
+    "logIn": "Mag-log in"
   },
   "pgs": {
     "category": "Kategorya",

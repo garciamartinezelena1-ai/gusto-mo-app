@@ -110,13 +110,12 @@ test('header hides when scrolling down and comes back when scrolling up', async 
   await expect(page.locator('header.hdr')).not.toHaveClass(/hdr-hide/);
 });
 
-test('map page: list on the left follows the zoom; the header menu opens it', async ({ page, context }) => {
+test('map page: list on the left follows the zoom; the town pill in the header opens it', async ({ page, context }) => {
   test.setTimeout(90_000);
   await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }, { name: 'gm_locale', value: 'en', url: 'http://localhost:3100' }]);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  await page.locator('.hmenu').click();
-  await page.getByRole('menuitem', { name: /El Nido/i }).click();
+  await page.getByRole('link', { name: /town|El Nido/i }).first().click();
   await expect(page).toHaveURL(/\/map$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Map' })).toBeVisible();
   const items = page.locator('.mapx-item');

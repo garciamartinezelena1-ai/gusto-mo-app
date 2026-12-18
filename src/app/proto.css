@@ -745,3 +745,13 @@
 .pg .hdr .hlang button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;border-radius:10px;padding:9px 4px;font-weight:700;font-size:13px;color:var(--t);cursor:pointer}
 .pg .hdr .hlang button[aria-current="true"]{background:var(--l2)}
 @media (max-width:700px){.pg .hdr .hsell span{display:none}.pg .hdr .hsell{padding:0 12px;min-width:44px}}
+
+/* Header v5 (estilo Vinted) */
+.pg .hdr .hsign{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #008F7A;border-radius:10px;color:#008F7A;font-weight:700;font-size:14px;background:#fff;white-space:nowrap}
+.pg .hdr .hsign:hover{background:#E3F4EF}
+.pg .hdr .hsign i{width:1px;height:16px;background:#008F7A;display:block}
+.pg .hdr .hlangbtn{gap:4px}
+.pg .hdr .hlangrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px;color:var(--t);cursor:pointer;text-align:left}
+.pg .hdr .hlangrow:hover,.pg .hdr .hlangrow[aria-current="true"]{background:var(--l2)}
+.pg .hdr .hmenu{border:0;background:none;padding:0;min-width:44px}
+@media (max-width:700px){.pg .hdr .hsign span:first-child,.pg .hdr .hsign i{display:none}.pg .hdr .hsign{padding:0 10px;font-size:13px}.pg .hdr .hlangbtn{min-width:0;padding:0 4px}}

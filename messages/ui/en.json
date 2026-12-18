@@ -871,7 +871,10 @@
     "bizFirstText": "Open your shop and it will appear here for everyone who visits.",
     "business": "Businesses",
     "openMap": "Open the map",
-    "menu": "Menu"
+    "menu": "Menu",
+    "help": "Help",
+    "signUp": "Sign up",
+    "logIn": "Log in"
   },
   "pgs": {
     "category": "Category",

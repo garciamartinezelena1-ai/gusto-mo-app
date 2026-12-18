@@ -871,7 +871,10 @@
     "bizFirstText": "Abre tu tienda y aparecerá aquí para todos los que visiten la web.",
     "business": "Negocios",
     "openMap": "Abrir el mapa",
-    "menu": "Menú"
+    "menu": "Menú",
+    "help": "Ayuda",
+    "signUp": "Regístrate",
+    "logIn": "Inicia sesión"
   },
   "pgs": {
     "category": "Categoría",

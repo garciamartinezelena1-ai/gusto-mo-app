@@ -18,15 +18,17 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
   const locale = useLocale() as 'tl' | 'en' | 'es';
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLSpanElement>(null);
   const [, start] = useTransition();
   const menuRef = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    const onDown = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setOpen(false); };
+    if (!open && !langOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); setLangOpen(false); } };
+    const onDown = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setOpen(false); if (!langRef.current?.contains(e.target as Node)) setLangOpen(false); };
     document.addEventListener('keydown', onKey); document.addEventListener('mousedown', onDown);
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDown); };
-  }, [open]);
+  }, [open, langOpen]);
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
     let last = window.scrollY;
@@ -39,8 +41,8 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  useEffect(() => { if (hidden && open) setOpen(false); }, [hidden, open]);
-  const choose = (l: string) => start(async () => { await setLocale(l); setOpen(false); router.refresh(); });
+  useEffect(() => { if (hidden) { setOpen(false); setLangOpen(false); } }, [hidden]);
+  const choose = (l: string) => start(async () => { await setLocale(l); setLangOpen(false); router.refresh(); });
   return (
     <header className={`hdr${hidden ? ' hdr-hide' : ''}${hideSearch ? ' nosearch' : ''}`}>
       <div className="wrap">
@@ -51,36 +53,41 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
             <Icon name="search" size={20} />
             <input id="gq" name="q" type="search" autoComplete="off" maxLength={60} placeholder={t('searchPh')} />
           </form>}
+          <Link className="pill hide-s" href="/map" aria-label={t('myTown')}><Icon name="pin" size={16} />{town}</Link>
+          {!signedIn && <Link className="hsign" href="/signin"><span>{t('signUp')}</span><i aria-hidden="true" /><span>{t('logIn')}</span></Link>}
           <Link className="btn hsell" href="/sell" style={{ textDecoration: 'none' }}><Icon name="plus" size={18} /><span>{t('sell')}</span></Link>
-          {!signedIn && <Link className="hsign" href="/signin">{t('signIn')}</Link>}
+          <Link className="hbtn hide-s" href="/help" aria-label={t('help')}><Icon name="help" size={22} /></Link>
+          <span ref={langRef} style={{ position: 'relative' }}>
+            <button className="hbtn hlangbtn" type="button" aria-label={t('language')} aria-expanded={langOpen} aria-haspopup="true" onClick={() => { setLangOpen(!langOpen); setOpen(false); }}>
+              <span style={{ fontWeight: 700, fontSize: 14 }}>{locale.toUpperCase()}</span><Icon name="down" size={14} />
+            </button>
+            {langOpen && (
+              <div className="hpanel" style={{ minWidth: 170 }} role="menu">
+                {LANGS.map((l) => (
+                  <button key={l} type="button" role="menuitem" onClick={() => choose(l)} aria-current={l === locale ? 'true' : undefined} className="hlangrow">
+                    <Flag code={l} size={22} />{tl(l)}
+                  </button>))}
+              </div>)}
+          </span>
+          {signedIn && (
           <span ref={menuRef} style={{ position: 'relative' }}>
-            <button className="hbtn hmenu" type="button" aria-label={t('menu')} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
-              {signedIn
-                ? (avatar
-                  // eslint-disable-next-line @next/next/no-img-element
-                  ? <img src={avatar} alt="" width={36} height={36} style={{ borderRadius: '50%', objectFit: 'cover' }} />
-                  : <span className="av" style={{ width: 36, height: 36, fontSize: 15, background: '#00957F' }}>{initial}</span>)
-                : <Icon name="menu" size={22} />}
+            <button className="hbtn hmenu" type="button" aria-label={t('menu')} aria-expanded={open} aria-haspopup="true" onClick={() => { setOpen(!open); setLangOpen(false); }}>
+              {avatar
+                // eslint-disable-next-line @next/next/no-img-element
+                ? <img src={avatar} alt="" width={36} height={36} style={{ borderRadius: '50%', objectFit: 'cover' }} />
+                : <span className="av" style={{ width: 36, height: 36, fontSize: 15, background: '#00957F' }}>{initial}</span>}
               {(unread + chatUnread) > 0 && <span className="dot" />}
             </button>
             {open && (
               <div className="hpanel" role="menu">
-                <Link role="menuitem" href="/categories" onClick={() => setOpen(false)}>{t('categories')}</Link>
-                <Link role="menuitem" href="/#negocios" onClick={() => setOpen(false)}>{t('business')}</Link>
-                <Link role="menuitem" href="/map" onClick={() => setOpen(false)}><Icon name="pin" size={16} />{town}</Link>
-                <hr />
+                <Link role="menuitem" href="/me" onClick={() => setOpen(false)}>{t('profile')}</Link>
                 <Link role="menuitem" href="/inbox" onClick={() => setOpen(false)}>{t('messages')}{chatUnread > 0 && <span className="cnt" style={{ position: 'static', marginLeft: 'auto' }}>{chatUnread}</span>}</Link>
                 <Link role="menuitem" href="/notifications" onClick={() => setOpen(false)}>{t('notifications')}{unread > 0 && <span className="cnt" style={{ position: 'static', marginLeft: 'auto' }}>{unread}</span>}</Link>
-                {signedIn && <Link role="menuitem" href="/me" onClick={() => setOpen(false)}>{t('profile')}</Link>}
                 <hr />
-                <div className="hlang" role="group" aria-label={t('language')}>
-                  {LANGS.map((l) => (
-                    <button key={l} type="button" onClick={() => choose(l)} aria-current={l === locale ? 'true' : undefined} aria-label={tl(l)} title={tl(l)}>
-                      <Flag code={l} size={20} />{l.toUpperCase()}
-                    </button>))}
-                </div>
+                <Link role="menuitem" href="/categories" onClick={() => setOpen(false)}>{t('categories')}</Link>
+                <Link role="menuitem" href="/help" onClick={() => setOpen(false)}>{t('help')}</Link>
               </div>)}
-          </span>
+          </span>)}
         </div>
       </div>
     </header>

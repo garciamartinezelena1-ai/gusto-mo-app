@@ -9,7 +9,7 @@ import { NavProgress } from '@/components/NavProgress';
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
 const unbounded = Unbounded({ subsets: ['latin'], variable: '--font-unbounded', display: 'swap', weight: ['600', '700'] });
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', display: 'swap', weight: ['800', '900'] });
-const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap', weight: ['500', '600', '700'] });
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage-real', display: 'swap', weight: ['500', '600', '700'] });
 const instrument = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument', display: 'swap', weight: ['400', '500', '600', '700'] });
 
 export const metadata: Metadata = {

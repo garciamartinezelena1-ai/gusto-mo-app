@@ -719,3 +719,15 @@
 .pg .catgrid .catc .ci{background:rgba(255,255,255,.24)!important;color:#fff!important}
 .pg .catgrid .catc:before{background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 60%)!important}
 @media (max-width:700px){.pg .catgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pg .catgrid .catc{height:108px;padding:12px;border-radius:16px}.pg .catgrid .catc .ci{width:36px;height:36px}.pg .catgrid .catc b{font-size:12.5px}.pg .catgrid.two{max-height:224px}}
+
+/* kinetic band: tilted, as in the previous version */
+.pg .kband{background:#101D1A!important;transform:rotate(-1.4deg)!important;margin:26px -24px 80px!important;padding:26px 0!important;box-shadow:0 24px 44px -26px rgba(0,0,0,.55)!important}
+.pg .kband .kw{font-family:var(--font-bricolage-real),var(--font-nunito),sans-serif!important;font-weight:700!important;font-size:clamp(30px,3.6vw,52px)!important;letter-spacing:-.03em!important}
+.pg .kband .kw:nth-child(3n+1) em{color:#00C2A8}.pg .kband .kw:nth-child(3n+2) em{color:#fff}.pg .kband .kw:nth-child(3n) em{color:#fff}
+.pg .kband .kw:nth-child(3n+2) em{color:#fff}
+/* business section: real shop photo behind the shops panel */
+.pg .biz-shops{position:relative;border-radius:26px;overflow:hidden;min-height:340px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background:#0B3B33 url(/brand/shop.jpg) center 38%/cover no-repeat}
+.pg .biz-shops:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,42,37,.15) 0%,rgba(8,42,37,.55) 55%,rgba(8,42,37,.92) 100%)}
+.pg .biz-shops>*{position:relative}
+.pg .biz-empty{border:0;background:rgba(8,42,37,.55);backdrop-filter:blur(6px);border-radius:20px;min-height:0;height:auto;padding:20px}
+.pg .biz-shop{background:rgba(8,42,37,.6);backdrop-filter:blur(8px)}

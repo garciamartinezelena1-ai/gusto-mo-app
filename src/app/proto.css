@@ -683,7 +683,7 @@
 .pg .mapx-empty{padding:30px 14px;color:var(--m);text-align:center}
 .pg .mapx-map{position:relative;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(90% 70% at 70% 15%,#1F6E7A 0%,#0F3D4A 45%,#08222B 100%);user-select:none}
 .pg .mapx-map:active{cursor:grabbing}
-.pg .mapx-map svg{position:absolute;inset:0;width:100%;height:100%}
+.pg .mapx-map>svg{position:absolute;inset:0;width:100%;height:100%}
 .pg .mapx-map svg .m-glow{fill:#2EE6C0;opacity:.5}
 .pg .mapx-map svg .m-coast{fill:none;stroke:#D9FFF4;stroke-width:1.2;stroke-linejoin:round;opacity:.9}
 .pg .mapx-map svg .m-name{font-family:var(--font-nunito),sans-serif;font-weight:800;fill:#fff;paint-order:stroke;stroke:#08222B}
@@ -760,3 +760,11 @@
 .pg .card .pr{font:800 15px var(--font-jakarta),sans-serif!important;letter-spacing:0!important}
 .pg .pdp .price,.pg .pdp .pr{font-family:var(--font-jakarta),sans-serif!important;font-weight:800!important;font-size:clamp(20px,2.2vw,26px)!important}
 .pg .biz-shops .pr,.pg .mapx .pr{font-size:14px!important}
+
+/* Ajustes: botones centrados, cuadrícula de anuncios contenida, controles del mapa */
+.pg .btn,.pg a.btn{align-items:center;justify-content:center;line-height:1}
+.pg .btn.small{height:40px;padding:0 18px}
+.pg .cat-grid{grid-template-columns:repeat(auto-fill,minmax(170px,210px))!important;gap:14px!important;justify-content:start}
+.pg .cat-grid .brand-font{font-family:var(--font-jakarta),sans-serif!important;font-size:15px!important;font-weight:800!important}
+.pg .mapx-ctl button svg path{stroke:#0B3B33}
+.pg .mapx-ctl button svg{position:static!important;width:20px!important;height:20px!important;color:#0B3B33}

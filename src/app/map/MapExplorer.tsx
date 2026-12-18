@@ -125,22 +125,22 @@ export function MapExplorer({ items, error }: { items: Row[]; error: boolean }) 
           <path className="m-coast" d={LAND} vectorEffect="non-scaling-stroke" />
           {TOWNS.map((tw) => {
             const n = counts[tw.db] ?? 0;
-            const s = vb.w / 330; // keep pins a constant on-screen size while zooming
+            const s = vb.w / Math.max(size.w, 1); // map units per screen pixel: pins and labels keep a constant, modest on-screen size
             return (
               <g key={tw.db} className="mapx-pin" tabIndex={0} role="button" aria-label={`${tw.name}: ${t('products', { n })}`}
                 onClick={() => focus(tw)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focus(tw); } }}>
-                {n > 0 && <circle className="pulse" cx={tw.x} cy={tw.y} r={10 * s} fill="none" stroke="#FFD166" strokeWidth={2 * s} />}
+                {n > 0 && <circle className="pulse" cx={tw.x} cy={tw.y} r={11 * s} fill="none" stroke="#FFD166" strokeWidth={2 * s} />}
                 {n > 0
-                  ? <circle cx={tw.x} cy={tw.y} r={11 * s} fill="#FFD166" stroke="#fff" strokeWidth={2.5 * s} />
-                  : <circle cx={tw.x} cy={tw.y} r={5 * s} fill="#fff" opacity={0.85} />}
+                  ? <circle cx={tw.x} cy={tw.y} r={12 * s} fill="#FFD166" stroke="#fff" strokeWidth={2 * s} />
+                  : <circle cx={tw.x} cy={tw.y} r={6 * s} fill="#fff" opacity={0.85} />}
                 {n > 0 && <text x={tw.x} y={tw.y + 4.5 * s} textAnchor="middle" fontFamily="Nunito" fontWeight="900" fontSize={13 * s} fill="#0F2830">{n}</text>}
-                <text className="m-name" x={tw.x + 17 * s} y={tw.y + 4 * s} style={{ fontSize: 11 * s, strokeWidth: 3 * s }}>{tw.name}</text>
+                <text className="m-name" x={tw.x + 18 * s} y={tw.y + 5 * s} style={{ fontSize: 14 * s, strokeWidth: 3 * s }}>{tw.name}</text>
               </g>);
           })}
         </svg>
         <div className="mapx-ctl">
-          <button type="button" onClick={() => zoomAt(0.6)} aria-label={t('zoomIn')}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg></button>
-          <button type="button" onClick={() => zoomAt(1 / 0.6)} aria-label={t('zoomOut')}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg></button>
+          <button type="button" onClick={() => zoomAt(0.6)} aria-label={t('zoomIn')}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg></button>
+          <button type="button" onClick={() => zoomAt(1 / 0.6)} aria-label={t('zoomOut')}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg></button>
           <button type="button" onClick={() => setView(HOME)} aria-label={t('reset')}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
         </div>
         <p className="mapx-hint">{t('hint')}</p>

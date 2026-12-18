@@ -46,7 +46,7 @@ export default async function PublicProfile({ params }: { params: Promise<{ id: 
           <p className="help" style={{ margin: '4px 0 0' }} data-testid="rating">
             {rating ? t('rating', { avg: rating.average, n: rating.count }) : t('noReviews')} · {t('since', { date: f.dateTime(new Date(p.created_at), { month: 'long', year: 'numeric' }) })}</p>
           {p.about && <p style={{ margin: '10px 0 0', whiteSpace: 'pre-wrap' }}>{p.about}</p>}
-          {me?.id === id && <Link href="/me/edit" className="btn small" style={{ textDecoration: 'none', marginTop: 12, display: 'inline-block' }}>{t('edit')}</Link>}
+          {me?.id === id && <Link href="/me/edit" className="btn small" style={{ textDecoration: 'none', marginTop: 12 }}>{t('edit')}</Link>}
         </section>
         <h2 style={{ fontSize: 17, fontWeight: 800 }}>{t('listings', { n: items.length })}</h2>
         {items.length ? <ListingGrid items={items} /> : <p className="help">{t('noListings')}</p>}

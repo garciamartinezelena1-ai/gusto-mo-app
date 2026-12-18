@@ -19,7 +19,8 @@ export default async function Me() {
   const tpl = await getTranslations('plans');
   const th = await getTranslations('help');
   const tsh = await getTranslations('shop');
-  const ta = await getTranslations('auth');
+  const ta = await getTranslations('auth')
+  const tpay = await getTranslations('pay');
   let unreadN = 0;
   let profile: { display_name: string | null; sold_count: number; avatar_path: string | null } | null = null;
   let signedIn = false;
@@ -55,6 +56,7 @@ export default async function Me() {
           {nav('/plans', 'chart' as 'list', tpl('title'))}
           {signedIn && nav('/me/password', 'shield' as 'list', ta('setPassword'))}
           {signedIn && nav('/me/blocked', 'shield' as 'list', t('blockedUsers'))}
+          {isAdmin && nav('/admin/payments', 'chart' as 'list', tpay('aTitle'))}
           {isAdmin && nav('/admin', 'flag' as 'list', ts('moderation'))}
         </nav>
         <section style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>

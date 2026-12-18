@@ -684,7 +684,8 @@
     },
     "popular": "POPULAR",
     "startSelling": "Start selling",
-    "createShop": "Create my store"
+    "createShop": "Create my store",
+    "inAppNote": "Plans are managed on the Gusto Mo website."
   },
   "help": {
     "title": "Help",

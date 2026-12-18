@@ -1,10 +1,15 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Icon, type IconName } from '@/components/Icon';
 import type { PlanRow } from './page';
 import { PayPanel } from './PayPanel';
+import { isNative } from '@/lib/native';
+
+// Google Play / App Store require their own billing for digital plans bought INSIDE the app.
+// Until that is decided, plans can only be bought on the website. Set to false to sell plans inside the apps again.
+const HIDE_PLAN_PURCHASE_IN_APPS = true;
 
 const LOOK: Record<PlanRow['code'], { icon: IconName; bg: string; fg: string }> = {
   free: { icon: 'tag', bg: 'var(--bg)', fg: 'var(--m)' },
@@ -17,6 +22,8 @@ export function Plans({ plans, current, signedIn }: { plans: PlanRow[]; current:
   const f = useFormatter();
 
   const [payFor, setPayFor] = useState<string | null>(null);
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => { setInApp(HIDE_PLAN_PURCHASE_IN_APPS && isNative()); }, []);
   const choose = (code: string) => setPayFor(code);
 
   return (
@@ -42,7 +49,7 @@ export function Plans({ plans, current, signedIn }: { plans: PlanRow[]; current:
                 {p.monthly_credits > 0 && <div className="li"><Icon name="check" size={18} /><span>{t('credits', { n: p.monthly_credits })}</span></div>}
                 {p.has_storefront && <div className="li"><Icon name="check" size={18} /><span>{t('storefront')}</span></div>}
               </div>
-              {p.code === 'free'
+              {inApp && p.code !== 'free' ? null : p.code === 'free'
                 ? <Link href="/sell" className="btn ghost" style={{ height: 52, textDecoration: 'none' }}>{t('startSelling')}</Link>
                 : p.code === current ? null
                 : signedIn
@@ -52,6 +59,7 @@ export function Plans({ plans, current, signedIn }: { plans: PlanRow[]; current:
           );
         })}
       </div>
+      {inApp && <p className="muted" role="note" style={{ textAlign: 'center', marginTop: 20 }}>{t('inAppNote')}</p>}
       <PayPanel plan={payFor} planName={payFor ? t(`names.${payFor as 'plus'}`) : ''} onClose={() => setPayFor(null)} />
       <p className="muted" style={{ textAlign: 'center', marginTop: 20, fontSize: 14 }}>{t('fine')}</p>
     </>

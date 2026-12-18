@@ -684,7 +684,8 @@
     },
     "popular": "POPULAR",
     "startSelling": "Magsimulang magbenta",
-    "createShop": "Gawin ang tindahan ko"
+    "createShop": "Gawin ang tindahan ko",
+    "inAppNote": "Ang mga plan ay pinamamahalaan sa website ng Gusto Mo."
   },
   "help": {
     "title": "Tulong",

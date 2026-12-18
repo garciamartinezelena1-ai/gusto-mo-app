@@ -1,854 +1,915 @@
 {
- "common": {
-  "back": "Back",
-  "next": "Next",
-  "skip": "Skip",
-  "save": "Save",
-  "cancel": "Cancel",
-  "continue": "Continue",
-  "loading": "One moment…",
-  "close": "Close",
-  "retry": "Try again",
-  "or": "or"
- },
- "nav": {
-  "home": "Home",
-  "search": "Search",
-  "sell": "Sell",
-  "chat": "Chat",
-  "me": "Me",
-  "searchPh": "Search items, shops, services"
- },
- "onboarding": {
-  "slides": [
-   {
-    "title": "Buy and sell, right here in your area.",
-    "text": "Find what you need from your neighbors — fast, easy and close by."
-   },
-   {
-    "title": "Post in under a minute.",
-    "text": "Take a photo, add a price and post. That simple."
-   },
-   {
-    "title": "Chat, meet up, get it!",
-    "text": "Talk directly to the seller. Delivery? Coming soon!"
-   }
-  ],
-  "next": "Next",
-  "start": "Get started",
-  "browse": "Just browse",
-  "goTo": "Go to slide {n}"
- },
- "auth": {
-  "title": "Sign in",
-  "subtitle": "Enter your mobile number or email. We will send you a code (mobile) or a sign-in link (email).",
-  "field": "Mobile number or email",
-  "placeholder": "09XX XXX XXXX or email@example.com",
-  "sendCode": "Send",
-  "google": "Continue with Google",
-  "codeTitle": "Enter the code",
-  "codeSent": "Sent to {to}",
-  "emailTitle": "Check your email",
-  "emailText": "We sent a sign-in link to {to}. Open it in this same browser and you will be signed in.",
-  "digit": "Digit {n}",
-  "verify": "Verify",
-  "resend": "Resend",
-  "resendIn": "Resend in {s}s",
-  "change": "Change number/email",
-  "invalid": "That number or email is not valid. For foreign numbers, start with +.",
-  "wrongCode": "Wrong or expired code. Please try again.",
-  "error": "Something went wrong. Please try again later.",
-  "notConfigured": "The server is not connected yet. Supabase settings are missing.",
-  "terms": "By continuing you agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>."
- },
- "setup": {
-  "title": "Set up your profile",
-  "name": "Name",
-  "namePlaceholder": "e.g. Ana R.",
-  "photo": "Photo",
-  "addPhoto": "Add a photo",
-  "location": "Where are you?",
-  "locationHint": "Only your town is shown to others — never your exact address.",
-  "finish": "Done",
-  "nameShort": "Name needs at least 2 characters."
- },
- "location": {
-  "title": "Choose a place",
-  "search": "Search town or barangay",
-  "useGps": "Use my location",
-  "markMap": "Mark on map",
-  "notListed": "Not in the list? Type your place",
-  "freeText": "Other place",
-  "useThis": "Use this",
-  "nearest": "Nearest town: {town}",
-  "gpsDenied": "Could not access your location. Pick from the list instead.",
-  "gpsWorking": "Finding your location…",
-  "privacy": "We never store or show your exact address.",
-  "none": "Nothing found",
-  "pickBarangay": "Pick a barangay (optional)",
-  "town": "Town",
-  "barangay": "Barangay",
-  "mapSoon": "Map: coming once the map provider is connected."
- },
- "home": {
-  "greeting": "Hello!",
-  "tagline": "What are you looking for today?",
-  "searchPlaceholder": "Search items, shops, services",
-  "categories": "Categories",
-  "fresh": "New today",
-  "emptyTitle": "Nothing posted here yet",
-  "emptyText": "Be the first — list your item in under a minute.",
-  "sellCta": "Sell now",
-  "loadError": "Could not load listings.",
-  "noMatches": "No listings match these filters.",
-  "heroTitle": "Buy. Sell. Locally.",
-  "lead": "Find what you need, and sell what you do not, with people in El Nido and Port Barton.",
-  "searchBtn": "Search",
-  "browseAll": "Browse everything",
-  "towns": "Browse by place",
-  "count": "{n, plural, one {# listing} other {# listings}}",
-  "townEmpty": "Be the first to list here",
-  "deals": "Deals",
-  "howTitle": "How Gusto Mo works",
-  "how": {
-   "find": {
-    "h": "Find it near you",
-    "p": "Search listings in your town, by category or by price."
-   },
-   "chat": {
-    "h": "Chat and make an offer",
-    "p": "Ask questions or send an offer right in the chat."
-   },
-   "meet": {
-    "h": "Meet up and pay in person",
-    "p": "Meet in a public place, check the item first, then pay."
-   }
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "save": "Save",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "loading": "One moment…",
+    "close": "Close",
+    "retry": "Try again",
+    "or": "or"
   },
-  "statShops": "{n, plural, one {# local shop} other {# local shops}}",
-  "latest": "Just listed",
-  "allCats": "All categories"
- },
- "me": {
-  "title": "Me",
-  "signedOutTitle": "Sign in to see your profile",
-  "signedOutText": "Save favourites, chat and sell.",
-  "signIn": "Sign in",
-  "signOut": "Sign out",
-  "language": "App language",
-  "seeIntro": "See the intro again",
-  "editProfile": "Edit profile",
-  "level": "Level {n} · {name}",
-  "sold": "{n} sold",
-  "toNext": "{n} more to the next level",
-  "maxLevel": "Top level reached!",
-  "privacy": "Privacy Policy",
-  "terms": "Terms of Service",
-  "settings": "Settings",
-  "unnamed": "New user",
-  "deleteAccount": "Delete my account",
-  "deleteText": "Your account, listings, photos, messages and favourites will be permanently deleted. This cannot be undone.",
-  "deleteConfirm": "Yes, delete my account",
-  "deleteCancel": "No, take me back",
-  "deleteError": "We could not delete the account. Try again or contact us.",
-  "blockedUsers": "Blocked users"
- },
- "levels": {
-  "new": "New",
-  "first_sale": "First sale",
-  "active": "Active",
-  "hot": "Hot",
-  "pro": "Pro",
-  "gusto_mo_seller": "Gusto Mo Seller",
-  "top_seller": "Top Seller"
- },
- "soon": {
-  "title": "Coming soon",
-  "text": "This part is still being built.",
-  "back": "Back to Home"
- },
- "legal": {
-  "privacyTitle": "Privacy Policy",
-  "termsTitle": "Terms of Service",
-  "updated": "Last updated: {date}",
-  "noEmail": "use the support option in the app (Me > Help)",
-  "privacy": [
-   {
-    "h": "Who we are",
-    "p": "Gusto Mo is a local marketplace for El Nido and Port Barton, Palawan, Philippines. This policy explains what personal data the app uses and why, under the Data Privacy Act of 2012 (RA 10173)."
-   },
-   {
-    "h": "What we collect",
-    "p": "Your mobile number or email (to sign you in); the name and short bio you choose; the listings you post (title, description, price, category, condition, the town or barangay you pick, and photos); your chats, offers, meetup proposals, reviews, favourites, reports and blocks; and a device token if you allow notifications."
-   },
-   {
-    "h": "Photos and location",
-    "p": "Photos are re-encoded on your phone before upload, which removes hidden data such as GPS coordinates. If you tap \"use my location\", your phone works out the nearest town on the device; the coordinates are never sent to us or stored. Listings show only the town or barangay you pick."
-   },
-   {
-    "h": "Why we use it",
-    "p": "To run your account, show your listings, let buyers and sellers talk, send the notifications you allow, keep the marketplace safe (reports, blocks, moderation) and fix problems. We do not sell your personal data and we do not use it for advertising profiles."
-   },
-   {
-    "h": "Who else handles it",
-    "p": "We use trusted providers to run the app: Supabase (database, sign-in and photo storage), Vercel (web hosting), an SMS provider (to send sign-in codes) and Google Firebase (push notifications). They process data only to provide those services. If you sign in with Google, Google shares your name and email with us."
-   },
-   {
-    "h": "What other people see",
-    "p": "Your name, bio, level, reviews and active listings are public. Your phone number and email are never shown to other users. Chats are visible only to the two people in them."
-   },
-   {
-    "h": "How long we keep it",
-    "p": "While your account exists. When you delete your account in the app (Me > Delete my account), your profile, listings, photos, messages, favourites and notification tokens are permanently removed. Some payment records may be kept if the law requires it."
-   },
-   {
-    "h": "Your rights",
-    "p": "You may ask to see, correct or delete your data, object to how it is used, and receive a copy. You can also complain to the National Privacy Commission (privacy.gov.ph). Write to us using the contact below."
-   },
-   {
-    "h": "Children",
-    "p": "Gusto Mo is for people aged 18 and over. If you think a child has an account, tell us and we will remove it."
-   },
-   {
-    "h": "Changes",
-    "p": "If we change this policy in a way that matters, we will tell you in the app before it applies."
-   },
-   {
-    "h": "Contact",
-    "p": "Questions or requests about your data: {email}."
-   }
-  ],
-  "terms": [
-   {
-    "h": "Using Gusto Mo",
-    "p": "Gusto Mo lets people in El Nido and Port Barton list items and services and contact each other. You must be 18 or older and give true information. You are responsible for your account and what you post."
-   },
-   {
-    "h": "What you may list",
-    "p": "Only things you own or may sell. Not allowed: protected wildlife, corals and shells, weapons, drugs, counterfeit goods, stolen goods, anything illegal in the Philippines, and misleading listings. We may remove listings and suspend accounts that break these rules."
-   },
-   {
-    "h": "Deals happen between people",
-    "p": "Gusto Mo is a meeting place. We are not the buyer, the seller or an agent, and we do not hold money. An accepted offer is an agreement between the two people. Inspect the item and pay in person. Meet in public places and tell someone where you are going."
-   },
-   {
-    "h": "Respect and safety",
-    "p": "No harassment, threats, spam or scams. You can report or block anyone at any time. Reports are reviewed by people and may lead to removal of content or accounts."
-   },
-   {
-    "h": "Your content",
-    "p": "You keep ownership of what you post. You allow Gusto Mo to show it inside the app so the service can work. Do not post other people's personal data or photos without permission."
-   },
-   {
-    "h": "Plans and Boosts",
-    "p": "Selling is free within the limit of your plan. Paid plans, Boosts and add-ons are optional and priced in Philippine pesos inside the app. If payments are not yet open, nothing is charged."
-   },
-   {
-    "h": "Availability and responsibility",
-    "p": "We work to keep the app running but cannot promise it will always be available or error free. To the extent the law allows, we are not responsible for deals between users, for items or listings posted by users, or for losses that come from them."
-   },
-   {
-    "h": "Ending your account",
-    "p": "You can delete your account at any time in the app. We may suspend or close accounts that break these terms."
-   },
-   {
-    "h": "Changes and law",
-    "p": "We may update these terms and will tell you in the app when it matters. These terms follow the laws of the Republic of the Philippines."
-   },
-   {
-    "h": "Contact",
-    "p": "Questions: {email}."
-   }
-  ]
- },
- "languages": {
-  "tl": "Taglish",
-  "en": "English",
-  "es": "Español"
- },
- "sell": {
-  "title": "Sell",
-  "photos": "Photos (up to 10)",
-  "addPhotos": "Add photos",
-  "itemTitle": "Title",
-  "itemTitlePh": "e.g. Android phone 128GB",
-  "description": "Description",
-  "descriptionPh": "Condition, size, what is included…",
-  "price": "Price (₱)",
-  "category": "Category",
-  "subcategory": "Subcategory",
-  "pick": "Choose",
-  "condition": "Condition",
-  "brand_new": "Brand new",
-  "like_new": "Like new",
-  "used": "Used",
-  "noCondition": "Not applicable",
-  "place": "Place",
-  "pickup": "Pickup available",
-  "delivery": "Seller can deliver",
-  "lot": "Lot / pack",
-  "post": "Post",
-  "posting": "Posting…",
-  "signInNeeded": "Sign in to sell",
-  "limit": "You reached your active listings limit. Mark one as sold, pause one, or upgrade.",
-  "needPhoto": "Add at least one photo.",
-  "invalid": "Some details are missing or wrong.",
-  "missing": "Please complete: {list}.",
-  "error": "Could not post. Please try again.",
-  "setupFirst": "Finish your profile first.",
-  "verifyTitle": "Verify your mobile number to sell",
-  "verifyText": "Buyers trust sellers with a real number. We send a 6-digit code by SMS. Your number is never shown on your listings.",
-  "phoneLabel": "Mobile number",
-  "phonePh": "09XX XXX XXXX",
-  "sendSms": "Send code",
-  "needPhone": "Enter a mobile number, not an email.",
-  "camera": "Take photo",
-  "gallery": "From gallery",
-  "editTitle": "Edit listing",
-  "save": "Save changes",
-  "saving": "Saving…",
-  "editListing": "Edit listing",
-  "manage": "My listings",
-  "was": "was {price}",
-  "removePhoto": "Remove photo",
-  "previewTitle": "Preview",
-  "previewNote": "This is how your listing will look to buyers."
- },
- "listing": {
-  "status": {
-   "available": "Available",
-   "reserved": "Reserved",
-   "sold": "Sold",
-   "paused": "Paused"
+  "nav": {
+    "home": "Home",
+    "search": "Search",
+    "sell": "Sell",
+    "chat": "Chat",
+    "me": "Me",
+    "searchPh": "Search items, shops, services"
   },
-  "soldNote": "This item is sold and can no longer be contacted.",
-  "condition": "Condition",
-  "pickup": "Pickup",
-  "delivery": "Seller delivery",
-  "lot": "Lot / pack",
-  "seller": "Seller",
-  "share": "Share",
-  "favorite": "Save to favourites",
-  "unfavorite": "Remove from favourites",
-  "signInFav": "Sign in to save",
-  "notFound": "We could not find this listing.",
-  "chatSoon": "Chat: coming in the next version",
-  "copied": "Link copied"
- },
- "deletion": {
-  "title": "Delete your account",
-  "intro": "You can delete your Gusto Mo account at any time.",
-  "s1": "Open the Gusto Mo app and sign in.",
-  "s2": "Go to Me, then tap Delete my account.",
-  "s3": "Confirm. Your account is deleted straight away.",
-  "what": "Your profile, listings, photos, messages, favourites and notification tokens are removed. Some payment records may be kept if the law requires it.",
-  "contact": "Cannot access the app? Email the support address listed in the Privacy Policy."
- },
- "errors": {
-  "title": "We are having trouble connecting",
-  "text": "We could not load this page right now. Please try again in a moment.",
-  "retry": "Try again",
-  "home": "Go to Home"
- },
- "notFound": {
-  "title": "Page not found",
-  "text": "What you are looking for does not exist or was removed.",
-  "home": "Go to Home"
- },
- "chat": {
-  "placeholder": "Write a message",
-  "send": "Send",
-  "makeOffer": "Make an offer",
-  "markSold": "Mark as sold",
-  "meetup": "Meetup",
-  "status": {
-   "available": "Available",
-   "reserved": "Reserved",
-   "sold": "Sold",
-   "paused": "Paused",
-   "removed": "Removed"
+  "onboarding": {
+    "slides": [
+      {
+        "title": "Buy and sell, right here in your area.",
+        "text": "Find what you need from your neighbors — fast, easy and close by."
+      },
+      {
+        "title": "Post in under a minute.",
+        "text": "Take a photo, add a price and post. That simple."
+      },
+      {
+        "title": "Chat, meet up, get it!",
+        "text": "Talk directly to the seller. Delivery? Coming soon!"
+      }
+    ],
+    "next": "Next",
+    "start": "Get started",
+    "browse": "Just browse",
+    "goTo": "Go to slide {n}"
   },
-  "offerTitle": "Make an offer",
-  "counterTitle": "Counter offer",
-  "amount": "Amount (₱)",
-  "offerHint": "Your offer must be below the asking price of {price}.",
-  "offerSend": "Send offer",
-  "counterSend": "Send counter offer",
-  "offerNote": "Message (optional)",
-  "offerFrom": {
-   "buyer": "Offer from the buyer",
-   "seller": "Counter offer from the seller"
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Enter your mobile number or email. We will send you a code (mobile) or a sign-in link (email).",
+    "field": "Mobile number or email",
+    "placeholder": "09XX XXX XXXX or email@example.com",
+    "sendCode": "Send",
+    "google": "Continue with Google",
+    "codeTitle": "Enter the code",
+    "codeSent": "Sent to {to}",
+    "emailTitle": "Check your email",
+    "emailText": "We sent a sign-in link to {to}. Open it in this same browser and you will be signed in.",
+    "digit": "Digit {n}",
+    "verify": "Verify",
+    "resend": "Resend",
+    "resendIn": "Resend in {s}s",
+    "change": "Change number/email",
+    "invalid": "That number or email is not valid. For foreign numbers, start with +.",
+    "wrongCode": "Wrong or expired code. Please try again.",
+    "error": "Something went wrong. Please try again later.",
+    "notConfigured": "The server is not connected yet. Supabase settings are missing.",
+    "terms": "By continuing you agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
+    "tabPassword": "Email + password",
+    "tabLink": "Email or mobile link",
+    "subtitlePw": "Use your email and a password. You stay signed in on this device.",
+    "emailField": "Email",
+    "password": "Password",
+    "show": "Show",
+    "hide": "Hide",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "forgot": "Forgot your password?",
+    "needEmail": "Enter a valid email address.",
+    "pwShort": "The password needs at least 8 characters.",
+    "wrongLogin": "Wrong email or password.",
+    "notConfirmed": "Please confirm your email first: open the link we sent you.",
+    "rateLimit": "Too many emails sent. Please wait a little and try again.",
+    "confirmText": "We sent a confirmation link to {to}. Open it, then come back and sign in with your password.",
+    "resetText": "If {to} has an account, we sent a link to choose a new password.",
+    "pwTitle": "Password",
+    "pwHelp": "Choose a password so you can sign in with your email without waiting for a link.",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat the password",
+    "pwMismatch": "The two passwords are not the same.",
+    "pwSame": "Choose a password different from the current one.",
+    "pwSaved": "Password saved. You can now sign in with it.",
+    "pwSave": "Save password",
+    "setPassword": "Password",
+    "linkFailed": "That sign-in link did not work or has expired. Open the newest link in the same browser, or sign in with your password."
   },
-  "offerStatus": {
-   "PENDING": "Waiting for a reply",
-   "ACCEPTED": "Accepted",
-   "DECLINED": "Declined",
-   "COUNTERED": "Countered",
-   "EXPIRED": "Expired",
-   "CANCELLED": "Cancelled"
+  "setup": {
+    "title": "Set up your profile",
+    "name": "Name",
+    "namePlaceholder": "e.g. Ana R.",
+    "photo": "Photo",
+    "addPhoto": "Add a photo",
+    "location": "Where are you?",
+    "locationHint": "Only your town is shown to others — never your exact address.",
+    "finish": "Done",
+    "nameShort": "Name needs at least 2 characters.",
+    "error": "Could not save your profile. Please try again."
   },
-  "accept": "Accept",
-  "decline": "Decline",
-  "counter": "Counter",
-  "cancelOffer": "Cancel offer",
-  "asking": "Asking price {price}",
-  "below": "{n}% below asking price",
-  "acceptedNote": "Price agreed. The item is only marked as sold when the seller does it.",
-  "errEmpty": "Enter an amount.",
-  "errInvalid": "Enter a valid amount, for example 4500.",
-  "errHigh": "The offer must be below {price}.",
-  "errAction": "That did not work. Please try again.",
-  "meetupTitle": "Propose a meetup",
-  "place": "Place",
-  "placePh": "e.g. Town plaza, market",
-  "placeHint": "Choose a public, busy place.",
-  "when": "Date and time",
-  "propose": "Propose meetup",
-  "errPlace": "Write the place (at least 2 letters).",
-  "errWhen": "Pick a date and time in the future.",
-  "meetupStatus": {
-   "proposed": "Waiting for a reply",
-   "accepted": "Confirmed",
-   "declined": "Declined",
-   "cancelled": "Cancelled"
+  "location": {
+    "title": "Choose a place",
+    "search": "Search town or barangay",
+    "useGps": "Use my location",
+    "markMap": "Mark on map",
+    "notListed": "Not in the list? Type your place",
+    "freeText": "Other place",
+    "useThis": "Use this",
+    "nearest": "Nearest town: {town}",
+    "gpsDenied": "Could not access your location. Pick from the list instead.",
+    "gpsWorking": "Finding your location…",
+    "privacy": "We never store or show your exact address.",
+    "none": "Nothing found",
+    "pickBarangay": "Pick a barangay (optional)",
+    "town": "Town",
+    "barangay": "Barangay",
+    "mapSoon": "Map: coming once the map provider is connected."
   },
-  "meetupCardTitle": "Meetup proposed",
-  "cancelMeetup": "Cancel",
-  "soldTitle": "Mark as sold to {name}?",
-  "soldText": "{name} will be able to review you. This cannot be undone.",
-  "soldConfirm": "Yes, mark as sold",
-  "soldBanner": "This item is sold. The chat is closed.",
-  "unavailable": "This listing is no longer available.",
-  "rateTitle": "How was your purchase?",
-  "rateText": "Rate {name}",
-  "rateComment": "Short review (optional)",
-  "ratePh": "Friendly seller, honest description…",
-  "rateSend": "Send review",
-  "rateLater": "Not now",
-  "rateThanks": "Thank you for your review.",
-  "stars": "{n} stars",
-  "firstSaleTitle": "Your first sale!",
-  "firstSaleText": "You unlocked a free Boost credit to promote your next listing.",
-  "great": "Great",
-  "inboxTitle": "Messages",
-  "inboxEmpty": "No conversations yet",
-  "inboxEmptyText": "Contact a seller from a listing to start chatting.",
-  "signInText": "Sign in to see your messages.",
-  "lastOffer": "Offer",
-  "lastMeetup": "Meetup",
-  "unread": "{n} unread",
-  "contact": "Contact seller",
-  "contactSignIn": "Sign in to contact the seller",
-  "contactError": "Could not open the chat. Please try again.",
-  "ownListing": "This is your listing.",
-  "loadError": "Could not load this conversation.",
-  "offline": "Reconnecting…",
-  "pickConversation": "Pick a conversation to read it."
- },
- "safety": {
-  "menuTitle": "Report or block",
-  "open": "Report or block",
-  "reportListing": "Report this listing",
-  "reportUser": "Report this user",
-  "blockUser": "Block this user",
-  "reportTitle": "Why are you reporting this?",
-  "reasons": {
-   "scam": "Scam or fraud",
-   "fake": "Fake or counterfeit",
-   "inappropriate": "Inappropriate content",
-   "prohibited": "Prohibited item",
-   "spam": "Spam",
-   "other": "Other"
+  "home": {
+    "greeting": "Hello!",
+    "tagline": "What are you looking for today?",
+    "searchPlaceholder": "Search items, shops, services",
+    "categories": "Categories",
+    "fresh": "New today",
+    "emptyTitle": "Nothing posted here yet",
+    "emptyText": "Be the first — list your item in under a minute.",
+    "sellCta": "Sell now",
+    "loadError": "Could not load listings.",
+    "noMatches": "No listings match these filters.",
+    "heroTitle": "Buy. Sell. Locally.",
+    "lead": "Find what you need, and sell what you do not, with people in El Nido and Port Barton.",
+    "searchBtn": "Search",
+    "browseAll": "Browse everything",
+    "towns": "Browse by place",
+    "count": "{n, plural, one {# listing} other {# listings}}",
+    "townEmpty": "Be the first to list here",
+    "deals": "Deals",
+    "howTitle": "How Gusto Mo works",
+    "how": {
+      "find": {
+        "h": "Find it near you",
+        "p": "Search listings in your town, by category or by price."
+      },
+      "chat": {
+        "h": "Chat and make an offer",
+        "p": "Ask questions or send an offer right in the chat."
+      },
+      "meet": {
+        "h": "Meet up and pay in person",
+        "p": "Meet in a public place, check the item first, then pay."
+      }
+    },
+    "statShops": "{n, plural, one {# local shop} other {# local shops}}",
+    "latest": "Just listed",
+    "allCats": "All categories"
   },
-  "otherLabel": "Tell our team what happened",
-  "otherPh": "Describe the problem (at least 3 characters)",
-  "detailsLabel": "Add details (optional)",
-  "send": "Send report",
-  "sent": "Thank you. Our moderation team will review your report.",
-  "already": "You already reported this. We are reviewing it.",
-  "errText": "Please describe the problem.",
-  "errSend": "We could not send the report. Please try again.",
-  "close": "Close",
-  "blockTitle": "Block {name}?",
-  "blockText": "You will not see each other's listings or messages. You can unblock them any time in Me > Blocked users.",
-  "blockConfirm": "Block",
-  "blocked": "{name} is blocked.",
-  "errBlock": "We could not block this user. Please try again.",
-  "blockedTitle": "Blocked users",
-  "blockedEmpty": "You have not blocked anyone.",
-  "blockedHelp": "Blocked people cannot see your listings or message you.",
-  "unblock": "Unblock",
-  "prohibited": "Not allowed: protected wildlife, corals and shells, weapons, drugs and counterfeit goods. Listings that break the rules are removed.",
-  "support": "Contact support",
-  "moderation": "Moderation"
- },
- "admin": {
-  "title": "Moderation queue",
-  "empty": "No open reports.",
-  "count": "{n, plural, one {# open report} other {# open reports}}",
-  "reportedBy": "Reported by {name}",
-  "seller": "Seller: {name}",
-  "alsoReported": "{n} open reports on this",
-  "dismiss": "Dismiss",
-  "remove": "Remove listing",
-  "flag": "Flag listing",
-  "ban": "Ban user",
-  "confirmBan": "Ban {name} and remove all their listings?",
-  "confirm": "Confirm",
-  "cancel": "Cancel",
-  "error": "That action failed. Please try again.",
-  "listing": "Listing",
-  "user": "User",
-  "status": "Listing status: {s}",
-  "confirmRemove": "Remove this listing from Gusto Mo?",
-  "confirmFlag": "Flag this listing for review?"
- },
- "mine": {
-  "title": "My listings",
-  "tabs": {
-   "active": "Active",
-   "paused": "Paused",
-   "sold": "Sold"
+  "me": {
+    "title": "Me",
+    "signedOutTitle": "Sign in to see your profile",
+    "signedOutText": "Save favourites, chat and sell.",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "language": "App language",
+    "seeIntro": "See the intro again",
+    "editProfile": "Edit profile",
+    "level": "Level {n} · {name}",
+    "sold": "{n} sold",
+    "toNext": "{n} more to the next level",
+    "maxLevel": "Top level reached!",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "settings": "Settings",
+    "unnamed": "New user",
+    "deleteAccount": "Delete my account",
+    "deleteText": "Your account, listings, photos, messages and favourites will be permanently deleted. This cannot be undone.",
+    "deleteConfirm": "Yes, delete my account",
+    "deleteCancel": "No, take me back",
+    "deleteError": "We could not delete the account. Try again or contact us.",
+    "blockedUsers": "Blocked users"
   },
-  "empty": {
-   "active": "You have no active listings.",
-   "paused": "Nothing is paused.",
-   "sold": "Nothing sold yet."
+  "levels": {
+    "new": "New",
+    "first_sale": "First sale",
+    "active": "Active",
+    "hot": "Hot",
+    "pro": "Pro",
+    "gusto_mo_seller": "Gusto Mo Seller",
+    "top_seller": "Top Seller"
   },
-  "sellCta": "Sell something",
-  "usage": "{used} of {limit} active listings",
-  "limitHint": "You reached your limit. Pause or sell something to free a place.",
-  "actions": {
-   "edit": "Edit",
-   "reserve": "Mark as reserved",
-   "unreserve": "Make available again",
-   "pause": "Pause",
-   "resume": "Make active",
-   "sold": "Mark as sold",
-   "remove": "Remove listing",
-   "more": "More actions for {title}"
+  "soon": {
+    "title": "Coming soon",
+    "text": "This part is still being built.",
+    "back": "Back to Home"
   },
-  "status": {
-   "available": "Available",
-   "reserved": "Reserved",
-   "paused": "Paused",
-   "sold": "Sold"
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "updated": "Last updated: {date}",
+    "noEmail": "use the support option in the app (Me > Help)",
+    "privacy": [
+      {
+        "h": "Who we are",
+        "p": "Gusto Mo is a local marketplace for El Nido and Port Barton, Palawan, Philippines. This policy explains what personal data the app uses and why, under the Data Privacy Act of 2012 (RA 10173)."
+      },
+      {
+        "h": "What we collect",
+        "p": "Your mobile number or email (to sign you in); the name and short bio you choose; the listings you post (title, description, price, category, condition, the town or barangay you pick, and photos); your chats, offers, meetup proposals, reviews, favourites, reports and blocks; and a device token if you allow notifications."
+      },
+      {
+        "h": "Photos and location",
+        "p": "Photos are re-encoded on your phone before upload, which removes hidden data such as GPS coordinates. If you tap \"use my location\", your phone works out the nearest town on the device; the coordinates are never sent to us or stored. Listings show only the town or barangay you pick."
+      },
+      {
+        "h": "Why we use it",
+        "p": "To run your account, show your listings, let buyers and sellers talk, send the notifications you allow, keep the marketplace safe (reports, blocks, moderation) and fix problems. We do not sell your personal data and we do not use it for advertising profiles."
+      },
+      {
+        "h": "Who else handles it",
+        "p": "We use trusted providers to run the app: Supabase (database, sign-in and photo storage), Vercel (web hosting), an SMS provider (to send sign-in codes) and Google Firebase (push notifications). They process data only to provide those services. If you sign in with Google, Google shares your name and email with us."
+      },
+      {
+        "h": "What other people see",
+        "p": "Your name, bio, level, reviews and active listings are public. Your phone number and email are never shown to other users. Chats are visible only to the two people in them."
+      },
+      {
+        "h": "How long we keep it",
+        "p": "While your account exists. When you delete your account in the app (Me > Delete my account), your profile, listings, photos, messages, favourites and notification tokens are permanently removed. Some payment records may be kept if the law requires it."
+      },
+      {
+        "h": "Your rights",
+        "p": "You may ask to see, correct or delete your data, object to how it is used, and receive a copy. You can also complain to the National Privacy Commission (privacy.gov.ph). Write to us using the contact below."
+      },
+      {
+        "h": "Children",
+        "p": "Gusto Mo is for people aged 18 and over. If you think a child has an account, tell us and we will remove it."
+      },
+      {
+        "h": "Changes",
+        "p": "If we change this policy in a way that matters, we will tell you in the app before it applies."
+      },
+      {
+        "h": "Contact",
+        "p": "Questions or requests about your data: {email}."
+      }
+    ],
+    "terms": [
+      {
+        "h": "Using Gusto Mo",
+        "p": "Gusto Mo lets people in El Nido and Port Barton list items and services and contact each other. You must be 18 or older and give true information. You are responsible for your account and what you post."
+      },
+      {
+        "h": "What you may list",
+        "p": "Only things you own or may sell. Not allowed: protected wildlife, corals and shells, weapons, drugs, counterfeit goods, stolen goods, anything illegal in the Philippines, and misleading listings. We may remove listings and suspend accounts that break these rules."
+      },
+      {
+        "h": "Deals happen between people",
+        "p": "Gusto Mo is a meeting place. We are not the buyer, the seller or an agent, and we do not hold money. An accepted offer is an agreement between the two people. Inspect the item and pay in person. Meet in public places and tell someone where you are going."
+      },
+      {
+        "h": "Respect and safety",
+        "p": "No harassment, threats, spam or scams. You can report or block anyone at any time. Reports are reviewed by people and may lead to removal of content or accounts."
+      },
+      {
+        "h": "Your content",
+        "p": "You keep ownership of what you post. You allow Gusto Mo to show it inside the app so the service can work. Do not post other people's personal data or photos without permission."
+      },
+      {
+        "h": "Plans and Boosts",
+        "p": "Selling is free within the limit of your plan. Paid plans, Boosts and add-ons are optional and priced in Philippine pesos inside the app. If payments are not yet open, nothing is charged."
+      },
+      {
+        "h": "Availability and responsibility",
+        "p": "We work to keep the app running but cannot promise it will always be available or error free. To the extent the law allows, we are not responsible for deals between users, for items or listings posted by users, or for losses that come from them."
+      },
+      {
+        "h": "Ending your account",
+        "p": "You can delete your account at any time in the app. We may suspend or close accounts that break these terms."
+      },
+      {
+        "h": "Changes and law",
+        "p": "We may update these terms and will tell you in the app when it matters. These terms follow the laws of the Republic of the Philippines."
+      },
+      {
+        "h": "Contact",
+        "p": "Questions: {email}."
+      }
+    ]
   },
-  "soldTitle": "Who bought it?",
-  "soldText": "Choose the buyer from your chats so they can review you, or say it sold outside Gusto Mo.",
-  "soldOutside": "Sold outside Gusto Mo",
-  "noChats": "Nobody has messaged you about this item yet.",
-  "removeTitle": "Remove this listing?",
-  "removeText": "It disappears from Gusto Mo and the chats about it close. This cannot be undone.",
-  "removeConfirm": "Yes, remove it",
-  "errAction": "That did not work. Please try again.",
-  "errLimit": "You reached your active listing limit. Pause or sell another one first.",
-  "openListing": "Open listing",
-  "upgrade": "See plans"
- },
- "profile": {
-  "title": "Profile",
-  "unnamed": "Unnamed",
-  "sold": "{n} sold",
-  "rating": "{avg} ★ from {n} reviews",
-  "noReviews": "No reviews yet",
-  "since": "Member since {date}",
-  "edit": "Edit profile",
-  "listings": "Listings ({n})",
-  "noListings": "No active listings.",
-  "reviews": "Reviews",
-  "favorites": "Favourites",
-  "noFavorites": "Tap the heart on a listing to save it here.",
-  "name": "Name",
-  "about": "About you",
-  "aboutPh": "Tell buyers a little about you",
-  "badName": "Use a name of 2 to 50 characters.",
-  "error": "Could not save. Please try again.",
-  "saving": "Saving…",
-  "save": "Save",
-  "viewPublic": "My public profile"
- },
- "filters": {
-  "title": "Filters",
-  "sort": "Sort by",
-  "sorts": {
-   "new": "Newest",
-   "low": "Price: low to high",
-   "high": "Price: high to low"
+  "languages": {
+    "tl": "Taglish",
+    "en": "English",
+    "es": "Español"
   },
-  "price": "Price (₱)",
-  "min": "Min",
-  "max": "Max",
-  "condition": "Condition",
-  "town": "Place",
-  "towns": {
-   "elnido": "El Nido",
-   "portbarton": "Port Barton"
+  "sell": {
+    "title": "Sell",
+    "photos": "Photos (up to 10)",
+    "addPhotos": "Add photos",
+    "itemTitle": "Title",
+    "itemTitlePh": "e.g. Android phone 128GB",
+    "description": "Description",
+    "descriptionPh": "Condition, size, what is included…",
+    "price": "Price (₱)",
+    "category": "Category",
+    "subcategory": "Subcategory",
+    "pick": "Choose",
+    "condition": "Condition",
+    "brand_new": "Brand new",
+    "like_new": "Like new",
+    "used": "Used",
+    "noCondition": "Not applicable",
+    "place": "Place",
+    "pickup": "Pickup available",
+    "delivery": "Seller can deliver",
+    "lot": "Lot / pack",
+    "post": "Post",
+    "posting": "Posting…",
+    "signInNeeded": "Sign in to sell",
+    "limit": "You reached your active listings limit. Mark one as sold, pause one, or upgrade.",
+    "needPhoto": "Add at least one photo.",
+    "invalid": "Some details are missing or wrong.",
+    "missing": "Please complete: {list}.",
+    "error": "Could not post. Please try again.",
+    "setupFirst": "Finish your profile first.",
+    "verifyTitle": "Verify your mobile number to sell",
+    "verifyText": "Buyers trust sellers with a real number. We send a 6-digit code by SMS. Your number is never shown on your listings.",
+    "phoneLabel": "Mobile number",
+    "phonePh": "09XX XXX XXXX",
+    "sendSms": "Send code",
+    "needPhone": "Enter a mobile number, not an email.",
+    "camera": "Take photo",
+    "gallery": "From gallery",
+    "editTitle": "Edit listing",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "editListing": "Edit listing",
+    "manage": "My listings",
+    "was": "was {price}",
+    "removePhoto": "Remove photo",
+    "previewTitle": "Preview",
+    "previewNote": "This is how your listing will look to buyers.",
+    "photoFail": "Your listing is saved, but some photos could not be uploaded. Add them again here."
   },
-  "apply": "Show results",
-  "clear": "Clear filters"
- },
- "notifs": {
-  "title": "Notifications",
-  "signIn": "Sign in to see your notifications.",
-  "signInCta": "Sign in",
-  "empty": "Nothing yet. We will tell you when someone writes or makes an offer.",
-  "unread": "{n} unread",
-  "allRead": "All caught up",
-  "markAll": "Mark all as read",
-  "error": "Could not update. Please try again.",
-  "types": {
-   "new_message": "New message",
-   "new_offer": "New offer",
-   "offer_accepted": "Offer accepted",
-   "offer_declined": "Offer declined",
-   "counter_offer": "Counter-offer",
-   "product_sold": "Item sold to you",
-   "new_follower": "New follower",
-   "shop_update": "Shop update",
-   "boost_expiring": "Your Boost is ending",
-   "meetup": "Meetup proposed",
-   "other": "Notification",
-   "offer_expired": "Your offer expired"
+  "listing": {
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "paused": "Paused"
+    },
+    "soldNote": "This item is sold and can no longer be contacted.",
+    "condition": "Condition",
+    "pickup": "Pickup",
+    "delivery": "Seller delivery",
+    "lot": "Lot / pack",
+    "seller": "Seller",
+    "share": "Share",
+    "favorite": "Save to favourites",
+    "unfavorite": "Remove from favourites",
+    "signInFav": "Sign in to save",
+    "notFound": "We could not find this listing.",
+    "chatSoon": "Chat: coming in the next version",
+    "copied": "Link copied"
+  },
+  "deletion": {
+    "title": "Delete your account",
+    "intro": "You can delete your Gusto Mo account at any time.",
+    "s1": "Open the Gusto Mo app and sign in.",
+    "s2": "Go to Me, then tap Delete my account.",
+    "s3": "Confirm. Your account is deleted straight away.",
+    "what": "Your profile, listings, photos, messages, favourites and notification tokens are removed. Some payment records may be kept if the law requires it.",
+    "contact": "Cannot access the app? Email the support address listed in the Privacy Policy."
+  },
+  "errors": {
+    "title": "We are having trouble connecting",
+    "text": "We could not load this page right now. Please try again in a moment.",
+    "retry": "Try again",
+    "home": "Go to Home"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "What you are looking for does not exist or was removed.",
+    "home": "Go to Home"
+  },
+  "chat": {
+    "placeholder": "Write a message",
+    "send": "Send",
+    "makeOffer": "Make an offer",
+    "markSold": "Mark as sold",
+    "meetup": "Meetup",
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "paused": "Paused",
+      "removed": "Removed"
+    },
+    "offerTitle": "Make an offer",
+    "counterTitle": "Counter offer",
+    "amount": "Amount (₱)",
+    "offerHint": "Your offer must be below the asking price of {price}.",
+    "offerSend": "Send offer",
+    "counterSend": "Send counter offer",
+    "offerNote": "Message (optional)",
+    "offerFrom": {
+      "buyer": "Offer from the buyer",
+      "seller": "Counter offer from the seller"
+    },
+    "offerStatus": {
+      "PENDING": "Waiting for a reply",
+      "ACCEPTED": "Accepted",
+      "DECLINED": "Declined",
+      "COUNTERED": "Countered",
+      "EXPIRED": "Expired",
+      "CANCELLED": "Cancelled"
+    },
+    "accept": "Accept",
+    "decline": "Decline",
+    "counter": "Counter",
+    "cancelOffer": "Cancel offer",
+    "asking": "Asking price {price}",
+    "below": "{n}% below asking price",
+    "acceptedNote": "Price agreed. The item is only marked as sold when the seller does it.",
+    "errEmpty": "Enter an amount.",
+    "errInvalid": "Enter a valid amount, for example 4500.",
+    "errHigh": "The offer must be below {price}.",
+    "errAction": "That did not work. Please try again.",
+    "meetupTitle": "Propose a meetup",
+    "place": "Place",
+    "placePh": "e.g. Town plaza, market",
+    "placeHint": "Choose a public, busy place.",
+    "when": "Date and time",
+    "propose": "Propose meetup",
+    "errPlace": "Write the place (at least 2 letters).",
+    "errWhen": "Pick a date and time in the future.",
+    "meetupStatus": {
+      "proposed": "Waiting for a reply",
+      "accepted": "Confirmed",
+      "declined": "Declined",
+      "cancelled": "Cancelled"
+    },
+    "meetupCardTitle": "Meetup proposed",
+    "cancelMeetup": "Cancel",
+    "soldTitle": "Mark as sold to {name}?",
+    "soldText": "{name} will be able to review you. This cannot be undone.",
+    "soldConfirm": "Yes, mark as sold",
+    "soldBanner": "This item is sold. The chat is closed.",
+    "unavailable": "This listing is no longer available.",
+    "rateTitle": "How was your purchase?",
+    "rateText": "Rate {name}",
+    "rateComment": "Short review (optional)",
+    "ratePh": "Friendly seller, honest description…",
+    "rateSend": "Send review",
+    "rateLater": "Not now",
+    "rateThanks": "Thank you for your review.",
+    "stars": "{n} stars",
+    "firstSaleTitle": "Your first sale!",
+    "firstSaleText": "You unlocked a free Boost credit to promote your next listing.",
+    "great": "Great",
+    "inboxTitle": "Messages",
+    "inboxEmpty": "No conversations yet",
+    "inboxEmptyText": "Contact a seller from a listing to start chatting.",
+    "signInText": "Sign in to see your messages.",
+    "lastOffer": "Offer",
+    "lastMeetup": "Meetup",
+    "unread": "{n} unread",
+    "contact": "Contact seller",
+    "contactSignIn": "Sign in to contact the seller",
+    "contactError": "Could not open the chat. Please try again.",
+    "ownListing": "This is your listing.",
+    "loadError": "Could not load this conversation.",
+    "offline": "Reconnecting…",
+    "pickConversation": "Pick a conversation to read it."
+  },
+  "safety": {
+    "menuTitle": "Report or block",
+    "open": "Report or block",
+    "reportListing": "Report this listing",
+    "reportUser": "Report this user",
+    "blockUser": "Block this user",
+    "reportTitle": "Why are you reporting this?",
+    "reasons": {
+      "scam": "Scam or fraud",
+      "fake": "Fake or counterfeit",
+      "inappropriate": "Inappropriate content",
+      "prohibited": "Prohibited item",
+      "spam": "Spam",
+      "other": "Other"
+    },
+    "otherLabel": "Tell our team what happened",
+    "otherPh": "Describe the problem (at least 3 characters)",
+    "detailsLabel": "Add details (optional)",
+    "send": "Send report",
+    "sent": "Thank you. Our moderation team will review your report.",
+    "already": "You already reported this. We are reviewing it.",
+    "errText": "Please describe the problem.",
+    "errSend": "We could not send the report. Please try again.",
+    "close": "Close",
+    "blockTitle": "Block {name}?",
+    "blockText": "You will not see each other's listings or messages. You can unblock them any time in Me > Blocked users.",
+    "blockConfirm": "Block",
+    "blocked": "{name} is blocked.",
+    "errBlock": "We could not block this user. Please try again.",
+    "blockedTitle": "Blocked users",
+    "blockedEmpty": "You have not blocked anyone.",
+    "blockedHelp": "Blocked people cannot see your listings or message you.",
+    "unblock": "Unblock",
+    "prohibited": "Not allowed: protected wildlife, corals and shells, weapons, drugs and counterfeit goods. Listings that break the rules are removed.",
+    "support": "Contact support",
+    "moderation": "Moderation"
+  },
+  "admin": {
+    "title": "Moderation queue",
+    "empty": "No open reports.",
+    "count": "{n, plural, one {# open report} other {# open reports}}",
+    "reportedBy": "Reported by {name}",
+    "seller": "Seller: {name}",
+    "alsoReported": "{n} open reports on this",
+    "dismiss": "Dismiss",
+    "remove": "Remove listing",
+    "flag": "Flag listing",
+    "ban": "Ban user",
+    "confirmBan": "Ban {name} and remove all their listings?",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "error": "That action failed. Please try again.",
+    "listing": "Listing",
+    "user": "User",
+    "status": "Listing status: {s}",
+    "confirmRemove": "Remove this listing from Gusto Mo?",
+    "confirmFlag": "Flag this listing for review?"
+  },
+  "mine": {
+    "title": "My listings",
+    "tabs": {
+      "active": "Active",
+      "paused": "Paused",
+      "sold": "Sold"
+    },
+    "empty": {
+      "active": "You have no active listings.",
+      "paused": "Nothing is paused.",
+      "sold": "Nothing sold yet."
+    },
+    "sellCta": "Sell something",
+    "usage": "{used} of {limit} active listings",
+    "limitHint": "You reached your limit. Pause or sell something to free a place.",
+    "actions": {
+      "edit": "Edit",
+      "reserve": "Mark as reserved",
+      "unreserve": "Make available again",
+      "pause": "Pause",
+      "resume": "Make active",
+      "sold": "Mark as sold",
+      "remove": "Remove listing",
+      "more": "More actions for {title}"
+    },
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "paused": "Paused",
+      "sold": "Sold"
+    },
+    "soldTitle": "Who bought it?",
+    "soldText": "Choose the buyer from your chats so they can review you, or say it sold outside Gusto Mo.",
+    "soldOutside": "Sold outside Gusto Mo",
+    "noChats": "Nobody has messaged you about this item yet.",
+    "removeTitle": "Remove this listing?",
+    "removeText": "It disappears from Gusto Mo and the chats about it close. This cannot be undone.",
+    "removeConfirm": "Yes, remove it",
+    "errAction": "That did not work. Please try again.",
+    "errLimit": "You reached your active listing limit. Pause or sell another one first.",
+    "openListing": "Open listing",
+    "upgrade": "See plans"
+  },
+  "profile": {
+    "title": "Profile",
+    "unnamed": "Unnamed",
+    "sold": "{n} sold",
+    "rating": "{avg} ★ from {n} reviews",
+    "noReviews": "No reviews yet",
+    "since": "Member since {date}",
+    "edit": "Edit profile",
+    "listings": "Listings ({n})",
+    "noListings": "No active listings.",
+    "reviews": "Reviews",
+    "favorites": "Favourites",
+    "noFavorites": "Tap the heart on a listing to save it here.",
+    "name": "Name",
+    "about": "About you",
+    "aboutPh": "Tell buyers a little about you",
+    "badName": "Use a name of 2 to 50 characters.",
+    "error": "Could not save. Please try again.",
+    "saving": "Saving…",
+    "save": "Save",
+    "viewPublic": "My public profile"
+  },
+  "filters": {
+    "title": "Filters",
+    "sort": "Sort by",
+    "sorts": {
+      "new": "Newest",
+      "low": "Price: low to high",
+      "high": "Price: high to low"
+    },
+    "price": "Price (₱)",
+    "min": "Min",
+    "max": "Max",
+    "condition": "Condition",
+    "town": "Place",
+    "towns": {
+      "elnido": "El Nido",
+      "portbarton": "Port Barton"
+    },
+    "apply": "Show results",
+    "clear": "Clear filters"
+  },
+  "notifs": {
+    "title": "Notifications",
+    "signIn": "Sign in to see your notifications.",
+    "signInCta": "Sign in",
+    "empty": "Nothing yet. We will tell you when someone writes or makes an offer.",
+    "unread": "{n} unread",
+    "allRead": "All caught up",
+    "markAll": "Mark all as read",
+    "error": "Could not update. Please try again.",
+    "types": {
+      "new_message": "New message",
+      "new_offer": "New offer",
+      "offer_accepted": "Offer accepted",
+      "offer_declined": "Offer declined",
+      "counter_offer": "Counter-offer",
+      "product_sold": "Item sold to you",
+      "new_follower": "New follower",
+      "shop_update": "Shop update",
+      "boost_expiring": "Your Boost is ending",
+      "meetup": "Meetup proposed",
+      "other": "Notification",
+      "offer_expired": "Your offer expired"
+    }
+  },
+  "plans": {
+    "title": "Choose how you want to use Gusto Mo",
+    "intro": "Sell on Gusto Mo for free. Upgrade only if you need more room.",
+    "names": {
+      "free": "Free",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "free": "Free",
+    "perMonth": "{price} / month",
+    "listings": "Up to {n} active listings",
+    "credits": "{n} free Boosts every month",
+    "storefront": "Your own shop page",
+    "yourPlan": "Your plan",
+    "choose": "Choose",
+    "working": "One moment…",
+    "notOpen": "Payments are not open yet. Your plan has not changed and nothing was charged.",
+    "testDone": "Test mode: plan activated, nothing was charged.",
+    "signIn": "Sign in to choose a plan",
+    "loadError": "Could not load the plans.",
+    "fine": "Prices in Philippine pesos. Selling an item never costs you a commission today.",
+    "ph": {
+      "free": "I want to sell a few things.",
+      "plus": "I want to sell more.",
+      "business": "I want my own store."
+    },
+    "de": {
+      "free": "To buy and sell locally, simply.",
+      "plus": "For sellers who want to sell more and manage listings better.",
+      "business": "Your local store inside Gusto Mo."
+    },
+    "popular": "POPULAR",
+    "startSelling": "Start selling",
+    "createShop": "Create my store"
+  },
+  "help": {
+    "title": "Help",
+    "intro": "Quick answers. Gusto Mo is new, so we only describe what works today.",
+    "contact": "Still stuck? Write to {email}.",
+    "noEmail": "Contact email coming soon.",
+    "items": [
+      {
+        "h": "The sign-in code did not arrive",
+        "p": "Wait 60 seconds and ask for a new code. Check the phone number is correct, with the country code."
+      },
+      {
+        "h": "How do offers work?",
+        "p": "Open the chat and tap Make an offer. The seller can accept or decline. An offer does not mark the item as sold, and it expires on its own if nobody answers."
+      },
+      {
+        "h": "How do I pay?",
+        "p": "You pay the seller in person when you meet. Gusto Mo does not take payments or hold money today."
+      },
+      {
+        "h": "Someone asks me to pay in advance",
+        "p": "Do not send anything. Meet in a public place, check the item first, and pay only then. Report the listing or the user and block them from the chat."
+      },
+      {
+        "h": "The seller did not show up",
+        "p": "Report the user from the chat so we can review it. Never pay in advance."
+      },
+      {
+        "h": "How do I edit, pause or delete a listing?",
+        "p": "Me › My listings. From there you can edit, pause, mark as reserved or sold, or remove it."
+      },
+      {
+        "h": "I reached my listing limit",
+        "p": "Pause or remove a listing, or look at Me › Plans for more room when paid plans open."
+      },
+      {
+        "h": "How do I delete my account?",
+        "p": "Me › Delete my account. Your account, listings, photos, messages and favourites are removed for good."
+      }
+    ]
+  },
+  "place": {
+    "title": "Buy and sell in {name}",
+    "intro": {
+      "elnido": "El Nido, in northern Palawan: locals and visitors selling and buying what they no longer need, from surf gear to furniture. Everything is arranged in person, with no commission.",
+      "portbarton": "Port Barton, in San Vicente, Palawan: neighbours selling and buying locally. Listings here are filed under San Vicente. Everything is arranged in person, with no commission."
+    },
+    "seeAll": "See all listings",
+    "latest": "Latest in {name}",
+    "emptyTitle": "Nothing listed in {name} yet",
+    "emptyText": "Be the first: it takes a minute and it is free.",
+    "safety": "Meet in a public place and pay only when you have the item in your hands.",
+    "helpLink": "Read the safety tips"
+  },
+  "shop": {
+    "mine": "My shop",
+    "create": "Open my shop",
+    "planNeeded": "Shops are part of the Business plan, which is not open yet.",
+    "name": "Shop name",
+    "description": "About the shop",
+    "area": "Area",
+    "areaPh": "e.g. near the market",
+    "areaHelp": "General area only, not an exact address.",
+    "hours": "Opening hours",
+    "contact": "Contact",
+    "badName": "The name needs 2 to 60 characters.",
+    "error": "Could not save. Try again.",
+    "saving": "Saving…",
+    "save": "Save",
+    "edit": "Edit shop",
+    "follow": "Follow",
+    "following": "Following",
+    "followers": "{n, plural, one {# follower} other {# followers}}",
+    "listings": "{n, plural, one {# listing} other {# listings}}",
+    "noListings": "This shop has nothing for sale right now.",
+    "seller": "See the seller's profile and reviews",
+    "visit": "Visit {name}"
+  },
+  "footer": {
+    "tag": "Buy. Sell. Locally. El Nido and Port Barton, Palawan.",
+    "help": "Help",
+    "helpCentre": "Help centre",
+    "plans": "Plans",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "places": "Places"
+  },
+  "pg": {
+    "want": "Want",
+    "line3": "It is here in the Philippines.",
+    "rot": [
+      "a scooter",
+      "ube cake",
+      "a surfboard",
+      "a banca",
+      "a laptop",
+      "fresh mango"
+    ],
+    "lead": "Buy and sell with people near you — from El Nido to Port Barton. Chat, make an offer and meet up.",
+    "search": "Search",
+    "searchPh": "What are you looking for?",
+    "town": "Town",
+    "anywhere": "Anywhere in Palawan",
+    "sug": [
+      "Scooter",
+      "Ube cake",
+      "Surfboard",
+      "Laptop",
+      "Banca"
+    ],
+    "statListings": "listings live",
+    "statShops": "local shops",
+    "statTowns": "towns",
+    "myTown": "Your town",
+    "language": "Language",
+    "notifications": "Notifications",
+    "messages": "Messages",
+    "profile": "Profile",
+    "signIn": "Sign in",
+    "sell": "Sell",
+    "categories": "Categories",
+    "mapLabel": "Map of Palawan",
+    "phTitle": "Real stuff, real people.",
+    "phSub": "Items your neighbours are selling, in El Nido and Port Barton.",
+    "activity": "Recent activity",
+    "posted": "posted",
+    "inTown": "in",
+    "shops": "Local shops",
+    "seeAll": "See all",
+    "popular": "Popular near you",
+    "deals": "Deals",
+    "fresh": "Just added",
+    "explore": "Explore by town",
+    "listingsN": "{n, plural, one {# listing} other {# listings}}",
+    "items": "items",
+    "howTitle": "How Gusto Mo works",
+    "startSelling": "Start selling →",
+    "s1": "Find it near you",
+    "s1p": "Search products and local shops in your town.",
+    "s2": "Chat and make an offer",
+    "s2p": "Ask for the best price or send an offer right in the chat.",
+    "s3": "Meet up and get it",
+    "s3p": "Meet in a public place, check the item and pay.",
+    "trustTitle": "Built on trust",
+    "t1": "Verified phone numbers",
+    "t1p": "Every seller confirms their number with a one-time code.",
+    "t2": "Real reviews",
+    "t2p": "Only people who traded can rate each other.",
+    "t3": "Safe meetups",
+    "t3p": "Tips and warnings built into every chat.",
+    "t4": "Report & moderation",
+    "t4p": "Suspicious listings are reviewed by our team.",
+    "fTag": "Buy. Sell. Locally. — Palawan",
+    "fCompany": "Gusto Mo",
+    "fAbout": "Plans",
+    "fHelp": "Help",
+    "fHelpCentre": "Help centre",
+    "fSafety": "Safety",
+    "fTerms": "Terms",
+    "fPrivacy": "Privacy",
+    "fTowns": "Towns",
+    "fMe": "Profile",
+    "fMyListings": "My listings",
+    "fMessages": "Messages",
+    "mHome": "Home",
+    "mSearch": "Search",
+    "mSell": "Sell",
+    "mChat": "Messages",
+    "mMe": "Profile",
+    "kw": [
+      "Buy",
+      "Sell",
+      "Ukay",
+      "Home cooking",
+      "Gadgets",
+      "Surf",
+      "Jewellery",
+      "Fun"
+    ],
+    "catPick": "Pick a category to see what people are selling near you.",
+    "catsTitle": "Shop by category",
+    "catsSub": "Tap a category to see everything in it.",
+    "bizEyebrow": "For businesses",
+    "bizTitle": "Your shop inside Gusto Mo",
+    "bizText": "Sell all year to people in El Nido and Port Barton. Your shop gets its own page, your logo and all your listings in one place.",
+    "bizB1": "Your own shop page with logo and description",
+    "bizB2": "Up to {n} active listings",
+    "bizB3": "{n} free Boosts every month",
+    "bizB4": "Chat and offers with local customers",
+    "bizOpen": "Open my shop",
+    "bizPlans": "See plans",
+    "bizFrom": "Business plan from {price} / month. Selling never costs a commission today.",
+    "bizShops": "Local shops",
+    "bizFirst": "Be the first shop in Palawan",
+    "bizFirstText": "Open your shop and it will appear here for everyone who visits.",
+    "business": "Businesses",
+    "openMap": "Open the map"
+  },
+  "pgs": {
+    "category": "Category",
+    "allCats": "All",
+    "reset": "Reset filters",
+    "results": "results",
+    "nothing": "Nothing found",
+    "tryAnother": "Try another word or reset the filters.",
+    "pick": "Pick a category or type in the search box.",
+    "products": "Products",
+    "sort": "Sort",
+    "used": "Used",
+    "desc": "Description",
+    "save": "Save",
+    "chat": "Chat with seller",
+    "similar": "Similar items",
+    "meet": "Meet in a public place and check the item before paying. Never send money in advance.",
+    "verified": "Verified phone",
+    "noReviews": "No reviews yet",
+    "listings": "listings",
+    "listing": "listing",
+    "yourListing": "Your listing",
+    "edit": "Edit listing",
+    "anywhere": "Anywhere in Palawan",
+    "town": "Location",
+    "seller": "Seller"
+  },
+  "map": {
+    "title": "Map",
+    "listLabel": "Products on the map",
+    "inArea": "{n, plural, one {# product in this area} other {# products in this area}}",
+    "loadError": "Could not load products. Please try again.",
+    "all": "See all",
+    "empty": "No products in this area. Zoom out or move the map.",
+    "mapLabel": "Map of El Nido and Port Barton",
+    "products": "{n, plural, one {# product} other {# products}}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Show the whole area",
+    "hint": "Drag to move, scroll or pinch to zoom. Products are placed by town, never by exact address."
   }
- },
- "plans": {
-  "title": "Choose how you want to use Gusto Mo",
-  "intro": "Sell on Gusto Mo for free. Upgrade only if you need more room.",
-  "names": {
-   "free": "Free",
-   "plus": "Plus",
-   "business": "Business"
-  },
-  "free": "Free",
-  "perMonth": "{price} / month",
-  "listings": "Up to {n} active listings",
-  "credits": "{n} free Boosts every month",
-  "storefront": "Your own shop page",
-  "yourPlan": "Your plan",
-  "choose": "Choose",
-  "working": "One moment…",
-  "notOpen": "Payments are not open yet. Your plan has not changed and nothing was charged.",
-  "testDone": "Test mode: plan activated, nothing was charged.",
-  "signIn": "Sign in to choose a plan",
-  "loadError": "Could not load the plans.",
-  "fine": "Prices in Philippine pesos. Selling an item never costs you a commission today.",
-  "ph": {
-   "free": "I want to sell a few things.",
-   "plus": "I want to sell more.",
-   "business": "I want my own store."
-  },
-  "de": {
-   "free": "To buy and sell locally, simply.",
-   "plus": "For sellers who want to sell more and manage listings better.",
-   "business": "Your local store inside Gusto Mo."
-  },
-  "popular": "POPULAR",
-  "startSelling": "Start selling",
-  "createShop": "Create my store"
- },
- "help": {
-  "title": "Help",
-  "intro": "Quick answers. Gusto Mo is new, so we only describe what works today.",
-  "contact": "Still stuck? Write to {email}.",
-  "noEmail": "Contact email coming soon.",
-  "items": [
-   {
-    "h": "The sign-in code did not arrive",
-    "p": "Wait 60 seconds and ask for a new code. Check the phone number is correct, with the country code."
-   },
-   {
-    "h": "How do offers work?",
-    "p": "Open the chat and tap Make an offer. The seller can accept or decline. An offer does not mark the item as sold, and it expires on its own if nobody answers."
-   },
-   {
-    "h": "How do I pay?",
-    "p": "You pay the seller in person when you meet. Gusto Mo does not take payments or hold money today."
-   },
-   {
-    "h": "Someone asks me to pay in advance",
-    "p": "Do not send anything. Meet in a public place, check the item first, and pay only then. Report the listing or the user and block them from the chat."
-   },
-   {
-    "h": "The seller did not show up",
-    "p": "Report the user from the chat so we can review it. Never pay in advance."
-   },
-   {
-    "h": "How do I edit, pause or delete a listing?",
-    "p": "Me › My listings. From there you can edit, pause, mark as reserved or sold, or remove it."
-   },
-   {
-    "h": "I reached my listing limit",
-    "p": "Pause or remove a listing, or look at Me › Plans for more room when paid plans open."
-   },
-   {
-    "h": "How do I delete my account?",
-    "p": "Me › Delete my account. Your account, listings, photos, messages and favourites are removed for good."
-   }
-  ]
- },
- "place": {
-  "title": "Buy and sell in {name}",
-  "intro": {
-   "elnido": "El Nido, in northern Palawan: locals and visitors selling and buying what they no longer need, from surf gear to furniture. Everything is arranged in person, with no commission.",
-   "portbarton": "Port Barton, in San Vicente, Palawan: neighbours selling and buying locally. Listings here are filed under San Vicente. Everything is arranged in person, with no commission."
-  },
-  "seeAll": "See all listings",
-  "latest": "Latest in {name}",
-  "emptyTitle": "Nothing listed in {name} yet",
-  "emptyText": "Be the first: it takes a minute and it is free.",
-  "safety": "Meet in a public place and pay only when you have the item in your hands.",
-  "helpLink": "Read the safety tips"
- },
- "shop": {
-  "mine": "My shop",
-  "create": "Open my shop",
-  "planNeeded": "Shops are part of the Business plan, which is not open yet.",
-  "name": "Shop name",
-  "description": "About the shop",
-  "area": "Area",
-  "areaPh": "e.g. near the market",
-  "areaHelp": "General area only, not an exact address.",
-  "hours": "Opening hours",
-  "contact": "Contact",
-  "badName": "The name needs 2 to 60 characters.",
-  "error": "Could not save. Try again.",
-  "saving": "Saving…",
-  "save": "Save",
-  "edit": "Edit shop",
-  "follow": "Follow",
-  "following": "Following",
-  "followers": "{n, plural, one {# follower} other {# followers}}",
-  "listings": "{n, plural, one {# listing} other {# listings}}",
-  "noListings": "This shop has nothing for sale right now.",
-  "seller": "See the seller's profile and reviews",
-  "visit": "Visit {name}"
- },
- "footer": {
-  "tag": "Buy. Sell. Locally. El Nido and Port Barton, Palawan.",
-  "help": "Help",
-  "helpCentre": "Help centre",
-  "plans": "Plans",
-  "terms": "Terms",
-  "privacy": "Privacy",
-  "places": "Places"
- },
- "pg": {
-  "want": "Want",
-  "line3": "It is here in the Philippines.",
-  "rot": [
-   "a scooter",
-   "ube cake",
-   "a surfboard",
-   "a banca",
-   "a laptop",
-   "fresh mango"
-  ],
-  "lead": "Buy and sell with people near you — from El Nido to Port Barton. Chat, make an offer and meet up.",
-  "search": "Search",
-  "searchPh": "What are you looking for?",
-  "town": "Town",
-  "anywhere": "Anywhere in Palawan",
-  "sug": [
-   "Scooter",
-   "Ube cake",
-   "Surfboard",
-   "Laptop",
-   "Banca"
-  ],
-  "statListings": "listings live",
-  "statShops": "local shops",
-  "statTowns": "towns",
-  "myTown": "Your town",
-  "language": "Language",
-  "notifications": "Notifications",
-  "messages": "Messages",
-  "profile": "Profile",
-  "signIn": "Sign in",
-  "sell": "Sell",
-  "categories": "Categories",
-  "mapLabel": "Map of Palawan",
-  "phTitle": "Real stuff, real people.",
-  "phSub": "Items your neighbours are selling, in El Nido and Port Barton.",
-  "activity": "Recent activity",
-  "posted": "posted",
-  "inTown": "in",
-  "shops": "Local shops",
-  "seeAll": "See all",
-  "popular": "Popular near you",
-  "deals": "Deals",
-  "fresh": "Just added",
-  "explore": "Explore by town",
-  "listingsN": "{n, plural, one {# listing} other {# listings}}",
-  "items": "items",
-  "howTitle": "How Gusto Mo works",
-  "startSelling": "Start selling →",
-  "s1": "Find it near you",
-  "s1p": "Search products and local shops in your town.",
-  "s2": "Chat and make an offer",
-  "s2p": "Ask for the best price or send an offer right in the chat.",
-  "s3": "Meet up and get it",
-  "s3p": "Meet in a public place, check the item and pay.",
-  "trustTitle": "Built on trust",
-  "t1": "Verified phone numbers",
-  "t1p": "Every seller confirms their number with a one-time code.",
-  "t2": "Real reviews",
-  "t2p": "Only people who traded can rate each other.",
-  "t3": "Safe meetups",
-  "t3p": "Tips and warnings built into every chat.",
-  "t4": "Report & moderation",
-  "t4p": "Suspicious listings are reviewed by our team.",
-  "fTag": "Buy. Sell. Locally. — Palawan",
-  "fCompany": "Gusto Mo",
-  "fAbout": "Plans",
-  "fHelp": "Help",
-  "fHelpCentre": "Help centre",
-  "fSafety": "Safety",
-  "fTerms": "Terms",
-  "fPrivacy": "Privacy",
-  "fTowns": "Towns",
-  "fMe": "Profile",
-  "fMyListings": "My listings",
-  "fMessages": "Messages",
-  "mHome": "Home",
-  "mSearch": "Search",
-  "mSell": "Sell",
-  "mChat": "Messages",
-  "mMe": "Profile",
-  "kw": [
-   "Buy",
-   "Sell",
-   "Ukay",
-   "Home cooking",
-   "Gadgets",
-   "Surf",
-   "Jewellery",
-   "Fun"
-  ]
- },
- "pgs": {
-  "category": "Category",
-  "allCats": "All",
-  "reset": "Reset filters",
-  "results": "results",
-  "nothing": "Nothing found",
-  "tryAnother": "Try another word or reset the filters.",
-  "pick": "Pick a category or type in the search box.",
-  "products": "Products",
-  "sort": "Sort",
-  "used": "Used",
-  "desc": "Description",
-  "save": "Save",
-  "chat": "Chat with seller",
-  "similar": "Similar items",
-  "meet": "Meet in a public place and check the item before paying. Never send money in advance.",
-  "verified": "Verified phone",
-  "noReviews": "No reviews yet",
-  "listings": "listings",
-  "listing": "listing",
-  "yourListing": "Your listing",
-  "edit": "Edit listing",
-  "anywhere": "Anywhere in Palawan",
-  "town": "Location",
-  "seller": "Seller"
- }
 }

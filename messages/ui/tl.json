@@ -1,854 +1,915 @@
 {
- "common": {
-  "back": "Bumalik",
-  "next": "Sunod",
-  "skip": "Laktawan",
-  "save": "I-save",
-  "cancel": "Kanselahin",
-  "continue": "Magpatuloy",
-  "loading": "Sandali lang…",
-  "close": "Isara",
-  "retry": "Subukan ulit",
-  "or": "o"
- },
- "nav": {
-  "home": "Home",
-  "search": "Hanap",
-  "sell": "Magbenta",
-  "chat": "Chat",
-  "me": "Ako",
-  "searchPh": "Maghanap ng item, shop, serbisyo"
- },
- "onboarding": {
-  "slides": [
-   {
-    "title": "Bili at benta, dito lang sa lugar mo.",
-    "text": "Hanapin ang kailangan mo mula sa mga kapitbahay — mabilis, madali, at malapit."
-   },
-   {
-    "title": "Mag-post sa loob ng isang minuto.",
-    "text": "Kumuha ng litrato, ilagay ang presyo, at i-post. Ganun lang kasimple."
-   },
-   {
-    "title": "Chat, meetup, makuha mo na!",
-    "text": "Makipag-usap nang direkta sa seller. Delivery? Coming soon!"
-   }
-  ],
-  "next": "Sunod",
-  "start": "Simulan",
-  "browse": "Browse muna",
-  "goTo": "Pumunta sa slide {n}"
- },
- "auth": {
-  "title": "Mag-sign in",
-  "subtitle": "Ilagay ang mobile number o email mo. Magpapadala kami ng code (mobile) o sign-in link (email).",
-  "field": "Mobile number o email",
-  "placeholder": "09XX XXX XXXX o email@example.com",
-  "sendCode": "Ipadala",
-  "google": "Magpatuloy gamit ang Google",
-  "codeTitle": "Ilagay ang code",
-  "codeSent": "Pinadala sa {to}",
-  "emailTitle": "Tingnan ang email mo",
-  "emailText": "Nagpadala kami ng sign-in link sa {to}. Buksan ito sa parehong browser na ito at makakapasok ka.",
-  "digit": "Digit {n}",
-  "verify": "Kumpirmahin",
-  "resend": "Ipadala ulit ang code",
-  "resendIn": "Ipadala ulit sa {s}s",
-  "change": "Palitan ang number/email",
-  "invalid": "Hindi valid ang number o email. Para sa ibang bansa, simulan sa +.",
-  "wrongCode": "Mali o expired ang code. Subukan ulit.",
-  "error": "May problema. Subukan ulit mamaya.",
-  "notConfigured": "Hindi pa naka-connect ang server. Kulang ang Supabase settings.",
-  "terms": "Sa pagpapatuloy, sumasang-ayon ka sa <terms>Terms</terms> at <privacy>Privacy Policy</privacy>."
- },
- "setup": {
-  "title": "I-set up ang profile mo",
-  "name": "Pangalan",
-  "namePlaceholder": "Hal. Ana R.",
-  "photo": "Litrato",
-  "addPhoto": "Magdagdag ng litrato",
-  "location": "Saan ka?",
-  "locationHint": "Bayan lang ang ipapakita sa iba — hindi ang eksaktong address mo.",
-  "finish": "Tapos na",
-  "nameShort": "Kahit 2 letra ang pangalan."
- },
- "location": {
-  "title": "Pumili ng lugar",
-  "search": "Hanapin ang bayan o barangay",
-  "useGps": "Gamitin ang location ko",
-  "markMap": "Markahan sa mapa",
-  "notListed": "Wala sa listahan? I-type ang lugar",
-  "freeText": "Ibang lugar",
-  "useThis": "Gamitin ito",
-  "nearest": "Pinakamalapit na bayan: {town}",
-  "gpsDenied": "Hindi ma-access ang location. Pumili na lang sa listahan.",
-  "gpsWorking": "Hinahanap ang lokasyon…",
-  "privacy": "Hindi namin sine-save o ipinapakita ang eksaktong address mo.",
-  "none": "Walang nahanap",
-  "pickBarangay": "Pumili ng barangay (opsyonal)",
-  "town": "Bayan",
-  "barangay": "Barangay",
-  "mapSoon": "Mapa: darating kapag nakakonekta na ang map provider."
- },
- "home": {
-  "greeting": "Kumusta!",
-  "tagline": "Ano ang hanap mo ngayon?",
-  "searchPlaceholder": "Maghanap ng gamit, shop, serbisyo",
-  "categories": "Mga category",
-  "fresh": "Bago ngayon",
-  "emptyTitle": "Wala pang naka-post dito",
-  "emptyText": "Maging una — mag-post ng gamit mo sa loob ng isang minuto.",
-  "sellCta": "Magbenta ngayon",
-  "loadError": "Hindi ma-load ang mga listing.",
-  "noMatches": "Walang listing na tugma sa mga filter.",
-  "heroTitle": "Bumili. Magbenta. Lokal.",
-  "lead": "Hanapin ang kailangan mo at ibenta ang hindi mo na kailangan, kasama ang mga taga-El Nido at Port Barton.",
-  "searchBtn": "Hanapin",
-  "browseAll": "Tingnan lahat",
-  "towns": "Maghanap ayon sa lugar",
-  "count": "{n, plural, one {# listing} other {# listing}}",
-  "townEmpty": "Maging una dito",
-  "deals": "Mga deal",
-  "howTitle": "Paano gumagana ang Gusto Mo",
-  "how": {
-   "find": {
-    "h": "Hanapin malapit sa iyo",
-    "p": "Maghanap ng listing sa bayan mo, ayon sa kategorya o presyo."
-   },
-   "chat": {
-    "h": "Mag-chat at mag-alok",
-    "p": "Magtanong o magpadala ng alok mismo sa chat."
-   },
-   "meet": {
-    "h": "Magkita at magbayad nang personal",
-    "p": "Magkita sa pampublikong lugar, tingnan muna ang item, saka magbayad."
-   }
+  "common": {
+    "back": "Bumalik",
+    "next": "Sunod",
+    "skip": "Laktawan",
+    "save": "I-save",
+    "cancel": "Kanselahin",
+    "continue": "Magpatuloy",
+    "loading": "Sandali lang…",
+    "close": "Isara",
+    "retry": "Subukan ulit",
+    "or": "o"
   },
-  "statShops": "{n, plural, one {# lokal na shop} other {# lokal na shop}}",
-  "latest": "Bagong post",
-  "allCats": "Lahat ng kategorya"
- },
- "me": {
-  "title": "Ako",
-  "signedOutTitle": "Mag-sign in para sa profile mo",
-  "signedOutText": "I-save ang favorites, mag-chat at magbenta.",
-  "signIn": "Mag-sign in",
-  "signOut": "Mag-sign out",
-  "language": "Wika ng app",
-  "seeIntro": "Panoorin ulit ang intro",
-  "editProfile": "I-edit ang profile",
-  "level": "Level {n} · {name}",
-  "sold": "{n} naibenta",
-  "toNext": "{n} pa para sa susunod na level",
-  "maxLevel": "Pinakamataas na level!",
-  "privacy": "Privacy Policy",
-  "terms": "Terms of Service",
-  "settings": "Settings",
-  "unnamed": "Bagong user",
-  "deleteAccount": "Burahin ang account ko",
-  "deleteText": "Permanenteng mabubura ang account mo, ang mga listing, litrato, mensahe at favorites mo. Hindi na ito mababawi.",
-  "deleteConfirm": "Oo, burahin ang account ko",
-  "deleteCancel": "Hindi, ibalik ako",
-  "deleteError": "Hindi mabura ang account. Subukan ulit o makipag-ugnayan sa amin.",
-  "blockedUsers": "Mga na-block"
- },
- "levels": {
-  "new": "Bago",
-  "first_sale": "First sale",
-  "active": "Active",
-  "hot": "Hot",
-  "pro": "Pro",
-  "gusto_mo_seller": "Gusto Mo Seller",
-  "top_seller": "Top Seller"
- },
- "soon": {
-  "title": "Darating na",
-  "text": "Ginagawa pa ang bahaging ito.",
-  "back": "Bumalik sa Home"
- },
- "legal": {
-  "privacyTitle": "Privacy Policy",
-  "termsTitle": "Terms of Service",
-  "updated": "Huling update: {date}",
-  "noEmail": "gamitin ang support option sa app (Ako > Tulong)",
-  "privacy": [
-   {
-    "h": "Sino kami",
-    "p": "Ang Gusto Mo ay lokal na marketplace para sa El Nido at Port Barton, Palawan, Pilipinas. Ipinapaliwanag ng patakarang ito kung anong personal na datos ang ginagamit ng app at bakit, alinsunod sa Data Privacy Act of 2012 (RA 10173)."
-   },
-   {
-    "h": "Ano ang kinokolekta namin",
-    "p": "Ang mobile number o email mo (para makapag-sign in); ang pangalan at maikling bio na pinili mo; ang mga listing mo (pamagat, deskripsyon, presyo, kategorya, kondisyon, bayan o barangay na pinili mo, at mga litrato); ang mga chat, offer, meetup, review, paborito, report at block mo; at device token kung pinayagan mo ang mga notification."
-   },
-   {
-    "h": "Litrato at lokasyon",
-    "p": "Nire-re-encode ang mga litrato sa phone mo bago i-upload, kaya natatanggal ang nakatagong datos tulad ng GPS. Kapag pinindot mo ang \"gamitin ang lokasyon ko\", ang phone mo mismo ang nagtutukoy ng pinakamalapit na bayan; hindi namin natatanggap o iniimbak ang coordinates. Ang bayan o barangay lang na pinili mo ang makikita sa listing."
-   },
-   {
-    "h": "Bakit namin ito ginagamit",
-    "p": "Para patakbuhin ang account mo, ipakita ang mga listing mo, hayaang mag-usap ang buyer at seller, magpadala ng mga notification na pinayagan mo, panatilihing ligtas ang marketplace (report, block, moderation) at ayusin ang mga problema. Hindi namin ibinebenta ang personal na datos mo at hindi ginagamit para sa ad profile."
-   },
-   {
-    "h": "Sino pa ang humahawak",
-    "p": "Gumagamit kami ng mapagkakatiwalaang provider: Supabase (database, sign-in at storage ng litrato), Vercel (web hosting), isang SMS provider (para sa sign-in code) at Google Firebase (push notification). Pinoproseso lang nila ang datos para sa mga serbisyong iyon. Kung nag-sign in ka gamit ang Google, ibinabahagi nito sa amin ang pangalan at email mo."
-   },
-   {
-    "h": "Ano ang nakikita ng iba",
-    "p": "Pampubliko ang pangalan, bio, level, review at active na listing mo. Hindi kailanman ipinapakita sa ibang user ang phone number at email mo. Ang chat ay nakikita lang ng dalawang tao rito."
-   },
-   {
-    "h": "Gaano katagal namin itong itinatago",
-    "p": "Habang may account ka. Kapag binura mo ang account sa app (Ako > Burahin ang account ko), permanenteng matatanggal ang profile, listing, litrato, mensahe, paborito at notification token mo. Maaaring itago ang ilang record ng bayad kung hinihingi ng batas."
-   },
-   {
-    "h": "Mga karapatan mo",
-    "p": "Maaari mong hilingin na makita, itama o burahin ang datos mo, tumutol sa paggamit nito, at humingi ng kopya. Maaari ka ring magreklamo sa National Privacy Commission (privacy.gov.ph). Sumulat sa amin gamit ang contact sa ibaba."
-   },
-   {
-    "h": "Mga bata",
-    "p": "Ang Gusto Mo ay para sa mga edad 18 pataas. Kung sa tingin mo ay may account ang bata, sabihin sa amin at aalisin namin ito."
-   },
-   {
-    "h": "Mga pagbabago",
-    "p": "Kung may mahalagang pagbabago sa patakarang ito, sasabihin namin sa app bago ito ipatupad."
-   },
-   {
-    "h": "Contact",
-    "p": "Mga tanong o hiling tungkol sa datos mo: {email}."
-   }
-  ],
-  "terms": [
-   {
-    "h": "Paggamit ng Gusto Mo",
-    "p": "Pinapahintulutan ng Gusto Mo ang mga tao sa El Nido at Port Barton na mag-post ng item at serbisyo at makipag-ugnayan. Dapat 18 taong gulang pataas ka at totoo ang ibibigay mong impormasyon. Ikaw ang responsable sa account mo at sa ipino-post mo."
-   },
-   {
-    "h": "Ano ang puwedeng i-list",
-    "p": "Mga bagay na pag-aari mo o puwede mong ibenta. Bawal: protektadong wildlife, coral at shell, armas, droga, peke at nakaw na gamit, anumang ilegal sa Pilipinas, at mapanlinlang na listing. Maaari naming alisin ang listing at i-suspend ang account na lumalabag."
-   },
-   {
-    "h": "Sa pagitan ng mga tao ang deal",
-    "p": "Lugar ng pagkikita ang Gusto Mo. Hindi kami buyer, seller o ahente, at hindi kami humahawak ng pera. Ang tinanggap na offer ay kasunduan ng dalawang tao. Tingnan ang item at magbayad nang personal. Magkita sa pampublikong lugar at sabihin sa iba kung saan ka pupunta."
-   },
-   {
-    "h": "Respeto at kaligtasan",
-    "p": "Bawal ang harassment, banta, spam at scam. Puwede mong i-report o i-block ang sinuman anumang oras. Tinitingnan ng mga tao ang mga report at maaaring humantong sa pagtanggal ng content o account."
-   },
-   {
-    "h": "Ang content mo",
-    "p": "Ikaw pa rin ang may-ari ng ipino-post mo. Pinapayagan mo ang Gusto Mo na ipakita ito sa loob ng app para gumana ang serbisyo. Huwag mag-post ng personal na datos o litrato ng iba nang walang pahintulot."
-   },
-   {
-    "h": "Mga plan at Boost",
-    "p": "Libre ang magbenta hanggang sa limit ng plan mo. Opsyonal ang bayad na plan, Boost at add-on at nakapresyo sa Philippine pesos sa app. Kung hindi pa bukas ang bayad, walang siningil."
-   },
-   {
-    "h": "Availability at responsibilidad",
-    "p": "Pinagsisikapan naming gumana ang app ngunit hindi namin maipapangako na lagi itong available o walang mali. Hangga't pinapayagan ng batas, hindi kami responsable sa mga deal ng users, sa mga item o listing na ipino-post nila, o sa pagkalugi mula rito."
-   },
-   {
-    "h": "Pagtatapos ng account",
-    "p": "Puwede mong burahin ang account anumang oras sa app. Maaari naming i-suspend o isara ang account na lumalabag sa mga tuntuning ito."
-   },
-   {
-    "h": "Pagbabago at batas",
-    "p": "Maaari naming baguhin ang mga tuntuning ito at sasabihin namin sa app kung mahalaga. Alinsunod ang mga tuntunin sa mga batas ng Republika ng Pilipinas."
-   },
-   {
-    "h": "Contact",
-    "p": "Mga tanong: {email}."
-   }
-  ]
- },
- "languages": {
-  "tl": "Taglish",
-  "en": "English",
-  "es": "Español"
- },
- "sell": {
-  "title": "Magbenta",
-  "photos": "Mga litrato (hanggang 10)",
-  "addPhotos": "Magdagdag ng litrato",
-  "itemTitle": "Pamagat",
-  "itemTitlePh": "Hal. Android phone 128GB",
-  "description": "Description",
-  "descriptionPh": "Kondisyon, sukat, ano ang kasama…",
-  "price": "Presyo (₱)",
-  "category": "Category",
-  "subcategory": "Subcategory",
-  "pick": "Pumili",
-  "condition": "Kondisyon",
-  "brand_new": "Brand new",
-  "like_new": "Like new",
-  "used": "Used",
-  "noCondition": "Hindi applicable",
-  "place": "Lugar",
-  "pickup": "Pwedeng pickup",
-  "delivery": "May delivery ang seller",
-  "lot": "Lot / pack",
-  "post": "I-post",
-  "posting": "Pino-post…",
-  "signInNeeded": "Mag-sign in para magbenta",
-  "limit": "Naabot mo na ang limit ng active listings. I-mark na naibenta o i-pause ang isa, o mag-upgrade.",
-  "needPhoto": "Magdagdag ng kahit isang litrato.",
-  "invalid": "Kulang o mali ang ilang detalye.",
-  "missing": "Kumpletuhin ito: {list}.",
-  "error": "Hindi na-post. Subukan ulit.",
-  "setupFirst": "Tapusin muna ang profile mo.",
-  "verifyTitle": "I-verify ang mobile number mo para magbenta",
-  "verifyText": "Mas panatag ang mga buyer sa seller na may totoong number. Magpapadala kami ng 6-digit code sa SMS. Hindi ipinapakita ang number mo sa mga listing.",
-  "phoneLabel": "Mobile number",
-  "phonePh": "09XX XXX XXXX",
-  "sendSms": "Ipadala ang code",
-  "needPhone": "Maglagay ng mobile number, hindi email.",
-  "camera": "Kunan ng litrato",
-  "gallery": "Mula sa gallery",
-  "editTitle": "I-edit ang listing",
-  "save": "I-save ang mga pagbabago",
-  "saving": "Sine-save…",
-  "editListing": "I-edit ang listing",
-  "manage": "Mga listing ko",
-  "was": "dati {price}",
-  "removePhoto": "Alisin ang litrato",
-  "previewTitle": "Preview",
-  "previewNote": "Ganito makikita ng mga mamimili ang listing mo."
- },
- "listing": {
-  "status": {
-   "available": "Available",
-   "reserved": "Reserved",
-   "sold": "Naibenta na",
-   "paused": "Naka-pause"
+  "nav": {
+    "home": "Home",
+    "search": "Hanap",
+    "sell": "Magbenta",
+    "chat": "Chat",
+    "me": "Ako",
+    "searchPh": "Maghanap ng item, shop, serbisyo"
   },
-  "soldNote": "Naibenta na ang item na ito at hindi na makokontak.",
-  "condition": "Kondisyon",
-  "pickup": "Pickup",
-  "delivery": "Delivery ng seller",
-  "lot": "Lot / pack",
-  "seller": "Seller",
-  "share": "I-share",
-  "favorite": "I-save sa favorites",
-  "unfavorite": "Alisin sa favorites",
-  "signInFav": "Mag-sign in para mag-save",
-  "notFound": "Hindi mahanap ang listing na ito.",
-  "chatSoon": "Chat: darating sa susunod na bersyon",
-  "copied": "Na-copy ang link"
- },
- "deletion": {
-  "title": "Burahin ang account",
-  "intro": "Maaari mong burahin ang Gusto Mo account mo anumang oras.",
-  "s1": "Buksan ang Gusto Mo app at mag-sign in.",
-  "s2": "Pumunta sa Ako, tapos pindutin ang Burahin ang account ko.",
-  "s3": "Kumpirmahin. Agad na mabubura ang account mo.",
-  "what": "Mabubura ang profile, mga listing, litrato, mensahe, favorites at mga token ng notification. Ang ilang talaan ng bayad ay maaaring itago kung kinakailangan ng batas.",
-  "contact": "Hindi mo ma-access ang app? Magpadala ng email sa support address na nakasulat sa Privacy Policy."
- },
- "errors": {
-  "title": "May problema sa koneksyon",
-  "text": "Hindi namin ma-load ang pahinang ito ngayon. Subukan ulit sa ilang saglit.",
-  "retry": "Subukan ulit",
-  "home": "Pumunta sa Home"
- },
- "notFound": {
-  "title": "Hindi mahanap ang pahina",
-  "text": "Wala ang hinahanap mo, o natanggal na ito.",
-  "home": "Pumunta sa Home"
- },
- "chat": {
-  "placeholder": "Magsulat ng mensahe",
-  "send": "Ipadala",
-  "makeOffer": "Mag-offer",
-  "markSold": "I-mark na naibenta",
-  "meetup": "Meetup",
-  "status": {
-   "available": "Available",
-   "reserved": "Reserved",
-   "sold": "Naibenta na",
-   "paused": "Naka-pause",
-   "removed": "Tinanggal"
+  "onboarding": {
+    "slides": [
+      {
+        "title": "Bili at benta, dito lang sa lugar mo.",
+        "text": "Hanapin ang kailangan mo mula sa mga kapitbahay — mabilis, madali, at malapit."
+      },
+      {
+        "title": "Mag-post sa loob ng isang minuto.",
+        "text": "Kumuha ng litrato, ilagay ang presyo, at i-post. Ganun lang kasimple."
+      },
+      {
+        "title": "Chat, meetup, makuha mo na!",
+        "text": "Makipag-usap nang direkta sa seller. Delivery? Coming soon!"
+      }
+    ],
+    "next": "Sunod",
+    "start": "Simulan",
+    "browse": "Browse muna",
+    "goTo": "Pumunta sa slide {n}"
   },
-  "offerTitle": "Mag-offer",
-  "counterTitle": "Counter offer",
-  "amount": "Halaga (₱)",
-  "offerHint": "Dapat mas mababa ang offer mo sa presyo na {price}.",
-  "offerSend": "Ipadala ang offer",
-  "counterSend": "Ipadala ang counter offer",
-  "offerNote": "Mensahe (opsyonal)",
-  "offerFrom": {
-   "buyer": "Offer ng buyer",
-   "seller": "Counter offer ng seller"
+  "auth": {
+    "title": "Mag-sign in",
+    "subtitle": "Ilagay ang mobile number o email mo. Magpapadala kami ng code (mobile) o sign-in link (email).",
+    "field": "Mobile number o email",
+    "placeholder": "09XX XXX XXXX o email@example.com",
+    "sendCode": "Ipadala",
+    "google": "Magpatuloy gamit ang Google",
+    "codeTitle": "Ilagay ang code",
+    "codeSent": "Pinadala sa {to}",
+    "emailTitle": "Tingnan ang email mo",
+    "emailText": "Nagpadala kami ng sign-in link sa {to}. Buksan ito sa parehong browser na ito at makakapasok ka.",
+    "digit": "Digit {n}",
+    "verify": "Kumpirmahin",
+    "resend": "Ipadala ulit ang code",
+    "resendIn": "Ipadala ulit sa {s}s",
+    "change": "Palitan ang number/email",
+    "invalid": "Hindi valid ang number o email. Para sa ibang bansa, simulan sa +.",
+    "wrongCode": "Mali o expired ang code. Subukan ulit.",
+    "error": "May problema. Subukan ulit mamaya.",
+    "notConfigured": "Hindi pa naka-connect ang server. Kulang ang Supabase settings.",
+    "terms": "Sa pagpapatuloy, sumasang-ayon ka sa <terms>Terms</terms> at <privacy>Privacy Policy</privacy>.",
+    "tabPassword": "Email at password",
+    "tabLink": "Link sa email o mobile",
+    "subtitlePw": "Gamitin ang email at password mo. Mananatili kang naka-sign in sa device na ito.",
+    "emailField": "Email",
+    "password": "Password",
+    "show": "Ipakita",
+    "hide": "Itago",
+    "signIn": "Mag-sign in",
+    "createAccount": "Gumawa ng account",
+    "forgot": "Nakalimutan ang password?",
+    "needEmail": "Maglagay ng valid na email.",
+    "pwShort": "Kailangan ng hindi bababa sa 8 character ang password.",
+    "wrongLogin": "Mali ang email o password.",
+    "notConfirmed": "Kumpirmahin muna ang email mo: buksan ang link na ipinadala namin.",
+    "rateLimit": "Masyadong maraming email ang naipadala. Maghintay sandali at subukan ulit.",
+    "confirmText": "Nagpadala kami ng confirmation link sa {to}. Buksan ito, tapos bumalik at mag-sign in gamit ang password mo.",
+    "resetText": "Kung may account ang {to}, nagpadala kami ng link para pumili ng bagong password.",
+    "pwTitle": "Password",
+    "pwHelp": "Pumili ng password para makapag-sign in gamit ang email nang hindi naghihintay ng link.",
+    "newPassword": "Bagong password",
+    "repeatPassword": "Ulitin ang password",
+    "pwMismatch": "Hindi magkapareho ang dalawang password.",
+    "pwSame": "Pumili ng password na iba sa kasalukuyan.",
+    "pwSaved": "Na-save ang password. Maaari ka nang mag-sign in gamit ito.",
+    "pwSave": "I-save ang password",
+    "setPassword": "Password",
+    "linkFailed": "Hindi gumana o expired na ang link. Buksan ang pinakabago sa parehong browser, o mag-sign in gamit ang password."
   },
-  "offerStatus": {
-   "PENDING": "Naghihintay ng sagot",
-   "ACCEPTED": "Tinanggap",
-   "DECLINED": "Tinanggihan",
-   "COUNTERED": "Na-counter",
-   "EXPIRED": "Nag-expire",
-   "CANCELLED": "Kinansela"
+  "setup": {
+    "title": "I-set up ang profile mo",
+    "name": "Pangalan",
+    "namePlaceholder": "Hal. Ana R.",
+    "photo": "Litrato",
+    "addPhoto": "Magdagdag ng litrato",
+    "location": "Saan ka?",
+    "locationHint": "Bayan lang ang ipapakita sa iba — hindi ang eksaktong address mo.",
+    "finish": "Tapos na",
+    "nameShort": "Kahit 2 letra ang pangalan.",
+    "error": "Hindi ma-save ang profile mo. Subukan ulit."
   },
-  "accept": "Tanggapin",
-  "decline": "Tanggihan",
-  "counter": "Counter",
-  "cancelOffer": "Kanselahin ang offer",
-  "asking": "Presyo {price}",
-  "below": "{n}% mas mababa sa presyo",
-  "acceptedNote": "Napagkasunduan ang presyo. Ang seller lang ang makakapag-mark na naibenta ang item.",
-  "errEmpty": "Maglagay ng halaga.",
-  "errInvalid": "Maglagay ng tamang halaga, halimbawa 4500.",
-  "errHigh": "Dapat mas mababa sa {price} ang offer.",
-  "errAction": "Hindi gumana. Subukan ulit.",
-  "meetupTitle": "Mag-propose ng meetup",
-  "place": "Lugar",
-  "placePh": "Hal. Town plaza, palengke",
-  "placeHint": "Pumili ng pampublikong lugar na maraming tao.",
-  "when": "Petsa at oras",
-  "propose": "I-propose ang meetup",
-  "errPlace": "Isulat ang lugar (kahit 2 letra).",
-  "errWhen": "Pumili ng petsa at oras sa hinaharap.",
-  "meetupStatus": {
-   "proposed": "Naghihintay ng sagot",
-   "accepted": "Kumpirmado",
-   "declined": "Tinanggihan",
-   "cancelled": "Kinansela"
+  "location": {
+    "title": "Pumili ng lugar",
+    "search": "Hanapin ang bayan o barangay",
+    "useGps": "Gamitin ang location ko",
+    "markMap": "Markahan sa mapa",
+    "notListed": "Wala sa listahan? I-type ang lugar",
+    "freeText": "Ibang lugar",
+    "useThis": "Gamitin ito",
+    "nearest": "Pinakamalapit na bayan: {town}",
+    "gpsDenied": "Hindi ma-access ang location. Pumili na lang sa listahan.",
+    "gpsWorking": "Hinahanap ang lokasyon…",
+    "privacy": "Hindi namin sine-save o ipinapakita ang eksaktong address mo.",
+    "none": "Walang nahanap",
+    "pickBarangay": "Pumili ng barangay (opsyonal)",
+    "town": "Bayan",
+    "barangay": "Barangay",
+    "mapSoon": "Mapa: darating kapag nakakonekta na ang map provider."
   },
-  "meetupCardTitle": "May panukalang meetup",
-  "cancelMeetup": "Kanselahin",
-  "soldTitle": "I-mark na naibenta kay {name}?",
-  "soldText": "Makakapag-review sa iyo si {name}. Hindi na ito mababawi.",
-  "soldConfirm": "Oo, i-mark na naibenta",
-  "soldBanner": "Naibenta na ang item na ito. Sarado na ang chat.",
-  "unavailable": "Hindi na available ang listing na ito.",
-  "rateTitle": "Kumusta ang pagbili mo?",
-  "rateText": "I-rate si {name}",
-  "rateComment": "Maikling review (opsyonal)",
-  "ratePh": "Mabait ang seller at tapat sa description…",
-  "rateSend": "Ipadala ang review",
-  "rateLater": "Mamaya na",
-  "rateThanks": "Salamat sa review mo.",
-  "stars": "{n} bituin",
-  "firstSaleTitle": "Unang benta mo!",
-  "firstSaleText": "Nakakuha ka ng libreng Boost para i-promote ang susunod mong listing.",
-  "great": "Ayos",
-  "inboxTitle": "Mga mensahe",
-  "inboxEmpty": "Wala pang usapan",
-  "inboxEmptyText": "Makipag-ugnayan sa seller mula sa isang listing para magsimulang mag-chat.",
-  "signInText": "Mag-sign in para makita ang mga mensahe mo.",
-  "lastOffer": "Offer",
-  "lastMeetup": "Meetup",
-  "unread": "{n} hindi pa nababasa",
-  "contact": "Kausapin ang seller",
-  "contactSignIn": "Mag-sign in para kausapin ang seller",
-  "contactError": "Hindi mabuksan ang chat. Subukan ulit.",
-  "ownListing": "Ito ang listing mo.",
-  "loadError": "Hindi ma-load ang usapang ito.",
-  "offline": "Kumokonekta ulit…",
-  "pickConversation": "Pumili ng usapan para mabasa ito."
- },
- "safety": {
-  "menuTitle": "Mag-report o mag-block",
-  "open": "Mag-report o mag-block",
-  "reportListing": "I-report ang listing na ito",
-  "reportUser": "I-report ang user na ito",
-  "blockUser": "I-block ang user na ito",
-  "reportTitle": "Bakit mo ito ire-report?",
-  "reasons": {
-   "scam": "Scam o panloloko",
-   "fake": "Peke o imitasyon",
-   "inappropriate": "Hindi angkop na content",
-   "prohibited": "Bawal na item",
-   "spam": "Spam",
-   "other": "Iba pa"
+  "home": {
+    "greeting": "Kumusta!",
+    "tagline": "Ano ang hanap mo ngayon?",
+    "searchPlaceholder": "Maghanap ng gamit, shop, serbisyo",
+    "categories": "Mga category",
+    "fresh": "Bago ngayon",
+    "emptyTitle": "Wala pang naka-post dito",
+    "emptyText": "Maging una — mag-post ng gamit mo sa loob ng isang minuto.",
+    "sellCta": "Magbenta ngayon",
+    "loadError": "Hindi ma-load ang mga listing.",
+    "noMatches": "Walang listing na tugma sa mga filter.",
+    "heroTitle": "Bumili. Magbenta. Lokal.",
+    "lead": "Hanapin ang kailangan mo at ibenta ang hindi mo na kailangan, kasama ang mga taga-El Nido at Port Barton.",
+    "searchBtn": "Hanapin",
+    "browseAll": "Tingnan lahat",
+    "towns": "Maghanap ayon sa lugar",
+    "count": "{n, plural, one {# listing} other {# listing}}",
+    "townEmpty": "Maging una dito",
+    "deals": "Mga deal",
+    "howTitle": "Paano gumagana ang Gusto Mo",
+    "how": {
+      "find": {
+        "h": "Hanapin malapit sa iyo",
+        "p": "Maghanap ng listing sa bayan mo, ayon sa kategorya o presyo."
+      },
+      "chat": {
+        "h": "Mag-chat at mag-alok",
+        "p": "Magtanong o magpadala ng alok mismo sa chat."
+      },
+      "meet": {
+        "h": "Magkita at magbayad nang personal",
+        "p": "Magkita sa pampublikong lugar, tingnan muna ang item, saka magbayad."
+      }
+    },
+    "statShops": "{n, plural, one {# lokal na shop} other {# lokal na shop}}",
+    "latest": "Bagong post",
+    "allCats": "Lahat ng kategorya"
   },
-  "otherLabel": "Sabihin sa team namin ang nangyari",
-  "otherPh": "Ilarawan ang problema (kahit 3 letra)",
-  "detailsLabel": "Dagdag na detalye (opsyonal)",
-  "send": "Ipadala ang report",
-  "sent": "Salamat. Susuriin ng moderation team namin ang report mo.",
-  "already": "Na-report mo na ito. Sinusuri na namin.",
-  "errText": "Pakilarawan ang problema.",
-  "errSend": "Hindi naipadala ang report. Subukan ulit.",
-  "close": "Isara",
-  "blockTitle": "I-block si {name}?",
-  "blockText": "Hindi ninyo makikita ang listings o mensahe ng isa't isa. Puwede mo siyang i-unblock anumang oras sa Ako > Mga na-block.",
-  "blockConfirm": "I-block",
-  "blocked": "Na-block si {name}.",
-  "errBlock": "Hindi ma-block ang user. Subukan ulit.",
-  "blockedTitle": "Mga na-block",
-  "blockedEmpty": "Wala ka pang na-block.",
-  "blockedHelp": "Hindi makikita ng mga na-block ang listings mo at hindi ka nila mami-message.",
-  "unblock": "I-unblock",
-  "prohibited": "Bawal: protektadong hayop, korales at kabibe, armas, droga at peke. Tinatanggal ang mga listing na lumalabag sa patakaran.",
-  "support": "Kontakin ang support",
-  "moderation": "Moderation"
- },
- "admin": {
-  "title": "Pila ng moderation",
-  "empty": "Walang bukas na report.",
-  "count": "{n} bukas na report",
-  "reportedBy": "Nag-report: {name}",
-  "seller": "Seller: {name}",
-  "alsoReported": "{n} bukas na report dito",
-  "dismiss": "Balewalain",
-  "remove": "Tanggalin ang listing",
-  "flag": "I-flag ang listing",
-  "ban": "I-ban ang user",
-  "confirmBan": "I-ban si {name} at tanggalin ang lahat ng listing niya?",
-  "confirm": "Kumpirmahin",
-  "cancel": "Kanselahin",
-  "error": "Hindi gumana. Subukan ulit.",
-  "listing": "Listing",
-  "user": "User",
-  "status": "Status ng listing: {s}",
-  "confirmRemove": "Tanggalin ang listing na ito sa Gusto Mo?",
-  "confirmFlag": "I-flag ang listing na ito para suriin?"
- },
- "mine": {
-  "title": "Mga listing ko",
-  "tabs": {
-   "active": "Active",
-   "paused": "Naka-pause",
-   "sold": "Naibenta"
+  "me": {
+    "title": "Ako",
+    "signedOutTitle": "Mag-sign in para sa profile mo",
+    "signedOutText": "I-save ang favorites, mag-chat at magbenta.",
+    "signIn": "Mag-sign in",
+    "signOut": "Mag-sign out",
+    "language": "Wika ng app",
+    "seeIntro": "Panoorin ulit ang intro",
+    "editProfile": "I-edit ang profile",
+    "level": "Level {n} · {name}",
+    "sold": "{n} naibenta",
+    "toNext": "{n} pa para sa susunod na level",
+    "maxLevel": "Pinakamataas na level!",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "settings": "Settings",
+    "unnamed": "Bagong user",
+    "deleteAccount": "Burahin ang account ko",
+    "deleteText": "Permanenteng mabubura ang account mo, ang mga listing, litrato, mensahe at favorites mo. Hindi na ito mababawi.",
+    "deleteConfirm": "Oo, burahin ang account ko",
+    "deleteCancel": "Hindi, ibalik ako",
+    "deleteError": "Hindi mabura ang account. Subukan ulit o makipag-ugnayan sa amin.",
+    "blockedUsers": "Mga na-block"
   },
-  "empty": {
-   "active": "Wala kang active na listing.",
-   "paused": "Walang naka-pause.",
-   "sold": "Wala pang naibenta."
+  "levels": {
+    "new": "Bago",
+    "first_sale": "First sale",
+    "active": "Active",
+    "hot": "Hot",
+    "pro": "Pro",
+    "gusto_mo_seller": "Gusto Mo Seller",
+    "top_seller": "Top Seller"
   },
-  "sellCta": "Magbenta ng gamit",
-  "usage": "{used} sa {limit} na active listings",
-  "limitHint": "Naabot mo na ang limit. I-pause o ibenta ang isa para magkaroon ng espasyo.",
-  "actions": {
-   "edit": "I-edit",
-   "reserve": "I-mark na reserved",
-   "unreserve": "Gawing available ulit",
-   "pause": "I-pause",
-   "resume": "Gawing active",
-   "sold": "I-mark na naibenta",
-   "remove": "Tanggalin ang listing",
-   "more": "Iba pang aksyon para sa {title}"
+  "soon": {
+    "title": "Darating na",
+    "text": "Ginagawa pa ang bahaging ito.",
+    "back": "Bumalik sa Home"
   },
-  "status": {
-   "available": "Available",
-   "reserved": "Reserved",
-   "paused": "Naka-pause",
-   "sold": "Naibenta"
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "updated": "Huling update: {date}",
+    "noEmail": "gamitin ang support option sa app (Ako > Tulong)",
+    "privacy": [
+      {
+        "h": "Sino kami",
+        "p": "Ang Gusto Mo ay lokal na marketplace para sa El Nido at Port Barton, Palawan, Pilipinas. Ipinapaliwanag ng patakarang ito kung anong personal na datos ang ginagamit ng app at bakit, alinsunod sa Data Privacy Act of 2012 (RA 10173)."
+      },
+      {
+        "h": "Ano ang kinokolekta namin",
+        "p": "Ang mobile number o email mo (para makapag-sign in); ang pangalan at maikling bio na pinili mo; ang mga listing mo (pamagat, deskripsyon, presyo, kategorya, kondisyon, bayan o barangay na pinili mo, at mga litrato); ang mga chat, offer, meetup, review, paborito, report at block mo; at device token kung pinayagan mo ang mga notification."
+      },
+      {
+        "h": "Litrato at lokasyon",
+        "p": "Nire-re-encode ang mga litrato sa phone mo bago i-upload, kaya natatanggal ang nakatagong datos tulad ng GPS. Kapag pinindot mo ang \"gamitin ang lokasyon ko\", ang phone mo mismo ang nagtutukoy ng pinakamalapit na bayan; hindi namin natatanggap o iniimbak ang coordinates. Ang bayan o barangay lang na pinili mo ang makikita sa listing."
+      },
+      {
+        "h": "Bakit namin ito ginagamit",
+        "p": "Para patakbuhin ang account mo, ipakita ang mga listing mo, hayaang mag-usap ang buyer at seller, magpadala ng mga notification na pinayagan mo, panatilihing ligtas ang marketplace (report, block, moderation) at ayusin ang mga problema. Hindi namin ibinebenta ang personal na datos mo at hindi ginagamit para sa ad profile."
+      },
+      {
+        "h": "Sino pa ang humahawak",
+        "p": "Gumagamit kami ng mapagkakatiwalaang provider: Supabase (database, sign-in at storage ng litrato), Vercel (web hosting), isang SMS provider (para sa sign-in code) at Google Firebase (push notification). Pinoproseso lang nila ang datos para sa mga serbisyong iyon. Kung nag-sign in ka gamit ang Google, ibinabahagi nito sa amin ang pangalan at email mo."
+      },
+      {
+        "h": "Ano ang nakikita ng iba",
+        "p": "Pampubliko ang pangalan, bio, level, review at active na listing mo. Hindi kailanman ipinapakita sa ibang user ang phone number at email mo. Ang chat ay nakikita lang ng dalawang tao rito."
+      },
+      {
+        "h": "Gaano katagal namin itong itinatago",
+        "p": "Habang may account ka. Kapag binura mo ang account sa app (Ako > Burahin ang account ko), permanenteng matatanggal ang profile, listing, litrato, mensahe, paborito at notification token mo. Maaaring itago ang ilang record ng bayad kung hinihingi ng batas."
+      },
+      {
+        "h": "Mga karapatan mo",
+        "p": "Maaari mong hilingin na makita, itama o burahin ang datos mo, tumutol sa paggamit nito, at humingi ng kopya. Maaari ka ring magreklamo sa National Privacy Commission (privacy.gov.ph). Sumulat sa amin gamit ang contact sa ibaba."
+      },
+      {
+        "h": "Mga bata",
+        "p": "Ang Gusto Mo ay para sa mga edad 18 pataas. Kung sa tingin mo ay may account ang bata, sabihin sa amin at aalisin namin ito."
+      },
+      {
+        "h": "Mga pagbabago",
+        "p": "Kung may mahalagang pagbabago sa patakarang ito, sasabihin namin sa app bago ito ipatupad."
+      },
+      {
+        "h": "Contact",
+        "p": "Mga tanong o hiling tungkol sa datos mo: {email}."
+      }
+    ],
+    "terms": [
+      {
+        "h": "Paggamit ng Gusto Mo",
+        "p": "Pinapahintulutan ng Gusto Mo ang mga tao sa El Nido at Port Barton na mag-post ng item at serbisyo at makipag-ugnayan. Dapat 18 taong gulang pataas ka at totoo ang ibibigay mong impormasyon. Ikaw ang responsable sa account mo at sa ipino-post mo."
+      },
+      {
+        "h": "Ano ang puwedeng i-list",
+        "p": "Mga bagay na pag-aari mo o puwede mong ibenta. Bawal: protektadong wildlife, coral at shell, armas, droga, peke at nakaw na gamit, anumang ilegal sa Pilipinas, at mapanlinlang na listing. Maaari naming alisin ang listing at i-suspend ang account na lumalabag."
+      },
+      {
+        "h": "Sa pagitan ng mga tao ang deal",
+        "p": "Lugar ng pagkikita ang Gusto Mo. Hindi kami buyer, seller o ahente, at hindi kami humahawak ng pera. Ang tinanggap na offer ay kasunduan ng dalawang tao. Tingnan ang item at magbayad nang personal. Magkita sa pampublikong lugar at sabihin sa iba kung saan ka pupunta."
+      },
+      {
+        "h": "Respeto at kaligtasan",
+        "p": "Bawal ang harassment, banta, spam at scam. Puwede mong i-report o i-block ang sinuman anumang oras. Tinitingnan ng mga tao ang mga report at maaaring humantong sa pagtanggal ng content o account."
+      },
+      {
+        "h": "Ang content mo",
+        "p": "Ikaw pa rin ang may-ari ng ipino-post mo. Pinapayagan mo ang Gusto Mo na ipakita ito sa loob ng app para gumana ang serbisyo. Huwag mag-post ng personal na datos o litrato ng iba nang walang pahintulot."
+      },
+      {
+        "h": "Mga plan at Boost",
+        "p": "Libre ang magbenta hanggang sa limit ng plan mo. Opsyonal ang bayad na plan, Boost at add-on at nakapresyo sa Philippine pesos sa app. Kung hindi pa bukas ang bayad, walang siningil."
+      },
+      {
+        "h": "Availability at responsibilidad",
+        "p": "Pinagsisikapan naming gumana ang app ngunit hindi namin maipapangako na lagi itong available o walang mali. Hangga't pinapayagan ng batas, hindi kami responsable sa mga deal ng users, sa mga item o listing na ipino-post nila, o sa pagkalugi mula rito."
+      },
+      {
+        "h": "Pagtatapos ng account",
+        "p": "Puwede mong burahin ang account anumang oras sa app. Maaari naming i-suspend o isara ang account na lumalabag sa mga tuntuning ito."
+      },
+      {
+        "h": "Pagbabago at batas",
+        "p": "Maaari naming baguhin ang mga tuntuning ito at sasabihin namin sa app kung mahalaga. Alinsunod ang mga tuntunin sa mga batas ng Republika ng Pilipinas."
+      },
+      {
+        "h": "Contact",
+        "p": "Mga tanong: {email}."
+      }
+    ]
   },
-  "soldTitle": "Sino ang bumili?",
-  "soldText": "Piliin ang buyer mula sa mga chat mo para makapag-review siya, o sabihing naibenta ito sa labas ng Gusto Mo.",
-  "soldOutside": "Naibenta sa labas ng Gusto Mo",
-  "noChats": "Wala pang nag-message sa iyo tungkol sa item na ito.",
-  "removeTitle": "Tanggalin ang listing na ito?",
-  "removeText": "Mawawala ito sa Gusto Mo at magsasara ang mga chat tungkol dito. Hindi na ito mababawi.",
-  "removeConfirm": "Oo, tanggalin",
-  "errAction": "Hindi gumana. Subukan ulit.",
-  "errLimit": "Naabot mo na ang limit ng active listings. I-pause o ibenta muna ang isa.",
-  "openListing": "Buksan ang listing",
-  "upgrade": "Tingnan ang mga plan"
- },
- "profile": {
-  "title": "Profile",
-  "unnamed": "Walang pangalan",
-  "sold": "{n} naibenta",
-  "rating": "{avg} ★ mula sa {n} review",
-  "noReviews": "Wala pang review",
-  "since": "Miyembro mula {date}",
-  "edit": "I-edit ang profile",
-  "listings": "Mga listing ({n})",
-  "noListings": "Walang active na listing.",
-  "reviews": "Mga review",
-  "favorites": "Mga paborito",
-  "noFavorites": "I-tap ang puso sa listing para i-save dito.",
-  "name": "Pangalan",
-  "about": "Tungkol sa iyo",
-  "aboutPh": "Magkuwento nang kaunti sa mga buyer",
-  "badName": "Gumamit ng pangalang 2 hanggang 50 letra.",
-  "error": "Hindi ma-save. Subukan ulit.",
-  "saving": "Sine-save…",
-  "save": "I-save",
-  "viewPublic": "Public profile ko"
- },
- "filters": {
-  "title": "Mga filter",
-  "sort": "Ayusin ayon sa",
-  "sorts": {
-   "new": "Pinakabago",
-   "low": "Presyo: mura muna",
-   "high": "Presyo: mahal muna"
+  "languages": {
+    "tl": "Taglish",
+    "en": "English",
+    "es": "Español"
   },
-  "price": "Presyo (₱)",
-  "min": "Pinakamababa",
-  "max": "Pinakamataas",
-  "condition": "Kondisyon",
-  "town": "Lugar",
-  "towns": {
-   "elnido": "El Nido",
-   "portbarton": "Port Barton"
+  "sell": {
+    "title": "Magbenta",
+    "photos": "Mga litrato (hanggang 10)",
+    "addPhotos": "Magdagdag ng litrato",
+    "itemTitle": "Pamagat",
+    "itemTitlePh": "Hal. Android phone 128GB",
+    "description": "Description",
+    "descriptionPh": "Kondisyon, sukat, ano ang kasama…",
+    "price": "Presyo (₱)",
+    "category": "Category",
+    "subcategory": "Subcategory",
+    "pick": "Pumili",
+    "condition": "Kondisyon",
+    "brand_new": "Brand new",
+    "like_new": "Like new",
+    "used": "Used",
+    "noCondition": "Hindi applicable",
+    "place": "Lugar",
+    "pickup": "Pwedeng pickup",
+    "delivery": "May delivery ang seller",
+    "lot": "Lot / pack",
+    "post": "I-post",
+    "posting": "Pino-post…",
+    "signInNeeded": "Mag-sign in para magbenta",
+    "limit": "Naabot mo na ang limit ng active listings. I-mark na naibenta o i-pause ang isa, o mag-upgrade.",
+    "needPhoto": "Magdagdag ng kahit isang litrato.",
+    "invalid": "Kulang o mali ang ilang detalye.",
+    "missing": "Kumpletuhin ito: {list}.",
+    "error": "Hindi na-post. Subukan ulit.",
+    "setupFirst": "Tapusin muna ang profile mo.",
+    "verifyTitle": "I-verify ang mobile number mo para magbenta",
+    "verifyText": "Mas panatag ang mga buyer sa seller na may totoong number. Magpapadala kami ng 6-digit code sa SMS. Hindi ipinapakita ang number mo sa mga listing.",
+    "phoneLabel": "Mobile number",
+    "phonePh": "09XX XXX XXXX",
+    "sendSms": "Ipadala ang code",
+    "needPhone": "Maglagay ng mobile number, hindi email.",
+    "camera": "Kunan ng litrato",
+    "gallery": "Mula sa gallery",
+    "editTitle": "I-edit ang listing",
+    "save": "I-save ang mga pagbabago",
+    "saving": "Sine-save…",
+    "editListing": "I-edit ang listing",
+    "manage": "Mga listing ko",
+    "was": "dati {price}",
+    "removePhoto": "Alisin ang litrato",
+    "previewTitle": "Preview",
+    "previewNote": "Ganito makikita ng mga mamimili ang listing mo.",
+    "photoFail": "Na-save ang listing mo, pero may mga litratong hindi na-upload. Idagdag ulit dito."
   },
-  "apply": "Ipakita ang resulta",
-  "clear": "I-clear ang mga filter"
- },
- "notifs": {
-  "title": "Mga abiso",
-  "signIn": "Mag-sign in para makita ang mga abiso mo.",
-  "signInCta": "Mag-sign in",
-  "empty": "Wala pa. Sasabihan ka namin kapag may nag-message o nag-offer.",
-  "unread": "{n} hindi pa nababasa",
-  "allRead": "Nabasa mo na lahat",
-  "markAll": "Markahan lahat na nabasa",
-  "error": "Hindi ma-update. Subukan ulit.",
-  "types": {
-   "new_message": "Bagong mensahe",
-   "new_offer": "Bagong offer",
-   "offer_accepted": "Tinanggap ang offer",
-   "offer_declined": "Tinanggihan ang offer",
-   "counter_offer": "Counter-offer",
-   "product_sold": "Naibenta sa iyo ang item",
-   "new_follower": "Bagong follower",
-   "shop_update": "Balita mula sa shop",
-   "boost_expiring": "Matatapos na ang Boost mo",
-   "meetup": "May mungkahing meetup",
-   "other": "Abiso",
-   "offer_expired": "Nag-expire ang offer mo"
+  "listing": {
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Naibenta na",
+      "paused": "Naka-pause"
+    },
+    "soldNote": "Naibenta na ang item na ito at hindi na makokontak.",
+    "condition": "Kondisyon",
+    "pickup": "Pickup",
+    "delivery": "Delivery ng seller",
+    "lot": "Lot / pack",
+    "seller": "Seller",
+    "share": "I-share",
+    "favorite": "I-save sa favorites",
+    "unfavorite": "Alisin sa favorites",
+    "signInFav": "Mag-sign in para mag-save",
+    "notFound": "Hindi mahanap ang listing na ito.",
+    "chatSoon": "Chat: darating sa susunod na bersyon",
+    "copied": "Na-copy ang link"
+  },
+  "deletion": {
+    "title": "Burahin ang account",
+    "intro": "Maaari mong burahin ang Gusto Mo account mo anumang oras.",
+    "s1": "Buksan ang Gusto Mo app at mag-sign in.",
+    "s2": "Pumunta sa Ako, tapos pindutin ang Burahin ang account ko.",
+    "s3": "Kumpirmahin. Agad na mabubura ang account mo.",
+    "what": "Mabubura ang profile, mga listing, litrato, mensahe, favorites at mga token ng notification. Ang ilang talaan ng bayad ay maaaring itago kung kinakailangan ng batas.",
+    "contact": "Hindi mo ma-access ang app? Magpadala ng email sa support address na nakasulat sa Privacy Policy."
+  },
+  "errors": {
+    "title": "May problema sa koneksyon",
+    "text": "Hindi namin ma-load ang pahinang ito ngayon. Subukan ulit sa ilang saglit.",
+    "retry": "Subukan ulit",
+    "home": "Pumunta sa Home"
+  },
+  "notFound": {
+    "title": "Hindi mahanap ang pahina",
+    "text": "Wala ang hinahanap mo, o natanggal na ito.",
+    "home": "Pumunta sa Home"
+  },
+  "chat": {
+    "placeholder": "Magsulat ng mensahe",
+    "send": "Ipadala",
+    "makeOffer": "Mag-offer",
+    "markSold": "I-mark na naibenta",
+    "meetup": "Meetup",
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Naibenta na",
+      "paused": "Naka-pause",
+      "removed": "Tinanggal"
+    },
+    "offerTitle": "Mag-offer",
+    "counterTitle": "Counter offer",
+    "amount": "Halaga (₱)",
+    "offerHint": "Dapat mas mababa ang offer mo sa presyo na {price}.",
+    "offerSend": "Ipadala ang offer",
+    "counterSend": "Ipadala ang counter offer",
+    "offerNote": "Mensahe (opsyonal)",
+    "offerFrom": {
+      "buyer": "Offer ng buyer",
+      "seller": "Counter offer ng seller"
+    },
+    "offerStatus": {
+      "PENDING": "Naghihintay ng sagot",
+      "ACCEPTED": "Tinanggap",
+      "DECLINED": "Tinanggihan",
+      "COUNTERED": "Na-counter",
+      "EXPIRED": "Nag-expire",
+      "CANCELLED": "Kinansela"
+    },
+    "accept": "Tanggapin",
+    "decline": "Tanggihan",
+    "counter": "Counter",
+    "cancelOffer": "Kanselahin ang offer",
+    "asking": "Presyo {price}",
+    "below": "{n}% mas mababa sa presyo",
+    "acceptedNote": "Napagkasunduan ang presyo. Ang seller lang ang makakapag-mark na naibenta ang item.",
+    "errEmpty": "Maglagay ng halaga.",
+    "errInvalid": "Maglagay ng tamang halaga, halimbawa 4500.",
+    "errHigh": "Dapat mas mababa sa {price} ang offer.",
+    "errAction": "Hindi gumana. Subukan ulit.",
+    "meetupTitle": "Mag-propose ng meetup",
+    "place": "Lugar",
+    "placePh": "Hal. Town plaza, palengke",
+    "placeHint": "Pumili ng pampublikong lugar na maraming tao.",
+    "when": "Petsa at oras",
+    "propose": "I-propose ang meetup",
+    "errPlace": "Isulat ang lugar (kahit 2 letra).",
+    "errWhen": "Pumili ng petsa at oras sa hinaharap.",
+    "meetupStatus": {
+      "proposed": "Naghihintay ng sagot",
+      "accepted": "Kumpirmado",
+      "declined": "Tinanggihan",
+      "cancelled": "Kinansela"
+    },
+    "meetupCardTitle": "May panukalang meetup",
+    "cancelMeetup": "Kanselahin",
+    "soldTitle": "I-mark na naibenta kay {name}?",
+    "soldText": "Makakapag-review sa iyo si {name}. Hindi na ito mababawi.",
+    "soldConfirm": "Oo, i-mark na naibenta",
+    "soldBanner": "Naibenta na ang item na ito. Sarado na ang chat.",
+    "unavailable": "Hindi na available ang listing na ito.",
+    "rateTitle": "Kumusta ang pagbili mo?",
+    "rateText": "I-rate si {name}",
+    "rateComment": "Maikling review (opsyonal)",
+    "ratePh": "Mabait ang seller at tapat sa description…",
+    "rateSend": "Ipadala ang review",
+    "rateLater": "Mamaya na",
+    "rateThanks": "Salamat sa review mo.",
+    "stars": "{n} bituin",
+    "firstSaleTitle": "Unang benta mo!",
+    "firstSaleText": "Nakakuha ka ng libreng Boost para i-promote ang susunod mong listing.",
+    "great": "Ayos",
+    "inboxTitle": "Mga mensahe",
+    "inboxEmpty": "Wala pang usapan",
+    "inboxEmptyText": "Makipag-ugnayan sa seller mula sa isang listing para magsimulang mag-chat.",
+    "signInText": "Mag-sign in para makita ang mga mensahe mo.",
+    "lastOffer": "Offer",
+    "lastMeetup": "Meetup",
+    "unread": "{n} hindi pa nababasa",
+    "contact": "Kausapin ang seller",
+    "contactSignIn": "Mag-sign in para kausapin ang seller",
+    "contactError": "Hindi mabuksan ang chat. Subukan ulit.",
+    "ownListing": "Ito ang listing mo.",
+    "loadError": "Hindi ma-load ang usapang ito.",
+    "offline": "Kumokonekta ulit…",
+    "pickConversation": "Pumili ng usapan para mabasa ito."
+  },
+  "safety": {
+    "menuTitle": "Mag-report o mag-block",
+    "open": "Mag-report o mag-block",
+    "reportListing": "I-report ang listing na ito",
+    "reportUser": "I-report ang user na ito",
+    "blockUser": "I-block ang user na ito",
+    "reportTitle": "Bakit mo ito ire-report?",
+    "reasons": {
+      "scam": "Scam o panloloko",
+      "fake": "Peke o imitasyon",
+      "inappropriate": "Hindi angkop na content",
+      "prohibited": "Bawal na item",
+      "spam": "Spam",
+      "other": "Iba pa"
+    },
+    "otherLabel": "Sabihin sa team namin ang nangyari",
+    "otherPh": "Ilarawan ang problema (kahit 3 letra)",
+    "detailsLabel": "Dagdag na detalye (opsyonal)",
+    "send": "Ipadala ang report",
+    "sent": "Salamat. Susuriin ng moderation team namin ang report mo.",
+    "already": "Na-report mo na ito. Sinusuri na namin.",
+    "errText": "Pakilarawan ang problema.",
+    "errSend": "Hindi naipadala ang report. Subukan ulit.",
+    "close": "Isara",
+    "blockTitle": "I-block si {name}?",
+    "blockText": "Hindi ninyo makikita ang listings o mensahe ng isa't isa. Puwede mo siyang i-unblock anumang oras sa Ako > Mga na-block.",
+    "blockConfirm": "I-block",
+    "blocked": "Na-block si {name}.",
+    "errBlock": "Hindi ma-block ang user. Subukan ulit.",
+    "blockedTitle": "Mga na-block",
+    "blockedEmpty": "Wala ka pang na-block.",
+    "blockedHelp": "Hindi makikita ng mga na-block ang listings mo at hindi ka nila mami-message.",
+    "unblock": "I-unblock",
+    "prohibited": "Bawal: protektadong hayop, korales at kabibe, armas, droga at peke. Tinatanggal ang mga listing na lumalabag sa patakaran.",
+    "support": "Kontakin ang support",
+    "moderation": "Moderation"
+  },
+  "admin": {
+    "title": "Pila ng moderation",
+    "empty": "Walang bukas na report.",
+    "count": "{n} bukas na report",
+    "reportedBy": "Nag-report: {name}",
+    "seller": "Seller: {name}",
+    "alsoReported": "{n} bukas na report dito",
+    "dismiss": "Balewalain",
+    "remove": "Tanggalin ang listing",
+    "flag": "I-flag ang listing",
+    "ban": "I-ban ang user",
+    "confirmBan": "I-ban si {name} at tanggalin ang lahat ng listing niya?",
+    "confirm": "Kumpirmahin",
+    "cancel": "Kanselahin",
+    "error": "Hindi gumana. Subukan ulit.",
+    "listing": "Listing",
+    "user": "User",
+    "status": "Status ng listing: {s}",
+    "confirmRemove": "Tanggalin ang listing na ito sa Gusto Mo?",
+    "confirmFlag": "I-flag ang listing na ito para suriin?"
+  },
+  "mine": {
+    "title": "Mga listing ko",
+    "tabs": {
+      "active": "Active",
+      "paused": "Naka-pause",
+      "sold": "Naibenta"
+    },
+    "empty": {
+      "active": "Wala kang active na listing.",
+      "paused": "Walang naka-pause.",
+      "sold": "Wala pang naibenta."
+    },
+    "sellCta": "Magbenta ng gamit",
+    "usage": "{used} sa {limit} na active listings",
+    "limitHint": "Naabot mo na ang limit. I-pause o ibenta ang isa para magkaroon ng espasyo.",
+    "actions": {
+      "edit": "I-edit",
+      "reserve": "I-mark na reserved",
+      "unreserve": "Gawing available ulit",
+      "pause": "I-pause",
+      "resume": "Gawing active",
+      "sold": "I-mark na naibenta",
+      "remove": "Tanggalin ang listing",
+      "more": "Iba pang aksyon para sa {title}"
+    },
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "paused": "Naka-pause",
+      "sold": "Naibenta"
+    },
+    "soldTitle": "Sino ang bumili?",
+    "soldText": "Piliin ang buyer mula sa mga chat mo para makapag-review siya, o sabihing naibenta ito sa labas ng Gusto Mo.",
+    "soldOutside": "Naibenta sa labas ng Gusto Mo",
+    "noChats": "Wala pang nag-message sa iyo tungkol sa item na ito.",
+    "removeTitle": "Tanggalin ang listing na ito?",
+    "removeText": "Mawawala ito sa Gusto Mo at magsasara ang mga chat tungkol dito. Hindi na ito mababawi.",
+    "removeConfirm": "Oo, tanggalin",
+    "errAction": "Hindi gumana. Subukan ulit.",
+    "errLimit": "Naabot mo na ang limit ng active listings. I-pause o ibenta muna ang isa.",
+    "openListing": "Buksan ang listing",
+    "upgrade": "Tingnan ang mga plan"
+  },
+  "profile": {
+    "title": "Profile",
+    "unnamed": "Walang pangalan",
+    "sold": "{n} naibenta",
+    "rating": "{avg} ★ mula sa {n} review",
+    "noReviews": "Wala pang review",
+    "since": "Miyembro mula {date}",
+    "edit": "I-edit ang profile",
+    "listings": "Mga listing ({n})",
+    "noListings": "Walang active na listing.",
+    "reviews": "Mga review",
+    "favorites": "Mga paborito",
+    "noFavorites": "I-tap ang puso sa listing para i-save dito.",
+    "name": "Pangalan",
+    "about": "Tungkol sa iyo",
+    "aboutPh": "Magkuwento nang kaunti sa mga buyer",
+    "badName": "Gumamit ng pangalang 2 hanggang 50 letra.",
+    "error": "Hindi ma-save. Subukan ulit.",
+    "saving": "Sine-save…",
+    "save": "I-save",
+    "viewPublic": "Public profile ko"
+  },
+  "filters": {
+    "title": "Mga filter",
+    "sort": "Ayusin ayon sa",
+    "sorts": {
+      "new": "Pinakabago",
+      "low": "Presyo: mura muna",
+      "high": "Presyo: mahal muna"
+    },
+    "price": "Presyo (₱)",
+    "min": "Pinakamababa",
+    "max": "Pinakamataas",
+    "condition": "Kondisyon",
+    "town": "Lugar",
+    "towns": {
+      "elnido": "El Nido",
+      "portbarton": "Port Barton"
+    },
+    "apply": "Ipakita ang resulta",
+    "clear": "I-clear ang mga filter"
+  },
+  "notifs": {
+    "title": "Mga abiso",
+    "signIn": "Mag-sign in para makita ang mga abiso mo.",
+    "signInCta": "Mag-sign in",
+    "empty": "Wala pa. Sasabihan ka namin kapag may nag-message o nag-offer.",
+    "unread": "{n} hindi pa nababasa",
+    "allRead": "Nabasa mo na lahat",
+    "markAll": "Markahan lahat na nabasa",
+    "error": "Hindi ma-update. Subukan ulit.",
+    "types": {
+      "new_message": "Bagong mensahe",
+      "new_offer": "Bagong offer",
+      "offer_accepted": "Tinanggap ang offer",
+      "offer_declined": "Tinanggihan ang offer",
+      "counter_offer": "Counter-offer",
+      "product_sold": "Naibenta sa iyo ang item",
+      "new_follower": "Bagong follower",
+      "shop_update": "Balita mula sa shop",
+      "boost_expiring": "Matatapos na ang Boost mo",
+      "meetup": "May mungkahing meetup",
+      "other": "Abiso",
+      "offer_expired": "Nag-expire ang offer mo"
+    }
+  },
+  "plans": {
+    "title": "Piliin kung paano mo gagamitin ang Gusto Mo",
+    "intro": "Magbenta sa Gusto Mo nang libre. Mag-upgrade lang kung kailangan mo ng mas maraming espasyo.",
+    "names": {
+      "free": "Libre",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "free": "Libre",
+    "perMonth": "{price} / buwan",
+    "listings": "Hanggang {n} active na listing",
+    "credits": "{n} libreng Boost bawat buwan",
+    "storefront": "Sarili mong shop page",
+    "yourPlan": "Ang plan mo",
+    "choose": "Piliin",
+    "working": "Sandali lang…",
+    "notOpen": "Hindi pa bukas ang bayad. Hindi nagbago ang plan mo at walang siningil.",
+    "testDone": "Test mode: na-activate ang plan, walang siningil.",
+    "signIn": "Mag-sign in para pumili ng plan",
+    "loadError": "Hindi ma-load ang mga plan.",
+    "fine": "Presyo sa Philippine pesos. Ngayon, walang komisyon sa pagbebenta ng item.",
+    "ph": {
+      "free": "Gusto kong magbenta ng ilang gamit.",
+      "plus": "Gusto kong magbenta pa.",
+      "business": "Gusto ko ng sarili kong tindahan."
+    },
+    "de": {
+      "free": "Para bumili at magbenta nang lokal, simple lang.",
+      "plus": "Para sa mga sellers na gustong magbenta pa at ayusin ang mga listing.",
+      "business": "Ang lokal mong tindahan sa loob ng Gusto Mo."
+    },
+    "popular": "POPULAR",
+    "startSelling": "Magsimulang magbenta",
+    "createShop": "Gawin ang tindahan ko"
+  },
+  "help": {
+    "title": "Tulong",
+    "intro": "Mabilis na sagot. Bago pa ang Gusto Mo, kaya ang nakasulat lang ay ang gumagana ngayon.",
+    "contact": "May tanong pa? Sumulat sa {email}.",
+    "noEmail": "Malapit nang magkaroon ng contact email.",
+    "items": [
+      {
+        "h": "Hindi dumating ang code sa pag-sign in",
+        "p": "Maghintay ng 60 segundo at humingi ng bagong code. Siguraduhing tama ang numero, kasama ang country code."
+      },
+      {
+        "h": "Paano gumagana ang mga alok?",
+        "p": "Buksan ang chat at pindutin ang Mag-alok. Maaaring tanggapin o tanggihan ng nagbebenta. Hindi nito minamarkahang nabenta ang item, at kusa itong mawawalan ng bisa kung walang sasagot."
+      },
+      {
+        "h": "Paano magbayad?",
+        "p": "Magbabayad ka sa nagbebenta nang personal kapag nagkita kayo. Hindi tumatanggap o humahawak ng pera ang Gusto Mo ngayon."
+      },
+      {
+        "h": "May humihiling na magbayad nang maaga",
+        "p": "Huwag magpadala ng anuman. Magkita sa pampublikong lugar, tingnan muna ang item, at saka lang magbayad. I-report ang listing o ang user at i-block siya sa chat."
+      },
+      {
+        "h": "Hindi sumipot ang nagbebenta",
+        "p": "I-report ang user mula sa chat para ma-review namin. Huwag kailanman magbayad nang maaga."
+      },
+      {
+        "h": "Paano mag-edit, mag-pause o magtanggal ng listing?",
+        "p": "Ako › Mga listing ko. Doon puwedeng i-edit, i-pause, markahang nakareserba o nabenta, o alisin."
+      },
+      {
+        "h": "Naabot ko na ang limit ng listing",
+        "p": "Mag-pause o magtanggal ng isa, o tingnan ang Ako › Mga plano kapag bukas na ang bayad na plano."
+      },
+      {
+        "h": "Paano burahin ang account ko?",
+        "p": "Ako › Burahin ang account ko. Permanenteng mabubura ang account, listing, larawan, mensahe at favourite mo."
+      }
+    ]
+  },
+  "place": {
+    "title": "Bumili at magbenta sa {name}",
+    "intro": {
+      "elnido": "El Nido, hilagang Palawan: mga taga-rito at bisitang nagbebenta at bumibili ng mga gamit na hindi na nila kailangan, mula surf gear hanggang muwebles. Lahat ay napagkakasunduan nang personal, walang komisyon.",
+      "portbarton": "Port Barton, San Vicente, Palawan: mga kapitbahay na nagbebenta at bumibili sa lugar. Ang mga listing dito ay nakalista sa San Vicente. Lahat ay napagkakasunduan nang personal, walang komisyon."
+    },
+    "seeAll": "Tingnan ang lahat ng listing",
+    "latest": "Pinakabago sa {name}",
+    "emptyTitle": "Wala pang listing sa {name}",
+    "emptyText": "Ikaw ang una: isang minuto lang at libre.",
+    "safety": "Magkita sa pampublikong lugar at magbayad lang kapag hawak mo na ang item.",
+    "helpLink": "Basahin ang mga tip sa kaligtasan"
+  },
+  "shop": {
+    "mine": "Ang aking shop",
+    "create": "Magbukas ng shop",
+    "planNeeded": "Ang mga shop ay bahagi ng Business plan, na hindi pa bukas.",
+    "name": "Pangalan ng shop",
+    "description": "Tungkol sa shop",
+    "area": "Lugar",
+    "areaPh": "hal. malapit sa palengke",
+    "areaHelp": "Pangkalahatang lugar lang, hindi eksaktong address.",
+    "hours": "Oras ng bukas",
+    "contact": "Contact",
+    "badName": "Dapat 2 hanggang 60 character ang pangalan.",
+    "error": "Hindi na-save. Subukan ulit.",
+    "saving": "Sine-save…",
+    "save": "I-save",
+    "edit": "I-edit ang shop",
+    "follow": "I-follow",
+    "following": "Finofollow",
+    "followers": "{n, plural, one {# follower} other {# followers}}",
+    "listings": "{n, plural, one {# listing} other {# listing}}",
+    "noListings": "Walang ibinebenta ang shop na ito ngayon.",
+    "seller": "Tingnan ang profile at reviews ng nagbebenta",
+    "visit": "Bisitahin ang {name}"
+  },
+  "footer": {
+    "tag": "Bumili. Magbenta. Lokal. El Nido at Port Barton, Palawan.",
+    "help": "Tulong",
+    "helpCentre": "Help centre",
+    "plans": "Mga plano",
+    "terms": "Mga tuntunin",
+    "privacy": "Privacy",
+    "places": "Mga lugar"
+  },
+  "pg": {
+    "want": "Gusto mo ng",
+    "line3": "Nandito lang sa Palawan.",
+    "rot": [
+      "scooter",
+      "ube cake",
+      "surfboard",
+      "bangka",
+      "laptop",
+      "mangga"
+    ],
+    "lead": "Bumili at magbenta sa mga taong malapit sa'yo — mula El Nido hanggang Port Barton. Chat, offer, meetup.",
+    "search": "Hanapin",
+    "searchPh": "Ano'ng hanap mo?",
+    "town": "Lungsod",
+    "anywhere": "Kahit saan sa Palawan",
+    "sug": [
+      "Scooter",
+      "Ube cake",
+      "Surfboard",
+      "Laptop",
+      "Bangka"
+    ],
+    "statListings": "listings ngayon",
+    "statShops": "local shops",
+    "statTowns": "lungsod",
+    "myTown": "Lungsod mo",
+    "language": "Wika",
+    "notifications": "Notifications",
+    "messages": "Messages",
+    "profile": "Profile",
+    "signIn": "Pumasok",
+    "sell": "Magbenta",
+    "categories": "Mga kategorya",
+    "mapLabel": "Mapa ng Palawan",
+    "phTitle": "Totoong gamit, totoong tao.",
+    "phSub": "Mga item na binebenta ng mga kapitbahay mo sa El Nido at Port Barton.",
+    "activity": "Bagong activity",
+    "posted": "nag-post ng",
+    "inTown": "sa",
+    "shops": "Local shops",
+    "seeAll": "Tingnan lahat",
+    "popular": "Popular malapit sa'yo",
+    "deals": "Deals",
+    "fresh": "Bagong dagdag",
+    "explore": "Mag-explore ayon sa lungsod",
+    "listingsN": "{n, plural, one {# listing} other {# listing}}",
+    "items": "items",
+    "howTitle": "Paano gumagana ang Gusto Mo",
+    "startSelling": "Magsimulang magbenta →",
+    "s1": "Hanapin malapit sa'yo",
+    "s1p": "Maghanap ng produkto at local shops sa lungsod mo.",
+    "s2": "Chat at mag-offer",
+    "s2p": "Itanong ang last price o mag-offer mismo sa chat.",
+    "s3": "Mag-meetup at kunin",
+    "s3p": "Magkita sa pampublikong lugar, tingnan ang item at magbayad.",
+    "trustTitle": "Ligtas at mapagkakatiwalaan",
+    "t1": "Verified phone numbers",
+    "t1p": "Bawat seller ay nagve-verify gamit ang OTP.",
+    "t2": "Totoong reviews",
+    "t2p": "Ang nag-transaksyon lang ang puwedeng mag-rate.",
+    "t3": "Ligtas na meetup",
+    "t3p": "May safety tips sa bawat chat.",
+    "t4": "Report at moderation",
+    "t4p": "Sinusuri ng team ang kahina-hinalang listings.",
+    "fTag": "Buy. Sell. Locally. — Palawan",
+    "fCompany": "Gusto Mo",
+    "fAbout": "Plans",
+    "fHelp": "Tulong",
+    "fHelpCentre": "Help Center",
+    "fSafety": "Safety",
+    "fTerms": "Terms",
+    "fPrivacy": "Privacy",
+    "fTowns": "Lungsod",
+    "fMe": "Profile",
+    "fMyListings": "Mga listing ko",
+    "fMessages": "Messages",
+    "mHome": "Home",
+    "mSearch": "Hanapin",
+    "mSell": "Magbenta",
+    "mChat": "Messages",
+    "mMe": "Profile",
+    "kw": [
+      "Bili",
+      "Benta",
+      "Ukay",
+      "Lutong bahay",
+      "Gadgets",
+      "Surf",
+      "Alahas",
+      "Saya"
+    ],
+    "catPick": "Pumili ng kategorya para makita ang ibinebenta malapit sa iyo.",
+    "catsTitle": "Mamili ayon sa kategorya",
+    "catsSub": "Pindutin ang kategorya para makita ang lahat ng nasa loob.",
+    "bizEyebrow": "Para sa negosyo",
+    "bizTitle": "Ang shop mo sa loob ng Gusto Mo",
+    "bizText": "Magbenta buong taon sa mga tao sa El Nido at Port Barton. May sariling page ang shop mo, ang logo mo at lahat ng listing sa iisang lugar.",
+    "bizB1": "Sariling shop page na may logo at paglalarawan",
+    "bizB2": "Hanggang {n} active na listing",
+    "bizB3": "{n} libreng Boost bawat buwan",
+    "bizB4": "Chat at offer sa mga lokal na customer",
+    "bizOpen": "Buksan ang shop ko",
+    "bizPlans": "Tingnan ang plans",
+    "bizFrom": "Business plan mula {price} kada buwan. Walang komisyon ang pagbebenta ngayon.",
+    "bizShops": "Mga lokal na shop",
+    "bizFirst": "Maging unang shop sa Palawan",
+    "bizFirstText": "Buksan ang shop mo at lalabas ito rito para sa lahat ng bumibisita.",
+    "business": "Negosyo",
+    "openMap": "Buksan ang mapa"
+  },
+  "pgs": {
+    "category": "Kategorya",
+    "allCats": "Lahat",
+    "reset": "I-reset ang filter",
+    "results": "resulta",
+    "nothing": "Walang nahanap",
+    "tryAnother": "Subukan ang ibang salita o i-reset ang filter.",
+    "pick": "Pumili ng kategorya o mag-type sa search box.",
+    "products": "Mga produkto",
+    "sort": "Ayusin",
+    "used": "Used",
+    "desc": "Paglalarawan",
+    "save": "I-save",
+    "chat": "Kausapin ang seller",
+    "similar": "Mga kahawig na item",
+    "meet": "Magkita sa pampublikong lugar at suriin ang item bago magbayad. Huwag magpadala ng pera nang maaga.",
+    "verified": "Verified ang phone",
+    "noReviews": "Wala pang review",
+    "listings": "listing",
+    "listing": "listing",
+    "yourListing": "Ang listing mo",
+    "edit": "I-edit ang listing",
+    "anywhere": "Kahit saan sa Palawan",
+    "town": "Lokasyon",
+    "seller": "Seller"
+  },
+  "map": {
+    "title": "Mapa",
+    "listLabel": "Mga produkto sa mapa",
+    "inArea": "{n, plural, one {# produkto sa lugar na ito} other {# produkto sa lugar na ito}}",
+    "loadError": "Hindi ma-load ang mga produkto. Subukan ulit.",
+    "all": "Tingnan lahat",
+    "empty": "Walang produkto sa lugar na ito. I-zoom out o igalaw ang mapa.",
+    "mapLabel": "Mapa ng El Nido at Port Barton",
+    "products": "{n, plural, one {# produkto} other {# produkto}}",
+    "zoomIn": "I-zoom in",
+    "zoomOut": "I-zoom out",
+    "reset": "Ipakita ang buong lugar",
+    "hint": "I-drag para igalaw, mag-scroll o mag-pinch para mag-zoom. Nakalagay ang mga produkto ayon sa bayan, hindi sa eksaktong address."
   }
- },
- "plans": {
-  "title": "Piliin kung paano mo gagamitin ang Gusto Mo",
-  "intro": "Magbenta sa Gusto Mo nang libre. Mag-upgrade lang kung kailangan mo ng mas maraming espasyo.",
-  "names": {
-   "free": "Libre",
-   "plus": "Plus",
-   "business": "Business"
-  },
-  "free": "Libre",
-  "perMonth": "{price} / buwan",
-  "listings": "Hanggang {n} active na listing",
-  "credits": "{n} libreng Boost bawat buwan",
-  "storefront": "Sarili mong shop page",
-  "yourPlan": "Ang plan mo",
-  "choose": "Piliin",
-  "working": "Sandali lang…",
-  "notOpen": "Hindi pa bukas ang bayad. Hindi nagbago ang plan mo at walang siningil.",
-  "testDone": "Test mode: na-activate ang plan, walang siningil.",
-  "signIn": "Mag-sign in para pumili ng plan",
-  "loadError": "Hindi ma-load ang mga plan.",
-  "fine": "Presyo sa Philippine pesos. Ngayon, walang komisyon sa pagbebenta ng item.",
-  "ph": {
-   "free": "Gusto kong magbenta ng ilang gamit.",
-   "plus": "Gusto kong magbenta pa.",
-   "business": "Gusto ko ng sarili kong tindahan."
-  },
-  "de": {
-   "free": "Para bumili at magbenta nang lokal, simple lang.",
-   "plus": "Para sa mga sellers na gustong magbenta pa at ayusin ang mga listing.",
-   "business": "Ang lokal mong tindahan sa loob ng Gusto Mo."
-  },
-  "popular": "POPULAR",
-  "startSelling": "Magsimulang magbenta",
-  "createShop": "Gawin ang tindahan ko"
- },
- "help": {
-  "title": "Tulong",
-  "intro": "Mabilis na sagot. Bago pa ang Gusto Mo, kaya ang nakasulat lang ay ang gumagana ngayon.",
-  "contact": "May tanong pa? Sumulat sa {email}.",
-  "noEmail": "Malapit nang magkaroon ng contact email.",
-  "items": [
-   {
-    "h": "Hindi dumating ang code sa pag-sign in",
-    "p": "Maghintay ng 60 segundo at humingi ng bagong code. Siguraduhing tama ang numero, kasama ang country code."
-   },
-   {
-    "h": "Paano gumagana ang mga alok?",
-    "p": "Buksan ang chat at pindutin ang Mag-alok. Maaaring tanggapin o tanggihan ng nagbebenta. Hindi nito minamarkahang nabenta ang item, at kusa itong mawawalan ng bisa kung walang sasagot."
-   },
-   {
-    "h": "Paano magbayad?",
-    "p": "Magbabayad ka sa nagbebenta nang personal kapag nagkita kayo. Hindi tumatanggap o humahawak ng pera ang Gusto Mo ngayon."
-   },
-   {
-    "h": "May humihiling na magbayad nang maaga",
-    "p": "Huwag magpadala ng anuman. Magkita sa pampublikong lugar, tingnan muna ang item, at saka lang magbayad. I-report ang listing o ang user at i-block siya sa chat."
-   },
-   {
-    "h": "Hindi sumipot ang nagbebenta",
-    "p": "I-report ang user mula sa chat para ma-review namin. Huwag kailanman magbayad nang maaga."
-   },
-   {
-    "h": "Paano mag-edit, mag-pause o magtanggal ng listing?",
-    "p": "Ako › Mga listing ko. Doon puwedeng i-edit, i-pause, markahang nakareserba o nabenta, o alisin."
-   },
-   {
-    "h": "Naabot ko na ang limit ng listing",
-    "p": "Mag-pause o magtanggal ng isa, o tingnan ang Ako › Mga plano kapag bukas na ang bayad na plano."
-   },
-   {
-    "h": "Paano burahin ang account ko?",
-    "p": "Ako › Burahin ang account ko. Permanenteng mabubura ang account, listing, larawan, mensahe at favourite mo."
-   }
-  ]
- },
- "place": {
-  "title": "Bumili at magbenta sa {name}",
-  "intro": {
-   "elnido": "El Nido, hilagang Palawan: mga taga-rito at bisitang nagbebenta at bumibili ng mga gamit na hindi na nila kailangan, mula surf gear hanggang muwebles. Lahat ay napagkakasunduan nang personal, walang komisyon.",
-   "portbarton": "Port Barton, San Vicente, Palawan: mga kapitbahay na nagbebenta at bumibili sa lugar. Ang mga listing dito ay nakalista sa San Vicente. Lahat ay napagkakasunduan nang personal, walang komisyon."
-  },
-  "seeAll": "Tingnan ang lahat ng listing",
-  "latest": "Pinakabago sa {name}",
-  "emptyTitle": "Wala pang listing sa {name}",
-  "emptyText": "Ikaw ang una: isang minuto lang at libre.",
-  "safety": "Magkita sa pampublikong lugar at magbayad lang kapag hawak mo na ang item.",
-  "helpLink": "Basahin ang mga tip sa kaligtasan"
- },
- "shop": {
-  "mine": "Ang aking shop",
-  "create": "Magbukas ng shop",
-  "planNeeded": "Ang mga shop ay bahagi ng Business plan, na hindi pa bukas.",
-  "name": "Pangalan ng shop",
-  "description": "Tungkol sa shop",
-  "area": "Lugar",
-  "areaPh": "hal. malapit sa palengke",
-  "areaHelp": "Pangkalahatang lugar lang, hindi eksaktong address.",
-  "hours": "Oras ng bukas",
-  "contact": "Contact",
-  "badName": "Dapat 2 hanggang 60 character ang pangalan.",
-  "error": "Hindi na-save. Subukan ulit.",
-  "saving": "Sine-save…",
-  "save": "I-save",
-  "edit": "I-edit ang shop",
-  "follow": "I-follow",
-  "following": "Finofollow",
-  "followers": "{n, plural, one {# follower} other {# followers}}",
-  "listings": "{n, plural, one {# listing} other {# listing}}",
-  "noListings": "Walang ibinebenta ang shop na ito ngayon.",
-  "seller": "Tingnan ang profile at reviews ng nagbebenta",
-  "visit": "Bisitahin ang {name}"
- },
- "footer": {
-  "tag": "Bumili. Magbenta. Lokal. El Nido at Port Barton, Palawan.",
-  "help": "Tulong",
-  "helpCentre": "Help centre",
-  "plans": "Mga plano",
-  "terms": "Mga tuntunin",
-  "privacy": "Privacy",
-  "places": "Mga lugar"
- },
- "pg": {
-  "want": "Gusto mo ng",
-  "line3": "Nandito lang sa Palawan.",
-  "rot": [
-   "scooter",
-   "ube cake",
-   "surfboard",
-   "bangka",
-   "laptop",
-   "mangga"
-  ],
-  "lead": "Bumili at magbenta sa mga taong malapit sa'yo — mula El Nido hanggang Port Barton. Chat, offer, meetup.",
-  "search": "Hanapin",
-  "searchPh": "Ano'ng hanap mo?",
-  "town": "Lungsod",
-  "anywhere": "Kahit saan sa Palawan",
-  "sug": [
-   "Scooter",
-   "Ube cake",
-   "Surfboard",
-   "Laptop",
-   "Bangka"
-  ],
-  "statListings": "listings ngayon",
-  "statShops": "local shops",
-  "statTowns": "lungsod",
-  "myTown": "Lungsod mo",
-  "language": "Wika",
-  "notifications": "Notifications",
-  "messages": "Messages",
-  "profile": "Profile",
-  "signIn": "Pumasok",
-  "sell": "Magbenta",
-  "categories": "Mga kategorya",
-  "mapLabel": "Mapa ng Palawan",
-  "phTitle": "Totoong gamit, totoong tao.",
-  "phSub": "Mga item na binebenta ng mga kapitbahay mo sa El Nido at Port Barton.",
-  "activity": "Bagong activity",
-  "posted": "nag-post ng",
-  "inTown": "sa",
-  "shops": "Local shops",
-  "seeAll": "Tingnan lahat",
-  "popular": "Popular malapit sa'yo",
-  "deals": "Deals",
-  "fresh": "Bagong dagdag",
-  "explore": "Mag-explore ayon sa lungsod",
-  "listingsN": "{n, plural, one {# listing} other {# listing}}",
-  "items": "items",
-  "howTitle": "Paano gumagana ang Gusto Mo",
-  "startSelling": "Magsimulang magbenta →",
-  "s1": "Hanapin malapit sa'yo",
-  "s1p": "Maghanap ng produkto at local shops sa lungsod mo.",
-  "s2": "Chat at mag-offer",
-  "s2p": "Itanong ang last price o mag-offer mismo sa chat.",
-  "s3": "Mag-meetup at kunin",
-  "s3p": "Magkita sa pampublikong lugar, tingnan ang item at magbayad.",
-  "trustTitle": "Ligtas at mapagkakatiwalaan",
-  "t1": "Verified phone numbers",
-  "t1p": "Bawat seller ay nagve-verify gamit ang OTP.",
-  "t2": "Totoong reviews",
-  "t2p": "Ang nag-transaksyon lang ang puwedeng mag-rate.",
-  "t3": "Ligtas na meetup",
-  "t3p": "May safety tips sa bawat chat.",
-  "t4": "Report at moderation",
-  "t4p": "Sinusuri ng team ang kahina-hinalang listings.",
-  "fTag": "Buy. Sell. Locally. — Palawan",
-  "fCompany": "Gusto Mo",
-  "fAbout": "Plans",
-  "fHelp": "Tulong",
-  "fHelpCentre": "Help Center",
-  "fSafety": "Safety",
-  "fTerms": "Terms",
-  "fPrivacy": "Privacy",
-  "fTowns": "Lungsod",
-  "fMe": "Profile",
-  "fMyListings": "Mga listing ko",
-  "fMessages": "Messages",
-  "mHome": "Home",
-  "mSearch": "Hanapin",
-  "mSell": "Magbenta",
-  "mChat": "Messages",
-  "mMe": "Profile",
-  "kw": [
-   "Bili",
-   "Benta",
-   "Ukay",
-   "Lutong bahay",
-   "Gadgets",
-   "Surf",
-   "Alahas",
-   "Saya"
-  ]
- },
- "pgs": {
-  "category": "Kategorya",
-  "allCats": "Lahat",
-  "reset": "I-reset ang filter",
-  "results": "resulta",
-  "nothing": "Walang nahanap",
-  "tryAnother": "Subukan ang ibang salita o i-reset ang filter.",
-  "pick": "Pumili ng kategorya o mag-type sa search box.",
-  "products": "Mga produkto",
-  "sort": "Ayusin",
-  "used": "Used",
-  "desc": "Paglalarawan",
-  "save": "I-save",
-  "chat": "Kausapin ang seller",
-  "similar": "Mga kahawig na item",
-  "meet": "Magkita sa pampublikong lugar at suriin ang item bago magbayad. Huwag magpadala ng pera nang maaga.",
-  "verified": "Verified ang phone",
-  "noReviews": "Wala pang review",
-  "listings": "listing",
-  "listing": "listing",
-  "yourListing": "Ang listing mo",
-  "edit": "I-edit ang listing",
-  "anywhere": "Kahit saan sa Palawan",
-  "town": "Lokasyon",
-  "seller": "Seller"
- }
 }

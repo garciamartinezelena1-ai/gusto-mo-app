@@ -94,7 +94,12 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
         const up = await supabase.storage.from('listing-photos').upload(path, await reencode(files[i]), { contentType: 'image/jpeg', cacheControl: '31536000' }); // unique file names: safe to cache for a year
         if (!up.error) rows.push({ listing_id: id, path, position: start + i });
       }
-      if (rows.length) await supabase.from('listing_photos').insert(rows);
+      const ins = rows.length ? await supabase.from('listing_photos').insert(rows) : null;
+      if (rows.length < files.length || ins?.error) {
+        fetch('/api/revalidate', { method: 'POST' }).catch(() => {});
+        if (!editing) { setBusy(false); setErr(t('photoFail')); router.replace(`/listing/${id}/edit`); router.refresh(); return; }
+        setBusy(false); return setErr(t('photoFail'));
+      }
       fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); // refresh the cached public feed
       router.replace(`/listing/${id}`); router.refresh();
     } catch { setBusy(false); setErr(t('error')); }

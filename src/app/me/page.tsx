@@ -19,6 +19,7 @@ export default async function Me() {
   const tpl = await getTranslations('plans');
   const th = await getTranslations('help');
   const tsh = await getTranslations('shop');
+  const ta = await getTranslations('auth');
   let unreadN = 0;
   let profile: { display_name: string | null; sold_count: number; avatar_path: string | null } | null = null;
   let signedIn = false;
@@ -52,6 +53,7 @@ export default async function Me() {
           {shopId && nav(`/shop/${shopId}`, 'store' as 'list', tsh('mine'))}
           {canOpenShop && nav('/shop/new', 'store' as 'list', tsh('create'))}
           {nav('/plans', 'chart' as 'list', tpl('title'))}
+          {signedIn && nav('/me/password', 'shield' as 'list', ta('setPassword'))}
           {signedIn && nav('/me/blocked', 'shield' as 'list', t('blockedUsers'))}
           {isAdmin && nav('/admin', 'flag' as 'list', ts('moderation'))}
         </nav>

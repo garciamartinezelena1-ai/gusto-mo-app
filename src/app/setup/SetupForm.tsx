@@ -1,4 +1,5 @@
 'use client';
+import { safeNext } from '@/lib/safe-next';
 import { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -26,6 +27,7 @@ export function SetupForm({ initialName, userId }: { initialName: string; userId
     if (name.trim().length < 2) return setErr(t('nameShort'));
     if (!place) return;
     setBusy(true); setErr('');
+    try {
     const supabase = createClient();
     let avatar_path: string | undefined;
     if (photo) {
@@ -50,10 +52,11 @@ export function SetupForm({ initialName, userId }: { initialName: string; userId
       ...(avatar_path ? { avatar_path } : {}),
     }).eq('id', userId);
     setBusy(false);
-    if (error) return setErr(error.message);
+    if (error) return setErr(t('error'));
     const next = new URLSearchParams(location.search).get('next');
-    router.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/');
+    router.replace(safeNext(next));
     router.refresh();
+    } catch { setBusy(false); setErr(t('error')); }
   };
 
   return (

@@ -19,6 +19,7 @@ test('sign-in auto-detects phone/email, rejects junk, and reaches the code step 
   await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }]);
   await page.route('**/auth/v1/otp**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await page.goto('/signin');
+  await page.getByRole('tab', { name: 'Link sa email o mobile' }).click();
   await page.getByLabel('Mobile number o email').fill('hello');
   await page.getByRole('button', { name: 'Ipadala', exact: true }).click();
   await expect(page.locator('p.error')).toContainText('Hindi valid');
@@ -69,4 +70,66 @@ test('health endpoint answers ok when the database responds, without leaking det
   expect(res.status()).toBe(200);
   expect(await res.json()).toEqual({ ok: true });
   expect(res.headers()['cache-control']).toContain('no-store');
+});
+
+test('sign-in: email + password mode shows validation and a clear wrong-login message', async ({ page, context }) => {
+  await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }]);
+  await page.route('**/auth/v1/token**', (r) => r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ code: 'invalid_credentials', error_code: 'invalid_credentials', msg: 'Invalid login credentials', message: 'Invalid login credentials' }) }));
+  await page.goto('/signin');
+  await expect(page.getByRole('tab', { name: 'Email at password' })).toHaveAttribute('aria-selected', 'true');
+  await page.getByLabel('Email', { exact: true }).fill('ana@example.com');
+  await page.getByLabel('Password').fill('short');
+  await page.getByRole('button', { name: 'Mag-sign in', exact: true }).click();
+  await expect(page.locator('p.error')).toContainText('8 character');
+  await page.getByLabel('Password').fill('longenough1');
+  await page.getByRole('button', { name: 'Mag-sign in', exact: true }).click();
+  await expect(page.locator('p.error')).toContainText('Mali ang email o password');
+});
+
+test('home: categories section links to the category page; header has no category bar or duplicate search; /categories lists all', async ({ page, context }) => {
+  await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }]);
+  await page.goto('/');
+  await expect(page.locator('.catbar')).toHaveCount(0);
+  await expect(page.locator('header.hdr form[role="search"]')).toHaveCount(0);
+  const sec = page.locator('#categories');
+  await expect(sec.locator('a.catc')).toHaveCount(14);
+  await sec.locator('a.catc').first().click();
+  await expect(page).toHaveURL(/\/search\?cat=gadgets/);
+  await page.goto('/categories');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('.catgrid a.catc')).toHaveCount(14);
+  await expect(page.locator('header.hdr form[role="search"]')).toHaveCount(1);
+});
+
+test('header hides when scrolling down and comes back when scrolling up', async ({ page, context }) => {
+  await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }]);
+  await page.goto('/');
+  await page.mouse.wheel(0, 900); await page.waitForTimeout(500);
+  await expect(page.locator('header.hdr')).toHaveClass(/hdr-hide/);
+  await page.mouse.wheel(0, -300); await page.waitForTimeout(500);
+  await expect(page.locator('header.hdr')).not.toHaveClass(/hdr-hide/);
+});
+
+test('map page: list on the left follows the zoom; the town pill in the header opens it', async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }, { name: 'gm_locale', value: 'en', url: 'http://localhost:3100' }]);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  await page.getByRole('link', { name: /town|El Nido/i }).first().click();
+  await expect(page).toHaveURL(/\/map$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Map' })).toBeVisible();
+  const items = page.locator('.mapx-item');
+  const all = await items.count();
+  expect(all).toBeGreaterThan(0);
+  await page.getByRole('button', { name: /^El Nido: / }).click(); // zoom in on El Nido
+  await expect(page.locator('.mapx-towns button.on')).toContainText('El Nido');
+  expect(await items.count()).toBeLessThanOrEqual(all);
+  await page.getByRole('button', { name: 'Show the whole area' }).click();
+  await expect(items).toHaveCount(all);
+  await page.getByRole('button', { name: 'Zoom in' }).dispatchEvent('click');
+  await expect(page.locator('.mapx-head p')).toContainText('product');
+  await page.screenshot({ path: '/tmp/claude-0/-home-user/b6d96f2a-6efa-5c79-819f-27acb896ef71/scratchpad/mapx-d.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/map'); await page.waitForTimeout(800);
+  await page.screenshot({ path: '/tmp/claude-0/-home-user/b6d96f2a-6efa-5c79-819f-27acb896ef71/scratchpad/mapx-m.png' });
 });

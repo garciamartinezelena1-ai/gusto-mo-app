@@ -1,854 +1,915 @@
 {
- "common": {
-  "back": "Atrás",
-  "next": "Siguiente",
-  "skip": "Omitir",
-  "save": "Guardar",
-  "cancel": "Cancelar",
-  "continue": "Continuar",
-  "loading": "Un momento…",
-  "close": "Cerrar",
-  "retry": "Reintentar",
-  "or": "o"
- },
- "nav": {
-  "home": "Inicio",
-  "search": "Buscar",
-  "sell": "Vender",
-  "chat": "Chat",
-  "me": "Yo",
-  "searchPh": "Busca artículos, tiendas, servicios"
- },
- "onboarding": {
-  "slides": [
-   {
-    "title": "Compra y vende, aquí mismo en tu zona.",
-    "text": "Encuentra lo que necesitas de tus vecinos: rápido, fácil y cerca."
-   },
-   {
-    "title": "Publica en un minuto.",
-    "text": "Haz una foto, pon el precio y publica. Así de fácil."
-   },
-   {
-    "title": "Chatea, queda y ¡es tuyo!",
-    "text": "Habla directamente con el vendedor. ¿Envío? ¡Próximamente!"
-   }
-  ],
-  "next": "Siguiente",
-  "start": "Empezar",
-  "browse": "Solo mirar",
-  "goTo": "Ir a la diapositiva {n}"
- },
- "auth": {
-  "title": "Iniciar sesión",
-  "subtitle": "Introduce tu móvil o email. Te enviaremos un código (móvil) o un enlace de acceso (email).",
-  "field": "Móvil o email",
-  "placeholder": "09XX XXX XXXX o email@example.com",
-  "sendCode": "Enviar",
-  "google": "Continuar con Google",
-  "codeTitle": "Introduce el código",
-  "codeSent": "Enviado a {to}",
-  "emailTitle": "Revisa tu correo",
-  "emailText": "Hemos enviado un enlace de acceso a {to}. Ábrelo en este mismo navegador y entrarás.",
-  "digit": "Dígito {n}",
-  "verify": "Verificar",
-  "resend": "Reenviar código",
-  "resendIn": "Reenviar en {s}s",
-  "change": "Cambiar número/email",
-  "invalid": "Ese número o email no es válido. Para números extranjeros, empieza por +.",
-  "wrongCode": "Código incorrecto o caducado. Inténtalo de nuevo.",
-  "error": "Algo salió mal. Inténtalo más tarde.",
-  "notConfigured": "El servidor aún no está conectado. Faltan los ajustes de Supabase.",
-  "terms": "Al continuar aceptas los <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>."
- },
- "setup": {
-  "title": "Configura tu perfil",
-  "name": "Nombre",
-  "namePlaceholder": "Ej. Ana R.",
-  "photo": "Foto",
-  "addPhoto": "Añadir foto",
-  "location": "¿Dónde estás?",
-  "locationHint": "Solo se muestra tu municipio a los demás, nunca tu dirección exacta.",
-  "finish": "Listo",
-  "nameShort": "El nombre necesita al menos 2 caracteres."
- },
- "location": {
-  "title": "Elige un lugar",
-  "search": "Buscar municipio o barangay",
-  "useGps": "Usar mi ubicación",
-  "markMap": "Marcar en el mapa",
-  "notListed": "¿No está en la lista? Escribe tu lugar",
-  "freeText": "Otro lugar",
-  "useThis": "Usar este",
-  "nearest": "Municipio más cercano: {town}",
-  "gpsDenied": "No se pudo acceder a tu ubicación. Elige de la lista.",
-  "gpsWorking": "Buscando tu ubicación…",
-  "privacy": "Nunca guardamos ni mostramos tu dirección exacta.",
-  "none": "Sin resultados",
-  "pickBarangay": "Elige un barangay (opcional)",
-  "town": "Municipio",
-  "barangay": "Barangay",
-  "mapSoon": "Mapa: disponible cuando se conecte el proveedor de mapas."
- },
- "home": {
-  "greeting": "¡Hola!",
-  "tagline": "¿Qué buscas hoy?",
-  "searchPlaceholder": "Busca artículos, tiendas, servicios",
-  "categories": "Categorías",
-  "fresh": "Nuevo hoy",
-  "emptyTitle": "Aún no hay nada publicado aquí",
-  "emptyText": "Sé el primero: publica tu artículo en menos de un minuto.",
-  "sellCta": "Vender ahora",
-  "loadError": "No se pudieron cargar los anuncios.",
-  "noMatches": "Ningún anuncio coincide con estos filtros.",
-  "heroTitle": "Compra. Vende. Local.",
-  "lead": "Encuentra lo que necesitas y vende lo que no, con gente de El Nido y Port Barton.",
-  "searchBtn": "Buscar",
-  "browseAll": "Ver todo",
-  "towns": "Explorar por lugar",
-  "count": "{n, plural, one {# anuncio} other {# anuncios}}",
-  "townEmpty": "Sé el primero en publicar aquí",
-  "deals": "Ofertas",
-  "howTitle": "Cómo funciona Gusto Mo",
-  "how": {
-   "find": {
-    "h": "Encuéntralo cerca",
-    "p": "Busca anuncios en tu pueblo, por categoría o por precio."
-   },
-   "chat": {
-    "h": "Chatea y haz una oferta",
-    "p": "Pregunta lo que quieras o envía una oferta desde el chat."
-   },
-   "meet": {
-    "h": "Quedad y pagad en persona",
-    "p": "Quedad en un lugar público, revisa el artículo y luego paga."
-   }
+  "common": {
+    "back": "Atrás",
+    "next": "Siguiente",
+    "skip": "Omitir",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "loading": "Un momento…",
+    "close": "Cerrar",
+    "retry": "Reintentar",
+    "or": "o"
   },
-  "statShops": "{n, plural, one {# tienda local} other {# tiendas locales}}",
-  "latest": "Recién publicado",
-  "allCats": "Todas las categorías"
- },
- "me": {
-  "title": "Yo",
-  "signedOutTitle": "Inicia sesión para ver tu perfil",
-  "signedOutText": "Guarda favoritos, chatea y vende.",
-  "signIn": "Iniciar sesión",
-  "signOut": "Cerrar sesión",
-  "language": "Idioma de la app",
-  "seeIntro": "Ver la introducción otra vez",
-  "editProfile": "Editar perfil",
-  "level": "Nivel {n} · {name}",
-  "sold": "{n} vendidos",
-  "toNext": "{n} más para el siguiente nivel",
-  "maxLevel": "¡Nivel máximo!",
-  "privacy": "Política de privacidad",
-  "terms": "Términos del servicio",
-  "settings": "Ajustes",
-  "unnamed": "Usuario nuevo",
-  "deleteAccount": "Eliminar mi cuenta",
-  "deleteText": "Tu cuenta, anuncios, fotos, mensajes y favoritos se eliminarán de forma permanente. No se puede deshacer.",
-  "deleteConfirm": "Sí, eliminar mi cuenta",
-  "deleteCancel": "No, volver",
-  "deleteError": "No pudimos eliminar la cuenta. Inténtalo de nuevo o contáctanos.",
-  "blockedUsers": "Usuarios bloqueados"
- },
- "levels": {
-  "new": "Nuevo",
-  "first_sale": "Primera venta",
-  "active": "Activo",
-  "hot": "Hot",
-  "pro": "Pro",
-  "gusto_mo_seller": "Gusto Mo Seller",
-  "top_seller": "Top Seller"
- },
- "soon": {
-  "title": "Próximamente",
-  "text": "Esta parte aún se está construyendo.",
-  "back": "Volver al inicio"
- },
- "legal": {
-  "privacyTitle": "Política de privacidad",
-  "termsTitle": "Términos del servicio",
-  "updated": "Última actualización: {date}",
-  "noEmail": "usa la opción de ayuda en la app (Yo > Ayuda)",
-  "privacy": [
-   {
-    "h": "Quiénes somos",
-    "p": "Gusto Mo es un marketplace local para El Nido y Port Barton, Palawan, Filipinas. Esta política explica qué datos personales usa la app y para qué, según la Ley de Privacidad de Datos de 2012 (RA 10173)."
-   },
-   {
-    "h": "Qué datos recogemos",
-    "p": "Tu número de móvil o correo (para iniciar sesión); el nombre y la breve descripción que elijas; los anuncios que publicas (título, descripción, precio, categoría, estado, el pueblo o barrio que eliges y fotos); tus chats, ofertas, propuestas de encuentro, valoraciones, favoritos, reportes y bloqueos; y un identificador del dispositivo si permites notificaciones."
-   },
-   {
-    "h": "Fotos y ubicación",
-    "p": "Las fotos se recodifican en tu móvil antes de subirlas, lo que elimina datos ocultos como el GPS. Si tocas \"usar mi ubicación\", tu móvil calcula el pueblo más cercano en el propio dispositivo; las coordenadas nunca se nos envían ni se guardan. Los anuncios solo muestran el pueblo o barrio que eliges."
-   },
-   {
-    "h": "Para qué los usamos",
-    "p": "Para gestionar tu cuenta, mostrar tus anuncios, permitir que compradores y vendedores hablen, enviar las notificaciones que permitas, mantener el marketplace seguro (reportes, bloqueos, moderación) y resolver problemas. No vendemos tus datos personales ni los usamos para perfiles publicitarios."
-   },
-   {
-    "h": "Quién más los trata",
-    "p": "Usamos proveedores de confianza: Supabase (base de datos, inicio de sesión y almacenamiento de fotos), Vercel (alojamiento web), un proveedor de SMS (códigos de acceso) y Google Firebase (notificaciones push). Tratan los datos solo para prestar esos servicios. Si inicias sesión con Google, Google nos comparte tu nombre y correo."
-   },
-   {
-    "h": "Qué ven los demás",
-    "p": "Tu nombre, descripción, nivel, valoraciones y anuncios activos son públicos. Tu teléfono y correo nunca se muestran a otros usuarios. Los chats solo los ven las dos personas."
-   },
-   {
-    "h": "Cuánto tiempo los guardamos",
-    "p": "Mientras exista tu cuenta. Al eliminar tu cuenta en la app (Yo > Eliminar mi cuenta) se borran de forma permanente tu perfil, anuncios, fotos, mensajes, favoritos e identificadores de notificaciones. Algunos registros de pagos pueden conservarse si la ley lo exige."
-   },
-   {
-    "h": "Tus derechos",
-    "p": "Puedes pedir ver, corregir o borrar tus datos, oponerte a su uso y recibir una copia. También puedes reclamar ante la Comisión Nacional de Privacidad (privacy.gov.ph). Escríbenos con el contacto de abajo."
-   },
-   {
-    "h": "Menores",
-    "p": "Gusto Mo es para mayores de 18 años. Si crees que un menor tiene una cuenta, avísanos y la eliminaremos."
-   },
-   {
-    "h": "Cambios",
-    "p": "Si cambiamos esta política de forma importante, te lo diremos en la app antes de aplicarla."
-   },
-   {
-    "h": "Contacto",
-    "p": "Preguntas o solicitudes sobre tus datos: {email}."
-   }
-  ],
-  "terms": [
-   {
-    "h": "Uso de Gusto Mo",
-    "p": "Gusto Mo permite a las personas de El Nido y Port Barton publicar artículos y servicios y contactar entre sí. Debes tener 18 años o más y dar información verdadera. Eres responsable de tu cuenta y de lo que publicas."
-   },
-   {
-    "h": "Qué puedes publicar",
-    "p": "Solo cosas que son tuyas o que puedes vender. No se permite: fauna protegida, corales y conchas, armas, drogas, falsificaciones, objetos robados, nada ilegal en Filipinas ni anuncios engañosos. Podemos quitar anuncios y suspender cuentas que incumplan estas normas."
-   },
-   {
-    "h": "Los tratos son entre personas",
-    "p": "Gusto Mo es un punto de encuentro. No somos comprador, vendedor ni agente, y no custodiamos dinero. Una oferta aceptada es un acuerdo entre las dos personas. Revisa el artículo y paga en persona. Queda en lugares públicos y avisa a alguien de dónde vas."
-   },
-   {
-    "h": "Respeto y seguridad",
-    "p": "No se permite acoso, amenazas, spam ni estafas. Puedes reportar o bloquear a cualquiera en cualquier momento. Los reportes los revisan personas y pueden llevar a retirar contenido o cuentas."
-   },
-   {
-    "h": "Tu contenido",
-    "p": "Sigues siendo dueño de lo que publicas. Permites que Gusto Mo lo muestre dentro de la app para que el servicio funcione. No publiques datos personales ni fotos de otras personas sin permiso."
-   },
-   {
-    "h": "Planes y Boosts",
-    "p": "Vender es gratis dentro del límite de tu plan. Los planes de pago, Boosts y complementos son opcionales y tienen precio en pesos filipinos dentro de la app. Mientras los pagos no estén abiertos, no se cobra nada."
-   },
-   {
-    "h": "Disponibilidad y responsabilidad",
-    "p": "Trabajamos para que la app funcione, pero no podemos prometer que esté siempre disponible o sin errores. En la medida que permita la ley, no somos responsables de los tratos entre usuarios, de los artículos o anuncios que publican ni de las pérdidas que de ellos se deriven."
-   },
-   {
-    "h": "Cierre de la cuenta",
-    "p": "Puedes eliminar tu cuenta en cualquier momento desde la app. Podemos suspender o cerrar cuentas que incumplan estos términos."
-   },
-   {
-    "h": "Cambios y ley aplicable",
-    "p": "Podemos actualizar estos términos y te lo diremos en la app cuando sea importante. Estos términos se rigen por las leyes de la República de Filipinas."
-   },
-   {
-    "h": "Contacto",
-    "p": "Preguntas: {email}."
-   }
-  ]
- },
- "languages": {
-  "tl": "Taglish",
-  "en": "English",
-  "es": "Español"
- },
- "sell": {
-  "title": "Vender",
-  "photos": "Fotos (hasta 10)",
-  "addPhotos": "Añadir fotos",
-  "itemTitle": "Título",
-  "itemTitlePh": "Ej. Teléfono Android 128GB",
-  "description": "Descripción",
-  "descriptionPh": "Estado, tamaño, qué incluye…",
-  "price": "Precio (₱)",
-  "category": "Categoría",
-  "subcategory": "Subcategoría",
-  "pick": "Elegir",
-  "condition": "Estado",
-  "brand_new": "Nuevo",
-  "like_new": "Como nuevo",
-  "used": "Usado",
-  "noCondition": "No aplica",
-  "place": "Lugar",
-  "pickup": "Recogida posible",
-  "delivery": "El vendedor puede entregar",
-  "lot": "Lote / pack",
-  "post": "Publicar",
-  "posting": "Publicando…",
-  "signInNeeded": "Inicia sesión para vender",
-  "limit": "Alcanzaste el límite de anuncios activos. Marca uno como vendido, pausa uno o mejora tu plan.",
-  "needPhoto": "Añade al menos una foto.",
-  "invalid": "Faltan datos o hay errores.",
-  "missing": "Falta completar: {list}.",
-  "error": "No se pudo publicar. Inténtalo de nuevo.",
-  "setupFirst": "Termina primero tu perfil.",
-  "verifyTitle": "Verifica tu móvil para vender",
-  "verifyText": "Los compradores confían más en vendedores con un número real. Te enviamos un código de 6 dígitos por SMS. Tu número nunca se muestra en tus anuncios.",
-  "phoneLabel": "Número de móvil",
-  "phonePh": "09XX XXX XXXX",
-  "sendSms": "Enviar código",
-  "needPhone": "Introduce un número de móvil, no un email.",
-  "camera": "Hacer foto",
-  "gallery": "Desde la galería",
-  "editTitle": "Editar anuncio",
-  "save": "Guardar cambios",
-  "saving": "Guardando…",
-  "editListing": "Editar anuncio",
-  "manage": "Mis anuncios",
-  "was": "antes {price}",
-  "removePhoto": "Quitar foto",
-  "previewTitle": "Vista previa",
-  "previewNote": "Así verán tu anuncio los compradores."
- },
- "listing": {
-  "status": {
-   "available": "Disponible",
-   "reserved": "Reservado",
-   "sold": "Vendido",
-   "paused": "En pausa"
+  "nav": {
+    "home": "Inicio",
+    "search": "Buscar",
+    "sell": "Vender",
+    "chat": "Chat",
+    "me": "Yo",
+    "searchPh": "Busca artículos, tiendas, servicios"
   },
-  "soldNote": "Este artículo está vendido y ya no se puede contactar.",
-  "condition": "Estado",
-  "pickup": "Recogida",
-  "delivery": "Entrega del vendedor",
-  "lot": "Lote / pack",
-  "seller": "Vendedor",
-  "share": "Compartir",
-  "favorite": "Guardar en favoritos",
-  "unfavorite": "Quitar de favoritos",
-  "signInFav": "Inicia sesión para guardar",
-  "notFound": "No encontramos este anuncio.",
-  "chatSoon": "Chat: disponible en la próxima versión",
-  "copied": "Enlace copiado"
- },
- "deletion": {
-  "title": "Elimina tu cuenta",
-  "intro": "Puedes eliminar tu cuenta de Gusto Mo en cualquier momento.",
-  "s1": "Abre la app de Gusto Mo e inicia sesión.",
-  "s2": "Ve a Yo y pulsa Eliminar mi cuenta.",
-  "s3": "Confirma. Tu cuenta se elimina al instante.",
-  "what": "Se eliminan tu perfil, anuncios, fotos, mensajes, favoritos y tokens de notificación. Algunos registros de pago pueden conservarse si la ley lo exige.",
-  "contact": "¿No puedes acceder a la app? Escribe al correo de soporte indicado en la Política de privacidad."
- },
- "errors": {
-  "title": "Problemas de conexión",
-  "text": "No pudimos cargar esta página ahora mismo. Inténtalo de nuevo en un momento.",
-  "retry": "Reintentar",
-  "home": "Ir al inicio"
- },
- "notFound": {
-  "title": "Página no encontrada",
-  "text": "Lo que buscas no existe o fue eliminado.",
-  "home": "Ir al inicio"
- },
- "chat": {
-  "placeholder": "Escribe un mensaje",
-  "send": "Enviar",
-  "makeOffer": "Hacer una oferta",
-  "markSold": "Marcar como vendido",
-  "meetup": "Quedada",
-  "status": {
-   "available": "Disponible",
-   "reserved": "Reservado",
-   "sold": "Vendido",
-   "paused": "En pausa",
-   "removed": "Eliminado"
+  "onboarding": {
+    "slides": [
+      {
+        "title": "Compra y vende, aquí mismo en tu zona.",
+        "text": "Encuentra lo que necesitas de tus vecinos: rápido, fácil y cerca."
+      },
+      {
+        "title": "Publica en un minuto.",
+        "text": "Haz una foto, pon el precio y publica. Así de fácil."
+      },
+      {
+        "title": "Chatea, queda y ¡es tuyo!",
+        "text": "Habla directamente con el vendedor. ¿Envío? ¡Próximamente!"
+      }
+    ],
+    "next": "Siguiente",
+    "start": "Empezar",
+    "browse": "Solo mirar",
+    "goTo": "Ir a la diapositiva {n}"
   },
-  "offerTitle": "Hacer una oferta",
-  "counterTitle": "Contraoferta",
-  "amount": "Importe (₱)",
-  "offerHint": "Tu oferta debe ser menor que el precio de {price}.",
-  "offerSend": "Enviar oferta",
-  "counterSend": "Enviar contraoferta",
-  "offerNote": "Mensaje (opcional)",
-  "offerFrom": {
-   "buyer": "Oferta del comprador",
-   "seller": "Contraoferta del vendedor"
+  "auth": {
+    "title": "Iniciar sesión",
+    "subtitle": "Introduce tu móvil o email. Te enviaremos un código (móvil) o un enlace de acceso (email).",
+    "field": "Móvil o email",
+    "placeholder": "09XX XXX XXXX o email@example.com",
+    "sendCode": "Enviar",
+    "google": "Continuar con Google",
+    "codeTitle": "Introduce el código",
+    "codeSent": "Enviado a {to}",
+    "emailTitle": "Revisa tu correo",
+    "emailText": "Hemos enviado un enlace de acceso a {to}. Ábrelo en este mismo navegador y entrarás.",
+    "digit": "Dígito {n}",
+    "verify": "Verificar",
+    "resend": "Reenviar código",
+    "resendIn": "Reenviar en {s}s",
+    "change": "Cambiar número/email",
+    "invalid": "Ese número o email no es válido. Para números extranjeros, empieza por +.",
+    "wrongCode": "Código incorrecto o caducado. Inténtalo de nuevo.",
+    "error": "Algo salió mal. Inténtalo más tarde.",
+    "notConfigured": "El servidor aún no está conectado. Faltan los ajustes de Supabase.",
+    "terms": "Al continuar aceptas los <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>.",
+    "tabPassword": "Email y contraseña",
+    "tabLink": "Enlace por email o móvil",
+    "subtitlePw": "Entra con tu email y una contraseña. Te quedas conectado en este dispositivo.",
+    "emailField": "Email",
+    "password": "Contraseña",
+    "show": "Ver",
+    "hide": "Ocultar",
+    "signIn": "Entrar",
+    "createAccount": "Crear cuenta",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "needEmail": "Escribe un email válido.",
+    "pwShort": "La contraseña necesita al menos 8 caracteres.",
+    "wrongLogin": "Email o contraseña incorrectos.",
+    "notConfirmed": "Primero confirma tu email: abre el enlace que te enviamos.",
+    "rateLimit": "Se han enviado demasiados emails. Espera un poco e inténtalo de nuevo.",
+    "confirmText": "Hemos enviado un enlace de confirmación a {to}. Ábrelo y luego vuelve a entrar con tu contraseña.",
+    "resetText": "Si {to} tiene cuenta, te hemos enviado un enlace para elegir una contraseña nueva.",
+    "pwTitle": "Contraseña",
+    "pwHelp": "Elige una contraseña para entrar con tu email sin esperar un enlace.",
+    "newPassword": "Contraseña nueva",
+    "repeatPassword": "Repite la contraseña",
+    "pwMismatch": "Las dos contraseñas no coinciden.",
+    "pwSame": "Elige una contraseña distinta de la actual.",
+    "pwSaved": "Contraseña guardada. Ya puedes entrar con ella.",
+    "pwSave": "Guardar contraseña",
+    "setPassword": "Contraseña",
+    "linkFailed": "Ese enlace no funcionó o ha caducado. Abre el más reciente en el mismo navegador, o entra con tu contraseña."
   },
-  "offerStatus": {
-   "PENDING": "Esperando respuesta",
-   "ACCEPTED": "Aceptada",
-   "DECLINED": "Rechazada",
-   "COUNTERED": "Contraofertada",
-   "EXPIRED": "Caducada",
-   "CANCELLED": "Cancelada"
+  "setup": {
+    "title": "Configura tu perfil",
+    "name": "Nombre",
+    "namePlaceholder": "Ej. Ana R.",
+    "photo": "Foto",
+    "addPhoto": "Añadir foto",
+    "location": "¿Dónde estás?",
+    "locationHint": "Solo se muestra tu municipio a los demás, nunca tu dirección exacta.",
+    "finish": "Listo",
+    "nameShort": "El nombre necesita al menos 2 caracteres.",
+    "error": "No se pudo guardar tu perfil. Inténtalo de nuevo."
   },
-  "accept": "Aceptar",
-  "decline": "Rechazar",
-  "counter": "Contraofertar",
-  "cancelOffer": "Cancelar oferta",
-  "asking": "Precio {price}",
-  "below": "{n}% por debajo del precio",
-  "acceptedNote": "Precio acordado. El artículo solo se marca como vendido cuando lo hace el vendedor.",
-  "errEmpty": "Introduce un importe.",
-  "errInvalid": "Introduce un importe válido, por ejemplo 4500.",
-  "errHigh": "La oferta debe ser menor que {price}.",
-  "errAction": "No funcionó. Inténtalo de nuevo.",
-  "meetupTitle": "Proponer una quedada",
-  "place": "Lugar",
-  "placePh": "Ej. plaza del pueblo, mercado",
-  "placeHint": "Elige un lugar público y con gente.",
-  "when": "Fecha y hora",
-  "propose": "Proponer quedada",
-  "errPlace": "Escribe el lugar (mínimo 2 letras).",
-  "errWhen": "Elige una fecha y hora futuras.",
-  "meetupStatus": {
-   "proposed": "Esperando respuesta",
-   "accepted": "Confirmada",
-   "declined": "Rechazada",
-   "cancelled": "Cancelada"
+  "location": {
+    "title": "Elige un lugar",
+    "search": "Buscar municipio o barangay",
+    "useGps": "Usar mi ubicación",
+    "markMap": "Marcar en el mapa",
+    "notListed": "¿No está en la lista? Escribe tu lugar",
+    "freeText": "Otro lugar",
+    "useThis": "Usar este",
+    "nearest": "Municipio más cercano: {town}",
+    "gpsDenied": "No se pudo acceder a tu ubicación. Elige de la lista.",
+    "gpsWorking": "Buscando tu ubicación…",
+    "privacy": "Nunca guardamos ni mostramos tu dirección exacta.",
+    "none": "Sin resultados",
+    "pickBarangay": "Elige un barangay (opcional)",
+    "town": "Municipio",
+    "barangay": "Barangay",
+    "mapSoon": "Mapa: disponible cuando se conecte el proveedor de mapas."
   },
-  "meetupCardTitle": "Quedada propuesta",
-  "cancelMeetup": "Cancelar",
-  "soldTitle": "¿Marcar como vendido a {name}?",
-  "soldText": "{name} podrá valorarte. No se puede deshacer.",
-  "soldConfirm": "Sí, marcar como vendido",
-  "soldBanner": "Este artículo está vendido. El chat está cerrado.",
-  "unavailable": "Este anuncio ya no está disponible.",
-  "rateTitle": "¿Qué tal tu compra?",
-  "rateText": "Valora a {name}",
-  "rateComment": "Reseña breve (opcional)",
-  "ratePh": "Vendedor amable y descripción honesta…",
-  "rateSend": "Enviar reseña",
-  "rateLater": "Ahora no",
-  "rateThanks": "Gracias por tu reseña.",
-  "stars": "{n} estrellas",
-  "firstSaleTitle": "¡Tu primera venta!",
-  "firstSaleText": "Desbloqueaste un crédito de Boost gratis para promocionar tu próximo anuncio.",
-  "great": "Genial",
-  "inboxTitle": "Mensajes",
-  "inboxEmpty": "Aún no hay conversaciones",
-  "inboxEmptyText": "Contacta con un vendedor desde un anuncio para empezar a chatear.",
-  "signInText": "Inicia sesión para ver tus mensajes.",
-  "lastOffer": "Oferta",
-  "lastMeetup": "Quedada",
-  "unread": "{n} sin leer",
-  "contact": "Contactar al vendedor",
-  "contactSignIn": "Inicia sesión para contactar",
-  "contactError": "No se pudo abrir el chat. Inténtalo de nuevo.",
-  "ownListing": "Este es tu anuncio.",
-  "loadError": "No se pudo cargar esta conversación.",
-  "offline": "Reconectando…",
-  "pickConversation": "Elige una conversación para leerla."
- },
- "safety": {
-  "menuTitle": "Denunciar o bloquear",
-  "open": "Denunciar o bloquear",
-  "reportListing": "Denunciar este anuncio",
-  "reportUser": "Denunciar a este usuario",
-  "blockUser": "Bloquear a este usuario",
-  "reportTitle": "¿Por qué lo denuncias?",
-  "reasons": {
-   "scam": "Estafa o fraude",
-   "fake": "Falsificación",
-   "inappropriate": "Contenido inapropiado",
-   "prohibited": "Artículo prohibido",
-   "spam": "Spam",
-   "other": "Otro"
+  "home": {
+    "greeting": "¡Hola!",
+    "tagline": "¿Qué buscas hoy?",
+    "searchPlaceholder": "Busca artículos, tiendas, servicios",
+    "categories": "Categorías",
+    "fresh": "Nuevo hoy",
+    "emptyTitle": "Aún no hay nada publicado aquí",
+    "emptyText": "Sé el primero: publica tu artículo en menos de un minuto.",
+    "sellCta": "Vender ahora",
+    "loadError": "No se pudieron cargar los anuncios.",
+    "noMatches": "Ningún anuncio coincide con estos filtros.",
+    "heroTitle": "Compra. Vende. Local.",
+    "lead": "Encuentra lo que necesitas y vende lo que no, con gente de El Nido y Port Barton.",
+    "searchBtn": "Buscar",
+    "browseAll": "Ver todo",
+    "towns": "Explorar por lugar",
+    "count": "{n, plural, one {# anuncio} other {# anuncios}}",
+    "townEmpty": "Sé el primero en publicar aquí",
+    "deals": "Ofertas",
+    "howTitle": "Cómo funciona Gusto Mo",
+    "how": {
+      "find": {
+        "h": "Encuéntralo cerca",
+        "p": "Busca anuncios en tu pueblo, por categoría o por precio."
+      },
+      "chat": {
+        "h": "Chatea y haz una oferta",
+        "p": "Pregunta lo que quieras o envía una oferta desde el chat."
+      },
+      "meet": {
+        "h": "Quedad y pagad en persona",
+        "p": "Quedad en un lugar público, revisa el artículo y luego paga."
+      }
+    },
+    "statShops": "{n, plural, one {# tienda local} other {# tiendas locales}}",
+    "latest": "Recién publicado",
+    "allCats": "Todas las categorías"
   },
-  "otherLabel": "Cuenta a nuestro equipo qué pasó",
-  "otherPh": "Describe el problema (mínimo 3 caracteres)",
-  "detailsLabel": "Añade detalles (opcional)",
-  "send": "Enviar denuncia",
-  "sent": "Gracias. Nuestro equipo de moderación revisará tu denuncia.",
-  "already": "Ya lo denunciaste. Lo estamos revisando.",
-  "errText": "Describe el problema, por favor.",
-  "errSend": "No pudimos enviar la denuncia. Inténtalo de nuevo.",
-  "close": "Cerrar",
-  "blockTitle": "¿Bloquear a {name}?",
-  "blockText": "No veréis los anuncios ni los mensajes del otro. Puedes desbloquearlo cuando quieras en Yo > Usuarios bloqueados.",
-  "blockConfirm": "Bloquear",
-  "blocked": "{name} está bloqueado.",
-  "errBlock": "No pudimos bloquear al usuario. Inténtalo de nuevo.",
-  "blockedTitle": "Usuarios bloqueados",
-  "blockedEmpty": "No has bloqueado a nadie.",
-  "blockedHelp": "Las personas bloqueadas no ven tus anuncios ni pueden escribirte.",
-  "unblock": "Desbloquear",
-  "prohibited": "No permitido: fauna protegida, corales y conchas, armas, drogas y falsificaciones. Los anuncios que incumplen las normas se eliminan.",
-  "support": "Contactar con soporte",
-  "moderation": "Moderación"
- },
- "admin": {
-  "title": "Cola de moderación",
-  "empty": "No hay denuncias abiertas.",
-  "count": "{n, plural, one {# denuncia abierta} other {# denuncias abiertas}}",
-  "reportedBy": "Denunciado por {name}",
-  "seller": "Vendedor: {name}",
-  "alsoReported": "{n} denuncias abiertas sobre esto",
-  "dismiss": "Descartar",
-  "remove": "Eliminar anuncio",
-  "flag": "Marcar anuncio",
-  "ban": "Expulsar usuario",
-  "confirmBan": "¿Expulsar a {name} y eliminar todos sus anuncios?",
-  "confirm": "Confirmar",
-  "cancel": "Cancelar",
-  "error": "La acción falló. Inténtalo de nuevo.",
-  "listing": "Anuncio",
-  "user": "Usuario",
-  "status": "Estado del anuncio: {s}",
-  "confirmRemove": "¿Eliminar este anuncio de Gusto Mo?",
-  "confirmFlag": "¿Marcar este anuncio para revisión?"
- },
- "mine": {
-  "title": "Mis anuncios",
-  "tabs": {
-   "active": "Activos",
-   "paused": "En pausa",
-   "sold": "Vendidos"
+  "me": {
+    "title": "Yo",
+    "signedOutTitle": "Inicia sesión para ver tu perfil",
+    "signedOutText": "Guarda favoritos, chatea y vende.",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión",
+    "language": "Idioma de la app",
+    "seeIntro": "Ver la introducción otra vez",
+    "editProfile": "Editar perfil",
+    "level": "Nivel {n} · {name}",
+    "sold": "{n} vendidos",
+    "toNext": "{n} más para el siguiente nivel",
+    "maxLevel": "¡Nivel máximo!",
+    "privacy": "Política de privacidad",
+    "terms": "Términos del servicio",
+    "settings": "Ajustes",
+    "unnamed": "Usuario nuevo",
+    "deleteAccount": "Eliminar mi cuenta",
+    "deleteText": "Tu cuenta, anuncios, fotos, mensajes y favoritos se eliminarán de forma permanente. No se puede deshacer.",
+    "deleteConfirm": "Sí, eliminar mi cuenta",
+    "deleteCancel": "No, volver",
+    "deleteError": "No pudimos eliminar la cuenta. Inténtalo de nuevo o contáctanos.",
+    "blockedUsers": "Usuarios bloqueados"
   },
-  "empty": {
-   "active": "No tienes anuncios activos.",
-   "paused": "No hay nada en pausa.",
-   "sold": "Aún no has vendido nada."
+  "levels": {
+    "new": "Nuevo",
+    "first_sale": "Primera venta",
+    "active": "Activo",
+    "hot": "Hot",
+    "pro": "Pro",
+    "gusto_mo_seller": "Gusto Mo Seller",
+    "top_seller": "Top Seller"
   },
-  "sellCta": "Vender algo",
-  "usage": "{used} de {limit} anuncios activos",
-  "limitHint": "Llegaste a tu límite. Pausa o vende algo para liberar un hueco.",
-  "actions": {
-   "edit": "Editar",
-   "reserve": "Marcar como reservado",
-   "unreserve": "Volver a disponible",
-   "pause": "Pausar",
-   "resume": "Activar",
-   "sold": "Marcar como vendido",
-   "remove": "Eliminar anuncio",
-   "more": "Más acciones para {title}"
+  "soon": {
+    "title": "Próximamente",
+    "text": "Esta parte aún se está construyendo.",
+    "back": "Volver al inicio"
   },
-  "status": {
-   "available": "Disponible",
-   "reserved": "Reservado",
-   "paused": "En pausa",
-   "sold": "Vendido"
+  "legal": {
+    "privacyTitle": "Política de privacidad",
+    "termsTitle": "Términos del servicio",
+    "updated": "Última actualización: {date}",
+    "noEmail": "usa la opción de ayuda en la app (Yo > Ayuda)",
+    "privacy": [
+      {
+        "h": "Quiénes somos",
+        "p": "Gusto Mo es un marketplace local para El Nido y Port Barton, Palawan, Filipinas. Esta política explica qué datos personales usa la app y para qué, según la Ley de Privacidad de Datos de 2012 (RA 10173)."
+      },
+      {
+        "h": "Qué datos recogemos",
+        "p": "Tu número de móvil o correo (para iniciar sesión); el nombre y la breve descripción que elijas; los anuncios que publicas (título, descripción, precio, categoría, estado, el pueblo o barrio que eliges y fotos); tus chats, ofertas, propuestas de encuentro, valoraciones, favoritos, reportes y bloqueos; y un identificador del dispositivo si permites notificaciones."
+      },
+      {
+        "h": "Fotos y ubicación",
+        "p": "Las fotos se recodifican en tu móvil antes de subirlas, lo que elimina datos ocultos como el GPS. Si tocas \"usar mi ubicación\", tu móvil calcula el pueblo más cercano en el propio dispositivo; las coordenadas nunca se nos envían ni se guardan. Los anuncios solo muestran el pueblo o barrio que eliges."
+      },
+      {
+        "h": "Para qué los usamos",
+        "p": "Para gestionar tu cuenta, mostrar tus anuncios, permitir que compradores y vendedores hablen, enviar las notificaciones que permitas, mantener el marketplace seguro (reportes, bloqueos, moderación) y resolver problemas. No vendemos tus datos personales ni los usamos para perfiles publicitarios."
+      },
+      {
+        "h": "Quién más los trata",
+        "p": "Usamos proveedores de confianza: Supabase (base de datos, inicio de sesión y almacenamiento de fotos), Vercel (alojamiento web), un proveedor de SMS (códigos de acceso) y Google Firebase (notificaciones push). Tratan los datos solo para prestar esos servicios. Si inicias sesión con Google, Google nos comparte tu nombre y correo."
+      },
+      {
+        "h": "Qué ven los demás",
+        "p": "Tu nombre, descripción, nivel, valoraciones y anuncios activos son públicos. Tu teléfono y correo nunca se muestran a otros usuarios. Los chats solo los ven las dos personas."
+      },
+      {
+        "h": "Cuánto tiempo los guardamos",
+        "p": "Mientras exista tu cuenta. Al eliminar tu cuenta en la app (Yo > Eliminar mi cuenta) se borran de forma permanente tu perfil, anuncios, fotos, mensajes, favoritos e identificadores de notificaciones. Algunos registros de pagos pueden conservarse si la ley lo exige."
+      },
+      {
+        "h": "Tus derechos",
+        "p": "Puedes pedir ver, corregir o borrar tus datos, oponerte a su uso y recibir una copia. También puedes reclamar ante la Comisión Nacional de Privacidad (privacy.gov.ph). Escríbenos con el contacto de abajo."
+      },
+      {
+        "h": "Menores",
+        "p": "Gusto Mo es para mayores de 18 años. Si crees que un menor tiene una cuenta, avísanos y la eliminaremos."
+      },
+      {
+        "h": "Cambios",
+        "p": "Si cambiamos esta política de forma importante, te lo diremos en la app antes de aplicarla."
+      },
+      {
+        "h": "Contacto",
+        "p": "Preguntas o solicitudes sobre tus datos: {email}."
+      }
+    ],
+    "terms": [
+      {
+        "h": "Uso de Gusto Mo",
+        "p": "Gusto Mo permite a las personas de El Nido y Port Barton publicar artículos y servicios y contactar entre sí. Debes tener 18 años o más y dar información verdadera. Eres responsable de tu cuenta y de lo que publicas."
+      },
+      {
+        "h": "Qué puedes publicar",
+        "p": "Solo cosas que son tuyas o que puedes vender. No se permite: fauna protegida, corales y conchas, armas, drogas, falsificaciones, objetos robados, nada ilegal en Filipinas ni anuncios engañosos. Podemos quitar anuncios y suspender cuentas que incumplan estas normas."
+      },
+      {
+        "h": "Los tratos son entre personas",
+        "p": "Gusto Mo es un punto de encuentro. No somos comprador, vendedor ni agente, y no custodiamos dinero. Una oferta aceptada es un acuerdo entre las dos personas. Revisa el artículo y paga en persona. Queda en lugares públicos y avisa a alguien de dónde vas."
+      },
+      {
+        "h": "Respeto y seguridad",
+        "p": "No se permite acoso, amenazas, spam ni estafas. Puedes reportar o bloquear a cualquiera en cualquier momento. Los reportes los revisan personas y pueden llevar a retirar contenido o cuentas."
+      },
+      {
+        "h": "Tu contenido",
+        "p": "Sigues siendo dueño de lo que publicas. Permites que Gusto Mo lo muestre dentro de la app para que el servicio funcione. No publiques datos personales ni fotos de otras personas sin permiso."
+      },
+      {
+        "h": "Planes y Boosts",
+        "p": "Vender es gratis dentro del límite de tu plan. Los planes de pago, Boosts y complementos son opcionales y tienen precio en pesos filipinos dentro de la app. Mientras los pagos no estén abiertos, no se cobra nada."
+      },
+      {
+        "h": "Disponibilidad y responsabilidad",
+        "p": "Trabajamos para que la app funcione, pero no podemos prometer que esté siempre disponible o sin errores. En la medida que permita la ley, no somos responsables de los tratos entre usuarios, de los artículos o anuncios que publican ni de las pérdidas que de ellos se deriven."
+      },
+      {
+        "h": "Cierre de la cuenta",
+        "p": "Puedes eliminar tu cuenta en cualquier momento desde la app. Podemos suspender o cerrar cuentas que incumplan estos términos."
+      },
+      {
+        "h": "Cambios y ley aplicable",
+        "p": "Podemos actualizar estos términos y te lo diremos en la app cuando sea importante. Estos términos se rigen por las leyes de la República de Filipinas."
+      },
+      {
+        "h": "Contacto",
+        "p": "Preguntas: {email}."
+      }
+    ]
   },
-  "soldTitle": "¿Quién lo compró?",
-  "soldText": "Elige al comprador entre tus chats para que pueda valorarte, o indica que se vendió fuera de Gusto Mo.",
-  "soldOutside": "Vendido fuera de Gusto Mo",
-  "noChats": "Nadie te ha escrito todavía por este artículo.",
-  "removeTitle": "¿Eliminar este anuncio?",
-  "removeText": "Desaparece de Gusto Mo y se cierran los chats sobre él. No se puede deshacer.",
-  "removeConfirm": "Sí, eliminarlo",
-  "errAction": "No funcionó. Inténtalo de nuevo.",
-  "errLimit": "Llegaste al límite de anuncios activos. Pausa o vende otro primero.",
-  "openListing": "Abrir anuncio",
-  "upgrade": "Ver planes"
- },
- "profile": {
-  "title": "Perfil",
-  "unnamed": "Sin nombre",
-  "sold": "{n} vendidos",
-  "rating": "{avg} ★ de {n} valoraciones",
-  "noReviews": "Aún no hay valoraciones",
-  "since": "Miembro desde {date}",
-  "edit": "Editar perfil",
-  "listings": "Anuncios ({n})",
-  "noListings": "No hay anuncios activos.",
-  "reviews": "Valoraciones",
-  "favorites": "Favoritos",
-  "noFavorites": "Toca el corazón de un anuncio para guardarlo aquí.",
-  "name": "Nombre",
-  "about": "Sobre ti",
-  "aboutPh": "Cuéntales algo a los compradores",
-  "badName": "Usa un nombre de 2 a 50 caracteres.",
-  "error": "No se pudo guardar. Inténtalo de nuevo.",
-  "saving": "Guardando…",
-  "save": "Guardar",
-  "viewPublic": "Mi perfil público"
- },
- "filters": {
-  "title": "Filtros",
-  "sort": "Ordenar por",
-  "sorts": {
-   "new": "Más recientes",
-   "low": "Precio: de menor a mayor",
-   "high": "Precio: de mayor a menor"
+  "languages": {
+    "tl": "Taglish",
+    "en": "English",
+    "es": "Español"
   },
-  "price": "Precio (₱)",
-  "min": "Mínimo",
-  "max": "Máximo",
-  "condition": "Estado",
-  "town": "Lugar",
-  "towns": {
-   "elnido": "El Nido",
-   "portbarton": "Port Barton"
+  "sell": {
+    "title": "Vender",
+    "photos": "Fotos (hasta 10)",
+    "addPhotos": "Añadir fotos",
+    "itemTitle": "Título",
+    "itemTitlePh": "Ej. Teléfono Android 128GB",
+    "description": "Descripción",
+    "descriptionPh": "Estado, tamaño, qué incluye…",
+    "price": "Precio (₱)",
+    "category": "Categoría",
+    "subcategory": "Subcategoría",
+    "pick": "Elegir",
+    "condition": "Estado",
+    "brand_new": "Nuevo",
+    "like_new": "Como nuevo",
+    "used": "Usado",
+    "noCondition": "No aplica",
+    "place": "Lugar",
+    "pickup": "Recogida posible",
+    "delivery": "El vendedor puede entregar",
+    "lot": "Lote / pack",
+    "post": "Publicar",
+    "posting": "Publicando…",
+    "signInNeeded": "Inicia sesión para vender",
+    "limit": "Alcanzaste el límite de anuncios activos. Marca uno como vendido, pausa uno o mejora tu plan.",
+    "needPhoto": "Añade al menos una foto.",
+    "invalid": "Faltan datos o hay errores.",
+    "missing": "Falta completar: {list}.",
+    "error": "No se pudo publicar. Inténtalo de nuevo.",
+    "setupFirst": "Termina primero tu perfil.",
+    "verifyTitle": "Verifica tu móvil para vender",
+    "verifyText": "Los compradores confían más en vendedores con un número real. Te enviamos un código de 6 dígitos por SMS. Tu número nunca se muestra en tus anuncios.",
+    "phoneLabel": "Número de móvil",
+    "phonePh": "09XX XXX XXXX",
+    "sendSms": "Enviar código",
+    "needPhone": "Introduce un número de móvil, no un email.",
+    "camera": "Hacer foto",
+    "gallery": "Desde la galería",
+    "editTitle": "Editar anuncio",
+    "save": "Guardar cambios",
+    "saving": "Guardando…",
+    "editListing": "Editar anuncio",
+    "manage": "Mis anuncios",
+    "was": "antes {price}",
+    "removePhoto": "Quitar foto",
+    "previewTitle": "Vista previa",
+    "previewNote": "Así verán tu anuncio los compradores.",
+    "photoFail": "Tu anuncio está guardado, pero algunas fotos no se pudieron subir. Vuelve a añadirlas aquí."
   },
-  "apply": "Ver resultados",
-  "clear": "Quitar filtros"
- },
- "notifs": {
-  "title": "Notificaciones",
-  "signIn": "Inicia sesión para ver tus notificaciones.",
-  "signInCta": "Iniciar sesión",
-  "empty": "Nada todavía. Te avisaremos cuando alguien escriba o haga una oferta.",
-  "unread": "{n} sin leer",
-  "allRead": "Todo al día",
-  "markAll": "Marcar todo como leído",
-  "error": "No se pudo actualizar. Inténtalo de nuevo.",
-  "types": {
-   "new_message": "Mensaje nuevo",
-   "new_offer": "Oferta nueva",
-   "offer_accepted": "Oferta aceptada",
-   "offer_declined": "Oferta rechazada",
-   "counter_offer": "Contraoferta",
-   "product_sold": "Artículo vendido a ti",
-   "new_follower": "Nuevo seguidor",
-   "shop_update": "Novedad de una tienda",
-   "boost_expiring": "Tu Boost termina",
-   "meetup": "Propuesta de encuentro",
-   "other": "Notificación",
-   "offer_expired": "Tu oferta caducó"
+  "listing": {
+    "status": {
+      "available": "Disponible",
+      "reserved": "Reservado",
+      "sold": "Vendido",
+      "paused": "En pausa"
+    },
+    "soldNote": "Este artículo está vendido y ya no se puede contactar.",
+    "condition": "Estado",
+    "pickup": "Recogida",
+    "delivery": "Entrega del vendedor",
+    "lot": "Lote / pack",
+    "seller": "Vendedor",
+    "share": "Compartir",
+    "favorite": "Guardar en favoritos",
+    "unfavorite": "Quitar de favoritos",
+    "signInFav": "Inicia sesión para guardar",
+    "notFound": "No encontramos este anuncio.",
+    "chatSoon": "Chat: disponible en la próxima versión",
+    "copied": "Enlace copiado"
+  },
+  "deletion": {
+    "title": "Elimina tu cuenta",
+    "intro": "Puedes eliminar tu cuenta de Gusto Mo en cualquier momento.",
+    "s1": "Abre la app de Gusto Mo e inicia sesión.",
+    "s2": "Ve a Yo y pulsa Eliminar mi cuenta.",
+    "s3": "Confirma. Tu cuenta se elimina al instante.",
+    "what": "Se eliminan tu perfil, anuncios, fotos, mensajes, favoritos y tokens de notificación. Algunos registros de pago pueden conservarse si la ley lo exige.",
+    "contact": "¿No puedes acceder a la app? Escribe al correo de soporte indicado en la Política de privacidad."
+  },
+  "errors": {
+    "title": "Problemas de conexión",
+    "text": "No pudimos cargar esta página ahora mismo. Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "home": "Ir al inicio"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Lo que buscas no existe o fue eliminado.",
+    "home": "Ir al inicio"
+  },
+  "chat": {
+    "placeholder": "Escribe un mensaje",
+    "send": "Enviar",
+    "makeOffer": "Hacer una oferta",
+    "markSold": "Marcar como vendido",
+    "meetup": "Quedada",
+    "status": {
+      "available": "Disponible",
+      "reserved": "Reservado",
+      "sold": "Vendido",
+      "paused": "En pausa",
+      "removed": "Eliminado"
+    },
+    "offerTitle": "Hacer una oferta",
+    "counterTitle": "Contraoferta",
+    "amount": "Importe (₱)",
+    "offerHint": "Tu oferta debe ser menor que el precio de {price}.",
+    "offerSend": "Enviar oferta",
+    "counterSend": "Enviar contraoferta",
+    "offerNote": "Mensaje (opcional)",
+    "offerFrom": {
+      "buyer": "Oferta del comprador",
+      "seller": "Contraoferta del vendedor"
+    },
+    "offerStatus": {
+      "PENDING": "Esperando respuesta",
+      "ACCEPTED": "Aceptada",
+      "DECLINED": "Rechazada",
+      "COUNTERED": "Contraofertada",
+      "EXPIRED": "Caducada",
+      "CANCELLED": "Cancelada"
+    },
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "counter": "Contraofertar",
+    "cancelOffer": "Cancelar oferta",
+    "asking": "Precio {price}",
+    "below": "{n}% por debajo del precio",
+    "acceptedNote": "Precio acordado. El artículo solo se marca como vendido cuando lo hace el vendedor.",
+    "errEmpty": "Introduce un importe.",
+    "errInvalid": "Introduce un importe válido, por ejemplo 4500.",
+    "errHigh": "La oferta debe ser menor que {price}.",
+    "errAction": "No funcionó. Inténtalo de nuevo.",
+    "meetupTitle": "Proponer una quedada",
+    "place": "Lugar",
+    "placePh": "Ej. plaza del pueblo, mercado",
+    "placeHint": "Elige un lugar público y con gente.",
+    "when": "Fecha y hora",
+    "propose": "Proponer quedada",
+    "errPlace": "Escribe el lugar (mínimo 2 letras).",
+    "errWhen": "Elige una fecha y hora futuras.",
+    "meetupStatus": {
+      "proposed": "Esperando respuesta",
+      "accepted": "Confirmada",
+      "declined": "Rechazada",
+      "cancelled": "Cancelada"
+    },
+    "meetupCardTitle": "Quedada propuesta",
+    "cancelMeetup": "Cancelar",
+    "soldTitle": "¿Marcar como vendido a {name}?",
+    "soldText": "{name} podrá valorarte. No se puede deshacer.",
+    "soldConfirm": "Sí, marcar como vendido",
+    "soldBanner": "Este artículo está vendido. El chat está cerrado.",
+    "unavailable": "Este anuncio ya no está disponible.",
+    "rateTitle": "¿Qué tal tu compra?",
+    "rateText": "Valora a {name}",
+    "rateComment": "Reseña breve (opcional)",
+    "ratePh": "Vendedor amable y descripción honesta…",
+    "rateSend": "Enviar reseña",
+    "rateLater": "Ahora no",
+    "rateThanks": "Gracias por tu reseña.",
+    "stars": "{n} estrellas",
+    "firstSaleTitle": "¡Tu primera venta!",
+    "firstSaleText": "Desbloqueaste un crédito de Boost gratis para promocionar tu próximo anuncio.",
+    "great": "Genial",
+    "inboxTitle": "Mensajes",
+    "inboxEmpty": "Aún no hay conversaciones",
+    "inboxEmptyText": "Contacta con un vendedor desde un anuncio para empezar a chatear.",
+    "signInText": "Inicia sesión para ver tus mensajes.",
+    "lastOffer": "Oferta",
+    "lastMeetup": "Quedada",
+    "unread": "{n} sin leer",
+    "contact": "Contactar al vendedor",
+    "contactSignIn": "Inicia sesión para contactar",
+    "contactError": "No se pudo abrir el chat. Inténtalo de nuevo.",
+    "ownListing": "Este es tu anuncio.",
+    "loadError": "No se pudo cargar esta conversación.",
+    "offline": "Reconectando…",
+    "pickConversation": "Elige una conversación para leerla."
+  },
+  "safety": {
+    "menuTitle": "Denunciar o bloquear",
+    "open": "Denunciar o bloquear",
+    "reportListing": "Denunciar este anuncio",
+    "reportUser": "Denunciar a este usuario",
+    "blockUser": "Bloquear a este usuario",
+    "reportTitle": "¿Por qué lo denuncias?",
+    "reasons": {
+      "scam": "Estafa o fraude",
+      "fake": "Falsificación",
+      "inappropriate": "Contenido inapropiado",
+      "prohibited": "Artículo prohibido",
+      "spam": "Spam",
+      "other": "Otro"
+    },
+    "otherLabel": "Cuenta a nuestro equipo qué pasó",
+    "otherPh": "Describe el problema (mínimo 3 caracteres)",
+    "detailsLabel": "Añade detalles (opcional)",
+    "send": "Enviar denuncia",
+    "sent": "Gracias. Nuestro equipo de moderación revisará tu denuncia.",
+    "already": "Ya lo denunciaste. Lo estamos revisando.",
+    "errText": "Describe el problema, por favor.",
+    "errSend": "No pudimos enviar la denuncia. Inténtalo de nuevo.",
+    "close": "Cerrar",
+    "blockTitle": "¿Bloquear a {name}?",
+    "blockText": "No veréis los anuncios ni los mensajes del otro. Puedes desbloquearlo cuando quieras en Yo > Usuarios bloqueados.",
+    "blockConfirm": "Bloquear",
+    "blocked": "{name} está bloqueado.",
+    "errBlock": "No pudimos bloquear al usuario. Inténtalo de nuevo.",
+    "blockedTitle": "Usuarios bloqueados",
+    "blockedEmpty": "No has bloqueado a nadie.",
+    "blockedHelp": "Las personas bloqueadas no ven tus anuncios ni pueden escribirte.",
+    "unblock": "Desbloquear",
+    "prohibited": "No permitido: fauna protegida, corales y conchas, armas, drogas y falsificaciones. Los anuncios que incumplen las normas se eliminan.",
+    "support": "Contactar con soporte",
+    "moderation": "Moderación"
+  },
+  "admin": {
+    "title": "Cola de moderación",
+    "empty": "No hay denuncias abiertas.",
+    "count": "{n, plural, one {# denuncia abierta} other {# denuncias abiertas}}",
+    "reportedBy": "Denunciado por {name}",
+    "seller": "Vendedor: {name}",
+    "alsoReported": "{n} denuncias abiertas sobre esto",
+    "dismiss": "Descartar",
+    "remove": "Eliminar anuncio",
+    "flag": "Marcar anuncio",
+    "ban": "Expulsar usuario",
+    "confirmBan": "¿Expulsar a {name} y eliminar todos sus anuncios?",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "error": "La acción falló. Inténtalo de nuevo.",
+    "listing": "Anuncio",
+    "user": "Usuario",
+    "status": "Estado del anuncio: {s}",
+    "confirmRemove": "¿Eliminar este anuncio de Gusto Mo?",
+    "confirmFlag": "¿Marcar este anuncio para revisión?"
+  },
+  "mine": {
+    "title": "Mis anuncios",
+    "tabs": {
+      "active": "Activos",
+      "paused": "En pausa",
+      "sold": "Vendidos"
+    },
+    "empty": {
+      "active": "No tienes anuncios activos.",
+      "paused": "No hay nada en pausa.",
+      "sold": "Aún no has vendido nada."
+    },
+    "sellCta": "Vender algo",
+    "usage": "{used} de {limit} anuncios activos",
+    "limitHint": "Llegaste a tu límite. Pausa o vende algo para liberar un hueco.",
+    "actions": {
+      "edit": "Editar",
+      "reserve": "Marcar como reservado",
+      "unreserve": "Volver a disponible",
+      "pause": "Pausar",
+      "resume": "Activar",
+      "sold": "Marcar como vendido",
+      "remove": "Eliminar anuncio",
+      "more": "Más acciones para {title}"
+    },
+    "status": {
+      "available": "Disponible",
+      "reserved": "Reservado",
+      "paused": "En pausa",
+      "sold": "Vendido"
+    },
+    "soldTitle": "¿Quién lo compró?",
+    "soldText": "Elige al comprador entre tus chats para que pueda valorarte, o indica que se vendió fuera de Gusto Mo.",
+    "soldOutside": "Vendido fuera de Gusto Mo",
+    "noChats": "Nadie te ha escrito todavía por este artículo.",
+    "removeTitle": "¿Eliminar este anuncio?",
+    "removeText": "Desaparece de Gusto Mo y se cierran los chats sobre él. No se puede deshacer.",
+    "removeConfirm": "Sí, eliminarlo",
+    "errAction": "No funcionó. Inténtalo de nuevo.",
+    "errLimit": "Llegaste al límite de anuncios activos. Pausa o vende otro primero.",
+    "openListing": "Abrir anuncio",
+    "upgrade": "Ver planes"
+  },
+  "profile": {
+    "title": "Perfil",
+    "unnamed": "Sin nombre",
+    "sold": "{n} vendidos",
+    "rating": "{avg} ★ de {n} valoraciones",
+    "noReviews": "Aún no hay valoraciones",
+    "since": "Miembro desde {date}",
+    "edit": "Editar perfil",
+    "listings": "Anuncios ({n})",
+    "noListings": "No hay anuncios activos.",
+    "reviews": "Valoraciones",
+    "favorites": "Favoritos",
+    "noFavorites": "Toca el corazón de un anuncio para guardarlo aquí.",
+    "name": "Nombre",
+    "about": "Sobre ti",
+    "aboutPh": "Cuéntales algo a los compradores",
+    "badName": "Usa un nombre de 2 a 50 caracteres.",
+    "error": "No se pudo guardar. Inténtalo de nuevo.",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "viewPublic": "Mi perfil público"
+  },
+  "filters": {
+    "title": "Filtros",
+    "sort": "Ordenar por",
+    "sorts": {
+      "new": "Más recientes",
+      "low": "Precio: de menor a mayor",
+      "high": "Precio: de mayor a menor"
+    },
+    "price": "Precio (₱)",
+    "min": "Mínimo",
+    "max": "Máximo",
+    "condition": "Estado",
+    "town": "Lugar",
+    "towns": {
+      "elnido": "El Nido",
+      "portbarton": "Port Barton"
+    },
+    "apply": "Ver resultados",
+    "clear": "Quitar filtros"
+  },
+  "notifs": {
+    "title": "Notificaciones",
+    "signIn": "Inicia sesión para ver tus notificaciones.",
+    "signInCta": "Iniciar sesión",
+    "empty": "Nada todavía. Te avisaremos cuando alguien escriba o haga una oferta.",
+    "unread": "{n} sin leer",
+    "allRead": "Todo al día",
+    "markAll": "Marcar todo como leído",
+    "error": "No se pudo actualizar. Inténtalo de nuevo.",
+    "types": {
+      "new_message": "Mensaje nuevo",
+      "new_offer": "Oferta nueva",
+      "offer_accepted": "Oferta aceptada",
+      "offer_declined": "Oferta rechazada",
+      "counter_offer": "Contraoferta",
+      "product_sold": "Artículo vendido a ti",
+      "new_follower": "Nuevo seguidor",
+      "shop_update": "Novedad de una tienda",
+      "boost_expiring": "Tu Boost termina",
+      "meetup": "Propuesta de encuentro",
+      "other": "Notificación",
+      "offer_expired": "Tu oferta caducó"
+    }
+  },
+  "plans": {
+    "title": "Elige cómo quieres usar Gusto Mo",
+    "intro": "Vende gratis en Gusto Mo. Mejora solo si necesitas más espacio.",
+    "names": {
+      "free": "Gratis",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "free": "Gratis",
+    "perMonth": "{price} / mes",
+    "listings": "Hasta {n} anuncios activos",
+    "credits": "{n} Boosts gratis al mes",
+    "storefront": "Tu propia página de tienda",
+    "yourPlan": "Tu plan",
+    "choose": "Elegir",
+    "working": "Un momento…",
+    "notOpen": "Los pagos aún no están abiertos. Tu plan no ha cambiado y no se cobró nada.",
+    "testDone": "Modo de prueba: plan activado, no se cobró nada.",
+    "signIn": "Inicia sesión para elegir un plan",
+    "loadError": "No se pudieron cargar los planes.",
+    "fine": "Precios en pesos filipinos. Vender un artículo hoy no tiene comisión.",
+    "ph": {
+      "free": "Quiero vender algunas cosas.",
+      "plus": "Quiero vender más.",
+      "business": "Quiero mi propia tienda."
+    },
+    "de": {
+      "free": "Para comprar y vender en tu zona, sin complicaciones.",
+      "plus": "Para vendedores que quieren vender más y gestionar mejor sus anuncios.",
+      "business": "Tu tienda local dentro de Gusto Mo."
+    },
+    "popular": "POPULAR",
+    "startSelling": "Empezar a vender",
+    "createShop": "Crear mi tienda"
+  },
+  "help": {
+    "title": "Ayuda",
+    "intro": "Respuestas rápidas. Gusto Mo es nueva, así que solo describimos lo que funciona hoy.",
+    "contact": "¿Sigues con dudas? Escríbenos a {email}.",
+    "noEmail": "El correo de contacto estará disponible pronto.",
+    "items": [
+      {
+        "h": "No me llegó el código de acceso",
+        "p": "Espera 60 segundos y pide un código nuevo. Comprueba que el número es correcto y lleva el prefijo del país."
+      },
+      {
+        "h": "¿Cómo funcionan las ofertas?",
+        "p": "Abre el chat y pulsa Hacer una oferta. El vendedor puede aceptarla o rechazarla. Una oferta no marca el artículo como vendido y caduca sola si nadie responde."
+      },
+      {
+        "h": "¿Cómo se paga?",
+        "p": "Pagas al vendedor en persona cuando os veis. Gusto Mo hoy no cobra ni retiene dinero."
+      },
+      {
+        "h": "Alguien me pide pagar por adelantado",
+        "p": "No envíes nada. Quedad en un lugar público, revisa el artículo y paga solo entonces. Denuncia el anuncio o al usuario y bloquéalo desde el chat."
+      },
+      {
+        "h": "El vendedor no apareció",
+        "p": "Denuncia al usuario desde el chat para que lo revisemos. Nunca pagues por adelantado."
+      },
+      {
+        "h": "¿Cómo edito, pauso o borro un anuncio?",
+        "p": "Yo › Mis anuncios. Ahí puedes editarlo, pausarlo, marcarlo como reservado o vendido, o eliminarlo."
+      },
+      {
+        "h": "Llegué al límite de anuncios",
+        "p": "Pausa o elimina uno, o mira Yo › Planes para tener más espacio cuando se abran los planes de pago."
+      },
+      {
+        "h": "¿Cómo borro mi cuenta?",
+        "p": "Yo › Borrar mi cuenta. Tu cuenta, anuncios, fotos, mensajes y favoritos se eliminan para siempre."
+      }
+    ]
+  },
+  "place": {
+    "title": "Compra y vende en {name}",
+    "intro": {
+      "elnido": "El Nido, en el norte de Palawan: vecinos y visitantes que venden y compran lo que ya no usan, desde material de surf hasta muebles. Todo se acuerda en persona y sin comisión.",
+      "portbarton": "Port Barton, en San Vicente (Palawan): vecinos que compran y venden en la zona. Los anuncios de aquí figuran bajo San Vicente. Todo se acuerda en persona y sin comisión."
+    },
+    "seeAll": "Ver todos los anuncios",
+    "latest": "Lo último en {name}",
+    "emptyTitle": "Aún no hay anuncios en {name}",
+    "emptyText": "Sé el primero: lleva un minuto y es gratis.",
+    "safety": "Queda en un lugar público y paga solo cuando tengas el artículo en la mano.",
+    "helpLink": "Consejos de seguridad"
+  },
+  "shop": {
+    "mine": "Mi tienda",
+    "create": "Abrir mi tienda",
+    "planNeeded": "Las tiendas forman parte del plan Business, que aún no está abierto.",
+    "name": "Nombre de la tienda",
+    "description": "Sobre la tienda",
+    "area": "Zona",
+    "areaPh": "p. ej. cerca del mercado",
+    "areaHelp": "Solo la zona general, no la dirección exacta.",
+    "hours": "Horario",
+    "contact": "Contacto",
+    "badName": "El nombre debe tener de 2 a 60 caracteres.",
+    "error": "No se pudo guardar. Inténtalo de nuevo.",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "edit": "Editar tienda",
+    "follow": "Seguir",
+    "following": "Siguiendo",
+    "followers": "{n, plural, one {# seguidor} other {# seguidores}}",
+    "listings": "{n, plural, one {# anuncio} other {# anuncios}}",
+    "noListings": "Esta tienda no tiene nada a la venta ahora mismo.",
+    "seller": "Ver el perfil y las reseñas del vendedor",
+    "visit": "Visitar {name}"
+  },
+  "footer": {
+    "tag": "Compra. Vende. Local. El Nido y Port Barton, Palawan.",
+    "help": "Ayuda",
+    "helpCentre": "Centro de ayuda",
+    "plans": "Planes",
+    "terms": "Términos",
+    "privacy": "Privacidad",
+    "places": "Lugares"
+  },
+  "pg": {
+    "want": "Quieres",
+    "line3": "Está aquí en Palawan.",
+    "rot": [
+      "una moto",
+      "tarta de ube",
+      "una tabla de surf",
+      "una banca",
+      "un portátil",
+      "mango fresco"
+    ],
+    "lead": "Compra y vende con gente cerca de ti, de El Nido a Port Barton. Chatea, haz una oferta y quedad.",
+    "search": "Buscar",
+    "searchPh": "¿Qué estás buscando?",
+    "town": "Ciudad",
+    "anywhere": "Cualquier lugar de Palawan",
+    "sug": [
+      "Moto",
+      "Tarta de ube",
+      "Tabla de surf",
+      "Portátil",
+      "Banca"
+    ],
+    "statListings": "anuncios activos",
+    "statShops": "tiendas locales",
+    "statTowns": "ciudades",
+    "myTown": "Tu ciudad",
+    "language": "Idioma",
+    "notifications": "Notificaciones",
+    "messages": "Mensajes",
+    "profile": "Perfil",
+    "signIn": "Entrar",
+    "sell": "Vender",
+    "categories": "Categorías",
+    "mapLabel": "Mapa de Palawan",
+    "phTitle": "Cosas reales, gente real.",
+    "phSub": "Artículos que venden tus vecinos en El Nido y Port Barton.",
+    "activity": "Actividad reciente",
+    "posted": "publicó",
+    "inTown": "en",
+    "shops": "Tiendas locales",
+    "seeAll": "Ver todo",
+    "popular": "Popular cerca de ti",
+    "deals": "Ofertas",
+    "fresh": "Recién añadido",
+    "explore": "Explora por ciudad",
+    "listingsN": "{n, plural, one {# anuncio} other {# anuncios}}",
+    "items": "artículos",
+    "howTitle": "Cómo funciona Gusto Mo",
+    "startSelling": "Empieza a vender →",
+    "s1": "Encuéntralo cerca",
+    "s1p": "Busca productos y tiendas locales en tu ciudad.",
+    "s2": "Chatea y haz una oferta",
+    "s2p": "Pregunta el último precio o envía una oferta en el chat.",
+    "s3": "Quedad y llévatelo",
+    "s3p": "Quedad en un lugar público, revisa el artículo y paga.",
+    "trustTitle": "Hecho para confiar",
+    "t1": "Teléfonos verificados",
+    "t1p": "Cada vendedor confirma su número con un código.",
+    "t2": "Reseñas reales",
+    "t2p": "Solo quien ha comprado o vendido puede valorar.",
+    "t3": "Quedadas seguras",
+    "t3p": "Consejos y avisos en cada chat.",
+    "t4": "Denuncias y moderación",
+    "t4p": "El equipo revisa los anuncios sospechosos.",
+    "fTag": "Compra. Vende. Local. — Palawan",
+    "fCompany": "Gusto Mo",
+    "fAbout": "Planes",
+    "fHelp": "Ayuda",
+    "fHelpCentre": "Centro de ayuda",
+    "fSafety": "Seguridad",
+    "fTerms": "Términos",
+    "fPrivacy": "Privacidad",
+    "fTowns": "Ciudades",
+    "fMe": "Perfil",
+    "fMyListings": "Mis anuncios",
+    "fMessages": "Mensajes",
+    "mHome": "Inicio",
+    "mSearch": "Buscar",
+    "mSell": "Vender",
+    "mChat": "Mensajes",
+    "mMe": "Perfil",
+    "kw": [
+      "Compra",
+      "Vende",
+      "Ukay",
+      "Comida casera",
+      "Tecnología",
+      "Surf",
+      "Joyas",
+      "Ocio"
+    ],
+    "catPick": "Elige una categoría para ver lo que venden cerca de ti.",
+    "catsTitle": "Compra por categoría",
+    "catsSub": "Toca una categoría para ver todo lo que hay.",
+    "bizEyebrow": "Para negocios",
+    "bizTitle": "Tu tienda dentro de Gusto Mo",
+    "bizText": "Vende todo el año a la gente de El Nido y Port Barton. Tu tienda tiene su propia página, tu logo y todos tus anuncios en un solo sitio.",
+    "bizB1": "Página propia de tienda con logo y descripción",
+    "bizB2": "Hasta {n} anuncios activos",
+    "bizB3": "{n} Boosts gratis al mes",
+    "bizB4": "Chat y ofertas con clientes locales",
+    "bizOpen": "Abrir mi tienda",
+    "bizPlans": "Ver planes",
+    "bizFrom": "Plan Business desde {price} al mes. Vender hoy no cuesta comisión.",
+    "bizShops": "Tiendas locales",
+    "bizFirst": "Sé la primera tienda de Palawan",
+    "bizFirstText": "Abre tu tienda y aparecerá aquí para todos los que visiten la web.",
+    "business": "Negocios",
+    "openMap": "Abrir el mapa"
+  },
+  "pgs": {
+    "category": "Categoría",
+    "allCats": "Todas",
+    "reset": "Quitar filtros",
+    "results": "resultados",
+    "nothing": "No se encontró nada",
+    "tryAnother": "Prueba otra palabra o quita los filtros.",
+    "pick": "Elige una categoría o escribe en el buscador.",
+    "products": "Productos",
+    "sort": "Ordenar",
+    "used": "Usado",
+    "desc": "Descripción",
+    "save": "Guardar",
+    "chat": "Chatear con el vendedor",
+    "similar": "Artículos parecidos",
+    "meet": "Quedad en un lugar público y revisa el artículo antes de pagar. Nunca envíes dinero por adelantado.",
+    "verified": "Teléfono verificado",
+    "noReviews": "Aún sin reseñas",
+    "listings": "anuncios",
+    "listing": "anuncio",
+    "yourListing": "Tu anuncio",
+    "edit": "Editar anuncio",
+    "anywhere": "Cualquier lugar de Palawan",
+    "town": "Ubicación",
+    "seller": "Vendedor"
+  },
+  "map": {
+    "title": "Mapa",
+    "listLabel": "Productos en el mapa",
+    "inArea": "{n, plural, one {# producto en esta zona} other {# productos en esta zona}}",
+    "loadError": "No se pudieron cargar los productos. Inténtalo de nuevo.",
+    "all": "Ver todo",
+    "empty": "No hay productos en esta zona. Aleja el mapa o muévelo.",
+    "mapLabel": "Mapa de El Nido y Port Barton",
+    "products": "{n, plural, one {# producto} other {# productos}}",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "reset": "Ver toda la zona",
+    "hint": "Arrastra para mover, rueda o pellizca para hacer zoom. Los productos se sitúan por pueblo, nunca por dirección exacta."
   }
- },
- "plans": {
-  "title": "Elige cómo quieres usar Gusto Mo",
-  "intro": "Vende gratis en Gusto Mo. Mejora solo si necesitas más espacio.",
-  "names": {
-   "free": "Gratis",
-   "plus": "Plus",
-   "business": "Business"
-  },
-  "free": "Gratis",
-  "perMonth": "{price} / mes",
-  "listings": "Hasta {n} anuncios activos",
-  "credits": "{n} Boosts gratis al mes",
-  "storefront": "Tu propia página de tienda",
-  "yourPlan": "Tu plan",
-  "choose": "Elegir",
-  "working": "Un momento…",
-  "notOpen": "Los pagos aún no están abiertos. Tu plan no ha cambiado y no se cobró nada.",
-  "testDone": "Modo de prueba: plan activado, no se cobró nada.",
-  "signIn": "Inicia sesión para elegir un plan",
-  "loadError": "No se pudieron cargar los planes.",
-  "fine": "Precios en pesos filipinos. Vender un artículo hoy no tiene comisión.",
-  "ph": {
-   "free": "Quiero vender algunas cosas.",
-   "plus": "Quiero vender más.",
-   "business": "Quiero mi propia tienda."
-  },
-  "de": {
-   "free": "Para comprar y vender en tu zona, sin complicaciones.",
-   "plus": "Para vendedores que quieren vender más y gestionar mejor sus anuncios.",
-   "business": "Tu tienda local dentro de Gusto Mo."
-  },
-  "popular": "POPULAR",
-  "startSelling": "Empezar a vender",
-  "createShop": "Crear mi tienda"
- },
- "help": {
-  "title": "Ayuda",
-  "intro": "Respuestas rápidas. Gusto Mo es nueva, así que solo describimos lo que funciona hoy.",
-  "contact": "¿Sigues con dudas? Escríbenos a {email}.",
-  "noEmail": "El correo de contacto estará disponible pronto.",
-  "items": [
-   {
-    "h": "No me llegó el código de acceso",
-    "p": "Espera 60 segundos y pide un código nuevo. Comprueba que el número es correcto y lleva el prefijo del país."
-   },
-   {
-    "h": "¿Cómo funcionan las ofertas?",
-    "p": "Abre el chat y pulsa Hacer una oferta. El vendedor puede aceptarla o rechazarla. Una oferta no marca el artículo como vendido y caduca sola si nadie responde."
-   },
-   {
-    "h": "¿Cómo se paga?",
-    "p": "Pagas al vendedor en persona cuando os veis. Gusto Mo hoy no cobra ni retiene dinero."
-   },
-   {
-    "h": "Alguien me pide pagar por adelantado",
-    "p": "No envíes nada. Quedad en un lugar público, revisa el artículo y paga solo entonces. Denuncia el anuncio o al usuario y bloquéalo desde el chat."
-   },
-   {
-    "h": "El vendedor no apareció",
-    "p": "Denuncia al usuario desde el chat para que lo revisemos. Nunca pagues por adelantado."
-   },
-   {
-    "h": "¿Cómo edito, pauso o borro un anuncio?",
-    "p": "Yo › Mis anuncios. Ahí puedes editarlo, pausarlo, marcarlo como reservado o vendido, o eliminarlo."
-   },
-   {
-    "h": "Llegué al límite de anuncios",
-    "p": "Pausa o elimina uno, o mira Yo › Planes para tener más espacio cuando se abran los planes de pago."
-   },
-   {
-    "h": "¿Cómo borro mi cuenta?",
-    "p": "Yo › Borrar mi cuenta. Tu cuenta, anuncios, fotos, mensajes y favoritos se eliminan para siempre."
-   }
-  ]
- },
- "place": {
-  "title": "Compra y vende en {name}",
-  "intro": {
-   "elnido": "El Nido, en el norte de Palawan: vecinos y visitantes que venden y compran lo que ya no usan, desde material de surf hasta muebles. Todo se acuerda en persona y sin comisión.",
-   "portbarton": "Port Barton, en San Vicente (Palawan): vecinos que compran y venden en la zona. Los anuncios de aquí figuran bajo San Vicente. Todo se acuerda en persona y sin comisión."
-  },
-  "seeAll": "Ver todos los anuncios",
-  "latest": "Lo último en {name}",
-  "emptyTitle": "Aún no hay anuncios en {name}",
-  "emptyText": "Sé el primero: lleva un minuto y es gratis.",
-  "safety": "Queda en un lugar público y paga solo cuando tengas el artículo en la mano.",
-  "helpLink": "Consejos de seguridad"
- },
- "shop": {
-  "mine": "Mi tienda",
-  "create": "Abrir mi tienda",
-  "planNeeded": "Las tiendas forman parte del plan Business, que aún no está abierto.",
-  "name": "Nombre de la tienda",
-  "description": "Sobre la tienda",
-  "area": "Zona",
-  "areaPh": "p. ej. cerca del mercado",
-  "areaHelp": "Solo la zona general, no la dirección exacta.",
-  "hours": "Horario",
-  "contact": "Contacto",
-  "badName": "El nombre debe tener de 2 a 60 caracteres.",
-  "error": "No se pudo guardar. Inténtalo de nuevo.",
-  "saving": "Guardando…",
-  "save": "Guardar",
-  "edit": "Editar tienda",
-  "follow": "Seguir",
-  "following": "Siguiendo",
-  "followers": "{n, plural, one {# seguidor} other {# seguidores}}",
-  "listings": "{n, plural, one {# anuncio} other {# anuncios}}",
-  "noListings": "Esta tienda no tiene nada a la venta ahora mismo.",
-  "seller": "Ver el perfil y las reseñas del vendedor",
-  "visit": "Visitar {name}"
- },
- "footer": {
-  "tag": "Compra. Vende. Local. El Nido y Port Barton, Palawan.",
-  "help": "Ayuda",
-  "helpCentre": "Centro de ayuda",
-  "plans": "Planes",
-  "terms": "Términos",
-  "privacy": "Privacidad",
-  "places": "Lugares"
- },
- "pg": {
-  "want": "Quieres",
-  "line3": "Está aquí en Palawan.",
-  "rot": [
-   "una moto",
-   "tarta de ube",
-   "una tabla de surf",
-   "una banca",
-   "un portátil",
-   "mango fresco"
-  ],
-  "lead": "Compra y vende con gente cerca de ti, de El Nido a Port Barton. Chatea, haz una oferta y quedad.",
-  "search": "Buscar",
-  "searchPh": "¿Qué estás buscando?",
-  "town": "Ciudad",
-  "anywhere": "Cualquier lugar de Palawan",
-  "sug": [
-   "Moto",
-   "Tarta de ube",
-   "Tabla de surf",
-   "Portátil",
-   "Banca"
-  ],
-  "statListings": "anuncios activos",
-  "statShops": "tiendas locales",
-  "statTowns": "ciudades",
-  "myTown": "Tu ciudad",
-  "language": "Idioma",
-  "notifications": "Notificaciones",
-  "messages": "Mensajes",
-  "profile": "Perfil",
-  "signIn": "Entrar",
-  "sell": "Vender",
-  "categories": "Categorías",
-  "mapLabel": "Mapa de Palawan",
-  "phTitle": "Cosas reales, gente real.",
-  "phSub": "Artículos que venden tus vecinos en El Nido y Port Barton.",
-  "activity": "Actividad reciente",
-  "posted": "publicó",
-  "inTown": "en",
-  "shops": "Tiendas locales",
-  "seeAll": "Ver todo",
-  "popular": "Popular cerca de ti",
-  "deals": "Ofertas",
-  "fresh": "Recién añadido",
-  "explore": "Explora por ciudad",
-  "listingsN": "{n, plural, one {# anuncio} other {# anuncios}}",
-  "items": "artículos",
-  "howTitle": "Cómo funciona Gusto Mo",
-  "startSelling": "Empieza a vender →",
-  "s1": "Encuéntralo cerca",
-  "s1p": "Busca productos y tiendas locales en tu ciudad.",
-  "s2": "Chatea y haz una oferta",
-  "s2p": "Pregunta el último precio o envía una oferta en el chat.",
-  "s3": "Quedad y llévatelo",
-  "s3p": "Quedad en un lugar público, revisa el artículo y paga.",
-  "trustTitle": "Hecho para confiar",
-  "t1": "Teléfonos verificados",
-  "t1p": "Cada vendedor confirma su número con un código.",
-  "t2": "Reseñas reales",
-  "t2p": "Solo quien ha comprado o vendido puede valorar.",
-  "t3": "Quedadas seguras",
-  "t3p": "Consejos y avisos en cada chat.",
-  "t4": "Denuncias y moderación",
-  "t4p": "El equipo revisa los anuncios sospechosos.",
-  "fTag": "Compra. Vende. Local. — Palawan",
-  "fCompany": "Gusto Mo",
-  "fAbout": "Planes",
-  "fHelp": "Ayuda",
-  "fHelpCentre": "Centro de ayuda",
-  "fSafety": "Seguridad",
-  "fTerms": "Términos",
-  "fPrivacy": "Privacidad",
-  "fTowns": "Ciudades",
-  "fMe": "Perfil",
-  "fMyListings": "Mis anuncios",
-  "fMessages": "Mensajes",
-  "mHome": "Inicio",
-  "mSearch": "Buscar",
-  "mSell": "Vender",
-  "mChat": "Mensajes",
-  "mMe": "Perfil",
-  "kw": [
-   "Compra",
-   "Vende",
-   "Ukay",
-   "Comida casera",
-   "Tecnología",
-   "Surf",
-   "Joyas",
-   "Ocio"
-  ]
- },
- "pgs": {
-  "category": "Categoría",
-  "allCats": "Todas",
-  "reset": "Quitar filtros",
-  "results": "resultados",
-  "nothing": "No se encontró nada",
-  "tryAnother": "Prueba otra palabra o quita los filtros.",
-  "pick": "Elige una categoría o escribe en el buscador.",
-  "products": "Productos",
-  "sort": "Ordenar",
-  "used": "Usado",
-  "desc": "Descripción",
-  "save": "Guardar",
-  "chat": "Chatear con el vendedor",
-  "similar": "Artículos parecidos",
-  "meet": "Quedad en un lugar público y revisa el artículo antes de pagar. Nunca envíes dinero por adelantado.",
-  "verified": "Teléfono verificado",
-  "noReviews": "Aún sin reseñas",
-  "listings": "anuncios",
-  "listing": "anuncio",
-  "yourListing": "Tu anuncio",
-  "edit": "Editar anuncio",
-  "anywhere": "Cualquier lugar de Palawan",
-  "town": "Ubicación",
-  "seller": "Vendedor"
- }
 }

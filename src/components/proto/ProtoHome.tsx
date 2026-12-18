@@ -5,6 +5,7 @@ import { fetchListings, type ListingCard } from '@/lib/listings';
 import { fetchHomeStats } from '@/lib/homestats';
 import { avatarUrl } from '@/lib/profile';
 import { shopImageUrl } from '@/lib/shop';
+import { CategoryGrid } from './CategoryGrid';
 import ISL, { PALAWAN } from '@/data/ph-islands';
 import '@/app/proto.css';
 import { Icon, type IconName } from '../Icon';
@@ -19,7 +20,7 @@ const TOWNS = [
   { db: 'San Vicente', name: 'Port Barton', slug: 'port-barton', lo: 119.25, la: 10.53 },
 ] as const;
 const prj = (lo: number, la: number): [number, number] => [(lo - 116.8) * 100, (19.2 - la) * 100];
-const ago = (iso: string) => { const h = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 36e5)); return h < 24 ? `${h}h` : `${Math.round(h / 24)}d`; };
+const ago = (iso: string) => { const ms = new Date(iso).getTime(); if (!Number.isFinite(ms)) return ''; const h = Math.max(1, Math.round((Date.now() - ms) / 36e5)); return h < 24 ? `${h}h` : `${Math.round(h / 24)}d`; };
 const TONES = ['#5570D8', '#00957F', '#E8704A', '#7662D6', '#1F8FB8', '#E89A1C'];
 
 export async function ProtoHome() {
@@ -31,6 +32,8 @@ export async function ProtoHome() {
   let signedIn = false; let initial = '?'; let avatar: string | null = null; let unread = 0; let chatUnread = 0;
   const supabase = await createClient().catch(() => null);
   let shops: { id: string; name: string; description: string | null; logo_path: string | null; town: { name: string } | null }[] = [];
+  type BizPlan = { price_centavos: number; listing_limit: number; monthly_credits: number };
+  let biz = null as BizPlan | null;
   let feed: { id: string; title: string; created_at: string; town: { name: string } | null; seller: { display_name: string | null } | null }[] = [];
   if (supabase) {
     const viewerP = (async () => {
@@ -47,13 +50,15 @@ export async function ProtoHome() {
       unread = n.count ?? 0;
       chatUnread = ((inbox.data as { unread: number }[] | null) ?? []).reduce((a, r) => a + (r.unread ?? 0), 0);
     })();
-    const [, s, fd] = await Promise.all([
+    const [, s, fd, bp] = await Promise.all([
       viewerP,
       supabase.from('shops').select('id,name,description,logo_path,town:places!shops_town_id_fkey(name)').order('created_at', { ascending: false }).limit(8),
       supabase.from('listings').select('id,title,created_at,town:places!listings_town_id_fkey(name),seller:profiles!listings_seller_id_fkey(display_name)').in('status', ['available', 'reserved']).order('created_at', { ascending: false }).limit(10),
+      supabase.from('plans').select('price_centavos,listing_limit,monthly_credits').eq('code', 'business').eq('active', true).maybeSingle(),
     ]);
     shops = (s.data ?? []) as unknown as typeof shops;
     feed = (fd.data ?? []) as unknown as typeof feed;
+    biz = (bp.data as BizPlan | null) ?? null;
   }
   const [{ items }, stats] = await listingsP;
 
@@ -72,7 +77,7 @@ export async function ProtoHome() {
 
   return (
     <div className="pg" style={{ minHeight: '100dvh' }}>
-      <PgHeader signedIn={signedIn} initial={initial} avatar={avatar} unread={unread} chatUnread={chatUnread} town="El Nido" />
+      <PgHeader signedIn={signedIn} initial={initial} avatar={avatar} unread={unread} chatUnread={chatUnread} town="El Nido" hideSearch />
       <main id="main">
         <section className="h2o">
           <span className="blob a" /><span className="blob b" /><span className="blob c" />
@@ -103,6 +108,7 @@ export async function ProtoHome() {
               </div>
             </div>
             <div className="isle">
+              <Link href="/map" className="isle-open"><Icon name="pin" size={16} />{t('openMap')}</Link>
               <svg viewBox="90 690 330 456" preserveAspectRatio="xMidYMid slice" role="img" aria-label={t('mapLabel')}>
                 <defs>
                   <linearGradient id="landg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5FE3C8" /><stop offset="1" stopColor="#13A58C" /></linearGradient>
@@ -128,7 +134,6 @@ export async function ProtoHome() {
                         </a>)}
                     <text className="m-name" x={p.xy[0] + 18} y={p.xy[1] + 4}>{p.name}</text>
                   </g>))}
-                <text className="m-sea" x="100" y="1130">PALAWAN</text>
               </svg>
               {cards.map(({ p, it }, k) => (
                 <Link key={it.id} href={`/listing/${it.id}`} className={`fc ${k === 2 ? 'k' : ''}`} aria-label={it.title}
@@ -142,6 +147,58 @@ export async function ProtoHome() {
             </div>
           </div>
         </section>
+
+        <section className="wrap homecats" id="categories" aria-labelledby="hc-h">
+          <div className="phhead"><h2 id="hc-h">{t('catsTitle')}</h2><p>{t('catsSub')}</p></div>
+          <CategoryGrid />
+        </section>
+
+        <div className="wrap">
+          <section className="biz" id="negocios" aria-labelledby="biz-h">
+            <div className="biz-in">
+              <div className="biz-copy">
+                <span className="biz-eyebrow"><Icon name="store" size={16} />{t('bizEyebrow')}</span>
+                <h2 id="biz-h">{t('bizTitle')}</h2>
+                <p>{t('bizText')}</p>
+                <ul className="biz-list">
+                  <li><Icon name="check" size={18} />{t('bizB1')}</li>
+                  {biz && <li><Icon name="check" size={18} />{t('bizB2', { n: biz.listing_limit })}</li>}
+                  {biz && biz.monthly_credits > 0 && <li><Icon name="check" size={18} />{t('bizB3', { n: biz.monthly_credits })}</li>}
+                  <li><Icon name="check" size={18} />{t('bizB4')}</li>
+                </ul>
+                <div className="biz-cta">
+                  <Link className="btn" href="/shop/new">{t('bizOpen')}</Link>
+                  <Link className="btn ghost" href="/plans">{t('bizPlans')}</Link>
+                </div>
+                {biz && <small>{t('bizFrom', { price: price(biz.price_centavos) })}</small>}
+              </div>
+              <div className="biz-shops">
+                {shops.length > 0 ? (
+                  <>
+                    <h3>{t('bizShops')}</h3>
+                    <div className="biz-grid">
+                      {shops.slice(0, 4).map((sh, i) => (
+                        <Link key={sh.id} href={`/shop/${sh.id}`} className="biz-shop">
+                          {sh.logo_path
+                            // eslint-disable-next-line @next/next/no-img-element
+                            ? <img src={shopImageUrl(sh.logo_path)!} alt="" className="av" width={52} height={52} style={{ width: 52, height: 52, objectFit: 'cover' }} />
+                            : <span className="av" style={{ width: 52, height: 52, background: TONES[i % TONES.length] }}>{sh.name.slice(0, 1).toUpperCase()}</span>}
+                          <b>{sh.name}</b>
+                          {sh.description && <span>{sh.description.slice(0, 70)}</span>}
+                          {sh.town?.name && <em>{sh.town.name === 'San Vicente' ? 'Port Barton' : sh.town.name}</em>}
+                        </Link>))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="biz-empty">
+                    <Icon name="store" size={40} stroke={1.5} />
+                    <b>{t('bizFirst')}</b>
+                    <span>{t('bizFirstText')}</span>
+                  </div>)}
+              </div>
+            </div>
+          </section>
+        </div>
 
         <div className="kband" aria-hidden="true"><div className="kbt">{bandRow.map((w, i) => <b key={i} className="kw"><em>{w}</em><i /></b>)}</div></div>
 
@@ -167,29 +224,12 @@ export async function ProtoHome() {
                 {[0, 1].map((rep) => feed.map((e, i) => (
                   <Link key={`${rep}-${e.id}`} href={`/listing/${e.id}`} className="tk" aria-hidden={rep === 1 || undefined} tabIndex={rep === 1 ? -1 : undefined}>
                     <span className="av" style={{ width: 26, height: 26, fontSize: 11, background: TONES[i % TONES.length] }}>{(e.seller?.display_name ?? '?').slice(0, 1).toUpperCase()}</span>
-                    <b>{e.seller?.display_name ?? '—'}</b> {t('posted')} <b>{e.title}</b> {t('inTown')} {e.town?.name === 'San Vicente' ? 'Port Barton' : e.town?.name} · <span className="muted">{ago(e.created_at)}</span>
+                    <b>{e.seller?.display_name ?? '—'}</b> {t('posted')} <b>{e.title}</b> {t('inTown')} {e.town?.name === 'San Vicente' ? 'Port Barton' : e.town?.name}{ago(e.created_at) && <> · <span className="muted">{ago(e.created_at)}</span></>}
                   </Link>)))}
               </div></div>
             </div>)}
 
-          {shops.length > 0 && (
-            <section className="band">
-              <div className="sec rv in"><h2>{t('shops')}</h2></div>
-              <div className="row">
-                {shops.map((s, i) => (
-                  <Link key={s.id} href={`/shop/${s.id}`} style={{ width: 260, border: '1px solid var(--line)', background: 'var(--card)', borderRadius: 20, overflow: 'hidden', padding: 0, textAlign: 'left', color: 'var(--t)', display: 'block' }}>
-                    <div style={{ height: 84, background: '#F2F1ED' }} />
-                    <div style={{ padding: '0 16px 16px', marginTop: -26, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                      {s.logo_path
-                        // eslint-disable-next-line @next/next/no-img-element
-                        ? <img src={shopImageUrl(s.logo_path)!} alt="" className="av" style={{ width: 52, height: 52, border: '3px solid var(--card)', objectFit: 'cover' }} />
-                        : <span className="av" style={{ width: 52, height: 52, border: '3px solid var(--card)', background: TONES[i % TONES.length] }}>{s.name.slice(0, 1).toUpperCase()}</span>}
-                      <b style={{ fontSize: 16 }}>{s.name}</b>
-                      {s.description && <span className="muted" style={{ fontSize: 13 }}>{s.description.slice(0, 60)}</span>}
-                    </div>
-                  </Link>))}
-              </div>
-            </section>)}
+
 
           {popular.length > 0 && (
             <>

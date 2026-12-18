@@ -4,18 +4,16 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { setLocale } from '@/app/actions';
-import cats from '@/data/categories.json';
-import { Icon, type IconName } from '../Icon';
+import { Icon } from '../Icon';
 import { Flag } from '../Flag';
 import { PgLogo } from './PgLogo';
 
 const LANGS = ['tl', 'en', 'es'] as const;
 
-export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, activeCat }: {
-  signedIn: boolean; initial: string; avatar: string | null; unread: number; chatUnread: number; town: string; activeCat?: string;
+export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, hideSearch }: {
+  signedIn: boolean; initial: string; avatar: string | null; unread: number; chatUnread: number; town: string; activeCat?: string; hideSearch?: boolean;
 }) {
   const t = useTranslations('pg');
-  const tc = useTranslations('categories');
   const tl = useTranslations('languages');
   const locale = useLocale() as 'tl' | 'en' | 'es';
   const router = useRouter();
@@ -29,18 +27,33 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
     document.addEventListener('keydown', onKey); document.addEventListener('mousedown', onDown);
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDown); };
   }, [open]);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > last + 6 && y > 140) setHidden(true);
+      else if (y < last - 4 || y < 60) setHidden(false);
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => { if (hidden && open) setOpen(false); }, [hidden, open]);
   const choose = (l: string) => start(async () => { await setLocale(l); setOpen(false); router.refresh(); });
   return (
-    <header className="hdr">
+    <header className={`hdr${hidden ? ' hdr-hide' : ''}${hideSearch ? ' nosearch' : ''}`}>
       <div className="wrap">
         <div className="row1">
           <PgLogo />
-          <form className="sbox" action="/search" method="get" role="search">
+          {hideSearch ? <span className="grow" /> : <form className="sbox" action="/search" method="get" role="search">
             <label htmlFor="gq" className="sr">{t('search')}</label>
             <Icon name="search" size={20} />
             <input id="gq" name="q" type="search" autoComplete="off" maxLength={60} placeholder={t('searchPh')} />
-          </form>
-          <Link className="pill hide-s" href="/search" aria-label={t('myTown')}><Icon name="pin" size={16} />{town}<Icon name="down" size={14} /></Link>
+          </form>}
+          <Link className="hlink hide-s" href="/categories">{t('categories')}</Link>
+          <Link className="hlink hide-s" href="/#negocios">{t('business')}</Link>
+          <Link className="pill hide-s" href="/map" aria-label={t('myTown')}><Icon name="pin" size={16} />{town}<Icon name="down" size={14} /></Link>
           <span ref={menuRef} style={{ position: 'relative' }}>
             <button className="hbtn" type="button" aria-label={t('language')} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
               <Flag code={locale} size={22} /><span className="hide-s" style={{ fontWeight: 700, fontSize: 13 }}>{locale.toUpperCase()}</span>
@@ -66,11 +79,6 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
             </Link>
           ) : <Link className="btn" href="/signin" style={{ textDecoration: 'none' }}>{t('signIn')}</Link>}
         </div>
-        <nav className="catbar" aria-label={t('categories')}>
-          {cats.map((c) => (
-            <div key={c.id}><Link className={`c ${activeCat === c.id ? 'on' : ''}`} href={`/search?cat=${c.id}`}><Icon name={c.icon as IconName} size={16} />{tc(c.id)}</Link></div>
-          ))}
-        </nav>
       </div>
     </header>
   );

@@ -51,33 +51,36 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
             <Icon name="search" size={20} />
             <input id="gq" name="q" type="search" autoComplete="off" maxLength={60} placeholder={t('searchPh')} />
           </form>}
-          <Link className="hlink hide-s" href="/categories">{t('categories')}</Link>
-          <Link className="hlink hide-s" href="/#negocios">{t('business')}</Link>
-          <Link className="pill hide-s" href="/map" aria-label={t('myTown')}><Icon name="pin" size={16} />{town}<Icon name="down" size={14} /></Link>
+          <Link className="btn hsell" href="/sell" style={{ textDecoration: 'none' }}><Icon name="plus" size={18} /><span>{t('sell')}</span></Link>
+          {!signedIn && <Link className="hsign" href="/signin">{t('signIn')}</Link>}
           <span ref={menuRef} style={{ position: 'relative' }}>
-            <button className="hbtn" type="button" aria-label={t('language')} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
-              <Flag code={locale} size={22} /><span className="hide-s" style={{ fontWeight: 700, fontSize: 13 }}>{locale.toUpperCase()}</span>
+            <button className="hbtn hmenu" type="button" aria-label={t('menu')} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
+              {signedIn
+                ? (avatar
+                  // eslint-disable-next-line @next/next/no-img-element
+                  ? <img src={avatar} alt="" width={36} height={36} style={{ borderRadius: '50%', objectFit: 'cover' }} />
+                  : <span className="av" style={{ width: 36, height: 36, fontSize: 15, background: '#00957F' }}>{initial}</span>)
+                : <Icon name="menu" size={22} />}
+              {(unread + chatUnread) > 0 && <span className="dot" />}
             </button>
             {open && (
-              <div style={{ position: 'absolute', right: 0, top: 48, minWidth: 180, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, boxShadow: '0 18px 40px rgba(16,40,35,.16)', padding: 6, zIndex: 60 }}>
-                {LANGS.map((l) => (
-                  <button key={l} type="button" onClick={() => choose(l)} aria-current={l === locale ? 'true' : undefined}
-                    style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', border: 0, background: l === locale ? 'var(--l2)' : 'none', borderRadius: 10, padding: '10px 12px', fontWeight: 600 }}>
-                    <Flag code={l} size={22} />{tl(l)}
-                  </button>))}
+              <div className="hpanel" role="menu">
+                <Link role="menuitem" href="/categories" onClick={() => setOpen(false)}>{t('categories')}</Link>
+                <Link role="menuitem" href="/#negocios" onClick={() => setOpen(false)}>{t('business')}</Link>
+                <Link role="menuitem" href="/map" onClick={() => setOpen(false)}><Icon name="pin" size={16} />{town}</Link>
+                <hr />
+                <Link role="menuitem" href="/inbox" onClick={() => setOpen(false)}>{t('messages')}{chatUnread > 0 && <span className="cnt" style={{ position: 'static', marginLeft: 'auto' }}>{chatUnread}</span>}</Link>
+                <Link role="menuitem" href="/notifications" onClick={() => setOpen(false)}>{t('notifications')}{unread > 0 && <span className="cnt" style={{ position: 'static', marginLeft: 'auto' }}>{unread}</span>}</Link>
+                {signedIn && <Link role="menuitem" href="/me" onClick={() => setOpen(false)}>{t('profile')}</Link>}
+                <hr />
+                <div className="hlang" role="group" aria-label={t('language')}>
+                  {LANGS.map((l) => (
+                    <button key={l} type="button" onClick={() => choose(l)} aria-current={l === locale ? 'true' : undefined} aria-label={tl(l)} title={tl(l)}>
+                      <Flag code={l} size={20} />{l.toUpperCase()}
+                    </button>))}
+                </div>
               </div>)}
           </span>
-          <Link className="hbtn" href="/notifications" aria-label={t('notifications')}><Icon name="bell" size={20} />{unread > 0 && <span className="dot" />}</Link>
-          <Link className="hbtn hide-s" href="/inbox" aria-label={t('messages')}><Icon name="chat" size={20} />{chatUnread > 0 && <span className="cnt">{chatUnread}</span>}</Link>
-          <Link className="btn hide-s" href="/sell" style={{ textDecoration: 'none' }}><Icon name="plus" size={18} />{t('sell')}</Link>
-          {signedIn ? (
-            <Link className="hbtn" href="/me" aria-label={t('profile')}>
-              {avatar
-                // eslint-disable-next-line @next/next/no-img-element
-                ? <img src={avatar} alt="" width={36} height={36} style={{ borderRadius: '50%', objectFit: 'cover' }} />
-                : <span className="av" style={{ width: 36, height: 36, fontSize: 15, background: '#00957F' }}>{initial}</span>}
-            </Link>
-          ) : <Link className="btn" href="/signin" style={{ textDecoration: 'none' }}>{t('signIn')}</Link>}
         </div>
       </div>
     </header>

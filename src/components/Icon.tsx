@@ -45,6 +45,7 @@ const PATHS = {
   hammer: '<path d="M14 5l5 5-3 3-5-5zM13 11L4 20"/><path d="M11 4l3 3"/>',
   paw: '<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c3 0 5 3 5 5a2.5 2.5 0 0 1-3 2c-1-.3-1.5-.5-2-.5s-1 .2-2 .5a2.5 2.5 0 0 1-3-2c0-2 2-5 5-5z"/>',
   gamepad: '<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5M16 11h.01M18 14h.01"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   dots: '<path d="M6 12h.01M12 12h.01M18 12h.01"/>',
   camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',

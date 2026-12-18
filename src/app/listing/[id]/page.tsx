@@ -11,6 +11,7 @@ import { createClient } from '@/lib/supabase/server';
 import { photoUrl } from '@/lib/listings';
 import { levelFor } from '@/lib/levels';
 import { ListingActions } from './ListingActions';
+import { RemoveListing } from './RemoveListing';
 import { ContactButton } from './ContactButton';
 import Link from 'next/link';
 import { Avatar } from '@/components/Avatar';
@@ -77,6 +78,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
             {isOwner ? (
               <div className="box"><b>{tp('yourListing')}</b>
                 {['available', 'reserved', 'paused'].includes(l.status) && <div style={{ marginTop: 12 }}><Link href={`/listing/${id}/edit`} className="btn" style={{ textDecoration: 'none' }}>{tp('edit')}</Link></div>}
+                {['available', 'reserved', 'paused'].includes(l.status) && <RemoveListing listingId={id} />}
                 <p className="muted" style={{ margin: '10px 0 0', fontSize: 14 }}>{tch('ownListing')}</p>
               </div>
             ) : (

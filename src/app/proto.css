@@ -614,3 +614,13 @@
 .pg footer a[style]:hover,.pg footer .fg a:hover{color:#fff!important}
 .pg footer .wrap[style]{color:#8FC2B8!important;border-top-color:rgba(255,255,255,.14)!important}
 .pg footer{border-top:0}
+/* Hero v2: clean mint sky on top, sharp photo band at the bottom under the wave */
+.pg .h2o{background:radial-gradient(70% 60% at 20% 10%,#FFFFFF 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#CFF1E8 0%,#E3F4EF 55%,#F2FAF7 100%)!important}
+.pg .h2o:after{top:auto!important;height:min(46%,380px)!important;opacity:1!important;background-position:50% 60%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%)!important;mask-image:linear-gradient(180deg,transparent 0%,#000 38%)!important}
+.pg .h2o .in{padding-bottom:190px!important}
+.pg .h2o .stats{background:transparent;backdrop-filter:none;padding:0;border-radius:0}
+.pg .h2o .stats span{color:#46605A}
+@media (max-width:980px){.pg .h2o:after{height:260px!important}.pg .h2o .in{padding-bottom:150px!important}}
+.pg .h2o:after{height:min(34%,300px)!important}
+.pg .h2o .in{padding-bottom:250px!important}
+@media (max-width:980px){.pg .h2o:after{height:220px!important}.pg .h2o .in{padding-bottom:210px!important}}

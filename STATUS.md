@@ -39,7 +39,7 @@ Lo que falta son cuentas, claves y decisiones tuyas y la **prueba contra un Supa
 
 ## Decisiones que necesito que confirmes (el brief pide preguntar antes)
 1. **Capacitor carga la web desplegada** (`server.url` a Vercel) en vez de empaquetar una exportación estática. Ventaja: una sola base y actualizaciones sin pasar por las tiendas; riesgo: Apple exige valor nativo real (push, cámara, ubicación — ya previstos) y depende de conexión. ¿De acuerdo?
-2. **`appId` = `ph.gustomo.app`** es un marcador; es permanente en las tiendas. ¿Cuál quieres?
+2. **`appId` = `com.gustomoph.app`** es un marcador; es permanente en las tiendas. ¿Cuál quieres?
 3. **Referidos "₱50 por amigo"**: ¿cómo se cobra ese valor? (¿crédito para comprar Boost/planes? ¿retiro? ) Está la tabla `referrals`, falta la regla.
 4. **Mapa**: Mapbox o Google Maps (el selector ya tiene "Marcar en el mapa" deshabilitado hasta tenerlo).
 5. **Precios de anuncios** (₱1,500 / 800 / 600 por semana) vienen del prototipo; el brief no los menciona. ¿Se mantienen los anuncios?

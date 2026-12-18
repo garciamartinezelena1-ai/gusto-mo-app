@@ -8,7 +8,7 @@ const url = process.env.CAP_SERVER_URL;
 if (url && !url.startsWith('https://')) throw new Error('CAP_SERVER_URL must start with https://');
 
 const config: CapacitorConfig = {
-  appId: 'ph.gustomo.app',
+  appId: 'com.gustomoph.app',
   appName: 'Gusto Mo',
   webDir: 'cap-www',
   backgroundColor: '#F2FAF7',

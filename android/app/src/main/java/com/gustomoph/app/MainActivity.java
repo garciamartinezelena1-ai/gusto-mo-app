@@ -1,4 +1,4 @@
-package ph.gustomo.app;
+package com.gustomoph.app;
 
 import com.getcapacitor.BridgeActivity;
 

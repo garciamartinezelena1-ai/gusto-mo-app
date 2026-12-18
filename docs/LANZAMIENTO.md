@@ -21,7 +21,7 @@ Con A hecho, la gente ya puede usar Gusto Mo desde el navegador y "Añadir a pan
 
 ## B. Android (Google Play)
 1. Cuenta de desarrollador de Google Play (pago único, comprobar el precio actual) y, si es cuenta personal nueva, **prueba cerrada con 12 testers durante 14 días** antes de publicar.
-2. Decidir el **appId definitivo** (hoy `ph.gustomo.app`, provisional y permanente una vez subido).
+2. Decidir el **appId definitivo** (hoy `com.gustomoph.app`, provisional y permanente una vez subido).
 3. Firebase: proyecto + `google-services.json` en `android/app/` (para push).
 4. Compilar en tu ordenador con Android Studio (aquí no hay Android SDK): pasos en `docs/PUBLICAR_ANDROID_IOS.md`.
 5. Ficha de la tienda: textos y capturas en `store/`. Cuenta de prueba para los revisores (sección 6 de esa guía).

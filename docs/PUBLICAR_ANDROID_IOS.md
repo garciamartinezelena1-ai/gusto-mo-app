@@ -7,9 +7,9 @@ Este documento es la guía completa. Estado real al escribirlo: **los proyectos 
 ## 1. Qué está listo y qué falta (leer primero)
 
 ### Listo en esta carpeta
-- Proyecto Android (`android/`) y proyecto iOS (`ios/`) generados con Capacitor 8, con el id `ph.gustomo.app` (provisional).
+- Proyecto Android (`android/`) y proyecto iOS (`ios/`) generados con Capacitor 8, con el id `com.gustomoph.app` (provisional).
 - Iconos y pantallas de carga en todos los tamaños (Android adaptativo, iOS, modo oscuro).
-- Permisos y textos: cámara, galería, ubicación aproximada, notificaciones, enlace de retorno `ph.gustomo.app://auth/callback`.
+- Permisos y textos: cámara, galería, ubicación aproximada, notificaciones, enlace de retorno `com.gustomoph.app://auth/callback`.
 - Código nativo en la app: cámara y galería para las fotos de los anuncios, ubicación aproximada reducida al pueblo en el dispositivo, registro de notificaciones push, inicio de sesión con Google por el navegador del sistema.
 - Borrado de cuenta dentro de la app (`Ajustes > Eliminar mi cuenta`) y página pública `/account-deletion`.
 - Firma de la versión de Android preparada (lee `android/keystore.properties`, que nunca se sube).
@@ -35,8 +35,8 @@ No tiene sentido enviar antes de que esto esté hecho: las dos tiendas rechazan 
 ## 2. Preparar el entorno (una vez)
 
 1. **Web desplegada**: sube el código a GitHub, impórtalo en Vercel, añade las variables `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Anota la URL (ej. `https://app.gustomo.com`).
-2. **Supabase**: aplica las migraciones (`supabase db push`), configura Auth según `docs/CONFIGURACION.md`, añade `ph.gustomo.app://auth/callback` en *Authentication > URL Configuration > Redirect URLs*, y despliega las funciones (`supabase functions deploy delete-account`).
-3. **Firebase** (gratis): crea un proyecto en console.firebase.google.com y añade una app Android con el id `ph.gustomo.app`. Descarga `google-services.json` y colócalo en `android/app/google-services.json` (no se sube a GitHub).
+2. **Supabase**: aplica las migraciones (`supabase db push`), configura Auth según `docs/CONFIGURACION.md`, añade `com.gustomoph.app://auth/callback` en *Authentication > URL Configuration > Redirect URLs*, y despliega las funciones (`supabase functions deploy delete-account`).
+3. **Firebase** (gratis): crea un proyecto en console.firebase.google.com y añade una app Android con el id `com.gustomoph.app`. Descarga `google-services.json` y colócalo en `android/app/google-services.json` (no se sube a GitHub).
 4. En tu ordenador: Node 20+, y `npm install`.
 
 Después de cualquier cambio de configuración nativa:
@@ -122,7 +122,7 @@ Se hacen con la app funcionando con datos reales (no antes). Tamaño recomendado
 1. En un Mac: `npm install`, `CAP_SERVER_URL=https://TU-DOMINIO npm run cap:sync`, `npm run cap:ios` (abre `ios/App/App.xcodeproj`).
 2. Target **App > Signing & Capabilities**: elige tu *Team* y marca *Automatically manage signing*.
 3. **+ Capability > Push Notifications** (obligatorio para los avisos). Capacidad *Background Modes > Remote notifications* ya declarada en `Info.plist`.
-4. Confirma el *Bundle Identifier* (`ph.gustomo.app` provisional).
+4. Confirma el *Bundle Identifier* (`com.gustomoph.app` provisional).
 5. **Notificaciones**: en developer.apple.com > *Keys* crea una clave APNs (`.p8`) y súbela en Firebase > *Project settings > Cloud Messaging > Apple app configuration*. No subas el `.p8` a GitHub.
 
 ### 4.3 Subir a TestFlight

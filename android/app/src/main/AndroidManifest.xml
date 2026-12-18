@@ -19,12 +19,12 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- OAuth / magic-link return: ph.gustomo.app://auth/callback (see src/components/NativeBridge.tsx) -->
+            <!-- OAuth / magic-link return: com.gustomoph.app://auth/callback (see src/components/NativeBridge.tsx) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="ph.gustomo.app" android:host="auth" />
+                <data android:scheme="com.gustomoph.app" android:host="auth" />
             </intent-filter>
         </activity>
 

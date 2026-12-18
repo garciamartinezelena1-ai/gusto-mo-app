@@ -5,7 +5,7 @@ export const isNative = () => typeof window !== 'undefined' && Capacitor.isNativ
 export const nativePlatform = () => Capacitor.getPlatform() as 'android' | 'ios' | 'web';
 
 /** Deep-link used to come back from the system browser after Google sign-in. Must match Info.plist / AndroidManifest. */
-export const OAUTH_REDIRECT = 'ph.gustomo.app://auth/callback';
+export const OAUTH_REDIRECT = 'com.gustomoph.app://auth/callback';
 
 async function toFile(webPath: string, name: string): Promise<File> {
   const blob = await (await fetch(webPath)).blob();

@@ -12,7 +12,7 @@
    Sin proveedor de SMS el móvil NO funciona. Prueba con números reales de Globe, Smart y DITO antes de lanzar.
 3. **Providers → Google:** crea credenciales OAuth en Google Cloud y pega Client ID y Secret.
    Android nativo: Google bloquea el login dentro de un WebView; se resuelve con el inicio de sesión nativo (pendiente de implementar y probar).
-4. **URL Configuration:** Site URL = tu dominio; Redirect URLs = `https://TU-DOMINIO/auth/callback` y `ph.gustomo.app://auth/callback`.
+4. **URL Configuration:** Site URL = tu dominio; Redirect URLs = `https://TU-DOMINIO/auth/callback` y `com.gustomoph.app://auth/callback`.
 5. **SMTP Settings:** conecta un servicio de correo propio (Resend o Brevo). El correo incluido en Supabase es solo para pruebas y está muy limitado.
 6. **Rate limits y captcha:** limita códigos por hora y activa captcha (Cloudflare Turnstile o hCaptcha) para evitar abuso del SMS.
 

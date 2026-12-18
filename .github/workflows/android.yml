@@ -1,0 +1,46 @@
+name: Android build
+# Manual: GitHub > Actions > "Android build" > Run workflow.
+# Produces (1) a debug APK to install on a phone and test, and (2) a release .aab for Google Play
+# when the signing secrets exist (ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD).
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: Public https URL of the web app the app will load
+        default: https://gusto-mo-app.vercel.app
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run assets:native || echo "assets step skipped"
+      - run: npm run cap:sync
+        env: { CAP_SERVER_URL: '${{ inputs.server_url }}' }
+      - name: Debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: { name: gustomo-debug-apk, path: android/app/build/outputs/apk/debug/*.apk }
+      - name: Release AAB (only if signing secrets exist)
+        if: ${{ env.KS != '' }}
+        working-directory: android
+        run: |
+          echo "$KS" | base64 -d > upload.jks
+          cat > keystore.properties <<P
+          storeFile=upload.jks
+          storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
+          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
+          P
+          ./gradlew bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: ${{ env.KS != '' }}
+        with: { name: gustomo-release-aab, path: android/app/build/outputs/bundle/release/*.aab }

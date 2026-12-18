@@ -167,3 +167,8 @@ Los revisores no pueden recibir SMS. En Supabase: *Authentication > Providers > 
 - Subir a GitHub: `keystore.properties`, `*.jks`, `google-services.json`, `*.p8`, `.env.local`. Ya están en `.gitignore`.
 - Cambiar el `appId` después de publicar.
 - Usar capturas del prototipo con datos de ejemplo en las tiendas.
+
+## Compilar Android sin Android Studio (GitHub Actions)
+1. GitHub > repositorio gusto-mo-app > pestaña Actions > "Android build" > Run workflow.
+2. Al terminar (unos 5 min), abre la ejecución y descarga **gustomo-debug-apk** (se instala en un móvil Android para probar).
+3. Para el archivo de Google Play (.aab) hacen falta 4 secretos en Settings > Secrets and variables > Actions: ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD (la clave de firma; guárdala en lugar seguro, perderla bloquea las actualizaciones).

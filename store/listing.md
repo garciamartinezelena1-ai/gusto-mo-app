@@ -24,7 +24,7 @@ Sin emojis (norma de marca). Límites: Google Play nombre 30, descripción corta
   Sell second-hand things or offer a service: cleaning and repairs, lessons, rentals, events and more.
 
   FOR LOCALS AND TRAVELLERS
-  Sign in with a mobile number, email or Google. Available in English, Taglish and Spanish.
+  Sign up with your email. Available in English, Taglish and Spanish.
 
   YOUR PRIVACY
   Others only see your town, never your exact address. Report and block anyone.
@@ -47,7 +47,7 @@ Sin emojis (norma de marca). Límites: Google Play nombre 30, descripción corta
   Magbenta ng second-hand o mag-alok ng serbisyo: linis at ayos, lessons, rentals, events at iba pa.
 
   PARA SA LOCALS AT TRAVELLERS
-  Mag-sign in gamit ang mobile number, email o Google. Available sa English, Taglish at Español.
+  Mag-sign up gamit ang email mo. Available sa English, Taglish at Español.
 
   PRIBADO ANG DATA MO
   Bayan mo lang ang nakikita ng iba, hindi ang eksaktong address. Puwedeng mag-report at mag-block.
@@ -70,13 +70,13 @@ Sin emojis (norma de marca). Límites: Google Play nombre 30, descripción corta
   Vende cosas de segunda mano u ofrece un servicio: limpieza y reparaciones, clases, alquileres, eventos y más.
 
   PARA LOCALES Y VIAJEROS
-  Entra con tu móvil, email o Google. Disponible en English, Taglish y Español.
+  Regístrate con tu email. Disponible en English, Taglish y Español.
 
   TU PRIVACIDAD
   Los demás solo ven tu municipio, nunca tu dirección exacta. Puedes denunciar y bloquear.
 
 ## Notas para el revisor (pegar en App Store Connect y Play Console)
-Gusto Mo is a local classifieds marketplace for El Nido and Port Barton (Philippines). Users sign in with a mobile number, email or Google.
+Gusto Mo is a local classifieds marketplace for El Nido and Port Barton (Philippines). Users sign in with an email address.
 Test account: [escribe aquí el número de prueba y su código fijo, ver docs/PUBLICAR_ANDROID_IOS.md sección 6].
 Native features: camera and photo picker for listing photos, approximate location to suggest the nearest town (never stored as coordinates), push notifications for messages and offers.
 User-generated content: users can report and block other users and listings; reports are reviewed by the moderation team. Accounts can be deleted from Me > Delete my account.

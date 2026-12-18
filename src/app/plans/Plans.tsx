@@ -2,9 +2,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
-import { createClient } from '@/lib/supabase/client';
 import { Icon, type IconName } from '@/components/Icon';
 import type { PlanRow } from './page';
+import { PayPanel } from './PayPanel';
 
 const LOOK: Record<PlanRow['code'], { icon: IconName; bg: string; fg: string }> = {
   free: { icon: 'tag', bg: 'var(--bg)', fg: 'var(--m)' },
@@ -15,17 +15,9 @@ const LOOK: Record<PlanRow['code'], { icon: IconName; bg: string; fg: string }> 
 export function Plans({ plans, current, signedIn }: { plans: PlanRow[]; current: string | null; signedIn: boolean }) {
   const t = useTranslations('plans');
   const f = useFormatter();
-  const [busy, setBusy] = useState('');
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const choose = async (code: string) => {
-    setBusy(code); setMsg(null);
-    const { data, error } = await createClient().functions.invoke('checkout', { method: 'POST', body: { kind: 'plan', product_id: code } });
-    setBusy('');
-    // Payments are off until a Philippine provider is connected: the function answers 503/501 and we say so plainly.
-    if (error || !data?.ok) return setMsg({ ok: false, text: t('notOpen') });
-    setMsg({ ok: true, text: t('testDone') });
-  };
+  const [payFor, setPayFor] = useState<string | null>(null);
+  const choose = (code: string) => setPayFor(code);
 
   return (
     <>
@@ -54,13 +46,13 @@ export function Plans({ plans, current, signedIn }: { plans: PlanRow[]; current:
                 ? <Link href="/sell" className="btn ghost" style={{ height: 52, textDecoration: 'none' }}>{t('startSelling')}</Link>
                 : p.code === current ? null
                 : signedIn
-                  ? <button className={`btn ${p.code === 'business' ? 'biz' : ''}`} style={{ height: 52 }} disabled={!!busy} onClick={() => choose(p.code)}>{busy === p.code ? t('working') : t('choose')}</button>
+                  ? <button className={`btn ${p.code === 'business' ? 'biz' : ''}`} style={{ height: 52 }} onClick={() => choose(p.code)}>{t('choose')}</button>
                   : <Link href="/signin" className={`btn ${p.code === 'business' ? 'biz' : ''}`} style={{ height: 52, textDecoration: 'none' }}>{t('signIn')}</Link>}
             </section>
           );
         })}
       </div>
-      {msg && <p className={msg.ok ? 'muted' : 'error'} role="status" style={{ textAlign: 'center', marginTop: 20 }}>{msg.text}</p>}
+      <PayPanel plan={payFor} planName={payFor ? t(`names.${payFor as 'plus'}`) : ''} onClose={() => setPayFor(null)} />
       <p className="muted" style={{ textAlign: 'center', marginTop: 20, fontSize: 14 }}>{t('fine')}</p>
     </>
   );

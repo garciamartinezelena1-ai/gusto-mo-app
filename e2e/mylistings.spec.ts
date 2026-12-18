@@ -105,6 +105,25 @@ test('public profile shows level, listings and honest empty reviews; favourites 
   await ctx.close();
 });
 
+test('manual payment: plan shows accounts, reference and amount, then "I paid"', async ({ browser }) => {
+  const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 412, height: 915 } });
+  await login(ctx, SELLER);
+  const p = await ctx.newPage();
+  await p.route('**/rest/v1/payment_methods*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([{ id: 'm1', label: 'GCash', account_name: 'Test Owner', account_number: '0900 000 0000', note: null }]) }));
+  let sent = false;
+  await p.route('**/rest/v1/rpc/request_manual_payment', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([{ id: 'p1', ref: 'GM-ABC123', amount_centavos: 14900, plan: 'plus', submitted: false }]) }));
+  await p.route('**/rest/v1/rpc/mark_payment_sent', (r) => { sent = true; return r.fulfill({ status: 204, body: '' }); });
+  await p.goto('/plans');
+  await p.getByTestId('plan-plus').getByRole('button', { name: 'Choose' }).click();
+  await expect(p.getByText('GM-ABC123').first()).toBeVisible();
+  await expect(p.getByText('₱149').first()).toBeVisible();
+  await expect(p.getByText('GCash')).toBeVisible();
+  await p.getByRole('button', { name: 'I have paid' }).click();
+  await expect(p.getByText(/Received!/)).toBeVisible();
+  expect(sent).toBe(true);
+  await ctx.close();
+});
+
 test('plans page lists the plans; payments closed message; legal pages have real text', async ({ browser }) => {
   const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 412, height: 915 } });
   await login(ctx, SELLER);
@@ -113,7 +132,7 @@ test('plans page lists the plans; payments closed message; legal pages have real
   await expect(p.getByTestId('plan-free')).toContainText('Up to 7 active listings');
   await expect(p.getByTestId('plan-plus')).toContainText('₱149 / month');
   await expect(p.getByTestId('plan-free')).toContainText('Your plan');
-  await p.route('**/functions/v1/checkout', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"payments_disabled"}' }));
+  await p.route('**/rest/v1/payment_methods*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
   await p.getByTestId('plan-plus').getByRole('button', { name: 'Choose' }).click();
   await expect(p.getByText('Payments are not open yet')).toBeVisible();
   await p.goto('/privacy');

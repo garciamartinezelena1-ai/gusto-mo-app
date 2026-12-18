@@ -30,12 +30,11 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
   useEffect(() => { if (cool <= 0) return; const id = setTimeout(() => setCool(cool - 1), 1000); return () => clearTimeout(id); }, [cool]);
 
   const send = async (id: Identifier) => {
-    if (id.kind === 'invalid') return setErr(t('invalid'));
+    if (id.kind !== 'email') return setErr(t('needEmail'));
     if (!hasSupabase()) return setErr(t('notConfigured'));
     setBusy(true); setErr('');
     const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOtp(
-      id.kind === 'email' ? { email: id.value, options: { shouldCreateUser: true, emailRedirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(next)}` } } : { phone: id.value, options: { shouldCreateUser: true } });
+    const { error } = await supabase.auth.signInWithOtp({ email: id.value, options: { shouldCreateUser: true, emailRedirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(next)}` } });
     setBusy(false);
     if (error) return setErr(t('error'));
     setIdent(id); setStep('code'); setCool(45); setReset((n) => n + 1);

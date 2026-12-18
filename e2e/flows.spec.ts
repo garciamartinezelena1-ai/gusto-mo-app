@@ -15,21 +15,19 @@ test('first visit shows the 3-slide intro, dots + back work, Browse leads home',
   await expect(page).toHaveURL(/localhost:3100\/$/);
 });
 
-test('sign-in auto-detects phone/email, rejects junk, and reaches the code step (OTP endpoint mocked)', async ({ page, context }) => {
+test('sign-in is email only: junk and phone numbers are rejected, an email gets a sign-in link', async ({ page, context }) => {
   await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }]);
   await page.route('**/auth/v1/otp**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await page.goto('/signin');
-  await page.getByRole('tab', { name: 'Link sa email o mobile' }).click();
-  await page.getByLabel('Mobile number o email').fill('hello');
+  await page.getByRole('tab', { name: 'Link sa email' }).click();
+  await page.getByLabel('Email', { exact: true }).fill('hello');
   await page.getByRole('button', { name: 'Ipadala', exact: true }).click();
-  await expect(page.locator('p.error')).toContainText('Hindi valid');
-  await page.getByLabel('Mobile number o email').fill('0917 123 4567');
+  await expect(page.locator('p.error')).toBeVisible();
+  await page.getByLabel('Email', { exact: true }).fill('0917 123 4567');
   await page.getByRole('button', { name: 'Ipadala', exact: true }).click();
-  await expect(page.getByText('Pinadala sa +639171234567')).toBeVisible();
-  await expect(page.getByLabel('Digit 6')).toBeVisible();
-  // email: a sign-in link is sent, so there are no code boxes
-  await page.getByRole('button', { name: 'Palitan ang number/email' }).click();
-  await page.getByLabel('Mobile number o email').fill('ana@example.com');
+  await expect(page.locator('p.error')).toBeVisible();
+  await expect(page.getByLabel('Digit 1')).toHaveCount(0);
+  await page.getByLabel('Email', { exact: true }).fill('ana@example.com');
   await page.getByRole('button', { name: 'Ipadala', exact: true }).click();
   await expect(page.getByTestId('email-link-note')).toContainText('ana@example.com');
   await expect(page.getByLabel('Digit 1')).toHaveCount(0);

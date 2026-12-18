@@ -41,9 +41,9 @@
   },
   "auth": {
     "title": "Iniciar sesión",
-    "subtitle": "Introduce tu móvil o email. Te enviaremos un código (móvil) o un enlace de acceso (email).",
-    "field": "Móvil o email",
-    "placeholder": "09XX XXX XXXX o email@example.com",
+    "subtitle": "Escribe tu email. Te enviaremos un enlace de acceso.",
+    "field": "Email",
+    "placeholder": "email@example.com",
     "sendCode": "Enviar",
     "google": "Continuar con Google",
     "codeTitle": "Introduce el código",
@@ -61,7 +61,7 @@
     "notConfigured": "El servidor aún no está conectado. Faltan los ajustes de Supabase.",
     "terms": "Al continuar aceptas los <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>.",
     "tabPassword": "Email y contraseña",
-    "tabLink": "Enlace por email o móvil",
+    "tabLink": "Enlace por email",
     "subtitlePw": "Entra con tu email y una contraseña. Te quedas conectado en este dispositivo.",
     "emailField": "Email",
     "password": "Contraseña",
@@ -346,7 +346,12 @@
     "previewTitle": "Vista previa",
     "previewNote": "Así verán tu anuncio los compradores.",
     "photoFail": "Tu anuncio está guardado, pero algunas fotos no se pudieron subir. Vuelve a añadirlas aquí.",
-    "priceMax": "El precio máximo es ₱10.000.000. Revisa que no tenga ceros de más."
+    "priceMax": "El precio máximo es ₱10.000.000. Revisa que no tenga ceros de más.",
+    "confirmTitle": "Confirma tu email para vender",
+    "confirmText": "Te enviamos un correo de confirmación. Ábrelo y pulsa el enlace; luego vuelve aquí. Mira también en spam.",
+    "resendMail": "Reenviar correo",
+    "mailSent": "Correo enviado. Revisa tu bandeja y el spam.",
+    "mailErr": "No se pudo enviar ahora. Inténtalo en unos minutos."
   },
   "listing": {
     "status": {

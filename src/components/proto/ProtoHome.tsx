@@ -149,8 +149,8 @@ export async function ProtoHome() {
         </section>
 
         <section className="wrap homecats" id="categories" aria-labelledby="hc-h">
-          <div className="phhead"><h2 id="hc-h">{t('catsTitle')}</h2><p>{t('catsSub')}</p></div>
-          <CategoryGrid />
+          <div className="phhead"><h2 id="hc-h">{t('catsTitle')}</h2><Link href="/categories" className="seeall">{t('seeAll')}</Link></div>
+          <CategoryGrid twoRows />
         </section>
 
         <div className="wrap">

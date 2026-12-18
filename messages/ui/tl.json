@@ -116,7 +116,12 @@
     "pickBarangay": "Pumili ng barangay (opsyonal)",
     "town": "Bayan",
     "barangay": "Barangay",
-    "mapSoon": "Mapa: darating kapag nakakonekta na ang map provider."
+    "mapSoon": "Mapa: darating kapag nakakonekta na ang map provider.",
+    "townTitle": "Saang bayan?",
+    "soon": "Malapit na",
+    "zoneTitle": "Lugar",
+    "back": "Palitan ang bayan",
+    "wholeTown": "Buong {town} (walang partikular na lugar)"
   },
   "home": {
     "greeting": "Kumusta!",
@@ -340,7 +345,8 @@
     "removePhoto": "Alisin ang litrato",
     "previewTitle": "Preview",
     "previewNote": "Ganito makikita ng mga mamimili ang listing mo.",
-    "photoFail": "Na-save ang listing mo, pero may mga litratong hindi na-upload. Idagdag ulit dito."
+    "photoFail": "Na-save ang listing mo, pero may mga litratong hindi na-upload. Idagdag ulit dito.",
+    "priceMax": "Ang pinakamataas na presyo ay ₱10,000,000. Tingnan kung sobra ang zero."
   },
   "listing": {
     "status": {

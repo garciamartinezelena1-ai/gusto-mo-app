@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 import { toCentavos } from '@/lib/money';
 import { isNative, pickPhotos, takePhoto } from '@/lib/native';
 import { Icon } from '@/components/Icon';
-import { LocationPicker, type PickedPlace } from '@/components/LocationPicker';
+import { LocationPicker, placeText, type PickedPlace } from '@/components/LocationPicker';
 import cats from '@/data/categories.json';
 
 const CONDITIONS = ['brand_new', 'like_new', 'used'] as const;
@@ -60,6 +60,7 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
       const miss = [title.trim().length < 3 && t('itemTitle'), (price === '' || !(pesos >= 0)) && t('price'), !cat && t('category'), cat && !sub && t('subcategory'), !place?.town && t('place')].filter(Boolean);
       return setErr(miss.length ? t('missing', { list: miss.join(', ') }) : t('invalid'));
     }
+    if (pesos > 10_000_000) return setErr(t('priceMax'));
     setBusy(true); setErr('');
     const supabase = createClient();
     const id = initial?.id ?? crypto.randomUUID();
@@ -77,7 +78,7 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
       const { error } = initial
         ? await supabase.from('listings').update(fields).eq('id', id)
         : await supabase.from('listings').insert({ id, seller_id: userId, ...fields });
-      if (error) { setBusy(false); return setErr(error.message.includes('listing_limit_reached') ? t('limit') : t('error')); }
+      if (error) { setBusy(false); return setErr(error.message.includes('listing_limit_reached') ? t('limit') : /price_centavos|out of range/.test(error.message) ? t('priceMax') : t('error')); }
 
       if (initial) {
         const gone = initial.photos.filter((p) => !kept.some((k) => k.path === p.path));
@@ -112,7 +113,7 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
   const pPhoto = kept[0]?.url ?? previewUrl;
   const pCat = cats.find((c) => c.id === cat);
   const pPrice = Number(price);
-  const pPlace = place ? [place.barangay, place.town].filter(Boolean).join(', ') : '';
+  const pPlace = placeText(place);
 
   return (
     <div className="wrap">
@@ -149,7 +150,7 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
       </div>
       <div className="field"><label htmlFor="t">{t('itemTitle')}</label><input id="t" className="input" maxLength={100} value={title} placeholder={t('itemTitlePh')} onChange={(e) => setTitle(e.target.value)} /></div>
       <div className="field"><label htmlFor="d">{t('description')}</label><textarea id="d" className="input" rows={4} maxLength={2000} value={desc} placeholder={t('descriptionPh')} onChange={(e) => setDesc(e.target.value)} /></div>
-      <div className="field"><label htmlFor="p">{t('price')}</label><input id="p" className="input" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value.replace(/[^\d.]/g, ''))} /></div>
+      <div className="field"><label htmlFor="p">{t('price')}</label><input id="p" className="input" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value.replace(/[^\d.]/g, ''))} aria-describedby="pmax" /><span id="pmax" className="help">≤ ₱10,000,000</span></div>
       <div className="field"><label htmlFor="c">{t('category')}</label>
         <select id="c" className="input" value={cat} onChange={(e) => { setCat(e.target.value); setSub(''); }}>
           <option value="">{t('pick')}</option>{cats.map((c) => <option key={c.id} value={c.id}>{tc(c.id)}</option>)}</select></div>
@@ -163,7 +164,7 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
         </div></div>
       <div className="field"><label htmlFor="pl">{t('place')}</label>
         <button id="pl" type="button" className="input" style={{ textAlign: 'left', display: 'flex', gap: 8, alignItems: 'center' }} onClick={() => setOpen(true)}>
-          <Icon name="pin" size={18} /><span style={{ flex: 1 }}>{place ? [place.barangay, place.town].filter(Boolean).join(', ') : t('pick')}</span></button></div>
+          <Icon name="pin" size={18} /><span style={{ flex: 1 }}>{place ? placeText(place) : t('pick')}</span></button></div>
       {([['pickup', pickup, setPickup], ['delivery', delivery, setDelivery], ['lot', lot, setLot]] as const).map(([k, v, set]) => (
         <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span>{t(k)}</span>

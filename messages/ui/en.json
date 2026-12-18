@@ -116,7 +116,12 @@
     "pickBarangay": "Pick a barangay (optional)",
     "town": "Town",
     "barangay": "Barangay",
-    "mapSoon": "Map: coming once the map provider is connected."
+    "mapSoon": "Map: coming once the map provider is connected.",
+    "townTitle": "Which town?",
+    "soon": "Coming soon",
+    "zoneTitle": "Area",
+    "back": "Change town",
+    "wholeTown": "All of {town} (no specific area)"
   },
   "home": {
     "greeting": "Hello!",
@@ -340,7 +345,8 @@
     "removePhoto": "Remove photo",
     "previewTitle": "Preview",
     "previewNote": "This is how your listing will look to buyers.",
-    "photoFail": "Your listing is saved, but some photos could not be uploaded. Add them again here."
+    "photoFail": "Your listing is saved, but some photos could not be uploaded. Add them again here.",
+    "priceMax": "The maximum price is ₱10,000,000. Check for extra zeros."
   },
   "listing": {
     "status": {

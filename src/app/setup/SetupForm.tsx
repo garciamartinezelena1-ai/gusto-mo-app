@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { Icon } from '@/components/Icon';
-import { LocationPicker, type PickedPlace } from '@/components/LocationPicker';
+import { LocationPicker, placeText, type PickedPlace } from '@/components/LocationPicker';
 
 export function SetupForm({ initialName, userId }: { initialName: string; userId: string }) {
   const t = useTranslations('setup');
@@ -20,7 +20,7 @@ export function SetupForm({ initialName, userId }: { initialName: string; userId
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
 
-  const placeLabel = place ? [place.barangay, place.town, place.freeText].filter(Boolean).join(', ') : '';
+  const placeLabel = placeText(place);
   const valid = name.trim().length >= 2 && !!place;
 
   const submit = async () => {

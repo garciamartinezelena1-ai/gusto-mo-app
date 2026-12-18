@@ -1,62 +1,73 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TOWNS, nearestTown, searchPlaces } from '@/lib/geo';
-import { getApproxPosition } from '@/lib/native';
+import { TOWNS } from '@/lib/geo';
 import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 
 export type PickedPlace = { town: string | null; barangay: string | null; freeText: string | null };
 
+/** Launch places. Port Barton is a barangay of San Vicente, so it is filed under San Vicente. */
+const LAUNCH = [
+  { key: 'El Nido', db: 'El Nido', label: 'El Nido', first: null as string | null },
+  { key: 'Port Barton', db: 'San Vicente', label: 'Port Barton', first: 'Port Barton' as string | null },
+];
+const SOON = TOWNS.map((t) => t.name).filter((n) => n !== 'El Nido' && n !== 'San Vicente').sort((a, b) => a.localeCompare(b));
+
+/** Human label for a picked place ("San Vicente" is shown as Port Barton). */
+export const placeText = (p: PickedPlace | null) => {
+  if (!p) return '';
+  if (p.freeText) return p.freeText;
+  const town = p.town === 'San Vicente' ? 'Port Barton' : p.town;
+  const zone = p.barangay && p.barangay !== 'Port Barton' ? p.barangay.replace(/ \(Barangay \d\)| Pob\./g, '').trim() : '';
+  return [zone, town].filter(Boolean).join(', ');
+};
+
 /**
- * Searchable PSGC picker + GPS + free text. Privacy: GPS is converted to the nearest TOWN on the device;
- * coordinates are never stored or sent anywhere. The "mark on map" action is enabled when a map provider is configured.
+ * Two steps: 1) town (only El Nido and Port Barton are selectable, the rest are "coming soon"), 2) zone (barangay).
+ * Privacy: only the town and zone NAMES are stored, never coordinates.
  */
 export function LocationPicker({ open, onClose, onPick }: { open: boolean; onClose: () => void; onPick: (p: PickedPlace) => void }) {
   const t = useTranslations('location');
-  const [q, setQ] = useState('');
-  const [note, setNote] = useState('');
-  const [free, setFree] = useState('');
-  const [gps, setGps] = useState(false);
-  const results = useMemo(() => searchPlaces(q), [q]);
-
-  const pick = (p: PickedPlace) => { onPick(p); onClose(); setQ(''); setNote(''); };
-
-  const useGps = async () => {
-    setGps(true); setNote(t('gpsWorking'));
-    try {
-      const { town } = nearestTown(await getApproxPosition(), TOWNS);
-      setGps(false); setNote(t('nearest', { town: town.name }));
-      pick({ town: town.name, barangay: null, freeText: null });
-    } catch { setGps(false); setNote(t('gpsDenied')); }
-  };
+  const [town, setTown] = useState<(typeof LAUNCH)[number] | null>(null);
+  const close = () => { onClose(); setTown(null); };
+  const pick = (barangay: string | null) => { if (!town) return; onPick({ town: town.db, barangay, freeText: null }); close(); };
+  const zones = town ? (TOWNS.find((x) => x.name === town.db)?.barangays ?? []) : [];
+  const ordered = town?.first ? [town.first, ...zones.filter((z) => z !== town.first)] : zones;
 
   return (
-    <Sheet open={open} onClose={onClose} title={t('title')}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <input className="input" type="search" placeholder={t('search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('search')} />
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" className="chip" onClick={useGps} disabled={gps}><Icon name="target" size={18} />{t('useGps')}</button>
-          <button type="button" className="chip" disabled title={t('mapSoon')}><Icon name="map" size={18} />{t('markMap')}</button>
-        </div>
-        {note && <p className="help" role="status">{note}</p>}
-        <div role="listbox" aria-label={t('title')}>
-          {results.length === 0 && <p className="help">{t('none')}</p>}
-          {results.map((r) => (
-            <button key={`${r.town}-${r.barangay ?? ''}`} type="button" role="option" aria-selected={false} className="list-row"
-              onClick={() => pick({ town: r.town, barangay: r.barangay ?? null, freeText: null })}>
-              <Icon name="pin" size={18} />
-              <span style={{ flex: 1 }}>{r.barangay ? `${r.barangay}, ${r.town}` : r.town}</span>
+    <Sheet open={open} onClose={close} title={town ? `${t('zoneTitle')} · ${town.label}` : t('townTitle')}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {!town ? (
+          <>
+            {LAUNCH.map((l) => (
+              <button key={l.key} type="button" className="list-row" onClick={() => setTown(l)}>
+                <Icon name="pin" size={18} /><span style={{ flex: 1, fontWeight: 700 }}>{l.label}</span><Icon name="chevron" size={18} />
+              </button>
+            ))}
+            <p className="help" style={{ margin: '10px 0 0', fontWeight: 700 }}>{t('soon')}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }} aria-label={t('soon')}>
+              {SOON.map((n) => (
+                <span key={n} aria-disabled="true" style={{ padding: '7px 12px', borderRadius: 999, background: '#EEF3F1', color: '#8AA29B', fontSize: 13, fontWeight: 600 }}>{n}</span>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <button type="button" className="chip" style={{ alignSelf: 'flex-start' }} onClick={() => setTown(null)}>← {t('back')}</button>
+            <button type="button" className="list-row" onClick={() => pick(null)}>
+              <Icon name="pin" size={18} /><span style={{ flex: 1, fontWeight: 700 }}>{t('wholeTown', { town: town.label })}</span>
             </button>
-          ))}
-        </div>
-        <div className="field">
-          <label htmlFor="free-place">{t('notListed')}</label>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <input id="free-place" className="input" maxLength={80} value={free} onChange={(e) => setFree(e.target.value)} placeholder={t('freeText')} />
-            <button type="button" className="btn small" disabled={free.trim().length < 2} onClick={() => pick({ town: null, barangay: null, freeText: free.trim() })}>{t('useThis')}</button>
-          </div>
-        </div>
+            <p className="help" style={{ margin: '4px 0 0', fontWeight: 700 }}>{t('zoneTitle')}</p>
+            <div role="listbox" aria-label={t('zoneTitle')}>
+              {ordered.map((z) => (
+                <button key={z} type="button" role="option" aria-selected={false} className="list-row" onClick={() => pick(z)}>
+                  <span style={{ flex: 1 }}>{z}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         <p className="help">{t('privacy')}</p>
       </div>
     </Sheet>

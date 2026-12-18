@@ -755,3 +755,8 @@
 .pg .hdr .hlangrow:hover,.pg .hdr .hlangrow[aria-current="true"]{background:var(--l2)}
 .pg .hdr .hmenu{border:0;background:none;padding:0;min-width:44px}
 @media (max-width:700px){.pg .hdr .hsign span:first-child,.pg .hdr .hsign i{display:none}.pg .hdr .hsign{padding:0 10px;font-size:13px}.pg .hdr .hlangbtn{min-width:0;padding:0 4px}}
+
+/* Precios más pequeños */
+.pg .card .pr{font:800 15px var(--font-jakarta),sans-serif!important;letter-spacing:0!important}
+.pg .pdp .price,.pg .pdp .pr{font-family:var(--font-jakarta),sans-serif!important;font-weight:800!important;font-size:clamp(20px,2.2vw,26px)!important}
+.pg .biz-shops .pr,.pg .mapx .pr{font-size:14px!important}

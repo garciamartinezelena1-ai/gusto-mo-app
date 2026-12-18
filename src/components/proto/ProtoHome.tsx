@@ -218,7 +218,7 @@ export async function ProtoHome() {
               </div>
             </>)}
           {feed.length > 0 && (
-            <div className="tkw" aria-label={t('activity')} style={hasStrip ? undefined : { marginTop: 28 }}>
+            <div className="tkw" aria-label={t('activity')} style={{ marginTop: 32 }}>
               <span className="tkl"><i />{t('activity')}</span>
               <div className="tkm"><div className="tkt">
                 {[0, 1].map((rep) => feed.map((e, i) => (

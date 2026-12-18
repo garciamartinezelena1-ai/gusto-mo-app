@@ -959,6 +959,7 @@
     "aNo": "No",
     "aErr": "That failed. Please try again.",
     "aNoMethods": "You have not added any account yet: nobody can pay until you add one.",
-    "aLink": "Payments"
+    "aLink": "Payments",
+    "addMine": "You are an admin: add your payment account (GCash or bank) here to open payments."
   }
 }

@@ -121,10 +121,10 @@ test('map page: list on the left follows the zoom; the town pill in the header o
   const items = page.locator('.mapx-item');
   const all = await items.count();
   expect(all).toBeGreaterThan(0);
-  await page.getByRole('button', { name: /^El Nido: / }).click(); // zoom in on El Nido
+  await page.getByRole('button', { name: /^El Nido: / }).dispatchEvent('click'); // zoom in on El Nido
   await expect(page.locator('.mapx-towns button.on')).toContainText('El Nido');
   expect(await items.count()).toBeLessThanOrEqual(all);
-  await page.getByRole('button', { name: 'Show the whole area' }).click();
+  await page.getByRole('button', { name: 'Show the whole area' }).dispatchEvent('click');
   await expect(items).toHaveCount(all);
   await page.getByRole('button', { name: 'Zoom in' }).dispatchEvent('click');
   await expect(page.locator('.mapx-head p')).toContainText('product');

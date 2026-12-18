@@ -959,6 +959,7 @@
     "aNo": "Hindi",
     "aErr": "Hindi gumana. Subukan ulit.",
     "aNoMethods": "Wala ka pang naidagdag na account: walang makakabayad hangga't wala.",
-    "aLink": "Mga bayad"
+    "aLink": "Mga bayad",
+    "addMine": "Admin ka: idagdag dito ang payment account mo (GCash o bangko) para mabuksan ang mga bayad."
   }
 }

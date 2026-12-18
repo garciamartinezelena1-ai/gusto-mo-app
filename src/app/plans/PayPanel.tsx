@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { Sheet } from '@/components/Sheet';
@@ -17,6 +18,7 @@ export function PayPanel({ plan, planName, onClose }: { plan: string | null; pla
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [copied, setCopied] = useState('');
+  const [admin, setAdmin] = useState(false);
 
   useEffect(() => {
     if (!plan) return;
@@ -27,7 +29,7 @@ export function PayPanel({ plan, planName, onClose }: { plan: string | null; pla
       const { data: m } = await db.from('payment_methods').select('id,label,account_name,account_number,note').eq('active', true).order('sort').order('created_at');
       if (!live) return;
       setMethods((m as Method[] | null) ?? []);
-      if (!m?.length) return;
+      if (!m?.length) { const { data: a } = await db.rpc('is_admin'); if (live) setAdmin(a === true); return; }
       const { data, error } = await db.rpc('request_manual_payment', { p_plan: plan });
       if (!live) return;
       if (error) return setMsg({ ok: false, text: error.message.includes('too_many_pending') ? t('tooMany') : t('error') });
@@ -54,6 +56,7 @@ export function PayPanel({ plan, planName, onClose }: { plan: string | null; pla
       <div style={{ display: 'grid', gap: 12 }}>
         {methods === null && <p className="help" role="status">…</p>}
         {methods?.length === 0 && <p className="error" role="status">{t('noMethods')}</p>}
+        {methods?.length === 0 && admin && <Link href="/admin/payments" className="btn" style={{ textDecoration: 'none' }}>{t('addMine')}</Link>}
         {req && (
           <>
             <div className="card-box" style={{ display: 'grid', gap: 4 }}>

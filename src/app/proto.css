@@ -768,3 +768,13 @@
 .pg .cat-grid .brand-font{font-family:var(--font-jakarta),sans-serif!important;font-size:15px!important;font-weight:800!important}
 .pg .mapx-ctl button svg path{stroke:#0B3B33}
 .pg .mapx-ctl button svg{position:static!important;width:20px!important;height:20px!important;color:#0B3B33}
+
+/* Mapa real (Leaflet) */
+.pg .mapx-map{background:#E8EEF0!important;cursor:auto!important;touch-action:auto}
+.pg .mapx-leaf{position:absolute;inset:0;z-index:1}
+.pg .mapx-leaf .leaflet-control-attribution{font-size:10px}
+.pg .mapx-pin{background:none;border:0}
+.pg .mapx-pin .mp-dot{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #00A38C;box-shadow:0 3px 10px rgba(0,0,0,.3);display:grid;place-items:center;font:900 12px var(--font-nunito),sans-serif;color:#0F2830}
+.pg .mapx-pin .mp-dot.has{background:#FFD166;border-color:#fff}
+.pg .mapx-pin .mp-name{position:absolute;left:18px;top:-10px;white-space:nowrap;font:800 14px var(--font-nunito),sans-serif;color:#0F2830;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
+.pg .mapx-ctl{z-index:1000!important}

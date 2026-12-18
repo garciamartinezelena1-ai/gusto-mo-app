@@ -959,6 +959,7 @@
     "aNo": "No",
     "aErr": "La acción falló. Inténtalo de nuevo.",
     "aNoMethods": "Aún no has añadido ninguna cuenta: nadie podrá pagar hasta que añadas una.",
-    "aLink": "Pagos"
+    "aLink": "Pagos",
+    "addMine": "Eres administradora: añade tu cuenta de cobro (GCash o banco) aquí para abrir los pagos."
   }
 }

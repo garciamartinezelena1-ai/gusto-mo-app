@@ -12,6 +12,7 @@ import { Wordmark } from '@/components/Logo';
 type Step = 'id' | 'code' | 'confirm' | 'reset';
 type Mode = 'password' | 'link';
 
+const LINK_FAILED = '\u0000link-failed';
 export function SignInForm({ next = '/', linkFailed = false }: { next?: string; linkFailed?: boolean }) {
   const t = useTranslations('auth');
   const c = useTranslations('common');
@@ -24,7 +25,8 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
   const [ident, setIdent] = useState<Identifier>({ kind: 'invalid' });
   const [reset, setReset] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState(linkFailed ? t('linkFailed') : '');
+  const [err, setErr] = useState(linkFailed ? LINK_FAILED : '');
+  const shownErr = err === LINK_FAILED ? t('linkFailed') : err; // translated at render, so it follows a language switch
   const [cool, setCool] = useState(0);
 
   useEffect(() => { if (cool <= 0) return; const id = setTimeout(() => setCool(cool - 1), 1000); return () => clearTimeout(id); }, [cool]);
@@ -129,7 +131,7 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
                     style={{ position: 'absolute', right: 6, top: 6, height: 36, padding: '0 12px', border: 0, borderRadius: 10, fontWeight: 700, fontSize: 13 }}>{showPw ? t('hide') : t('show')}</button>
                 </div>
               </div>)}
-            {err && <p className="error" role="alert">{err}</p>}
+            {shownErr && <p className="error" role="alert">{shownErr}</p>}
             {mode === 'password' ? (
               <>
                 <button className="btn" disabled={busy || !raw.trim() || !pw}>{t('signIn')}</button>
@@ -165,7 +167,7 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
                 <p className="help">{t('codeSent', { to: ident.kind === 'invalid' ? '' : ident.value })}</p>
                 <OtpBoxes onComplete={verify} disabled={busy} resetKey={reset} label={t('codeTitle')} />
               </>}
-            {err && <p className="error" role="alert">{err}</p>}
+            {shownErr && <p className="error" role="alert">{shownErr}</p>}
             <button className="btn ghost" disabled={cool > 0 || busy} onClick={() => send(ident)}>{cool > 0 ? t('resendIn', { s: cool }) : t('resend')}</button>
             <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); }}>{t('change')}</button>
           </div>

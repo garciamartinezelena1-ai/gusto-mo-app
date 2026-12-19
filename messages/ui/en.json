@@ -220,11 +220,11 @@
       },
       {
         "h": "What we collect",
-        "p": "Your mobile number or email (to sign you in); the name and short bio you choose; the listings you post (title, description, price, category, condition, the town or barangay you pick, and photos); your chats, offers, meetup proposals, reviews, favourites, reports and blocks; and a device token if you allow notifications."
+        "p": "Your email and password (stored encrypted; we cannot see it); the name, photo and short bio you choose; the listings you post (title, description, price, category, condition, the town or area you pick and photos); your chats, offers, meetup proposals, reviews, favourites, reports and blocks; if you buy a plan, the amount, reference and status of the payment; and a device identifier if you allow notifications."
       },
       {
         "h": "Photos and location",
-        "p": "Photos are re-encoded on your phone before upload, which removes hidden data such as GPS coordinates. If you tap \"use my location\", your phone works out the nearest town on the device; the coordinates are never sent to us or stored. Listings show only the town or barangay you pick."
+        "p": "Photos are re-encoded on your phone before upload, which removes hidden data such as GPS. We do not ask for or store your exact location. Listings only show the town or area you choose."
       },
       {
         "h": "Why we use it",
@@ -232,11 +232,11 @@
       },
       {
         "h": "Who else handles it",
-        "p": "We use trusted providers to run the app: Supabase (database, sign-in and photo storage), Vercel (web hosting), an SMS provider (to send sign-in codes) and Google Firebase (push notifications). They process data only to provide those services. If you sign in with Google, Google shares your name and email with us."
+        "p": "We use trusted providers: Supabase (database, sign-in and photo storage), Vercel (web hosting), Resend (sending the confirmation and sign-in emails) and Google Firebase (push notifications in the mobile app). They process data only to provide those services. If you sign in with Google, Google shares your name and email with us."
       },
       {
         "h": "What other people see",
-        "p": "Your name, bio, level, reviews and active listings are public. Your phone number and email are never shown to other users. Chats are visible only to the two people in them."
+        "p": "Your name, photo, bio, reviews and active listings are public. Your email is never shown to other users. Chats are visible only to the two people in them."
       },
       {
         "h": "How long we keep it",
@@ -704,8 +704,8 @@
     "noEmail": "Contact email coming soon.",
     "items": [
       {
-        "h": "The sign-in code did not arrive",
-        "p": "Wait 60 seconds and ask for a new code. Check the phone number is correct, with the country code."
+        "h": "The confirmation email did not arrive",
+        "p": "Check your spam folder. Wait a minute and tap Resend confirmation email. Make sure your email is spelled correctly. If you already tapped the link, use I confirmed it, sign in and enter with your password."
       },
       {
         "h": "How do offers work?",
@@ -729,7 +729,7 @@
       },
       {
         "h": "I reached my listing limit",
-        "p": "Pause or remove a listing, or look at Me › Plans for more room when paid plans open."
+        "p": "Pause or delete one, or see Me › Plans to get more room."
       },
       {
         "h": "How do I delete my account?",

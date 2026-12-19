@@ -220,11 +220,11 @@
       },
       {
         "h": "Ano ang kinokolekta namin",
-        "p": "Ang mobile number o email mo (para makapag-sign in); ang pangalan at maikling bio na pinili mo; ang mga listing mo (pamagat, deskripsyon, presyo, kategorya, kondisyon, bayan o barangay na pinili mo, at mga litrato); ang mga chat, offer, meetup, review, paborito, report at block mo; at device token kung pinayagan mo ang mga notification."
+        "p": "Ang email at password mo (naka-encrypt; hindi namin ito nakikita); ang pangalan, litrato at maikling bio na pinili mo; ang mga listing na ipino-post mo (pamagat, deskripsyon, presyo, kategorya, kondisyon, ang bayan o lugar na pinili mo at mga litrato); ang mga chat, offer, meetup, review, favorite, report at block mo; kung bibili ka ng plan, ang halaga, reference at status ng bayad; at device identifier kung papayagan mo ang notifications."
       },
       {
         "h": "Litrato at lokasyon",
-        "p": "Nire-re-encode ang mga litrato sa phone mo bago i-upload, kaya natatanggal ang nakatagong datos tulad ng GPS. Kapag pinindot mo ang \"gamitin ang lokasyon ko\", ang phone mo mismo ang nagtutukoy ng pinakamalapit na bayan; hindi namin natatanggap o iniimbak ang coordinates. Ang bayan o barangay lang na pinili mo ang makikita sa listing."
+        "p": "Ire-re-encode ang mga litrato sa phone mo bago i-upload, kaya natatanggal ang nakatagong data tulad ng GPS. Hindi namin hinihingi o sine-save ang eksaktong lokasyon mo. Ang bayan o lugar lang na pinili mo ang makikita sa mga listing."
       },
       {
         "h": "Bakit namin ito ginagamit",
@@ -232,11 +232,11 @@
       },
       {
         "h": "Sino pa ang humahawak",
-        "p": "Gumagamit kami ng mapagkakatiwalaang provider: Supabase (database, sign-in at storage ng litrato), Vercel (web hosting), isang SMS provider (para sa sign-in code) at Google Firebase (push notification). Pinoproseso lang nila ang datos para sa mga serbisyong iyon. Kung nag-sign in ka gamit ang Google, ibinabahagi nito sa amin ang pangalan at email mo."
+        "p": "Gumagamit kami ng mapagkakatiwalaang provider: Supabase (database, sign-in at storage ng litrato), Vercel (web hosting), Resend (pagpapadala ng confirmation at sign-in emails) at Google Firebase (push notifications sa mobile app). Para lang sa mga serbisyong iyon ang paggamit nila ng data. Kung mag-sign in ka gamit ang Google, ibabahagi ng Google sa amin ang pangalan at email mo."
       },
       {
         "h": "Ano ang nakikita ng iba",
-        "p": "Pampubliko ang pangalan, bio, level, review at active na listing mo. Hindi kailanman ipinapakita sa ibang user ang phone number at email mo. Ang chat ay nakikita lang ng dalawang tao rito."
+        "p": "Public ang pangalan, litrato, bio, review at aktibong listing mo. Hindi kailanman ipinapakita sa ibang user ang email mo. Ang dalawang taong nasa chat lang ang nakakakita nito."
       },
       {
         "h": "Gaano katagal namin itong itinatago",
@@ -704,8 +704,8 @@
     "noEmail": "Malapit nang magkaroon ng contact email.",
     "items": [
       {
-        "h": "Hindi dumating ang code sa pag-sign in",
-        "p": "Maghintay ng 60 segundo at humingi ng bagong code. Siguraduhing tama ang numero, kasama ang country code."
+        "h": "Hindi dumating ang confirmation email",
+        "p": "Tingnan ang spam folder. Maghintay ng isang minuto at i-tap ang Ipadala ulit ang confirmation email. Siguraduhing tama ang email mo. Kung na-tap mo na ang link, gamitin ang Na-confirm ko na, mag-sign in at gamitin ang password mo."
       },
       {
         "h": "Paano gumagana ang mga alok?",
@@ -729,7 +729,7 @@
       },
       {
         "h": "Naabot ko na ang limit ng listing",
-        "p": "Mag-pause o magtanggal ng isa, o tingnan ang Ako › Mga plano kapag bukas na ang bayad na plano."
+        "p": "I-pause o burahin ang isa, o tingnan ang Ako › Plans para madagdagan."
       },
       {
         "h": "Paano burahin ang account ko?",

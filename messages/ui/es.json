@@ -220,11 +220,11 @@
       },
       {
         "h": "Qué datos recogemos",
-        "p": "Tu número de móvil o correo (para iniciar sesión); el nombre y la breve descripción que elijas; los anuncios que publicas (título, descripción, precio, categoría, estado, el pueblo o barrio que eliges y fotos); tus chats, ofertas, propuestas de encuentro, valoraciones, favoritos, reportes y bloqueos; y un identificador del dispositivo si permites notificaciones."
+        "p": "Tu correo y tu contraseña (la guardamos cifrada, nosotros no podemos verla); el nombre, la foto y la breve descripción que elijas; los anuncios que publicas (título, descripción, precio, categoría, estado, el pueblo o zona que eliges y fotos); tus chats, ofertas, propuestas de encuentro, reseñas, favoritos, reportes y bloqueos; si compras un plan, el importe, la referencia y el estado del pago; y un identificador del dispositivo si permites notificaciones."
       },
       {
         "h": "Fotos y ubicación",
-        "p": "Las fotos se recodifican en tu móvil antes de subirlas, lo que elimina datos ocultos como el GPS. Si tocas \"usar mi ubicación\", tu móvil calcula el pueblo más cercano en el propio dispositivo; las coordenadas nunca se nos envían ni se guardan. Los anuncios solo muestran el pueblo o barrio que eliges."
+        "p": "Las fotos se recodifican en tu móvil antes de subirlas, lo que elimina datos ocultos como el GPS. No pedimos ni guardamos tu ubicación exacta. Los anuncios solo muestran el pueblo o la zona que eliges."
       },
       {
         "h": "Para qué los usamos",
@@ -232,11 +232,11 @@
       },
       {
         "h": "Quién más los trata",
-        "p": "Usamos proveedores de confianza: Supabase (base de datos, inicio de sesión y almacenamiento de fotos), Vercel (alojamiento web), un proveedor de SMS (códigos de acceso) y Google Firebase (notificaciones push). Tratan los datos solo para prestar esos servicios. Si inicias sesión con Google, Google nos comparte tu nombre y correo."
+        "p": "Usamos proveedores de confianza: Supabase (base de datos, inicio de sesión y almacenamiento de fotos), Vercel (alojamiento web), Resend (envío de los emails de confirmación y acceso) y Google Firebase (notificaciones push en la app móvil). Tratan los datos solo para prestar esos servicios. Si inicias sesión con Google, Google nos comparte tu nombre y correo."
       },
       {
         "h": "Qué ven los demás",
-        "p": "Tu nombre, descripción, nivel, valoraciones y anuncios activos son públicos. Tu teléfono y correo nunca se muestran a otros usuarios. Los chats solo los ven las dos personas."
+        "p": "Tu nombre, foto, descripción, reseñas y anuncios activos son públicos. Tu correo nunca se muestra a otros usuarios. Los chats solo los ven las dos personas."
       },
       {
         "h": "Cuánto tiempo los guardamos",
@@ -704,8 +704,8 @@
     "noEmail": "El correo de contacto estará disponible pronto.",
     "items": [
       {
-        "h": "No me llegó el código de acceso",
-        "p": "Espera 60 segundos y pide un código nuevo. Comprueba que el número es correcto y lleva el prefijo del país."
+        "h": "No me llegó el email de confirmación",
+        "p": "Mira en spam. Espera un minuto y pulsa Reenviar el email de confirmación. Comprueba que escribiste bien tu email. Si ya pulsaste el enlace, usa Ya lo confirmé, iniciar sesión y entra con tu contraseña."
       },
       {
         "h": "¿Cómo funcionan las ofertas?",
@@ -729,7 +729,7 @@
       },
       {
         "h": "Llegué al límite de anuncios",
-        "p": "Pausa o elimina uno, o mira Yo › Planes para tener más espacio cuando se abran los planes de pago."
+        "p": "Pausa o elimina uno, o mira Yo › Planes para tener más espacio."
       },
       {
         "h": "¿Cómo borro mi cuenta?",

@@ -2,7 +2,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { PgPage } from '@/components/proto/PgPage';
 
 /** Shared layout for the privacy policy and the terms. The text lives in messages/ui/*.json (legal.privacy / legal.terms). */
-export const LEGAL_UPDATED = '2026-12-13';
+export const LEGAL_UPDATED = '2026-12-19';
 
 export async function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
   const t = await getTranslations('legal');

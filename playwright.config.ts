@@ -4,7 +4,7 @@ export default defineConfig({
   testDir: 'e2e',
   workers: 1, // the specs share one in-memory fake Supabase, so they must not run in parallel
   use: {
-    baseURL: 'http://localhost:3100', ...devices['Pixel 7'],
+    baseURL: 'http://localhost:3100', ...devices['Pixel 7'], locale: 'tl-PH',
     launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM, args: ['--no-sandbox'] } : {},
   },
   webServer: [

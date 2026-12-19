@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Instrument_Sans, Nunito, Plus_Jakarta_Sans, Unbounded } from 'next/font/google';
+import localFont from 'next/font/local';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import './globals.css';
 import { NativeBridge } from '@/components/NativeBridge';
 import { NavProgress } from '@/components/NavProgress';
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
-const unbounded = Unbounded({ subsets: ['latin'], variable: '--font-unbounded', display: 'swap', weight: ['600', '700'] });
-const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', display: 'swap', weight: ['800', '900'] });
-const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage-real', display: 'swap', weight: ['500', '600', '700'] });
-const instrument = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument', display: 'swap', weight: ['400', '500', '600', '700'] });
+// Fonts are bundled in the repo (src/fonts, latin subset, variable weight): no build-time download from Google, no third-party request for visitors.
+const jakarta = localFont({ src: '../fonts/jakarta.woff2', weight: '200 800', variable: '--font-jakarta', display: 'swap' });
+const unbounded = localFont({ src: '../fonts/unbounded.woff2', weight: '200 900', variable: '--font-unbounded', display: 'swap' });
+const nunito = localFont({ src: '../fonts/nunito.woff2', weight: '200 1000', variable: '--font-nunito', display: 'swap' });
+const bricolage = localFont({ src: '../fonts/bricolage.woff2', weight: '200 800', variable: '--font-bricolage-real', display: 'swap' });
+const instrument = localFont({ src: '../fonts/instrument.woff2', weight: '400 700', variable: '--font-instrument', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'Gusto Mo', template: '%s · Gusto Mo' },

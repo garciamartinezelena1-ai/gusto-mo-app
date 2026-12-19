@@ -657,7 +657,8 @@
       "boost_expiring": "Tu Boost termina",
       "meetup": "Propuesta de encuentro",
       "other": "Notificación",
-      "offer_expired": "Tu oferta caducó"
+      "offer_expired": "Tu oferta caducó",
+      "new_review": "Nueva reseña"
     }
   },
   "plans": {

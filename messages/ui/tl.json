@@ -657,7 +657,8 @@
       "boost_expiring": "Matatapos na ang Boost mo",
       "meetup": "May mungkahing meetup",
       "other": "Abiso",
-      "offer_expired": "Nag-expire ang offer mo"
+      "offer_expired": "Nag-expire ang offer mo",
+      "new_review": "Bagong review"
     }
   },
   "plans": {

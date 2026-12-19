@@ -11,10 +11,10 @@ export function ListingActions({ listingId, signedIn, fav, title, sellerId, sell
   const router = useRouter();
   const [on, setOn] = useState(fav);
   const toggle = async () => {
-    if (!signedIn) return router.push('/signin');
+    if (!signedIn) return router.push(`/signin?next=${encodeURIComponent(`/listing/${listingId}`)}`);
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return router.push('/signin');
+    if (!user) return router.push(`/signin?next=${encodeURIComponent(`/listing/${listingId}`)}`);
     const next = !on; setOn(next);
     const { error } = next
       ? await supabase.from('favorites').insert({ user_id: user.id, listing_id: listingId })

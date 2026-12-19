@@ -12,7 +12,7 @@ export function ContactButton({ listingId, signedIn }: { listingId: string; sign
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const go = async () => {
-    if (!signedIn) return router.push('/signin');
+    if (!signedIn) return router.push(`/signin?next=${encodeURIComponent(`/listing/${listingId}`)}`);
     setBusy(true); setErr('');
     const { data, error } = await createClient().rpc('start_conversation', { p_listing: listingId });
     setBusy(false);

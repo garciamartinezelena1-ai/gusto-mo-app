@@ -54,7 +54,7 @@ export function Plans({ plans, current, signedIn }: { plans: PlanRow[]; current:
                 : p.code === current ? null
                 : signedIn
                   ? <button className={`btn ${p.code === 'business' ? 'biz' : ''}`} style={{ height: 52 }} onClick={() => choose(p.code)}>{t('choose')}</button>
-                  : <Link href="/signin" className={`btn ${p.code === 'business' ? 'biz' : ''}`} style={{ height: 52, textDecoration: 'none' }}>{t('signIn')}</Link>}
+                  : <Link href="/signin?next=/plans" className={`btn ${p.code === 'business' ? 'biz' : ''}`} style={{ height: 52, textDecoration: 'none' }}>{t('signIn')}</Link>}
             </section>
           );
         })}

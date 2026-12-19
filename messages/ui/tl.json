@@ -86,7 +86,7 @@
     "pwSaved": "Na-save ang password. Maaari ka nang mag-sign in gamit ito.",
     "pwSave": "I-save ang password",
     "setPassword": "Password",
-    "linkFailed": "Hindi gumana o expired na ang link. Buksan ang pinakabago sa parehong browser, o mag-sign in gamit ang password."
+    "linkFailed": "Kung kaka-confirm mo lang ng email, confirmed na ito: mag-sign in gamit ang email at password. Kung expired na ang link, humingi ng bago."
   },
   "setup": {
     "title": "I-set up ang profile mo",

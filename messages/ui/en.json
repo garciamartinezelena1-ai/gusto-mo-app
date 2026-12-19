@@ -86,7 +86,7 @@
     "pwSaved": "Password saved. You can now sign in with it.",
     "pwSave": "Save password",
     "setPassword": "Password",
-    "linkFailed": "That sign-in link did not work or has expired. Open the newest link in the same browser, or sign in with your password."
+    "linkFailed": "If you just confirmed your email, it is confirmed: sign in with your email and password. If the link has expired, request a new one."
   },
   "setup": {
     "title": "Set up your profile",

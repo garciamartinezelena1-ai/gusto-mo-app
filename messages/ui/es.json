@@ -86,7 +86,7 @@
     "pwSaved": "Contraseña guardada. Ya puedes entrar con ella.",
     "pwSave": "Guardar contraseña",
     "setPassword": "Contraseña",
-    "linkFailed": "Ese enlace no funcionó o ha caducado. Abre el más reciente en el mismo navegador, o entra con tu contraseña."
+    "linkFailed": "Si acabas de confirmar tu email, ya está confirmado: entra con tu email y contraseña. Si el enlace ha caducado, vuelve a pedirlo."
   },
   "setup": {
     "title": "Configura tu perfil",

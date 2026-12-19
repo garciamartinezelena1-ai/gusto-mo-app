@@ -86,7 +86,16 @@
     "pwSaved": "Na-save ang password. Maaari ka nang mag-sign in gamit ito.",
     "pwSave": "I-save ang password",
     "setPassword": "Password",
-    "linkFailed": "Kung kaka-confirm mo lang ng email, confirmed na ito: mag-sign in gamit ang email at password. Kung expired na ang link, humingi ng bago."
+    "linkFailed": "Kung kaka-confirm mo lang ng email, confirmed na ito: mag-sign in gamit ang email at password. Kung expired na ang link, humingi ng bago.",
+    "createTitle": "Gumawa ng account",
+    "signupText": "Gumawa ng account gamit ang email at password. Magpapadala kami ng link para i-confirm ang email mo.",
+    "pwHint": "Hindi bababa sa 8 character.",
+    "haveAccount": "May account ka na?",
+    "noAccount": "First time mo ba dito?",
+    "alreadyExists": "May account na gamit ang email na iyan. Mag-sign in gamit ang password.",
+    "resendConfirm": "Ipadala ulit ang confirmation email",
+    "confirmedLogin": "Na-confirm ko na, mag-sign in",
+    "resent": "Ipinadala ulit namin. Tingnan din ang spam folder."
   },
   "setup": {
     "title": "I-set up ang profile mo",

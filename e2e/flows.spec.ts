@@ -131,3 +131,36 @@ test('map page: list on the left follows the zoom; the town pill in the header o
   await page.goto('/map'); await page.waitForTimeout(800);
   await page.screenshot({ path: '/tmp/claude-0/-home-user/b6d96f2a-6efa-5c79-819f-27acb896ef71/scratchpad/mapx-m.png' });
 });
+
+test('sign-in page: one logo only, and "Create account" is a clear separate screen with a password hint', async ({ page, context }) => {
+  await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }]);
+  await page.goto('/signin');
+  await expect(page.locator('main .wordmark, main a[aria-label*="Gusto"]').first()).toHaveCount(0);
+  await page.getByRole('button', { name: 'Gumawa ng account', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gumawa ng account');
+  await page.getByLabel('Email', { exact: true }).fill('ana@example.com');
+  await page.getByLabel('Password').fill('short');
+  await page.getByRole('button', { name: 'Gumawa ng account', exact: true }).click();
+  await expect(page.locator('p.error')).toContainText('8 character');
+});
+
+test('create account: new email shows the confirm screen with resend and "I confirmed"; an existing email says so', async ({ page, context }) => {
+  await context.addCookies([{ name: 'gm_intro', value: '1', url: 'http://localhost:3100' }]);
+  let existing = false;
+  await page.route('**/auth/v1/signup**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'u1', aud: 'authenticated', email: 'ana@example.com', identities: existing ? [] : [{ id: 'i1' }], user_metadata: {}, app_metadata: {}, created_at: new Date().toISOString() }) }));
+  await page.goto('/signin');
+  await page.getByRole('button', { name: 'Gumawa ng account', exact: true }).click();
+  await page.getByLabel('Email', { exact: true }).fill('ana@example.com');
+  await page.getByLabel('Password').fill('longenough1');
+  await page.getByRole('button', { name: 'Gumawa ng account', exact: true }).click();
+  await expect(page.getByTestId('email-link-note')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Na-confirm ko na, mag-sign in' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Reenviar|Ulit|Ipadala ulit|ulit/i }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Na-confirm ko na, mag-sign in' }).click();
+  existing = true;
+  await page.getByRole('button', { name: 'Gumawa ng account', exact: true }).click();
+  await page.getByLabel('Email', { exact: true }).fill('ana@example.com');
+  await page.getByLabel('Password').fill('longenough1');
+  await page.getByRole('button', { name: 'Gumawa ng account', exact: true }).click();
+  await expect(page.locator('p.error')).toContainText('May account na');
+});

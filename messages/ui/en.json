@@ -86,7 +86,16 @@
     "pwSaved": "Password saved. You can now sign in with it.",
     "pwSave": "Save password",
     "setPassword": "Password",
-    "linkFailed": "If you just confirmed your email, it is confirmed: sign in with your email and password. If the link has expired, request a new one."
+    "linkFailed": "If you just confirmed your email, it is confirmed: sign in with your email and password. If the link has expired, request a new one.",
+    "createTitle": "Create account",
+    "signupText": "Create your account with your email and a password. We will send you a link to confirm your email.",
+    "pwHint": "At least 8 characters.",
+    "haveAccount": "Already have an account?",
+    "noAccount": "First time here?",
+    "alreadyExists": "An account with that email already exists. Sign in with your password.",
+    "resendConfirm": "Resend confirmation email",
+    "confirmedLogin": "I confirmed it, sign in",
+    "resent": "We sent it again. Check your spam folder too."
   },
   "setup": {
     "title": "Set up your profile",

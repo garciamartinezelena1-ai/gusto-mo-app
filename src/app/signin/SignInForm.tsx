@@ -7,7 +7,6 @@ import { createClient, hasSupabase } from '@/lib/supabase/client';
 import { parseIdentifier, type Identifier } from '@/lib/identifier';
 import { OtpBoxes } from '@/components/OtpBoxes';
 import { OAUTH_REDIRECT, isNative } from '@/lib/native';
-import { Wordmark } from '@/components/Logo';
 
 type Step = 'id' | 'code' | 'confirm' | 'reset';
 type Mode = 'password' | 'link';
@@ -19,6 +18,7 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
   const router = useRouter();
   const [step, setStep] = useState<Step>('id');
   const [mode, setMode] = useState<Mode>('password');
+  const [signup, setSignup] = useState(false);
   const [pw, setPw] = useState('');
   const [showPw, setShowPw] = useState(false);
   const [raw, setRaw] = useState('');
@@ -28,6 +28,8 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
   const [err, setErr] = useState(linkFailed ? LINK_FAILED : '');
   const shownErr = err === LINK_FAILED ? t('linkFailed') : err; // translated at render, so it follows a language switch
   const [cool, setCool] = useState(0);
+  const [needConfirm, setNeedConfirm] = useState(false);
+  const [info, setInfo] = useState('');
 
   useEffect(() => { if (cool <= 0) return; const id = setTimeout(() => setCool(cool - 1), 1000); return () => clearTimeout(id); }, [cool]);
 
@@ -51,7 +53,7 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
     setBusy(true); setErr('');
     const { error } = await createClient().auth.signInWithPassword({ email, password: pw });
     setBusy(false);
-    if (error) return setErr(error.message.toLowerCase().includes('not confirmed') ? t('notConfirmed') : t('wrongLogin'));
+    if (error) { const nc = error.message.toLowerCase().includes('not confirmed'); setNeedConfirm(nc); return setErr(nc ? t('notConfirmed') : t('wrongLogin')); }
     router.replace(`/setup?next=${encodeURIComponent(next)}`); router.refresh();
   };
 
@@ -64,8 +66,20 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
     setBusy(false);
     if (error) return setErr(error.message.toLowerCase().includes('rate') ? t('rateLimit') : t('error'));
     if (data.session) { router.replace(`/setup?next=${encodeURIComponent(next)}`); router.refresh(); return; }
+    // Supabase answers "ok" for an email that already has an account but sends nothing: tell the person to sign in.
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) { setSignup(false); return setErr(t('alreadyExists')); }
+    setCool(45);
     // Supabase hides whether the email already exists; with "confirm email" on, no session comes back yet.
     setIdent({ kind: 'email', value: email }); setStep('confirm');
+  };
+
+  const resendConfirm = async () => {
+    const email = ident.kind === 'email' ? ident.value : emailOnly(); if (!email) return;
+    setBusy(true); setErr(''); setInfo('');
+    const { error } = await createClient().auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(next)}` } });
+    setBusy(false);
+    if (error) return setErr(error.message.toLowerCase().includes('rate') ? t('rateLimit') : t('error'));
+    setCool(45); setInfo(t('resent'));
   };
 
   const forgot = async () => {
@@ -108,15 +122,14 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
   return (
     <div className="box" style={{ maxWidth: 480, margin: '0 auto' }}>
       <div className="page rise" style={{ gap: 20, display: 'flex', flexDirection: 'column', padding: 0 }}>
-        <Wordmark size={26} />
         {step === 'id' ? (
-          <form onSubmit={(e) => { e.preventDefault(); if (mode === 'link') send(parseIdentifier(raw)); else passwordLogin(); }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h1 style={{ fontSize: 26, fontWeight: 800 }}>{t('title')}</h1>
-            <div className="tabs" role="tablist" aria-label={t('title')}>
+          <form onSubmit={(e) => { e.preventDefault(); if (mode === 'link') send(parseIdentifier(raw)); else if (signup) passwordSignUp(); else passwordLogin(); }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <h1 style={{ fontSize: 26, fontWeight: 800 }}>{signup ? t('createTitle') : t('title')}</h1>
+            {!signup && <div className="tabs" role="tablist" aria-label={t('title')}>
               <button type="button" role="tab" aria-selected={mode === 'password'} className={mode === 'password' ? 'on' : ''} onClick={() => { setMode('password'); setErr(''); }}>{t('tabPassword')}</button>
               <button type="button" role="tab" aria-selected={mode === 'link'} className={mode === 'link' ? 'on' : ''} onClick={() => { setMode('link'); setErr(''); }}>{t('tabLink')}</button>
-            </div>
-            <p className="help">{mode === 'password' ? t('subtitlePw') : t('subtitle')}</p>
+            </div>}
+            <p className="help">{signup ? t('signupText') : mode === 'password' ? t('subtitlePw') : t('subtitle')}</p>
             <div className="field">
               <label htmlFor="id">{mode === 'password' ? t('emailField') : t('field')}</label>
               <input id="id" className="input" inputMode="email" type={mode === 'password' ? 'email' : 'text'} autoComplete="username" autoCapitalize="none" autoCorrect="off"
@@ -126,18 +139,28 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
               <div className="field">
                 <label htmlFor="pw">{t('password')}</label>
                 <div style={{ position: 'relative' }}>
-                  <input id="pw" className="input" type={showPw ? 'text' : 'password'} autoComplete="current-password" value={pw} onChange={(e) => { setPw(e.target.value); setErr(''); }} style={{ paddingRight: 84 }} />
+                  <input id="pw" className="input" type={showPw ? 'text' : 'password'} autoComplete={signup ? 'new-password' : 'current-password'} value={pw} onChange={(e) => { setPw(e.target.value); setErr(''); }} style={{ paddingRight: 84 }} />
                   <button type="button" className="ghost" onClick={() => setShowPw(!showPw)} aria-pressed={showPw}
                     style={{ position: 'absolute', right: 6, top: 6, height: 36, padding: '0 12px', border: 0, borderRadius: 10, fontWeight: 700, fontSize: 13 }}>{showPw ? t('hide') : t('show')}</button>
                 </div>
+                {signup && <p className="help" style={{ marginTop: 6 }}>{t('pwHint')}</p>}
               </div>)}
             {shownErr && <p className="error" role="alert">{shownErr}</p>}
+            {needConfirm && !signup && <button type="button" className="btn ghost" disabled={busy || cool > 0} onClick={resendConfirm}>{cool > 0 ? t('resendIn', { s: cool }) : t('resendConfirm')}</button>}
+            {info && <p className="help" role="status">{info}</p>}
             {mode === 'password' ? (
-              <>
-                <button className="btn" disabled={busy || !raw.trim() || !pw}>{t('signIn')}</button>
-                <button type="button" className="btn ghost" disabled={busy || !raw.trim() || !pw} onClick={passwordSignUp}>{t('createAccount')}</button>
-                <button type="button" className="linkbtn" disabled={busy} onClick={forgot} style={{ background: 'none', border: 0, color: 'var(--b)', fontWeight: 700, textAlign: 'center' }}>{t('forgot')}</button>
-              </>
+              signup ? (
+                <>
+                  <button className="btn" disabled={busy || !raw.trim() || !pw}>{t('createAccount')}</button>
+                  <p className="help" style={{ textAlign: 'center' }}>{t('haveAccount')} <button type="button" className="linkbtn" onClick={() => { setSignup(false); setErr(''); }} style={{ background: 'none', border: 0, color: 'var(--b)', fontWeight: 700 }}>{t('title')}</button></p>
+                </>
+              ) : (
+                <>
+                  <button className="btn" disabled={busy || !raw.trim() || !pw}>{t('signIn')}</button>
+                  <button type="button" className="linkbtn" disabled={busy} onClick={forgot} style={{ background: 'none', border: 0, color: 'var(--b)', fontWeight: 700, textAlign: 'center' }}>{t('forgot')}</button>
+                  <p className="help" style={{ textAlign: 'center' }}>{t('noAccount')} <button type="button" className="linkbtn" onClick={() => { setSignup(true); setErr(''); }} style={{ background: 'none', border: 0, color: 'var(--b)', fontWeight: 700 }}>{t('createAccount')}</button></p>
+                </>
+              )
             ) : <button className="btn" disabled={busy || !raw.trim()}>{t('sendCode')}</button>}
             {process.env.NEXT_PUBLIC_GOOGLE_LOGIN === 'on' && (
               <>
@@ -156,7 +179,11 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <h1 style={{ fontSize: 26, fontWeight: 800 }}>{t('emailTitle')}</h1>
             <p className="help" data-testid="email-link-note">{step === 'confirm' ? t('confirmText', { to: ident.kind === 'email' ? ident.value : '' }) : t('resetText', { to: ident.kind === 'email' ? ident.value : '' })}</p>
-            <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); }}>{t('change')}</button>
+            {shownErr && <p className="error" role="alert">{shownErr}</p>}
+            {info && <p className="help" role="status">{info}</p>}
+            {step === 'confirm' && <button className="btn" onClick={() => { setStep('id'); setSignup(false); setErr(''); setInfo(''); }}>{t('confirmedLogin')}</button>}
+            {step === 'confirm' && <button className="btn ghost" disabled={cool > 0 || busy} onClick={resendConfirm}>{cool > 0 ? t('resendIn', { s: cool }) : t('resendConfirm')}</button>}
+            <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); setInfo(''); }}>{t('change')}</button>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

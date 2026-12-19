@@ -86,7 +86,16 @@
     "pwSaved": "Contraseña guardada. Ya puedes entrar con ella.",
     "pwSave": "Guardar contraseña",
     "setPassword": "Contraseña",
-    "linkFailed": "Si acabas de confirmar tu email, ya está confirmado: entra con tu email y contraseña. Si el enlace ha caducado, vuelve a pedirlo."
+    "linkFailed": "Si acabas de confirmar tu email, ya está confirmado: entra con tu email y contraseña. Si el enlace ha caducado, vuelve a pedirlo.",
+    "createTitle": "Crear cuenta",
+    "signupText": "Crea tu cuenta con tu email y una contraseña. Te enviaremos un enlace para confirmar tu email.",
+    "pwHint": "Mínimo 8 caracteres.",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "noAccount": "¿Primera vez aquí?",
+    "alreadyExists": "Ya existe una cuenta con ese email. Inicia sesión con tu contraseña.",
+    "resendConfirm": "Reenviar el email de confirmación",
+    "confirmedLogin": "Ya lo confirmé, iniciar sesión",
+    "resent": "Te lo hemos vuelto a enviar. Mira también la carpeta de spam."
   },
   "setup": {
     "title": "Configura tu perfil",

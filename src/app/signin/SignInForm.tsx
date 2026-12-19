@@ -137,11 +137,15 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
                 <button type="button" className="linkbtn" disabled={busy} onClick={forgot} style={{ background: 'none', border: 0, color: 'var(--b)', fontWeight: 700, textAlign: 'center' }}>{t('forgot')}</button>
               </>
             ) : <button className="btn" disabled={busy || !raw.trim()}>{t('sendCode')}</button>}
+            {process.env.NEXT_PUBLIC_GOOGLE_LOGIN === 'on' && (
+              <>
             <p className="help" style={{ textAlign: 'center' }}>{c('or')}</p>
             <button type="button" className="btn ghost" onClick={google}>
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.700 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.700l-3.500-2.700c-1 .7-2.200 1-3.800 1-2.900 0-5.400-2-6.300-4.600H2.100v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.700 14c-.2-.7-.4-1.300-.4-2s.1-1.400.4-2V7.200H2.100a11 11 0 0 0 0 9.600z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.700l3.100-3.100A11 11 0 0 0 2.100 7.200L5.700 10c.9-2.600 3.400-4.600 6.300-4.600z"/></svg>
               {t('google')}
             </button>
+              </>
+            )}
             <p className="help" style={{ textAlign: 'center' }}>
               {t.rich('terms', { terms: (chunks) => <Link href="/terms">{chunks}</Link>, privacy: (chunks) => <Link href="/privacy">{chunks}</Link> })}
             </p>

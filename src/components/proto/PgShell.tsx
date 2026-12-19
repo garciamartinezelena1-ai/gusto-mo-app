@@ -27,7 +27,7 @@ export async function PgShell({ children, activeCat, bare }: { children: React.R
     <div className="pg" style={{ minHeight: '100dvh' }}>
       <PgHeader signedIn={signedIn} initial={initial} avatar={avatar} unread={unread} chatUnread={chatUnread} town="El Nido" activeCat={activeCat} />
       <main id="main">{children}</main>
-      {!bare && <PgFooter />}
+      {!bare && <PgFooter chatUnread={chatUnread} />}
     </div>
   );
 }

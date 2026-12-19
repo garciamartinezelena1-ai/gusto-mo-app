@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Icon } from '../Icon';
 import { PgLogo } from './PgLogo';
 
-export async function PgFooter() {
+export async function PgFooter({ chatUnread = 0 }: { chatUnread?: number }) {
   const t = await getTranslations('pg');
   const a = { display: 'block', color: 'var(--m)', textDecoration: 'none', marginTop: 8, fontSize: 14 } as const;
   return (
@@ -22,7 +22,7 @@ export async function PgFooter() {
         <Link href="/"><Icon name="home" size={22} />{t('mHome')}</Link>
         <Link href="/search"><Icon name="search" size={22} />{t('mSearch')}</Link>
         <Link href="/sell"><Icon name="plus" size={22} />{t('mSell')}</Link>
-        <Link href="/inbox"><Icon name="chat" size={22} />{t('mChat')}</Link>
+        <Link href="/inbox" aria-label={chatUnread > 0 ? `${t('mChat')} (${chatUnread})` : undefined} style={{ position: 'relative' }}><Icon name="chat" size={22} />{t('mChat')}{chatUnread > 0 && <span className="mbadge">{chatUnread > 9 ? '9+' : chatUnread}</span>}</Link>
         <Link href="/me"><Icon name="user" size={22} />{t('mMe')}</Link>
       </nav>
     </>

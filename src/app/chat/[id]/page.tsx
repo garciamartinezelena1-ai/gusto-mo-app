@@ -37,6 +37,7 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
     <div className="chat-split">
       <aside className="chat-split-list" aria-label="Conversations"><InboxList active={id} /></aside>
     <ChatRoom
+      key={id}
       me={user.id} convId={id} role={user.id === conv.seller_id ? 'seller' : 'buyer'} otherId={otherId} otherName={otherRes.data?.display_name ?? ''}
       listing={{ id: l.id, title: l.title, price_centavos: l.price_centavos, status: l.status, seller_id: l.seller_id, sold_to: l.sold_to, photo: photoUrl(photos[0]?.path ?? null) }}
       initial={{ messages: (msgRes.data ?? []) as Message[], offers: (offerRes.data ?? []) as Offer[], meetups: (meetRes.data ?? []) as Meetup[] }}

@@ -276,7 +276,7 @@ export async function ProtoHome() {
           </div>
         </div>
       </main>
-      <PgFooter />
+      <PgFooter chatUnread={chatUnread} />
     </div>
   );
 }

@@ -44,6 +44,8 @@ test('buyer and seller: quick replies, offer, counter, accept, meetup, mark sold
   // --- quick reply becomes a message
   await buyer.getByRole('button', { name: 'Last price po?', exact: true }).click();
   await expect(buyer.locator('.bubble.me', { hasText: 'Last price po?' })).toBeVisible();
+  // the message list must be a single column (not the inbox grid), also on wide screens
+  await expect(buyer.locator('.chat .msgs')).toHaveCSS('display', 'flex');
 
   // --- typed message
   await buyer.getByLabel('Write a message').fill('Pwede po ba ma-check ngayon?');

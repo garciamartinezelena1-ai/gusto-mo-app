@@ -56,6 +56,8 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
           <Link className="pill hide-s" href="/map" aria-label={t('myTown')}><Icon name="pin" size={16} />{town}</Link>
           {!signedIn && <Link className="hsign" href="/signin"><span>{t('signUp')}</span><i aria-hidden="true" /><span>{t('logIn')}</span></Link>}
           <Link className="btn hsell" href="/sell" style={{ textDecoration: 'none' }}><Icon name="plus" size={18} /><span>{t('sell')}</span></Link>
+          {signedIn && <Link className="hbtn hide-s" href="/inbox" aria-label={chatUnread > 0 ? `${t('messages')} (${chatUnread})` : t('messages')}><Icon name="chat" size={22} />{chatUnread > 0 && <span className="hbadge">{chatUnread > 9 ? '9+' : chatUnread}</span>}</Link>}
+          {signedIn && <Link className="hbtn hide-s" href="/notifications" aria-label={unread > 0 ? `${t('notifications')} (${unread})` : t('notifications')}><Icon name="bell" size={22} />{unread > 0 && <span className="hbadge">{unread > 9 ? '9+' : unread}</span>}</Link>}
           <Link className="hbtn hide-s" href="/help" aria-label={t('help')}><Icon name="help" size={22} /></Link>
           <span ref={langRef} style={{ position: 'relative' }}>
             <button className="hbtn hlangbtn" type="button" aria-label={t('language')} aria-expanded={langOpen} aria-haspopup="true" onClick={() => { setLangOpen(!langOpen); setOpen(false); }}>

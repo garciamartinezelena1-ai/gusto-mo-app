@@ -75,7 +75,11 @@ export function ChatRoom(props: {
 
   // mark incoming messages as read
   const unreadFromOther = messages.some((m) => m.sender_id !== me && !m.read_at);
-  useEffect(() => { if (unreadFromOther) supabase.rpc('mark_read', { p_conversation: convId }); }, [unreadFromOther, supabase, convId]);
+  // NB: a supabase query builder only sends the request when awaited / .then()-ed, so this must not be fire-and-forget without .then.
+  useEffect(() => {
+    if (!unreadFromOther) return;
+    supabase.rpc('mark_read', { p_conversation: convId }).then(({ error }) => { if (!error) router.refresh(); }); // refresh: header dot + inbox badges
+  }, [unreadFromOther, supabase, convId, router]);
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }); }, [messages.length, offers.length, meetups.length]);
 
   // rating prompt shortly after the buyer's purchase

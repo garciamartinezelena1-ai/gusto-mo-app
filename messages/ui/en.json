@@ -501,7 +501,8 @@
     "unreserve": "Remove reservation",
     "sendPhoto": "Send a photo",
     "photoAlt": "Photo",
-    "photoErr": "Could not send the photo. Try again."
+    "photoErr": "Could not send the photo. Try again.",
+    "howItWorks": "Chat with the seller, agree a place to meet and pay in person. Payment never goes through the app."
   },
   "safety": {
     "menuTitle": "Report or block",

@@ -501,7 +501,8 @@
     "unreserve": "Quitar reserva",
     "sendPhoto": "Enviar una foto",
     "photoAlt": "Foto",
-    "photoErr": "No se pudo enviar la foto. Inténtalo de nuevo."
+    "photoErr": "No se pudo enviar la foto. Inténtalo de nuevo.",
+    "howItWorks": "Habla con el vendedor, quedad en un sitio y pagad en persona. El pago nunca pasa por la app."
   },
   "safety": {
     "menuTitle": "Denunciar o bloquear",

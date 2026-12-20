@@ -501,7 +501,8 @@
     "unreserve": "Alisin ang reserve",
     "sendPhoto": "Magpadala ng larawan",
     "photoAlt": "Larawan",
-    "photoErr": "Hindi naipadala ang larawan. Subukan ulit."
+    "photoErr": "Hindi naipadala ang larawan. Subukan ulit.",
+    "howItWorks": "Makipag-chat sa nagbebenta, magkasundo sa lugar at magbayad nang personal. Hindi dumadaan sa app ang bayad."
   },
   "safety": {
     "menuTitle": "Mag-report o mag-block",

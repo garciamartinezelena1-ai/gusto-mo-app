@@ -1,9 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 // These run against a production build with NO real backend. Supabase network calls are mocked where noted.
-test('first visit shows the 3-slide intro, dots + back work, Browse leads home', async ({ page }) => {
-  await page.goto('/');
-  await expect(page).toHaveURL(/\/welcome$/);
+test('the 3-slide intro (shown in the apps / from Profile) has dots + back and Browse leads home', async ({ page }) => {
+  await page.goto('/welcome');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Bili at benta');
   await page.getByRole('button', { name: 'Sunod' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mag-post');

@@ -11,6 +11,10 @@ import { isNative, nativePlatform } from '@/lib/native';
  * NOT verified against a real Supabase project / real devices yet (see docs/PUBLICAR_ANDROID_IOS.md).
  */
 export function NativeBridge() {
+  // The 3-page intro is only for the installed apps (on the web it is skipped; it stays in Profile → "Ver introducción").
+  useEffect(() => {
+    if (isNative() && window.location.pathname === '/' && !document.cookie.includes('gm_intro=')) window.location.replace('/welcome');
+  }, []);
   useEffect(() => {
     if (!isNative() || !hasSupabase()) return;
     const supabase = createClient();

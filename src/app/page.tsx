@@ -1,8 +1,6 @@
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { ProtoHome } from '@/components/proto/ProtoHome';
 
-export default async function Home() {
-  if (!(await cookies()).get('gm_intro')) redirect('/welcome');
+// The intro (/welcome) is shown only inside the Android/iOS apps (see NativeBridge); on the web people go straight to the home.
+export default function Home() {
   return <ProtoHome />;
 }

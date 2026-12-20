@@ -72,7 +72,7 @@
     "forgot": "¿Olvidaste tu contraseña?",
     "needEmail": "Escribe un email válido.",
     "pwShort": "La contraseña necesita al menos 8 caracteres.",
-    "wrongLogin": "Email o contraseña incorrectos.",
+    "wrongLogin": "Email o contraseña incorrectos. Si nunca has creado una contraseña, entra con la pestaña \"Enlace por email\" o pulsa \"¿Olvidaste tu contraseña?\".",
     "notConfirmed": "Primero confirma tu email: abre el enlace que te enviamos.",
     "rateLimit": "Se han enviado demasiados emails. Espera un poco e inténtalo de nuevo.",
     "confirmText": "Hemos enviado un enlace de confirmación a {to}. Ábrelo y luego vuelve a entrar con tu contraseña.",

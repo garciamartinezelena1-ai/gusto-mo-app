@@ -5,6 +5,8 @@ import { createServerClient } from '@supabase/ssr';
 // authoritatively, by RLS in the database - never trust this middleware alone.
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
+  // Link prefetches (many in parallel) must not each try to rotate the same refresh token: a lost race signs people out.
+  if (request.headers.get('next-router-prefetch') || request.headers.get('purpose') === 'prefetch' || request.headers.get('sec-purpose')?.includes('prefetch')) return response;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return response;

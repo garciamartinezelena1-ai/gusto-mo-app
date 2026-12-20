@@ -72,7 +72,7 @@
     "forgot": "Forgot your password?",
     "needEmail": "Enter a valid email address.",
     "pwShort": "The password needs at least 8 characters.",
-    "wrongLogin": "Wrong email or password.",
+    "wrongLogin": "Wrong email or password. If you have never set a password, use the \"Email link\" tab or \"Forgot your password?\" to get in.",
     "notConfirmed": "Please confirm your email first: open the link we sent you.",
     "rateLimit": "Too many emails sent. Please wait a little and try again.",
     "confirmText": "We sent a confirmation link to {to}. Open it, then come back and sign in with your password.",

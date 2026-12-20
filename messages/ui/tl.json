@@ -72,7 +72,7 @@
     "forgot": "Nakalimutan ang password?",
     "needEmail": "Maglagay ng valid na email.",
     "pwShort": "Kailangan ng hindi bababa sa 8 character ang password.",
-    "wrongLogin": "Mali ang email o password.",
+    "wrongLogin": "Mali ang email o password. Kung wala ka pang password, gamitin ang tab na \"Link sa email\" o \"Nakalimutan ang password?\".",
     "notConfirmed": "Kumpirmahin muna ang email mo: buksan ang link na ipinadala namin.",
     "rateLimit": "Masyadong maraming email ang naipadala. Maghintay sandali at subukan ulit.",
     "confirmText": "Nagpadala kami ng confirmation link sa {to}. Buksan ito, tapos bumalik at mag-sign in gamit ang password mo.",

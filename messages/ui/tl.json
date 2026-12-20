@@ -360,7 +360,8 @@
     "confirmText": "Nagpadala kami ng confirmation email. Buksan ito at pindutin ang link, saka bumalik dito. Tingnan din ang spam.",
     "resendMail": "Ipadala ulit ang email",
     "mailSent": "Naipadala na ang email. Tingnan ang inbox at spam.",
-    "mailErr": "Hindi maipadala ngayon. Subukan ulit pagkalipas ng ilang minuto."
+    "mailErr": "Hindi maipadala ngayon. Subukan ulit pagkalipas ng ilang minuto.",
+    "prohibitedItem": "May salita ang listing na ito na tumutukoy sa hindi namin pinapayagan (protektadong hayop, korales, armas, droga, peke o serbisyong pang-adult). Palitan ang pamagat o paglalarawan."
   },
   "listing": {
     "status": {
@@ -505,7 +506,8 @@
     "howItWorks": "Makipag-chat sa nagbebenta, magkasundo sa lugar at magbayad nang personal. Hindi dumadaan sa app ang bayad.",
     "delete": "Burahin",
     "deleteConfirm": "Burahin ang mensaheng ito para sa inyong dalawa?",
-    "deleted": "Binura ang mensahe"
+    "deleted": "Binura ang mensahe",
+    "errLimit": "Naabot mo na ang pinakamaraming aktibong listing ng plano mo."
   },
   "safety": {
     "menuTitle": "Mag-report o mag-block",

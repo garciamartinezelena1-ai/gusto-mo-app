@@ -208,7 +208,7 @@ const server = http.createServer(async (req, res) => {
   }
   if (m && req.method === 'PATCH' && m[1] === 'listings') {
     const lid = /id=eq\.([0-9a-f-]+)/.exec(url)?.[1]; const l = s.mine.find((x) => x.id === lid);
-    if (lid === s.listing.id && me === SELLER && !l) { if (['available', 'reserved'].includes(json.status)) s.listing.status = json.status; return ok(res, undefined, 204); }
+    if (lid === s.listing.id && me === SELLER && !l) { if (['available', 'reserved'].includes(json.status)) s.listing.status = json.status; return ok(res, req.headers.prefer?.includes('return=representation') ? { status: s.listing.status } : undefined, req.headers.prefer?.includes('return=representation') ? 200 : 204); }
     if (!l || l.seller_id !== me) return bad(res, 404, 'not found', 'PGRST116');
     if (['sold', 'removed'].includes(l.status)) return bad(res, 403, 'sold or removed listings cannot be edited');
     const wasActive = ['available', 'reserved'].includes(l.status);

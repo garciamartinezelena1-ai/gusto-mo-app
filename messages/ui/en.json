@@ -360,7 +360,8 @@
     "confirmText": "We sent you a confirmation email. Open it and tap the link, then come back here. Check spam too.",
     "resendMail": "Resend email",
     "mailSent": "Email sent. Check your inbox and spam.",
-    "mailErr": "Could not send right now. Try again in a few minutes."
+    "mailErr": "Could not send right now. Try again in a few minutes.",
+    "prohibitedItem": "This listing contains a word for something we do not allow (protected wildlife, corals, weapons, drugs, counterfeits or adult services). Please change the title or description."
   },
   "listing": {
     "status": {
@@ -505,7 +506,8 @@
     "howItWorks": "Chat with the seller, agree a place to meet and pay in person. Payment never goes through the app.",
     "delete": "Delete",
     "deleteConfirm": "Delete this message for both of you?",
-    "deleted": "Message deleted"
+    "deleted": "Message deleted",
+    "errLimit": "You already have the maximum number of active listings for your plan."
   },
   "safety": {
     "menuTitle": "Report or block",

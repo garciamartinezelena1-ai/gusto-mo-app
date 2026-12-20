@@ -94,12 +94,15 @@ export function ChatRoom(props: {
 
   const [reserving, setReserving] = useState(false);
   const toggleReserve = async () => {
+    if (reserving) return;
     setReserving(true); setErr('');
     const status = listing.status === 'reserved' ? 'available' : 'reserved';
-    const { error } = await supabase.from('listings').update({ status }).eq('id', listing.id);
+    // .select() makes the database tell us which row really changed (an update that matches no row is not an error by itself)
+    const { data, error } = await supabase.from('listings').update({ status }).eq('id', listing.id).select('status').maybeSingle();
     setReserving(false);
-    if (error) return setErr(t('errAction'));
-    setListing((cur) => ({ ...cur, status })); fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); router.refresh();
+    if (error || !data) return setErr(error?.message.includes('listing_limit_reached') ? t('errLimit') : t('errAction'));
+    setListing((cur) => ({ ...cur, status: data.status as string }));
+    fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); router.refresh();
   };
 
   const run = async (fn: () => PromiseLike<{ error: unknown }>) => {

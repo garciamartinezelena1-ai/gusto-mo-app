@@ -78,7 +78,7 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
       const { error } = initial
         ? await supabase.from('listings').update(fields).eq('id', id)
         : await supabase.from('listings').insert({ id, seller_id: userId, ...fields });
-      if (error) { setBusy(false); return setErr(error.message.includes('listing_limit_reached') ? t('limit') : /price_centavos|out of range/.test(error.message) ? t('priceMax') : t('error')); }
+      if (error) { setBusy(false); return setErr(error.message.includes('prohibited_item') ? t('prohibitedItem') : error.message.includes('listing_limit_reached') ? t('limit') : /price_centavos|out of range/.test(error.message) ? t('priceMax') : t('error')); }
 
       if (initial) {
         const gone = initial.photos.filter((p) => !kept.some((k) => k.path === p.path));

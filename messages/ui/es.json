@@ -360,7 +360,8 @@
     "confirmText": "Te enviamos un correo de confirmación. Ábrelo y pulsa el enlace; luego vuelve aquí. Mira también en spam.",
     "resendMail": "Reenviar correo",
     "mailSent": "Correo enviado. Revisa tu bandeja y el spam.",
-    "mailErr": "No se pudo enviar ahora. Inténtalo en unos minutos."
+    "mailErr": "No se pudo enviar ahora. Inténtalo en unos minutos.",
+    "prohibitedItem": "Este anuncio contiene una palabra de algo que no permitimos (fauna protegida, corales, armas, drogas, falsificaciones o servicios para adultos). Cambia el título o la descripción."
   },
   "listing": {
     "status": {
@@ -505,7 +506,8 @@
     "howItWorks": "Habla con el vendedor, quedad en un sitio y pagad en persona. El pago nunca pasa por la app.",
     "delete": "Eliminar",
     "deleteConfirm": "¿Eliminar este mensaje para los dos?",
-    "deleted": "Mensaje eliminado"
+    "deleted": "Mensaje eliminado",
+    "errLimit": "Ya tienes el máximo de anuncios activos de tu plan."
   },
   "safety": {
     "menuTitle": "Denunciar o bloquear",

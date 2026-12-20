@@ -498,7 +498,10 @@
     "tagBuy": "Buying",
     "tagSell": "Selling",
     "reserve": "Reserve",
-    "unreserve": "Remove reservation"
+    "unreserve": "Remove reservation",
+    "sendPhoto": "Send a photo",
+    "photoAlt": "Photo",
+    "photoErr": "Could not send the photo. Try again."
   },
   "safety": {
     "menuTitle": "Report or block",

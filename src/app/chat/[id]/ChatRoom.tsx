@@ -9,6 +9,7 @@ import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { SafetyMenu } from '@/components/SafetyMenu';
 import { formatPeso } from '@/lib/money';
+import { reencode } from '@/lib/image';
 import {
   QUICK_REPLIES, discountPercent, effectiveStatus, isOpenForChat, mergeById, offerActions, parsePesos,
   type Meetup, type Message, type Offer, type Role,
@@ -118,6 +119,19 @@ export function ChatRoom(props: {
     if (ok) setText('');
   };
 
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const sendPhoto = async (file: File | undefined) => {
+    if (!file || photoBusy || !open) return;
+    setPhotoBusy(true); setErr('');
+    try {
+      const path = `${convId}/${me}/${crypto.randomUUID()}.jpg`;
+      const up = await supabase.storage.from('chat-photos').upload(path, await reencode(file, 1280), { contentType: 'image/jpeg' });
+      if (up.error) throw up.error;
+      await run(() => supabase.from('messages').insert({ conversation_id: convId, sender_id: me, kind: 'text', body: '📷', image_path: path }));
+    } catch { setErr(t('photoErr')); }
+    setPhotoBusy(false);
+  };
+
   const offerById = (id: string | null) => offers.find((o) => o.id === id);
   const meetById = (id: string | null) => meetups.find((m) => m.id === id);
   const time = (iso: string) => fmt.dateTime(new Date(iso), { hour: '2-digit', minute: '2-digit' });
@@ -151,7 +165,7 @@ export function ChatRoom(props: {
             return mt ? <MeetupCard key={m.id} meetup={mt} mine={mine} me={me} t={t} when={fmt.dateTime(new Date(mt.scheduled_at), { dateStyle: 'medium', timeStyle: 'short' })}
               onAnswer={(a) => run(() => supabase.rpc('respond_meetup', { p_meetup: mt.id, p_action: a }))} /> : null;
           }
-          return <div key={m.id} className={`bubble ${mine ? 'me' : 'them'}`}>{m.body}<small>{time(m.created_at)}</small></div>;
+          return <div key={m.id} className={`bubble ${mine ? 'me' : 'them'}`}>{m.image_path ? <ChatImage path={m.image_path} alt={t('photoAlt')} /> : m.body}<small>{time(m.created_at)}</small></div>;
         })}
         <div ref={endRef} />
       </div>
@@ -164,6 +178,10 @@ export function ChatRoom(props: {
           </div>
           <form className="composer" onSubmit={(e) => { e.preventDefault(); sendText(text); }}>
             <button type="button" className="icon-btn" onClick={() => setSheet('meetup')} aria-label={t('meetup')} style={{ flex: 'none' }}><Icon name="pin" /></button>
+            <label className="icon-btn" style={{ flex: 'none', cursor: 'pointer', opacity: photoBusy ? 0.5 : 1 }} aria-label={t('sendPhoto')}>
+              <Icon name="cam" />
+              <input type="file" accept="image/*" style={{ display: 'none' }} disabled={photoBusy} onChange={(e) => { sendPhoto(e.target.files?.[0]); e.target.value = ''; }} />
+            </label>
             <textarea value={text} onChange={(e) => setText(e.target.value)} rows={1} maxLength={2000} placeholder={t('placeholder')} aria-label={t('placeholder')}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); sendText(text); } }} />
             <button className="send-btn" disabled={sending || !text.trim()} aria-label={t('send')}><Icon name="send" size={20} /></button>
@@ -312,5 +330,29 @@ function RateSheet({ open, name, t, onClose, onSubmit }: { open: boolean; name: 
         <button className="btn ghost" onClick={onClose}>{t('rateLater')}</button>
       </div>
     </Sheet>
+  );
+}
+
+/** Chat photos live in a private bucket: fetch a short-lived signed link, only the two people in the chat can get one. */
+function ChatImage({ path, alt }: { path: string; alt: string }) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [big, setBig] = useState(false);
+  useEffect(() => {
+    let off = false;
+    createClient().storage.from('chat-photos').createSignedUrl(path, 3600).then(({ data }) => { if (!off && data) setUrl(data.signedUrl); });
+    return () => { off = true; };
+  }, [path]);
+  if (!url) return <span style={{ display: 'block', width: 200, height: 150, borderRadius: 10, background: 'rgba(0,0,0,.08)' }} />;
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={url} alt={alt} onClick={() => setBig(true)} style={{ display: 'block', maxWidth: 220, maxHeight: 280, borderRadius: 10, cursor: 'zoom-in' }} />
+      {big && (
+        <div onClick={() => setBig(false)} role="dialog" aria-label={alt} style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(0,0,0,.85)', display: 'grid', placeItems: 'center', cursor: 'zoom-out' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={url} alt={alt} style={{ maxWidth: '96vw', maxHeight: '92vh' }} />
+        </div>
+      )}
+    </>
   );
 }

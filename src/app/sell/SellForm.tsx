@@ -107,6 +107,8 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
   };
 
   // Live preview of the card as buyers will see it. Local object URLs only; revoked when the photo changes.
+  const urls = useMemo(() => files.map((f) => URL.createObjectURL(f)), [files]);
+  useEffect(() => () => urls.forEach((u) => URL.revokeObjectURL(u)), [urls]);
   const firstFile = files[0];
   const previewUrl = useMemo(() => (firstFile ? URL.createObjectURL(firstFile) : null), [firstFile]);
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
@@ -129,8 +131,8 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
               onClick={() => setKept(kept.filter((k) => k.path !== p.path))} aria-label={t('removePhoto')}><Icon name="x" /></button>
           ))}
           {files.map((f, i) => (
-            <button key={i} type="button" className="icon-btn" style={{ background: 'var(--bg-bot)', border: '1px solid var(--line)', width: 64, height: 64 }}
-              onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={`${f.name} ×`}><Icon name="x" /></button>
+            <button key={`${f.name}-${f.size}-${i}`} type="button" className="icon-btn" data-testid="new-photo" style={{ background: `var(--bg-bot) center/cover url(${urls[i] ?? ''})`, border: '1px solid var(--line)', width: 64, height: 64, color: '#fff' }}
+              onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={`${t('removePhoto')} ${i + 1}`}><span style={{ background: 'rgba(0,0,0,.55)', borderRadius: 10, display: 'grid', placeItems: 'center', width: 22, height: 22 }}><Icon name="x" size={14} /></span></button>
           ))}
           {files.length + kept.length < 10 && (isNative() ? (
             <>

@@ -40,6 +40,8 @@ export function NotificationList({ initial }: { initial: Notif[] }) {
       {err && <p className="error" role="alert">{err}</p>}
       {list.map((n) => (
         <button key={n.id} className="list-row" data-testid="notif" data-unread={!n.read_at} onClick={() => open(n)} style={{ textAlign: 'left', alignItems: 'flex-start', gap: 10 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {n.img ? <img src={n.img} alt="" width={48} height={48} style={{ width: 48, height: 48, borderRadius: 10, objectFit: 'cover', flex: '0 0 auto' }} /> : null}
           <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, marginTop: 6, flex: '0 0 auto', background: n.read_at ? 'transparent' : 'var(--action, #00C2A8)' }} />
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: 'block', fontWeight: n.read_at ? 500 : 800 }}>{knownType(n.type) ? t(`types.${n.type}`) : t('types.other')}</span>

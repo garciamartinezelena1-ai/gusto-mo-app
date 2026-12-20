@@ -498,7 +498,10 @@
     "tagBuy": "Compra",
     "tagSell": "Venta",
     "reserve": "Reservar",
-    "unreserve": "Quitar reserva"
+    "unreserve": "Quitar reserva",
+    "sendPhoto": "Enviar una foto",
+    "photoAlt": "Foto",
+    "photoErr": "No se pudo enviar la foto. Inténtalo de nuevo."
   },
   "safety": {
     "menuTitle": "Denunciar o bloquear",

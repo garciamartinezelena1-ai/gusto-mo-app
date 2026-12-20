@@ -498,7 +498,10 @@
     "tagBuy": "Bibilhin",
     "tagSell": "Benta",
     "reserve": "I-reserve",
-    "unreserve": "Alisin ang reserve"
+    "unreserve": "Alisin ang reserve",
+    "sendPhoto": "Magpadala ng larawan",
+    "photoAlt": "Larawan",
+    "photoErr": "Hindi naipadala ang larawan. Subukan ulit."
   },
   "safety": {
     "menuTitle": "Mag-report o mag-block",

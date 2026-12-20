@@ -69,6 +69,11 @@ test('buyer and seller: quick replies, offer, counter, accept, meetup, mark sold
   await seller.goto(CHAT);
   for (const q of ['Available pa po', 'Fixed price na po']) await expect(seller.getByRole('button', { name: q, exact: true })).toBeVisible();
   await expect(seller.getByRole('button', { name: 'Mark as sold' })).toBeVisible();
+  // the seller can reserve the item for this buyer and take the reservation off again
+  await seller.getByRole('button', { name: 'Reserve', exact: true }).click();
+  await expect(seller.getByRole('button', { name: 'Remove reservation', exact: true })).toBeVisible();
+  await seller.getByRole('button', { name: 'Remove reservation', exact: true }).click();
+  await expect(seller.getByRole('button', { name: 'Reserve', exact: true })).toBeVisible();
   const sellerOffer = seller.getByTestId('offer-card').first();
   await expect(sellerOffer).toContainText('₱40,000');
   for (const n of ['Accept', 'Counter', 'Decline']) await expect(sellerOffer.getByRole('button', { name: n, exact: true })).toBeVisible();

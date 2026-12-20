@@ -491,7 +491,14 @@
     "ownListing": "This is your listing.",
     "loadError": "Could not load this conversation.",
     "offline": "Reconnecting…",
-    "pickConversation": "Pick a conversation to read it."
+    "pickConversation": "Pick a conversation to read it.",
+    "tabAll": "All",
+    "tabBuy": "Buying",
+    "tabSell": "Selling",
+    "tagBuy": "Buying",
+    "tagSell": "Selling",
+    "reserve": "Reserve",
+    "unreserve": "Remove reservation"
   },
   "safety": {
     "menuTitle": "Report or block",
@@ -614,7 +621,10 @@
     "error": "Could not save. Please try again.",
     "saving": "Saving…",
     "save": "Save",
-    "viewPublic": "My public profile"
+    "viewPublic": "My public profile",
+    "photo": "Profile photo",
+    "changePhoto": "Change photo",
+    "photoErr": "The photo could not be uploaded. Try another image."
   },
   "filters": {
     "title": "Filters",

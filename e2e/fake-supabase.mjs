@@ -121,7 +121,7 @@ const rpc = {
   my_inbox: (me) => {
     const last = s.messages.at(-1);
     return [{ conversation_id: C1, listing_id: L1, listing_title: s.listing.title, listing_status: s.listing.status, listing_price_centavos: s.listing.price_centavos,
-      other_id: me === BUYER ? SELLER : BUYER, other_name: s.profiles[me === BUYER ? SELLER : BUYER].display_name, other_avatar: null, last_body: last?.body ?? null, last_kind: last?.kind ?? null,
+      other_id: me === BUYER ? SELLER : BUYER, other_name: s.profiles[me === BUYER ? SELLER : BUYER].display_name, other_avatar: null, listing_photo: null, i_am_seller: me === SELLER, last_body: last?.body ?? null, last_kind: last?.kind ?? null,
       last_at: last?.created_at ?? now(), unread: s.messages.filter((m) => m.sender_id !== me && !m.read_at).length }];
   },
 };
@@ -207,6 +207,7 @@ const server = http.createServer(async (req, res) => {
   }
   if (m && req.method === 'PATCH' && m[1] === 'listings') {
     const lid = /id=eq\.([0-9a-f-]+)/.exec(url)?.[1]; const l = s.mine.find((x) => x.id === lid);
+    if (lid === s.listing.id && me === SELLER && !l) { if (['available', 'reserved'].includes(json.status)) s.listing.status = json.status; return ok(res, undefined, 204); }
     if (!l || l.seller_id !== me) return bad(res, 404, 'not found', 'PGRST116');
     if (['sold', 'removed'].includes(l.status)) return bad(res, 403, 'sold or removed listings cannot be edited');
     const wasActive = ['available', 'reserved'].includes(l.status);

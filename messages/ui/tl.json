@@ -491,7 +491,14 @@
     "ownListing": "Ito ang listing mo.",
     "loadError": "Hindi ma-load ang usapang ito.",
     "offline": "Kumokonekta ulit…",
-    "pickConversation": "Pumili ng usapan para mabasa ito."
+    "pickConversation": "Pumili ng usapan para mabasa ito.",
+    "tabAll": "Lahat",
+    "tabBuy": "Binibili",
+    "tabSell": "Ibinebenta",
+    "tagBuy": "Bibilhin",
+    "tagSell": "Benta",
+    "reserve": "I-reserve",
+    "unreserve": "Alisin ang reserve"
   },
   "safety": {
     "menuTitle": "Mag-report o mag-block",
@@ -614,7 +621,10 @@
     "error": "Hindi ma-save. Subukan ulit.",
     "saving": "Sine-save…",
     "save": "I-save",
-    "viewPublic": "Public profile ko"
+    "viewPublic": "Public profile ko",
+    "photo": "Litrato ng profile",
+    "changePhoto": "Palitan ang litrato",
+    "photoErr": "Hindi na-upload ang litrato. Subukan ang ibang larawan."
   },
   "filters": {
     "title": "Mga filter",

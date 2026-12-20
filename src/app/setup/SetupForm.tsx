@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { Icon } from '@/components/Icon';
+import { reencode } from '@/lib/image';
 import { LocationPicker, placeText, type PickedPlace } from '@/components/LocationPicker';
 
 export function SetupForm({ initialName, userId }: { initialName: string; userId: string }) {
@@ -88,13 +89,4 @@ export function SetupForm({ initialName, userId }: { initialName: string; userId
       <LocationPicker open={open} onClose={() => setOpen(false)} onPick={setPlace} />
     </div>
   );
-}
-
-async function reencode(file: File, max: number): Promise<Blob> {
-  const bmp = await createImageBitmap(file);
-  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bmp.width * scale); canvas.height = Math.round(bmp.height * scale);
-  canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-  return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', 0.85));
 }

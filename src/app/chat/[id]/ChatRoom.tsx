@@ -91,6 +91,16 @@ export function ChatRoom(props: {
     }
   }, [listing.status, listing.sold_to, listing.id, me]);
 
+  const [reserving, setReserving] = useState(false);
+  const toggleReserve = async () => {
+    setReserving(true); setErr('');
+    const status = listing.status === 'reserved' ? 'available' : 'reserved';
+    const { error } = await supabase.from('listings').update({ status }).eq('id', listing.id);
+    setReserving(false);
+    if (error) return setErr(t('errAction'));
+    setListing((cur) => ({ ...cur, status })); fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); router.refresh();
+  };
+
   const run = async (fn: () => PromiseLike<{ error: unknown }>) => {
     setErr('');
     const { error } = await fn();
@@ -124,6 +134,7 @@ export function ChatRoom(props: {
         </Link>
         <Link href={`/listing/${listing.id}`} className="info"><b>{listing.title}</b><span>{price(listing.price_centavos)} · {t(`status.${listing.status}`)}</span></Link>
         {open && role === 'buyer' && <button className="btn small" onClick={() => setSheet('offer')}>{t('makeOffer')}</button>}
+        {open && role === 'seller' && <button className="btn small ghost" disabled={reserving} onClick={toggleReserve}>{listing.status === 'reserved' ? t('unreserve') : t('reserve')}</button>}
         {open && role === 'seller' && <button className="btn small" onClick={() => setSheet('sold')}>{t('markSold')}</button>}
       </div>
 

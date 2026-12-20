@@ -11,7 +11,7 @@ const after = Date.parse('2026-01-04T00:00:00Z');
 
 describe('quick replies', () => {
   it('matches the brief and has no meetup shortcut', () => {
-    expect(QUICK_REPLIES.buyer).toEqual(['Available pa po?', 'Last price po?', 'Pwede GCash?']);
+    expect(QUICK_REPLIES.buyer).toEqual(['Available pa po?', 'Last price po?', 'Pwede GCash?', 'Pa-reserve po?']);
     expect(QUICK_REPLIES.seller).toEqual(['Available pa po', 'Fixed price na po']);
     expect(JSON.stringify(QUICK_REPLIES).toLowerCase()).not.toContain('meet');
   });

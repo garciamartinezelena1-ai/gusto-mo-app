@@ -491,7 +491,14 @@
     "ownListing": "Este es tu anuncio.",
     "loadError": "No se pudo cargar esta conversación.",
     "offline": "Reconectando…",
-    "pickConversation": "Elige una conversación para leerla."
+    "pickConversation": "Elige una conversación para leerla.",
+    "tabAll": "Todos",
+    "tabBuy": "Compras",
+    "tabSell": "Ventas",
+    "tagBuy": "Compra",
+    "tagSell": "Venta",
+    "reserve": "Reservar",
+    "unreserve": "Quitar reserva"
   },
   "safety": {
     "menuTitle": "Denunciar o bloquear",
@@ -614,7 +621,10 @@
     "error": "No se pudo guardar. Inténtalo de nuevo.",
     "saving": "Guardando…",
     "save": "Guardar",
-    "viewPublic": "Mi perfil público"
+    "viewPublic": "Mi perfil público",
+    "photo": "Foto de perfil",
+    "changePhoto": "Cambiar foto",
+    "photoErr": "No se pudo subir la foto. Prueba con otra imagen."
   },
   "filters": {
     "title": "Filtros",

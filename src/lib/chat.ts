@@ -21,7 +21,7 @@ export type Meetup = {
 /** Quick replies from the brief. They are local Taglish phrases and stay the same in every UI language.
  *  Meetups are NOT a quick reply: they have their own button. */
 export const QUICK_REPLIES: Record<Role, string[]> = {
-  buyer: ['Available pa po?', 'Last price po?', 'Pwede GCash?'],
+  buyer: ['Available pa po?', 'Last price po?', 'Pwede GCash?', 'Pa-reserve po?'],
   seller: ['Available pa po', 'Fixed price na po'],
 };
 

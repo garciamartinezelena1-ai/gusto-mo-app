@@ -192,7 +192,8 @@
     "deleteConfirm": "Sí, eliminar mi cuenta",
     "deleteCancel": "No, volver",
     "deleteError": "No pudimos eliminar la cuenta. Inténtalo de nuevo o contáctanos.",
-    "blockedUsers": "Usuarios bloqueados"
+    "blockedUsers": "Usuarios bloqueados",
+    "plansShort": "Planes"
   },
   "levels": {
     "new": "Nuevo",

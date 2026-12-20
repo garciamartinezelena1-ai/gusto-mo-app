@@ -192,7 +192,8 @@
     "deleteConfirm": "Yes, delete my account",
     "deleteCancel": "No, take me back",
     "deleteError": "We could not delete the account. Try again or contact us.",
-    "blockedUsers": "Blocked users"
+    "blockedUsers": "Blocked users",
+    "plansShort": "Plans"
   },
   "levels": {
     "new": "New",

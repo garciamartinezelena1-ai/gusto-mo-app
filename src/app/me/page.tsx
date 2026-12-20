@@ -53,7 +53,7 @@ export default async function Me() {
           {signedIn && nav(`/u/${uid}`, 'user' as 'list', tp('viewPublic'))}
           {shopId && nav(`/shop/${shopId}`, 'store' as 'list', tsh('mine'))}
           {canOpenShop && nav('/shop/new', 'store' as 'list', tsh('create'))}
-          {nav('/plans', 'chart' as 'list', tpl('title'))}
+          {nav('/plans', 'chart' as 'list', t('plansShort'))}
           {signedIn && nav('/me/password', 'shield' as 'list', ta('setPassword'))}
           {signedIn && nav('/me/blocked', 'shield' as 'list', t('blockedUsers'))}
           {isAdmin && nav('/admin/payments', 'chart' as 'list', tpay('aTitle'))}

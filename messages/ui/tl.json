@@ -192,7 +192,8 @@
     "deleteConfirm": "Oo, burahin ang account ko",
     "deleteCancel": "Hindi, ibalik ako",
     "deleteError": "Hindi mabura ang account. Subukan ulit o makipag-ugnayan sa amin.",
-    "blockedUsers": "Mga na-block"
+    "blockedUsers": "Mga na-block",
+    "plansShort": "Mga plano"
   },
   "levels": {
     "new": "Bago",

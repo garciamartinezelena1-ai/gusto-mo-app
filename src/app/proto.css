@@ -794,3 +794,27 @@
   .pg .dnav a.dlink span{flex:none!important}
   .pg .dnav a.dlink b{position:absolute;top:10px;right:10px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#E5484D;color:#fff;font-size:12px;display:grid;place-items:center}
 }
+
+/* Profile shortcuts on phones, v2: 3 columns of colourful round icons */
+@media (max-width:980px){
+  .pg .dnav{grid-template-columns:repeat(3,1fr)!important;gap:10px!important;padding:2px 0 6px}
+  .pg .dnav a.dlink{align-items:center!important;text-align:center;gap:8px!important;padding:14px 6px 12px!important;min-height:0!important;font-size:13px!important;font-weight:700;border-radius:18px!important;box-shadow:0 2px 6px rgba(18,36,31,.06)!important}
+  .pg .dnav a.dlink svg{width:22px!important;height:22px!important;padding:11px!important;border-radius:50%!important;color:#fff!important;background:var(--ic,#00A58E)!important}
+  .pg .dnav a.dlink span{text-align:center;overflow-wrap:anywhere}
+  .pg .dnav a.dlink:nth-child(6n+1){--ic:#00A58E}
+  .pg .dnav a.dlink:nth-child(6n+2){--ic:#EE5A7A}
+  .pg .dnav a.dlink:nth-child(6n+3){--ic:#F5A524}
+  .pg .dnav a.dlink:nth-child(6n+4){--ic:#4C7DF0}
+  .pg .dnav a.dlink:nth-child(6n+5){--ic:#8B5CF6}
+  .pg .dnav a.dlink:nth-child(6n){--ic:#12856B}
+  .pg .dnav a.dlink:active{transform:scale(.97)}
+  .pg .dnav a.dlink b{top:6px!important;right:10px!important}
+}
+@media (max-width:980px){
+  /* profile card first, shortcuts right under it, then language/help/etc. */
+  .pg .dash{gap:18px!important;padding-top:18px!important}
+  .pg .dash > section{display:contents!important}
+  .pg .dash > section > *{order:3}
+  .pg .dash > section > :nth-child(-n+2){order:1}
+  .pg .dash > .dnav{order:2}
+}

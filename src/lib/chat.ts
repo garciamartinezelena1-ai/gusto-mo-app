@@ -11,7 +11,7 @@ export type Offer = {
 };
 export type Message = {
   id: string; conversation_id: string; sender_id: string | null; kind: 'text' | 'offer' | 'meetup' | 'system';
-  body: string | null; image_path?: string | null; ref_id: string | null; read_at: string | null; created_at: string;
+  body: string | null; image_path?: string | null; deleted_at?: string | null; ref_id: string | null; read_at: string | null; created_at: string;
 };
 export type Meetup = {
   id: string; conversation_id: string; proposed_by: string; place_text: string; scheduled_at: string;

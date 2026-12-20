@@ -48,6 +48,7 @@ const addMsg = (sender, kind, body, ref) => s.messages.push({ id: randomUUID(), 
 const rpc = {
   start_conversation: (me) => (open() ? C1 : null),
   mark_read: (me) => { s.messages.forEach((m) => { if (m.sender_id !== me && !m.read_at) m.read_at = now(); }); return null; },
+  delete_message: (me, a) => { const m = s.messages.find((x) => x.id === a.p_message && x.sender_id === me); if (m) { m.body = null; m.deleted_at = now(); } return null; },
   create_offer: (me, a) => {
     if (me !== BUYER) throw new Error('own_listing');
     if (!open()) throw new Error('listing_unavailable');

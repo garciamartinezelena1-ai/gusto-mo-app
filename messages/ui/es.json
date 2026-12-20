@@ -502,7 +502,10 @@
     "sendPhoto": "Enviar una foto",
     "photoAlt": "Foto",
     "photoErr": "No se pudo enviar la foto. Inténtalo de nuevo.",
-    "howItWorks": "Habla con el vendedor, quedad en un sitio y pagad en persona. El pago nunca pasa por la app."
+    "howItWorks": "Habla con el vendedor, quedad en un sitio y pagad en persona. El pago nunca pasa por la app.",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar este mensaje para los dos?",
+    "deleted": "Mensaje eliminado"
   },
   "safety": {
     "menuTitle": "Denunciar o bloquear",

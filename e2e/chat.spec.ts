@@ -52,6 +52,12 @@ test('buyer and seller: quick replies, offer, counter, accept, meetup, mark sold
   await buyer.getByRole('button', { name: 'Send' }).click();
   await expect(buyer.locator('.bubble.me', { hasText: 'Pwede po ba ma-check ngayon?' })).toBeVisible();
 
+  // --- delete my own message
+  buyer.once('dialog', (d) => d.accept());
+  await buyer.locator('.bubble.me', { hasText: 'Pwede po ba ma-check ngayon?' }).getByTestId('del-msg').click();
+  await expect(buyer.locator('.bubble.me', { hasText: 'Message deleted' })).toBeVisible();
+  await expect(buyer.getByText('Pwede po ba ma-check ngayon?')).toHaveCount(0);
+
   // --- offer: must be below the asking price, then succeeds
   await buyer.getByRole('button', { name: 'Make an offer' }).click();
   await dialog(buyer).locator('#amt').fill('48000');

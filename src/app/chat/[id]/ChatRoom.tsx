@@ -165,7 +165,8 @@ export function ChatRoom(props: {
             return mt ? <MeetupCard key={m.id} meetup={mt} mine={mine} me={me} t={t} when={fmt.dateTime(new Date(mt.scheduled_at), { dateStyle: 'medium', timeStyle: 'short' })}
               onAnswer={(a) => run(() => supabase.rpc('respond_meetup', { p_meetup: mt.id, p_action: a }))} /> : null;
           }
-          return <div key={m.id} className={`bubble ${mine ? 'me' : 'them'}`}>{m.image_path ? <ChatImage path={m.image_path} alt={t('photoAlt')} /> : m.body}<small>{time(m.created_at)}</small></div>;
+          if (m.deleted_at) return <div key={m.id} className={`bubble ${mine ? 'me' : 'them'}`} style={{ fontStyle: 'italic', opacity: 0.7 }}>{t('deleted')}</div>;
+          return <div key={m.id} className={`bubble ${mine ? 'me' : 'them'}`}>{m.image_path ? <ChatImage path={m.image_path} alt={t('photoAlt')} /> : m.body}<small>{time(m.created_at)}{mine && <> · <button type="button" data-testid="del-msg" onClick={() => { if (window.confirm(t('deleteConfirm'))) run(() => supabase.rpc('delete_message', { p_message: m.id })); }} style={{ background: 'none', border: 0, color: 'inherit', textDecoration: 'underline', font: 'inherit', padding: 0, cursor: 'pointer' }}>{t('delete')}</button></>}</small></div>;
         })}
         <div ref={endRef} />
       </div>

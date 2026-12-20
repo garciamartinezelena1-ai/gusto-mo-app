@@ -502,7 +502,10 @@
     "sendPhoto": "Magpadala ng larawan",
     "photoAlt": "Larawan",
     "photoErr": "Hindi naipadala ang larawan. Subukan ulit.",
-    "howItWorks": "Makipag-chat sa nagbebenta, magkasundo sa lugar at magbayad nang personal. Hindi dumadaan sa app ang bayad."
+    "howItWorks": "Makipag-chat sa nagbebenta, magkasundo sa lugar at magbayad nang personal. Hindi dumadaan sa app ang bayad.",
+    "delete": "Burahin",
+    "deleteConfirm": "Burahin ang mensaheng ito para sa inyong dalawa?",
+    "deleted": "Binura ang mensahe"
   },
   "safety": {
     "menuTitle": "Mag-report o mag-block",

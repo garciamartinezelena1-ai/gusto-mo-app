@@ -16,7 +16,6 @@ export default async function Me() {
   const tm = await getTranslations('mine');
   const tp = await getTranslations('profile');
   const tn = await getTranslations('notifs');
-  const tpl = await getTranslations('plans');
   const th = await getTranslations('help');
   const tsh = await getTranslations('shop');
   const ta = await getTranslations('auth')

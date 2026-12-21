@@ -1,0 +1,25 @@
+name: Android signing key (run ONCE)
+# Manual: GitHub > Actions > "Android signing key (run ONCE)" > Run workflow.
+# Creates the upload key Google Play needs and gives it to you as a downloadable file (artifact "gustomo-signing-key").
+# Download it, keep the files in two safe places (password manager + a USB), add the 4 values as repository secrets,
+# then DELETE the run (Actions > the run > ... > Delete workflow run) so the key does not stay on GitHub.
+on: workflow_dispatch
+jobs:
+  keygen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Create key
+        run: |
+          mkdir out
+          PW=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore out/gustomo-upload.jks -storetype PKCS12 -storepass "$PW" -keypass "$PW" \
+            -alias gustomo -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Gusto Mo, O=Gusto Mo, C=PH"
+          base64 -w0 out/gustomo-upload.jks > out/ANDROID_KEYSTORE_B64.txt
+          printf '%s' "$PW" > out/ANDROID_KEYSTORE_PASSWORD.txt
+          printf '%s' "$PW" > out/ANDROID_KEY_PASSWORD.txt
+          printf 'gustomo' > out/ANDROID_KEY_ALIAS.txt
+          echo "::add-mask::$PW"
+      - uses: actions/upload-artifact@v4
+        with: { name: gustomo-signing-key, path: out/, retention-days: 3 }

@@ -97,7 +97,7 @@ Antes de cada subida nueva, aumenta `versionCode` en `android/app/build.gradle` 
 | Dato | Se recoge | Para qué | Compartido |
 |---|---|---|---|
 | Correo electrónico | Sí | Cuenta y códigos de acceso | No (solo proveedores que lo procesan) |
-| Número de teléfono | Sí (vendedores) | Verificación | No |
+| Número de teléfono | No (la verificación es por email confirmado) | — | — |
 | Nombre | Sí | Perfil público | Visible para otros usuarios |
 | Ubicación aproximada | Solo el pueblo elegido | Mostrar anuncios cercanos | Visible: pueblo |
 | Fotos | Sí | Anuncios y avatar | Públicas |

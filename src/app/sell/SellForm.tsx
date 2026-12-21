@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
@@ -53,10 +54,12 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
   const subs = cats.find((c) => c.id === cat)?.subs ?? [];
   const pesos = Number(price);
   const newId = useRef(crypto.randomUUID());
+  const [attest, setAttest] = useState(Boolean(initial));
   const valid = title.trim().length >= 3 && pesos >= 0 && price !== '' && cat && sub && place?.town;
 
   const submit = async () => {
     if (files.length + kept.length === 0) return setErr(t('needPhoto'));
+    if (!attest) return setErr(t('attestNeeded'));
     if (!valid || !place?.town) {
       const miss = [title.trim().length < 3 && t('itemTitle'), (price === '' || !(pesos >= 0)) && t('price'), !cat && t('category'), cat && !sub && t('subcategory'), !place?.town && t('place')].filter(Boolean);
       return setErr(miss.length ? t('missing', { list: miss.join(', ') }) : t('invalid'));
@@ -183,6 +186,12 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
           <button type="button" className={`toggle ${v ? 'on' : ''}`} role="switch" aria-checked={v} aria-label={t(k)} onClick={() => set(!v)}><i /></button></div>))}
       <p className="help" role="note">{ts2('prohibited')}</p>
       {err && <p className="error" role="alert">{err}</p>}
+      {!initial && (
+        <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14, lineHeight: 1.45 }}>
+          <input type="checkbox" data-testid="attest" checked={attest} onChange={(e) => { setAttest(e.target.checked); setErr(''); }} style={{ width: 20, height: 20, marginTop: 2, flex: '0 0 auto' }} />
+          <span>{t('attest')} <Link href="/prohibited" target="_blank">{t('attestLink')}</Link></span>
+        </label>
+      )}
       <button className="btn" style={{ height: 54, fontSize: 16 }} disabled={busy} onClick={submit}>{busy ? (editing ? t('saving') : t('posting')) : (editing ? t('save') : t('post'))}</button>
       <LocationPicker open={open} onClose={() => setOpen(false)} onPick={setPlace} />
     </div>

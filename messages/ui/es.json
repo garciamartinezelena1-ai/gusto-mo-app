@@ -220,39 +220,51 @@
     "privacy": [
       {
         "h": "Quiénes somos",
-        "p": "Gusto Mo es un marketplace local para El Nido y Port Barton, Palawan, Filipinas. Esta política explica qué datos personales usa la app y para qué, según la Ley de Privacidad de Datos de 2012 (RA 10173)."
+        "p": "Gusto Mo es un marketplace local para El Nido y Port Barton, Palawan, Filipinas. Esta política explica qué datos personales usa la app y para qué, según la Ley de Privacidad de Datos de 2012 (RA 10173). Responsable del tratamiento y contacto de privacidad: {email}."
       },
       {
         "h": "Qué datos recogemos",
-        "p": "Tu correo y tu contraseña (la guardamos cifrada, nosotros no podemos verla); el nombre, la foto y la breve descripción que elijas; los anuncios que publicas (título, descripción, precio, categoría, estado, el pueblo o zona que eliges y fotos); tus chats, ofertas, propuestas de encuentro, reseñas, favoritos, reportes y bloqueos; si compras un plan, el importe, la referencia y el estado del pago; y un identificador del dispositivo si permites notificaciones."
+        "p": "",
+        "l": [
+          "Cuenta: tu correo, tu contraseña (guardada cifrada: nosotros no podemos verla) y los identificadores de tu cuenta.",
+          "Perfil: el nombre, la foto y la breve descripción que elijas, y el pueblo o zona.",
+          "Anuncios: título, descripción, precio, categoría, estado, el pueblo o zona que eliges, fotos, ofertas y reservas.",
+          "Comunicaciones: tus chats (con las fotos que envíes), propuestas de encuentro, reseñas, favoritos, reportes, bloqueos y mensajes de soporte.",
+          "Planes: si compras un plan, el importe, la referencia y el estado del pago. Nunca vemos datos de tarjeta.",
+          "Técnicos: un identificador del dispositivo si permites notificaciones, y registros técnicos de seguridad y funcionamiento que generan los servicios que usamos (por ejemplo dirección IP y tipo de navegador)."
+        ]
       },
       {
         "h": "Fotos y ubicación",
-        "p": "Las fotos se recodifican en tu móvil antes de subirlas, lo que elimina datos ocultos como el GPS. No pedimos ni guardamos tu ubicación exacta. Los anuncios solo muestran el pueblo o la zona que eliges."
+        "p": "Las fotos se recodifican en tu móvil antes de subirlas, lo que elimina datos ocultos como el GPS. No pedimos ni guardamos tu ubicación exacta. Los anuncios solo muestran el pueblo o la zona que eliges. No publiques tu dirección exacta en descripciones ni fotos."
       },
       {
-        "h": "Para qué los usamos",
-        "p": "Para gestionar tu cuenta, mostrar tus anuncios, permitir que compradores y vendedores hablen, enviar las notificaciones que permitas, mantener el marketplace seguro (reportes, bloqueos, moderación) y resolver problemas. No vendemos tus datos personales ni los usamos para perfiles publicitarios."
-      },
-      {
-        "h": "Quién más los trata",
-        "p": "Usamos proveedores de confianza: Supabase (base de datos, inicio de sesión y almacenamiento de fotos), Vercel (alojamiento web), Resend (envío de los emails de confirmación y acceso) y Google Firebase (notificaciones push en la app móvil). Tratan los datos solo para prestar esos servicios. Si inicias sesión con Google, Google nos comparte tu nombre y correo."
+        "h": "Para qué los usamos y base legal",
+        "p": "Los usamos para gestionar tu cuenta y prestar el servicio (contrato), mostrar tus anuncios y permitir que compradores y vendedores hablen, enviar las notificaciones que permitas (consentimiento), mantener el marketplace seguro con reportes, bloqueos, filtros y moderación, prevenir fraude, resolver problemas, cumplir la ley y defender reclamaciones (interés legítimo y obligación legal). No vendemos tus datos personales ni los usamos para perfiles publicitarios."
       },
       {
         "h": "Qué ven los demás",
-        "p": "Tu nombre, foto, descripción, reseñas y anuncios activos son públicos. Tu correo nunca se muestra a otros usuarios. Los chats solo los ven las dos personas."
+        "p": "Tu nombre, foto, descripción, reseñas y anuncios activos son públicos. Tu correo nunca se muestra a otros usuarios. Los chats solo los ven las dos personas. No publiques teléfonos, direcciones exactas, documentos de identidad ni datos sensibles en tu perfil o anuncios."
       },
       {
-        "h": "Cuánto tiempo los guardamos",
-        "p": "Mientras exista tu cuenta. Al eliminar tu cuenta en la app (Yo > Eliminar mi cuenta) se borran de forma permanente tu perfil, anuncios, fotos, mensajes, favoritos e identificadores de notificaciones. Algunos registros de pagos pueden conservarse si la ley lo exige."
+        "h": "Quién más los trata y transferencias al extranjero",
+        "p": "Usamos proveedores de confianza: Supabase (base de datos, inicio de sesión y almacenamiento de fotos), Vercel (alojamiento web), Resend (envío de los emails de confirmación y acceso), Cloudflare (dominio y correo de soporte) y Google Firebase (notificaciones push en la app móvil). Si inicias sesión con Google, Google nos comparte tu nombre y correo. Estos proveedores tratan los datos solo para prestar esos servicios y algunos pueden hacerlo fuera de Filipinas. También podemos compartir datos con asesores profesionales y con autoridades cuando la ley lo permita o lo exija."
+      },
+      {
+        "h": "Cuánto tiempo los guardamos y seguridad",
+        "p": "Mientras exista tu cuenta y, después, solo lo necesario para cumplir la ley, resolver reclamaciones o mantener la seguridad. Al eliminar tu cuenta en la app (Yo > Eliminar mi cuenta) se borran tu perfil, anuncios, fotos, mensajes, favoritos e identificadores de notificaciones. Algunos registros de pagos pueden conservarse si la ley lo exige. Aplicamos medidas razonables de seguridad: acceso restringido, conexiones cifradas y reglas de acceso a nivel de base de datos."
       },
       {
         "h": "Tus derechos",
-        "p": "Puedes pedir ver, corregir o borrar tus datos, oponerte a su uso y recibir una copia. También puedes reclamar ante la Comisión Nacional de Privacidad (privacy.gov.ph). Escríbenos con el contacto de abajo."
+        "p": "Puedes pedir información sobre tus datos, acceder a ellos, corregirlos, oponerte a su uso, pedir su bloqueo o borrado, recibir una copia y reclamar daños cuando proceda. También puedes presentar una queja ante la Comisión Nacional de Privacidad (privacy.gov.ph). Escríbenos al contacto de abajo; podemos pedirte que confirmes tu identidad. Si hubiera una brecha de seguridad que te afecte, actuaremos y notificaremos como exigen la ley y la Comisión."
       },
       {
         "h": "Menores",
         "p": "Gusto Mo es para mayores de 18 años. Si crees que un menor tiene una cuenta, avísanos y la eliminaremos."
+      },
+      {
+        "h": "Cookies",
+        "p": "Usamos solo cookies necesarias para iniciar sesión, recordar tu idioma y no repetir la introducción en la app. No usamos cookies de publicidad ni de seguimiento. Más detalle en la Política de cookies."
       },
       {
         "h": "Cambios",
@@ -265,46 +277,236 @@
     ],
     "terms": [
       {
-        "h": "Uso de Gusto Mo",
-        "p": "Gusto Mo permite a las personas de El Nido y Port Barton publicar artículos y servicios y contactar entre sí. Debes tener 18 años o más y dar información verdadera. Eres responsable de tu cuenta y de lo que publicas."
+        "h": "Quiénes somos y cómo funciona",
+        "p": "Gusto Mo es un marketplace local para El Nido y Port Barton, Palawan, que permite a las personas publicar artículos y contactar entre sí. Los tratos se acuerdan directamente entre comprador y vendedor, fuera de la app: Gusto Mo no cobra el precio de los artículos ni hace entregas. Los pagos dentro de la app se limitan a los planes de pago y Boosts."
       },
       {
-        "h": "Qué puedes publicar",
-        "p": "Solo cosas que son tuyas o que puedes vender. No se permite: fauna protegida, corales y conchas, armas, drogas, falsificaciones, objetos robados, nada ilegal en Filipinas ni anuncios engañosos. Podemos quitar anuncios y suspender cuentas que incumplan estas normas."
+        "h": "Aceptación y edad",
+        "p": "Al usar Gusto Mo aceptas estos Términos, la Política de privacidad, los Artículos prohibidos, las Normas de la comunidad y el resto de políticas enlazadas en Legal y seguridad. Debes tener 18 años o más y capacidad legal para contratar. Si usas un plan de empresa, declaras que puedes actuar en nombre de ese negocio.",
+        "l": [
+          "Da información verdadera y actual, y protege tu contraseña.",
+          "No suplantes a otras personas, no accedas a cuentas ajenas y no crees cuentas para esquivar una sanción.",
+          "Avísanos si crees que alguien ha entrado en tu cuenta."
+        ]
       },
       {
-        "h": "Los tratos son entre personas",
-        "p": "Gusto Mo es un punto de encuentro. No somos comprador, vendedor ni agente, y no custodiamos dinero. Una oferta aceptada es un acuerdo entre las dos personas. Revisa el artículo y paga en persona. Queda en lugares públicos y avisa a alguien de dónde vas."
+        "h": "El papel de Gusto Mo",
+        "p": "Salvo que se indique expresamente, Gusto Mo no es vendedor, comprador, fabricante, agente ni garante de los artículos. No negocia ni cierra las ventas, no cobra el precio, no entrega, no inspecciona ni garantiza los artículos. Cada persona acuerda por su cuenta el pago, la entrega y las condiciones del trato. Esto no elimina obligaciones que la ley imponga y que no se puedan renunciar."
       },
       {
-        "h": "Respeto y seguridad",
-        "p": "No se permite acoso, amenazas, spam ni estafas. Puedes reportar o bloquear a cualquiera en cualquier momento. Los reportes los revisan personas y pueden llevar a retirar contenido o cuentas."
+        "h": "Obligaciones de quien vende",
+        "p": "Quien vende es responsable de que lo que ofrece sea legal, suyo o que pueda venderlo, de los permisos o licencias que hagan falta, de la veracidad de la descripción, la autenticidad y el estado del artículo, y de cumplir lo que ofrece. Los anuncios deben indicar con claridad qué es, el precio, su estado y los defectos. Las fotos deben ser reales y tener permiso para usarse. Debes cumplir las leyes de consumo, seguridad de productos, licencias, impuestos y propiedad intelectual."
       },
       {
-        "h": "Tu contenido",
-        "p": "Sigues siendo dueño de lo que publicas. Permites que Gusto Mo lo muestre dentro de la app para que el servicio funcione. No publiques datos personales ni fotos de otras personas sin permiso."
+        "h": "Obligaciones de quien compra",
+        "p": "Revisa bien el anuncio, desconfía de lo que parezca demasiado bueno, verifica el artículo y a la persona cuando sea razonable, trata a los demás con respeto y elige formas de pago y de encuentro prudentes (lugares públicos, pago en persona). No compartas datos sensibles o financieros innecesarios. Reporta lo que parezca sospechoso."
       },
       {
-        "h": "Planes y Boosts",
-        "p": "Vender es gratis dentro del límite de tu plan. Los planes de pago, Boosts y complementos son opcionales y tienen precio en pesos filipinos dentro de la app. Mientras los pagos no estén abiertos, no se cobra nada."
+        "h": "Ofertas, reservas, vendido y reseñas",
+        "p": "Estas funciones sirven para facilitar el contacto. No son un pago, un depósito en garantía ni una venta gestionada por Gusto Mo, ni una garantía de ningún tipo. Las reseñas deben ser verdaderas, relevantes y basadas en una experiencia real. Está prohibido manipular valoraciones, ofertas, reservas o el estado \"vendido\"."
+      },
+      {
+        "h": "Planes de pago y Boosts",
+        "p": "Vender es gratis dentro del límite de tu plan. Los planes de pago y Boosts son opcionales, con precio en pesos filipinos que verás antes de pagar, junto con su duración y condiciones. Por ahora el pago se hace de forma manual (GCash o transferencia) y un administrador lo confirma. Si necesitas ayuda o crees que hay un error en un pago, escríbenos al contacto de abajo. Las condiciones que se muestran al pagar y la ley aplicable rigen los reembolsos."
+      },
+      {
+        "h": "Conducta prohibida",
+        "p": "",
+        "l": [
+          "Actividad ilegal, tráfico, fraude, estafas, blanqueo de dinero o distribución ilícita.",
+          "Publicar artículos prohibidos, regulados sin autorización, robados, falsificados, peligrosos o que infrinjan derechos de otros (ver Artículos prohibidos).",
+          "Acoso, amenazas, discriminación, publicar datos privados de otros, spam, reseñas falsas o afirmaciones engañosas.",
+          "Esquivar sanciones, manipular las funciones de la app, extraer datos de forma automática sin permiso, interferir con la seguridad o introducir software dañino."
+        ]
+      },
+      {
+        "h": "Moderación, suspensión y apelaciones",
+        "p": "Cualquier persona puede reportar anuncios y cuentas desde la app. Podemos revisar, ocultar, quitar o limitar contenido, pedir información, suspender o cerrar cuentas, conservar registros y colaborar con las autoridades cuando la ley lo permita o lo exija. En casos graves de seguridad o legalidad podemos actuar de inmediato. Si crees que nos hemos equivocado, puedes apelar escribiendo al contacto de abajo (ver Reportes, moderación y apelaciones)."
+      },
+      {
+        "h": "Tu contenido y propiedad intelectual",
+        "p": "Sigues siendo dueño de lo que publicas. Nos das una licencia no exclusiva, mundial y gratuita para alojar, guardar, mostrar y dar formato a ese contenido, solo en lo necesario para hacer funcionar, proteger, mejorar y dar a conocer la app, conforme a la ley y a la Política de privacidad. Declaras que tienes derecho a publicarlo. El software y la marca de Gusto Mo pertenecen a su titular."
       },
       {
         "h": "Disponibilidad y responsabilidad",
-        "p": "Trabajamos para que la app funcione, pero no podemos prometer que esté siempre disponible o sin errores. En la medida que permita la ley, no somos responsables de los tratos entre usuarios, de los artículos o anuncios que publican ni de las pérdidas que de ellos se deriven."
+        "p": "Hacemos lo posible para que la app funcione, pero no garantizamos que esté siempre disponible ni que cada anuncio o usuario sea exacto, legal, auténtico o seguro, ni que detectemos todo el contenido prohibido antes de que se publique. En la medida que permita la ley, no somos responsables de las pérdidas que surjan únicamente de los tratos entre usuarios. Nada de esto excluye derechos de consumidor, obligaciones de privacidad o responsabilidades que la ley no permita excluir. Cada persona responde de los daños que cause con su conducta ilegal, fraude, infracción o incumplimiento grave, salvo que se deban a un fallo propio de la plataforma."
       },
       {
         "h": "Cierre de la cuenta",
-        "p": "Puedes eliminar tu cuenta en cualquier momento desde la app. Podemos suspender o cerrar cuentas que incumplan estos términos."
+        "p": "Puedes eliminar tu cuenta en cualquier momento desde la app (Yo > Eliminar mi cuenta). Podemos suspender o cerrar cuentas que incumplan estos términos."
       },
       {
-        "h": "Cambios y ley aplicable",
-        "p": "Podemos actualizar estos términos y te lo diremos en la app cuando sea importante. Estos términos se rigen por las leyes de la República de Filipinas."
-      },
-      {
-        "h": "Contacto",
-        "p": "Preguntas: {email}."
+        "h": "Cambios, ley aplicable y contacto",
+        "p": "Podemos actualizar estos términos y te avisaremos de forma razonable cuando el cambio sea importante. Se rigen por las leyes de la República de Filipinas, sin perjuicio de los derechos que la ley te reconozca. Contacto: {email}."
       }
-    ]
+    ],
+    "prohibited": [
+      {
+        "h": "Regla general",
+        "p": "No se permite publicar, anunciar, pedir, intercambiar ni facilitar artículos o servicios ilegales, robados, falsificados, peligrosos, prohibidos u ofrecidos sin la autorización necesaria. Está prohibido esquivar esta norma con palabras en clave, faltas de ortografía, fotos, paquetes, categorías erróneas o indicaciones para tratar fuera de la app. Podemos restringir de forma preventiva lo que sea dudoso legalmente. La lista es orientativa y no exhaustiva."
+      },
+      {
+        "h": "Drogas, medicamentos y sustancias controladas",
+        "p": "",
+        "l": [
+          "Drogas ilegales y sustancias controladas, y lo necesario para fabricarlas o traficarlas.",
+          "Medicamentos con receta, productos médicos o afirmaciones terapéuticas sin la autorización o el canal que exige la ley.",
+          "Parafernalia pensada para el consumo, fabricación o distribución ilícitos.",
+          "Cannabis o THC y productos disfrazados, salvo que sean legales y estén autorizados."
+        ]
+      },
+      {
+        "h": "Armas y artefactos peligrosos",
+        "p": "",
+        "l": [
+          "Armas de fuego, municiones, explosivos y sus componentes.",
+          "Navajas automáticas, puños americanos, tasers, pistolas de descarga y otros objetos de autodefensa prohibidos.",
+          "Piezas, accesorios o dispositivos de conversión de armas y réplicas donde estén prohibidas o se usen para fines ilícitos.",
+          "Armas caseras o productos pensados para causar daño grave.",
+          "Armas reguladas: prohibidas por defecto."
+        ]
+      },
+      {
+        "h": "Robado, falsificado o que infringe derechos",
+        "p": "",
+        "l": [
+          "Bienes robados u obtenidos con fraude, o con números de serie borrados o alterados.",
+          "Marcas falsificadas o réplicas presentadas como originales, y certificados o garantías falsos.",
+          "Copias no autorizadas de software o contenido y artículos que infrinjan propiedad intelectual."
+        ]
+      },
+      {
+        "h": "Tráfico y explotación",
+        "p": "",
+        "l": [
+          "Trata de personas, venta o traslado de personas, trabajo forzado o reclutamiento abusivo.",
+          "Explotación o abuso sexual, cualquier contenido o servicio que involucre a menores y servicios para adultos."
+        ]
+      },
+      {
+        "h": "Fauna, flora y medio ambiente",
+        "p": "",
+        "l": [
+          "Fauna protegida o en peligro, animales vivos comerciados ilegalmente, especies marinas protegidas, marfil, partes de animales o productos derivados.",
+          "Corales, conchas (como el taklobo), madera y recursos naturales recolectados o comerciados de forma ilegal.",
+          "Residuos peligrosos."
+        ]
+      },
+      {
+        "h": "Productos peligrosos o regulados",
+        "p": "",
+        "l": [
+          "Explosivos, material radiactivo, venenos, sustancias tóxicas y precursores químicos ilegales.",
+          "Productos retirados del mercado o prohibidos por inseguros, y material eléctrico falsificado.",
+          "Productos que requieren licencia, permiso o edad mínima si no puedes demostrar que cumples.",
+          "Alcohol, tabaco, nicotina y vapeo, salvo que se permitan expresamente bajo una política que se cumpla."
+        ]
+      },
+      {
+        "h": "Fraude y delitos financieros",
+        "p": "",
+        "l": [
+          "Moneda falsa, documentos falsificados, identificaciones falsas, cuentas o contraseñas robadas y datos personales de terceros.",
+          "Blanqueo de dinero, pirámides, inversiones fraudulentas, phishing y estafas.",
+          "Bienes o documentos de organismos públicos ofrecidos de forma ilícita."
+        ]
+      },
+      {
+        "h": "Qué hacemos si se incumple",
+        "p": "Podemos ocultar o quitar anuncios, restringir categorías, avisar, suspender o cerrar cuentas, conservar registros y denunciar o colaborar con las autoridades. La app ya rechaza al publicar los anuncios con palabras de estas categorías, pero ningún filtro lo detecta todo. Ayúdanos reportando lo que veas."
+      }
+    ],
+    "community": [
+      {
+        "h": "Cómo queremos que sea Gusto Mo",
+        "p": "Gusto Mo funciona porque la gente confía entre sí. Para cuidarlo, pedimos esto:",
+        "l": [
+          "Sé respetuoso: nada de amenazas, acoso, odio, discriminación ni intimidación.",
+          "Usa descripciones precisas, fotos con permiso, precios honestos y disponibilidad real.",
+          "No publiques datos privados ni documentos sensibles de otras personas.",
+          "Nada de spam, reseñas falsas, manipular valoraciones, estafas, phishing ni ofertas engañosas.",
+          "No esquives la moderación, las restricciones ni las suspensiones.",
+          "Reporta los problemas de buena fe y no tomes represalias contra quien reporta.",
+          "Respeta la propiedad intelectual y la ley.",
+          "Queda en lugares públicos, paga en persona y avisa a alguien de dónde vas."
+        ]
+      },
+      {
+        "h": "Si alguien incumple",
+        "p": "Puede haber retirada de contenido, avisos, restricciones, suspensión o cierre de la cuenta, según la gravedad y si se repite."
+      }
+    ],
+    "reports": [
+      {
+        "h": "Cómo reportar",
+        "p": "Puedes reportar anuncios y usuarios desde la propia app (el botón de reportar en cada anuncio o perfil) o escribiendo a {email}. Indica el anuncio o la cuenta y los detalles útiles. No incluyas datos sensibles innecesarios."
+      },
+      {
+        "h": "Cómo los revisamos",
+        "p": "Los reportes los revisan personas. Valoramos si son creíbles, lo graves que son, el riesgo y nuestras obligaciones legales, y damos prioridad a peligro inmediato, sospecha de trata, armas, drogas, explotación de menores o delitos graves. Un anuncio con varios reportes de personas distintas se oculta automáticamente hasta que un administrador lo revise. Enviar un reporte no garantiza que se retire el contenido, y no prometemos un plazo fijo de respuesta.",
+        "l": [
+          "Quitar o desactivar contenido o restringir categorías.",
+          "Avisar, suspender temporalmente, cerrar cuentas o limitar funciones.",
+          "Pedir documentación del negocio o de identidad de forma proporcionada y legal.",
+          "Conservar registros o informar a las autoridades cuando la ley lo permita o exija.",
+          "Medidas adicionales con quien reincide o actúa de forma coordinada."
+        ]
+      },
+      {
+        "h": "Apelaciones y quejas",
+        "p": "Si crees que un anuncio o una cuenta se ha restringido por error, escribe a {email} indicando la cuenta o el anuncio y tus motivos. Cuando sea posible lo revisará alguien que no participó en la decisión inicial. Podemos mantener, cambiar o revertir la decisión, y algunas restricciones graves pueden continuar mientras se revisa."
+      },
+      {
+        "h": "Abuso del sistema",
+        "p": "Los reportes falsos, malintencionados o repetidos a propósito pueden llevar a restricciones. Reportar de buena fe siempre es bienvenido."
+      }
+    ],
+    "disclaimer": [
+      {
+        "h": "Productos de terceros y tratos directos",
+        "p": "Los anuncios y los tratos los crean y acuerdan las personas usuarias. Salvo que se diga expresamente, Gusto Mo no posee, inspecciona, certifica, vende, paga, envía ni garantiza los artículos anunciados. Cada persona evalúa por su cuenta los artículos y a la otra parte."
+      },
+      {
+        "h": "Sin garantía absoluta",
+        "p": "No garantizamos que cada anuncio, usuario, artículo, descripción o reseña sea exacto, legal, auténtico, seguro o esté disponible, ni que se detecte todo el contenido prohibido antes de publicarse. Sí realizamos los pasos de moderación y cumplimiento que indican nuestras políticas y exige la ley."
+      },
+      {
+        "h": "Planes y límite de responsabilidad",
+        "p": "Las funciones de los planes de pago se prestan según las condiciones del plan que se muestran al pagar y la ley aplicable. En la máxima medida permitida, Gusto Mo no se hace responsable de las pérdidas causadas únicamente por tratos independientes entre usuarios. Esto no excluye la responsabilidad propia de la plataforma ni las obligaciones de ley que no se puedan renunciar (consumo, privacidad u otras)."
+      },
+      {
+        "h": "Responsabilidad de cada persona",
+        "p": "Cada persona sigue siendo responsable de usar la app de forma legal, de sus anuncios, de lo que afirma, de sus comunicaciones y de sus decisiones al tratar con otras. El reparto de responsabilidad siempre se aplica dentro de lo que permita la ley."
+      }
+    ],
+    "cookies": [
+      {
+        "h": "Qué son",
+        "p": "Las cookies y tecnologías similares guardan pequeños datos en tu navegador o móvil para que la web funcione. Gusto Mo solo usa las necesarias. No usamos cookies de analítica, publicidad ni seguimiento. Si en el futuro las añadimos, te lo avisaremos y pediremos tu consentimiento donde corresponda."
+      },
+      {
+        "h": "Las que usamos",
+        "p": "",
+        "l": [
+          "Sesión (cookie \"sb-…-auth-token\", del proveedor de inicio de sesión): te mantiene con la sesión iniciada. Necesaria. Dura mientras tu sesión esté activa.",
+          "Idioma (gm_locale): recuerda el idioma que elegiste. Preferencia. 1 año.",
+          "Introducción (gm_intro): evita repetir la pantalla de bienvenida de la app. Preferencia. 1 año."
+        ]
+      },
+      {
+        "h": "Cómo controlarlas",
+        "p": "Puedes borrarlas o bloquearlas desde tu navegador. Si bloqueas las necesarias, no podrás iniciar sesión. Dudas: {email}."
+      }
+    ],
+    "hubTitle": "Legal y seguridad",
+    "prohibitedTitle": "Artículos prohibidos",
+    "communityTitle": "Normas de la comunidad",
+    "reportsTitle": "Reportes, moderación y apelaciones",
+    "disclaimerTitle": "Aviso y limitación de responsabilidad",
+    "cookiesTitle": "Política de cookies",
+    "hubIntro": "Aquí están todas las reglas de Gusto Mo en un solo sitio. Léelas: protegen a compradores, vendedores y a la propia comunidad.",
+    "hubDisclaimer": "Estos textos describen cómo funciona Gusto Mo hoy. Revísalos con un abogado filipino antes de lanzar.",
+    "operator": "Operador: {name}. Dirección: {address}."
   },
   "languages": {
     "tl": "Taglish",
@@ -367,7 +569,10 @@
     "mailErr": "No se pudo enviar ahora. Inténtalo en unos minutos.",
     "prohibitedItem": "Este anuncio contiene una palabra de algo que no permitimos (fauna protegida, corales, armas, drogas, falsificaciones o servicios para adultos). Cambia el título o la descripción.",
     "setupGo": "Completar mi perfil",
-    "signInGo": "Iniciar sesión"
+    "signInGo": "Iniciar sesión",
+    "attest": "Confirmo que puedo ofrecer este artículo, que el anuncio es exacto y que el artículo no está prohibido ni regulado ilegalmente según los Artículos prohibidos de Gusto Mo y la ley.",
+    "attestNeeded": "Marca la casilla de confirmación para publicar.",
+    "attestLink": "Ver artículos prohibidos"
   },
   "listing": {
     "status": {

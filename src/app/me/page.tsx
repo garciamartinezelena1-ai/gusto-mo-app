@@ -20,6 +20,7 @@ export default async function Me() {
   const tsh = await getTranslations('shop');
   const ta = await getTranslations('auth')
   const tpay = await getTranslations('pay');
+  const tlegal = await getTranslations('legal');
   let unreadN = 0;
   let profile: { display_name: string | null; sold_count: number; avatar_path: string | null } | null = null;
   let signedIn = false;
@@ -87,6 +88,7 @@ export default async function Me() {
             {process.env.NEXT_PUBLIC_SUPPORT_EMAIL && <a href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL}`} className="list-row"><Icon name="help" size={20} /><span style={{ flex: 1 }}>{ts('support')}</span></a>}
             <Link href="/privacy" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{t('privacy')}</span></Link>
             <Link href="/terms" className="list-row"><Icon name="list" size={20} /><span style={{ flex: 1 }}>{t('terms')}</span></Link>
+            <Link href="/legal" className="list-row"><Icon name="shield" size={20} /><span style={{ flex: 1 }}>{tlegal('hubTitle')}</span></Link>
             {signedIn && <SignOut label={t('signOut')} />}
             {signedIn && <DeleteAccount />}
           </div>

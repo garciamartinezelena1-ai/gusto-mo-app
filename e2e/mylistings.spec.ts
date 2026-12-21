@@ -139,7 +139,7 @@ test('plans page lists the plans; payments closed message; legal pages have real
   await expect(p.getByText('Who we are')).toBeVisible();
   await expect(p.getByText(/DRAFT/)).toHaveCount(0);
   await p.goto('/terms');
-  await expect(p.getByText('What you may list')).toBeVisible();
+  await expect(p.getByText('Who we are and how it works')).toBeVisible();
   await ctx.close();
 });
 

@@ -220,39 +220,51 @@
     "privacy": [
       {
         "h": "Sino kami",
-        "p": "Ang Gusto Mo ay lokal na marketplace para sa El Nido at Port Barton, Palawan, Pilipinas. Ipinapaliwanag ng patakarang ito kung anong personal na datos ang ginagamit ng app at bakit, alinsunod sa Data Privacy Act of 2012 (RA 10173)."
+        "p": "Ang Gusto Mo ay lokal na marketplace para sa El Nido at Port Barton, Palawan, Pilipinas. Ipinapaliwanag ng patakarang ito kung anong personal na datos ang ginagamit ng app at bakit, ayon sa Data Privacy Act of 2012 (RA 10173). Controller at contact sa privacy: {email}."
       },
       {
-        "h": "Ano ang kinokolekta namin",
-        "p": "Ang email at password mo (naka-encrypt; hindi namin ito nakikita); ang pangalan, litrato at maikling bio na pinili mo; ang mga listing na ipino-post mo (pamagat, deskripsyon, presyo, kategorya, kondisyon, ang bayan o lugar na pinili mo at mga litrato); ang mga chat, offer, meetup, review, favorite, report at block mo; kung bibili ka ng plan, ang halaga, reference at status ng bayad; at device identifier kung papayagan mo ang notifications."
+        "h": "Anong datos ang kinokolekta namin",
+        "p": "",
+        "l": [
+          "Account: email mo, password mo (naka-encrypt: hindi namin ito nakikita) at mga identifier ng account.",
+          "Profile: ang pangalan, larawan at maikling paglalarawan na pinili mo, at ang bayan o lugar.",
+          "Mga listing: pamagat, paglalarawan, presyo, kategorya, kondisyon, bayan o lugar na pinili mo, mga larawan, offer at reservation.",
+          "Komunikasyon: mga chat mo (kasama ang larawang ipinadala), mungkahing pagkikita, review, paborito, report, block at mensahe sa support.",
+          "Mga plan: kung bumili ka ng plan, ang halaga, reference at status ng bayad. Hindi namin nakikita ang detalye ng card.",
+          "Teknikal: identifier ng device kung pinapayagan mo ang notification, at mga log ng seguridad at operasyon mula sa mga serbisyong ginagamit namin (hal. IP address at uri ng browser)."
+        ]
       },
       {
-        "h": "Litrato at lokasyon",
-        "p": "Ire-re-encode ang mga litrato sa phone mo bago i-upload, kaya natatanggal ang nakatagong data tulad ng GPS. Hindi namin hinihingi o sine-save ang eksaktong lokasyon mo. Ang bayan o lugar lang na pinili mo ang makikita sa mga listing."
+        "h": "Mga larawan at lokasyon",
+        "p": "Nire-encode muli ang mga larawan sa phone mo bago i-upload, na nag-aalis ng nakatagong datos tulad ng GPS. Hindi namin hinihingi o iniimbak ang eksaktong lokasyon mo. Ang bayan o lugar na pinili mo lang ang lumalabas sa mga listing. Huwag ilagay ang eksaktong address mo sa paglalarawan o larawan."
       },
       {
-        "h": "Bakit namin ito ginagamit",
-        "p": "Para patakbuhin ang account mo, ipakita ang mga listing mo, hayaang mag-usap ang buyer at seller, magpadala ng mga notification na pinayagan mo, panatilihing ligtas ang marketplace (report, block, moderation) at ayusin ang mga problema. Hindi namin ibinebenta ang personal na datos mo at hindi ginagamit para sa ad profile."
-      },
-      {
-        "h": "Sino pa ang humahawak",
-        "p": "Gumagamit kami ng mapagkakatiwalaang provider: Supabase (database, sign-in at storage ng litrato), Vercel (web hosting), Resend (pagpapadala ng confirmation at sign-in emails) at Google Firebase (push notifications sa mobile app). Para lang sa mga serbisyong iyon ang paggamit nila ng data. Kung mag-sign in ka gamit ang Google, ibabahagi ng Google sa amin ang pangalan at email mo."
+        "h": "Bakit namin ito ginagamit at legal na batayan",
+        "p": "Ginagamit namin ito para patakbuhin ang account mo at ibigay ang serbisyo (kontrata), ipakita ang mga listing mo at payagang mag-usap ang mamimili at nagbebenta, magpadala ng notification na pinapayagan mo (pahintulot), panatilihing ligtas ang marketplace gamit ang report, block, filter at moderation, pigilan ang pandaraya, lutasin ang problema, sumunod sa batas at ipagtanggol ang mga claim (lehitimong interes at legal na obligasyon). Hindi namin ibinebenta ang personal mong datos at hindi ginagamit para sa advertising profile."
       },
       {
         "h": "Ano ang nakikita ng iba",
-        "p": "Public ang pangalan, litrato, bio, review at aktibong listing mo. Hindi kailanman ipinapakita sa ibang user ang email mo. Ang dalawang taong nasa chat lang ang nakakakita nito."
+        "p": "Pampubliko ang pangalan, larawan, paglalarawan, review at aktibong listing mo. Hindi kailanman ipinapakita sa ibang user ang email mo. Ang dalawang tao lang sa chat ang nakakakita nito. Huwag maglagay ng phone number, eksaktong address, ID o sensitibong datos sa profile o listing."
       },
       {
-        "h": "Gaano katagal namin itong itinatago",
-        "p": "Habang may account ka. Kapag binura mo ang account sa app (Ako > Burahin ang account ko), permanenteng matatanggal ang profile, listing, litrato, mensahe, paborito at notification token mo. Maaaring itago ang ilang record ng bayad kung hinihingi ng batas."
+        "h": "Sino pa ang nagpoproseso at paglipat sa ibang bansa",
+        "p": "Gumagamit kami ng mapagkakatiwalaang provider: Supabase (database, sign-in at imbakan ng larawan), Vercel (web hosting), Resend (mga email ng kumpirmasyon at sign-in), Cloudflare (domain at support email) at Google Firebase (push notification sa mobile app). Kung nag-sign in ka gamit ang Google, ibinabahagi ng Google sa amin ang pangalan at email mo. Pinoproseso lang ng mga provider na ito ang datos para sa mga serbisyong iyon at ang ilan ay maaaring nasa labas ng Pilipinas. Maaari rin kaming magbahagi sa mga propesyonal na tagapayo at awtoridad kung pinapayagan o hinihingi ng batas."
+      },
+      {
+        "h": "Gaano katagal namin ito iniingatan at seguridad",
+        "p": "Habang umiiral ang account mo at pagkatapos, ang kailangan lang para sumunod sa batas, lutasin ang mga claim o panatilihin ang seguridad. Kapag dinelete mo ang account sa app (Ako > I-delete ang account ko), buburahin ang profile, listing, larawan, mensahe, paborito at identifier ng notification mo. Ang ilang tala ng bayad ay maaaring itago kung hinihingi ng batas. Naglalapat kami ng makatwirang proteksyon: limitadong access, naka-encrypt na koneksyon at mga panuntunan ng access sa antas ng database."
       },
       {
         "h": "Mga karapatan mo",
-        "p": "Maaari mong hilingin na makita, itama o burahin ang datos mo, tumutol sa paggamit nito, at humingi ng kopya. Maaari ka ring magreklamo sa National Privacy Commission (privacy.gov.ph). Sumulat sa amin gamit ang contact sa ibaba."
+        "p": "Maaari kang humiling ng impormasyon tungkol sa datos mo, ma-access ito, ipaayos, tumutol sa paggamit, humiling ng pag-block o pagbura, tumanggap ng kopya at maghabol ng danyos kung naaangkop. Maaari ka ring magreklamo sa National Privacy Commission (privacy.gov.ph). Sumulat sa contact sa ibaba; maaari naming hilingin na kumpirmahin ang pagkakakilanlan mo. Kung may data breach na makakaapekto sa iyo, kikilos at mag-aabiso kami ayon sa hinihingi ng batas at ng Commission."
       },
       {
-        "h": "Mga bata",
-        "p": "Ang Gusto Mo ay para sa mga edad 18 pataas. Kung sa tingin mo ay may account ang bata, sabihin sa amin at aalisin namin ito."
+        "h": "Mga menor de edad",
+        "p": "Ang Gusto Mo ay para sa 18 taong gulang pataas. Kung sa tingin mo ay may account ang isang menor de edad, sabihin sa amin at buburahin namin ito."
+      },
+      {
+        "h": "Cookies",
+        "p": "Mga cookie lang na kailangan para sa pag-sign in, pag-alala ng wika mo at hindi pag-uulit ng intro sa app ang ginagamit namin. Walang cookie para sa advertising o pagsubaybay. Higit pang detalye sa Patakaran sa cookies."
       },
       {
         "h": "Mga pagbabago",
@@ -260,51 +272,241 @@
       },
       {
         "h": "Contact",
-        "p": "Mga tanong o hiling tungkol sa datos mo: {email}."
+        "p": "Mga tanong o kahilingan tungkol sa datos mo: {email}."
       }
     ],
     "terms": [
       {
-        "h": "Paggamit ng Gusto Mo",
-        "p": "Pinapahintulutan ng Gusto Mo ang mga tao sa El Nido at Port Barton na mag-post ng item at serbisyo at makipag-ugnayan. Dapat 18 taong gulang pataas ka at totoo ang ibibigay mong impormasyon. Ikaw ang responsable sa account mo at sa ipino-post mo."
+        "h": "Sino kami at paano ito gumagana",
+        "p": "Ang Gusto Mo ay lokal na marketplace para sa El Nido at Port Barton, Palawan, kung saan nagpo-post ng item at nag-uusap ang mga tao. Direktang pinag-uusapan ng mamimili at nagbebenta ang bentahan, sa labas ng app: hindi kinokolekta ng Gusto Mo ang presyo ng mga item at hindi ito nagde-deliver. Ang bayad sa loob ng app ay para lang sa mga bayad na plan at Boost."
       },
       {
-        "h": "Ano ang puwedeng i-list",
-        "p": "Mga bagay na pag-aari mo o puwede mong ibenta. Bawal: protektadong wildlife, coral at shell, armas, droga, peke at nakaw na gamit, anumang ilegal sa Pilipinas, at mapanlinlang na listing. Maaari naming alisin ang listing at i-suspend ang account na lumalabag."
+        "h": "Pagtanggap at edad",
+        "p": "Sa paggamit ng Gusto Mo, tinatanggap mo ang mga Tuntuning ito, ang Patakaran sa Privacy, ang Mga Bawal na Item, ang Mga Patakaran ng Komunidad at ang iba pang patakarang naka-link sa Legal at kaligtasan. Dapat ay 18 taong gulang pataas ka at may kakayahang pumasok sa kontrata. Kung gumagamit ka ng business plan, kinukumpirma mong maaari kang kumilos para sa negosyong iyon.",
+        "l": [
+          "Magbigay ng tama at napapanahong impormasyon at ingatan ang password mo.",
+          "Huwag magpanggap na ibang tao, pumasok sa account ng iba o gumawa ng account para takasan ang parusa.",
+          "Sabihin sa amin kung sa tingin mo ay may pumasok sa account mo."
+        ]
       },
       {
-        "h": "Sa pagitan ng mga tao ang deal",
-        "p": "Lugar ng pagkikita ang Gusto Mo. Hindi kami buyer, seller o ahente, at hindi kami humahawak ng pera. Ang tinanggap na offer ay kasunduan ng dalawang tao. Tingnan ang item at magbayad nang personal. Magkita sa pampublikong lugar at sabihin sa iba kung saan ka pupunta."
+        "h": "Papel ng Gusto Mo",
+        "p": "Maliban kung tahasang sinabi, ang Gusto Mo ay hindi nagbebenta, bumibili, gumagawa, ahente o tagagarantiya ng mga item. Hindi ito nakikipag-negosasyon o nagtatapos ng bentahan, hindi kumukuha ng bayad, hindi nagde-deliver, hindi nag-iinspeksyon at hindi nagbibigay ng warranty sa mga item. Bawat tao ang nagkakasundo sa bayad, pagkuha/delivery at mga tuntunin ng bentahan. Hindi nito inaalis ang mga tungkuling itinatakda ng batas na hindi maaaring talikuran."
       },
       {
-        "h": "Respeto at kaligtasan",
-        "p": "Bawal ang harassment, banta, spam at scam. Puwede mong i-report o i-block ang sinuman anumang oras. Tinitingnan ng mga tao ang mga report at maaaring humantong sa pagtanggal ng content o account."
+        "h": "Mga tungkulin ng nagbebenta",
+        "p": "Responsable ang nagbebenta sa pagiging legal ng inaalok, sa pagmamay-ari o karapatang ibenta ito, sa mga permit o lisensya, sa katumpakan ng paglalarawan, pagiging tunay at kondisyon ng item, at sa pagtupad sa alok. Dapat malinaw sa listing kung ano ang item, ang presyo, kondisyon at mga sira. Dapat totoo ang mga larawan at may pahintulot na gamitin. Sundin ang batas sa konsyumer, kaligtasan ng produkto, lisensya, buwis at intellectual property."
       },
       {
-        "h": "Ang content mo",
-        "p": "Ikaw pa rin ang may-ari ng ipino-post mo. Pinapayagan mo ang Gusto Mo na ipakita ito sa loob ng app para gumana ang serbisyo. Huwag mag-post ng personal na datos o litrato ng iba nang walang pahintulot."
+        "h": "Mga tungkulin ng mamimili",
+        "p": "Basahing mabuti ang listing, mag-ingat sa mga alok na masyadong maganda para maging totoo, suriin ang item at ang tao kung makatwiran, igalang ang iba at pumili ng maingat na paraan ng bayad at pagkikita (pampublikong lugar, bayad nang personal). Huwag magbahagi ng hindi kailangang sensitibo o pinansyal na impormasyon. I-report ang anumang kahina-hinala."
       },
       {
-        "h": "Mga plan at Boost",
-        "p": "Libre ang magbenta hanggang sa limit ng plan mo. Opsyonal ang bayad na plan, Boost at add-on at nakapresyo sa Philippine pesos sa app. Kung hindi pa bukas ang bayad, walang siningil."
+        "h": "Mga offer, reservation, sold at review",
+        "p": "Pinapadali ng mga feature na ito ang pag-uusap. Hindi ito bayad, escrow o bentahang pinamamahalaan ng Gusto Mo, at hindi ito garantiya ng anuman. Dapat totoo, may kaugnayan at batay sa tunay na karanasan ang mga review. Bawal manipulahin ang mga rating, offer, reservation o ang status na \"sold\"."
       },
       {
-        "h": "Availability at responsibilidad",
-        "p": "Pinagsisikapan naming gumana ang app ngunit hindi namin maipapangako na lagi itong available o walang mali. Hangga't pinapayagan ng batas, hindi kami responsable sa mga deal ng users, sa mga item o listing na ipino-post nila, o sa pagkalugi mula rito."
+        "h": "Mga bayad na plan at Boost",
+        "p": "Libre ang magbenta hanggang sa limitasyon ng plan mo. Opsyonal ang mga bayad na plan at Boost, may presyo sa piso at makikita mo ang presyo, tagal at mga kondisyon bago magbayad. Sa ngayon, manual ang bayad (GCash o bank transfer) at kinukumpirma ito ng admin. Kung kailangan mo ng tulong o sa tingin mo ay mali ang isang bayad, sumulat sa contact sa ibaba. Ang mga kondisyong ipinapakita sa pagbabayad at ang batas ang magtatakda ng mga refund."
       },
       {
-        "h": "Pagtatapos ng account",
-        "p": "Puwede mong burahin ang account anumang oras sa app. Maaari naming i-suspend o isara ang account na lumalabag sa mga tuntuning ito."
+        "h": "Mga bawal na gawain",
+        "p": "",
+        "l": [
+          "Iligal na gawain, trafficking, pandaraya, scam, money laundering o iligal na pamamahagi.",
+          "Pag-post ng bawal na item, item na regulated nang walang pahintulot, o nakaw, peke, mapanganib o lumalabag sa karapatan ng iba (tingnan ang Mga Bawal na Item).",
+          "Panliligalig, pagbabanta, diskriminasyon, paglalathala ng pribadong datos ng iba, spam, pekeng review o mapanlinlang na pahayag.",
+          "Pagtakas sa parusa, pagmanipula ng mga feature ng app, hindi awtorisadong awtomatikong pagkuha ng datos, panghihimasok sa seguridad o malware."
+        ]
       },
       {
-        "h": "Pagbabago at batas",
-        "p": "Maaari naming baguhin ang mga tuntuning ito at sasabihin namin sa app kung mahalaga. Alinsunod ang mga tuntunin sa mga batas ng Republika ng Pilipinas."
+        "h": "Moderation, suspensyon at apela",
+        "p": "Sinuman ay maaaring mag-report ng listing at account mula sa app. Maaari naming suriin, itago, alisin o limitahan ang nilalaman, humingi ng impormasyon, i-suspend o isara ang account, magtabi ng mga tala at makipagtulungan sa awtoridad kung pinapayagan o hinihingi ng batas. Maaari kaming kumilos agad sa malulubhang kaso. Kung sa tingin mo ay nagkamali kami, maaari kang umapela sa contact sa ibaba (tingnan ang Mga report, moderation at apela)."
       },
       {
-        "h": "Contact",
-        "p": "Mga tanong: {email}."
+        "h": "Ang nilalaman mo at intellectual property",
+        "p": "Ikaw pa rin ang may-ari ng ipino-post mo. Binibigyan mo kami ng hindi eksklusibo, pandaigdigan at libreng lisensya para i-host, itago, ipakita at i-format ang nilalamang iyon, kung kinakailangan lamang para patakbuhin, protektahan, pagbutihin at ipakilala ang app, alinsunod sa batas at Patakaran sa Privacy. Kinukumpirma mong may karapatan kang i-post ito. Ang software at brand ng Gusto Mo ay pag-aari ng may-ari nito."
+      },
+      {
+        "h": "Availability at pananagutan",
+        "p": "Sinisikap naming gumana ang app pero hindi namin ginagarantiya na laging available ito, o na tama, legal, tunay at ligtas ang bawat listing o user, o na matutukoy namin ang lahat ng bawal na nilalaman bago ito mailathala. Hanggang sa pinapayagan ng batas, hindi kami responsable sa mga pagkalugi na nagmumula lamang sa bentahan ng mga user. Walang nag-aalis dito ng karapatan ng konsyumer, tungkulin sa privacy o pananagutang hindi maaaring alisin. Bawat tao ang responsable sa pinsalang dulot ng kanyang iligal na gawain, pandaraya, paglabag o malubhang pagsuway, maliban kung dulot ito ng sariling pagkukulang ng platform."
+      },
+      {
+        "h": "Pagsasara ng account",
+        "p": "Maaari mong i-delete ang account mo anumang oras sa app (Ako > I-delete ang account ko). Maaari naming i-suspend o isara ang mga account na lumalabag sa mga tuntuning ito."
+      },
+      {
+        "h": "Mga pagbabago, batas at contact",
+        "p": "Maaari naming baguhin ang mga tuntuning ito at magbibigay kami ng makatwirang abiso sa mahahalagang pagbabago. Sakop ito ng batas ng Republika ng Pilipinas, nang hindi naaapektuhan ang mga karapatang ibinibigay sa iyo ng batas. Contact: {email}."
       }
-    ]
+    ],
+    "prohibited": [
+      {
+        "h": "Pangkalahatang tuntunin",
+        "p": "Bawal mag-post, mag-advertise, humingi, magpalitan o tumulong sa mga item o serbisyong iligal, nakaw, peke, hindi ligtas, bawal o inaalok nang walang kinakailangang pahintulot. Bawal itong takasan gamit ang code word, maling baybay, larawan, bundle, maling kategorya o pag-aaya na makipagtransaksyon sa labas ng app. Maaari naming higpitan nang maaga ang mga item na hindi malinaw ang legalidad. Halimbawa lamang ang listahan at hindi kumpleto."
+      },
+      {
+        "h": "Droga, gamot at kontroladong sangkap",
+        "p": "",
+        "l": [
+          "Iligal na droga at kontroladong sangkap, at ang kailangan sa paggawa o pagtutulak nito.",
+          "Mga gamot na may reseta, medikal na produkto o claim na panggamot nang walang pahintulot o channel na hinihingi ng batas.",
+          "Paraphernalia na para sa iligal na paggamit, paggawa o pamamahagi.",
+          "Cannabis o THC at mga nakadisguise na sangkap, maliban kung legal at awtorisado."
+        ]
+      },
+      {
+        "h": "Armas at mapanganib na gamit",
+        "p": "",
+        "l": [
+          "Baril, bala, pampasabog at mga bahagi nito.",
+          "Switchblade, brass knuckles, taser, stun gun at iba pang bawal na gamit pandepensa.",
+          "Mga piyesa, accessory o conversion device ng armas, at replica kung bawal o gagamitin sa iligal.",
+          "Gawang-bahay na armas o produktong nakapipinsala nang malubha.",
+          "Mga regulated na armas: bawal bilang default."
+        ]
+      },
+      {
+        "h": "Nakaw, peke at lumalabag sa karapatan",
+        "p": "",
+        "l": [
+          "Nakaw o nakuha sa pandaraya, o may binura o binagong serial number.",
+          "Pekeng brand o replica na ipinapakitang orihinal, at pekeng sertipiko o warranty.",
+          "Hindi awtorisadong kopya ng software o media at mga item na lumalabag sa intellectual property."
+        ]
+      },
+      {
+        "h": "Trafficking at pagsasamantala",
+        "p": "",
+        "l": [
+          "Human trafficking, pagbebenta o paglilipat ng tao, sapilitang paggawa o mapagsamantalang recruitment.",
+          "Sekswal na pagsasamantala o pang-aabuso, anumang nilalaman o serbisyong may kinalaman sa menor de edad, at mga serbisyong pang-adulto."
+        ]
+      },
+      {
+        "h": "Wildlife at kapaligiran",
+        "p": "",
+        "l": [
+          "Protektado o nanganganib na wildlife, iligal na ipinagbibiling buhay na hayop, protektadong yamang-dagat, garing, bahagi ng hayop o produktong galing dito.",
+          "Corals, shells (tulad ng taklobo), kahoy at likas na yaman na iligal na kinolekta o ipinagbili.",
+          "Mapanganib na basura."
+        ]
+      },
+      {
+        "h": "Mapanganib at regulated na produkto",
+        "p": "",
+        "l": [
+          "Pampasabog, radioactive na materyal, lason, toxic na sangkap at iligal na kemikal na pasimula.",
+          "Mga produktong na-recall o bawal dahil hindi ligtas, at pekeng kagamitang elektrikal.",
+          "Mga produktong nangangailangan ng lisensya, permit o minimum na edad kung hindi mo maipapakitang sumusunod ka.",
+          "Alak, tabako, nicotine at vape, maliban kung tahasang pinapayagan sa patakarang sinusunod."
+        ]
+      },
+      {
+        "h": "Pandaraya at krimeng pinansyal",
+        "p": "",
+        "l": [
+          "Pekeng pera, pekeng dokumento, pekeng ID, nakaw na account o password at personal na datos ng ibang tao.",
+          "Money laundering, pyramid o Ponzi scheme, mapanlinlang na investment, phishing at scam.",
+          "Ari-arian o dokumento ng gobyerno na iligal na inaalok."
+        ]
+      },
+      {
+        "h": "Ano ang gagawin namin kung nilabag",
+        "p": "Maaari naming itago o alisin ang listing, higpitan ang kategorya, magbabala, mag-suspend o magsara ng account, magtabi ng mga tala at mag-report o makipagtulungan sa awtoridad. Tinatanggihan na ng app sa pag-post ang mga listing na may salita mula sa mga kategoryang ito, pero walang filter na nakakahuli ng lahat. Tulungan kami sa pamamagitan ng pag-report ng nakikita mo."
+      }
+    ],
+    "community": [
+      {
+        "h": "Paano namin gustong maging Gusto Mo",
+        "p": "Gumagana ang Gusto Mo dahil nagtitiwala ang mga tao sa isa't isa. Para ingatan ito, hinihiling namin:",
+        "l": [
+          "Maging magalang: walang pagbabanta, panliligalig, galit, diskriminasyon o pananakot.",
+          "Gumamit ng tamang paglalarawan, larawang may pahintulot, tapat na presyo at totoong availability.",
+          "Huwag ibahagi ang pribadong impormasyon o sensitibong dokumento ng ibang tao.",
+          "Walang spam, pekeng review, pagmanipula ng rating, scam, phishing o mapanlinlang na alok.",
+          "Huwag takasan ang moderation, restriksyon o suspensyon.",
+          "Mag-report nang may mabuting loob at huwag gumanti sa nag-report.",
+          "Igalang ang intellectual property at ang batas.",
+          "Magkita sa pampublikong lugar, magbayad nang personal at sabihin sa iba kung saan ka pupunta."
+        ]
+      },
+      {
+        "h": "Kung may lumabag",
+        "p": "Maaaring humantong ito sa pag-alis ng nilalaman, babala, restriksyon, suspensyon o pagsasara ng account, depende sa bigat at pag-uulit."
+      }
+    ],
+    "reports": [
+      {
+        "h": "Paano mag-report",
+        "p": "Maaari kang mag-report ng listing at user mula sa app mismo (ang report button sa bawat listing o profile) o sa pagsulat sa {email}. Ilagay ang listing o account at mga kapaki-pakinabang na detalye. Huwag maglagay ng hindi kailangang sensitibong datos."
+      },
+      {
+        "h": "Paano namin ito sinusuri",
+        "p": "Tao ang sumusuri ng mga report. Tinitingnan namin kung kapani-paniwala at gaano kalubha ang mga ito, ang panganib at ang aming legal na tungkulin, at inuuna ang agarang panganib, hinihinalang trafficking, armas, droga, pagsasamantala sa bata at malulubhang krimen. Ang listing na na-report ng ilang magkakaibang tao ay awtomatikong itatago hanggang masuri ng admin. Hindi garantiya ng pag-alis ng nilalaman ang pagsusumite ng report, at hindi kami nangangako ng takdang oras ng tugon.",
+        "l": [
+          "Alisin o i-disable ang nilalaman o higpitan ang kategorya.",
+          "Magbabala, pansamantalang mag-suspend, magsara ng account o limitahan ang feature.",
+          "Humingi ng dokumento ng negosyo o pagkakakilanlan sa proporsyonal at legal na paraan.",
+          "Magtabi ng mga tala o mag-abiso sa awtoridad kung pinapayagan o hinihingi ng batas.",
+          "Magdagdag ng hakbang laban sa paulit-ulit o organisadong paglabag."
+        ]
+      },
+      {
+        "h": "Mga apela at reklamo",
+        "p": "Kung sa tingin mo ay nagkamali ang paghihigpit sa isang listing o account, sumulat sa {email} kasama ang account o listing at ang mga dahilan mo. Kung maaari, susuriin ito ng taong hindi kasama sa unang desisyon. Maaari naming panindigan, baguhin o bawiin ang desisyon, at ang ilang malulubhang restriksyon ay maaaring magpatuloy habang sinusuri."
+      },
+      {
+        "h": "Pag-abuso sa sistema",
+        "p": "Ang sinadyang mali, mapaminsala o sadyang paulit-ulit na report ay maaaring humantong sa restriksyon. Laging malugod na tinatanggap ang report nang may mabuting loob."
+      }
+    ],
+    "disclaimer": [
+      {
+        "h": "Produkto ng ibang tao at direktang bentahan",
+        "p": "Ang mga listing at bentahan ay ginagawa at pinagkakasunduan ng mga user. Maliban kung tahasang sinabi, hindi pag-aari, hindi iniinspeksyon, hindi sertipikado, hindi ibinebenta, binabayaran, ipinapadala o ginagarantiya ng Gusto Mo ang mga item. Bawat tao ang tumitimbang sa mga item at sa kabilang panig."
+      },
+      {
+        "h": "Walang ganap na garantiya",
+        "p": "Hindi namin ginagarantiya na tama, legal, tunay, ligtas o available ang bawat listing, user, item, paglalarawan o review, o na matutukoy ang lahat ng bawal na nilalaman bago mailathala. Ginagawa namin ang mga hakbang sa moderation at pagsunod na nakasaad sa aming patakaran at hinihingi ng batas."
+      },
+      {
+        "h": "Mga plan at limitasyon ng pananagutan",
+        "p": "Ibinibigay ang mga feature ng bayad na plan ayon sa mga kondisyong ipinapakita sa pagbabayad at sa batas. Hanggang sa pinakamalawak na pinapayagan, hindi responsable ang Gusto Mo sa mga pagkalugi na dulot lamang ng independiyenteng bentahan ng mga user. Hindi nito inaalis ang sariling pananagutan ng platform o ang mga tungkuling ayon sa batas na hindi maaaring talikuran (konsyumer, privacy o iba pa)."
+      },
+      {
+        "h": "Responsibilidad ng bawat tao",
+        "p": "Nananatiling responsable ang bawat tao sa legal na paggamit ng app, sa mga listing niya, sa mga sinasabi niya, sa komunikasyon at sa mga desisyon niya sa pakikitungo sa iba. Palaging nasa loob ng pinapayagan ng batas ang paghahati ng pananagutan."
+      }
+    ],
+    "cookies": [
+      {
+        "h": "Ano ang mga ito",
+        "p": "Ang cookies at katulad na teknolohiya ay nag-iimbak ng maliit na datos sa browser o phone mo para gumana ang site. Mga kinakailangan lang ang ginagamit ng Gusto Mo. Hindi kami gumagamit ng analytics, advertising o tracking cookies. Kung magdagdag kami sa hinaharap, sasabihin namin at hihingin ang pahintulot mo kung kinakailangan."
+      },
+      {
+        "h": "Ang mga ginagamit namin",
+        "p": "",
+        "l": [
+          "Session (cookie na \"sb-…-auth-token\", mula sa sign-in provider): nagpapanatili sa iyong naka-sign in. Kailangan. Tumatagal habang aktibo ang session.",
+          "Wika (gm_locale): inaalala ang wikang pinili mo. Preference. 1 taon.",
+          "Intro (gm_intro): iniiwasang ulitin ang welcome screen ng app. Preference. 1 taon."
+        ]
+      },
+      {
+        "h": "Paano ito kontrolin",
+        "p": "Maaari mo itong burahin o i-block sa browser. Kung iba-block mo ang mga kailangan, hindi ka makakapag-sign in. Mga tanong: {email}."
+      }
+    ],
+    "hubTitle": "Legal at kaligtasan",
+    "prohibitedTitle": "Mga bawal na item",
+    "communityTitle": "Mga patakaran ng komunidad",
+    "reportsTitle": "Mga report, moderation at apela",
+    "disclaimerTitle": "Paunawa at limitasyon ng pananagutan",
+    "cookiesTitle": "Patakaran sa cookies",
+    "hubIntro": "Narito ang lahat ng patakaran ng Gusto Mo. Basahin ito: pinoprotektahan nito ang mga mamimili, nagbebenta at ang komunidad.",
+    "hubDisclaimer": "Inilalarawan ng mga tekstong ito kung paano gumagana ang Gusto Mo ngayon. Ipasuri ito sa abogadong Pilipino bago mag-launch.",
+    "operator": "Operator: {name}. Address: {address}."
   },
   "languages": {
     "tl": "Taglish",
@@ -367,7 +569,10 @@
     "mailErr": "Hindi maipadala ngayon. Subukan ulit pagkalipas ng ilang minuto.",
     "prohibitedItem": "May salita ang listing na ito na tumutukoy sa hindi namin pinapayagan (protektadong hayop, korales, armas, droga, peke o serbisyong pang-adult). Palitan ang pamagat o paglalarawan.",
     "setupGo": "Kumpletuhin ang profile",
-    "signInGo": "Mag-sign in"
+    "signInGo": "Mag-sign in",
+    "attest": "Kinukumpirma kong maaari kong ialok ang item na ito, tama ang listing, at hindi bawal o iligal na regulated ang item ayon sa patakaran ng Gusto Mo sa Mga Bawal na Item at sa batas.",
+    "attestNeeded": "I-tick ang kahon ng kumpirmasyon para mag-publish.",
+    "attestLink": "Tingnan ang mga bawal na item"
   },
   "listing": {
     "status": {

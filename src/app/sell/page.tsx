@@ -21,9 +21,9 @@ export default async function Sell() {
   return (
     <PgShell>
       {!user ? (
-        <div className="wrap empty"><p>{t('signInNeeded')}</p><Link href="/signin?next=/sell" className="btn" style={{ textDecoration: 'none' }}>{t('signInNeeded')}</Link></div>
+        <div className="wrap empty"><h1 className="sr">{t('title')}</h1><p>{t('signInNeeded')}</p><Link href="/signin?next=/sell" className="btn" style={{ textDecoration: 'none' }}>{t('signInGo')}</Link></div>
       ) : !onboarded ? (
-        <div className="wrap empty"><p>{t('setupFirst')}</p><Link href="/setup" className="btn" style={{ textDecoration: 'none' }}>{t('setupFirst')}</Link></div>
+        <div className="wrap empty"><p>{t('setupFirst')}</p><Link href="/setup" className="btn" style={{ textDecoration: 'none' }}>{t('setupGo')}</Link></div>
       ) : !emailOk ? <div className="wrap" style={{ paddingTop: 28, maxWidth: 560 }}><ConfirmEmail email={email} /></div> : <SellForm userId={user.id} />}
     </PgShell>
   );

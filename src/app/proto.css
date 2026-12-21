@@ -841,3 +841,8 @@
   .pg .catpick .catc{min-height:112px!important;padding:14px!important}
   .pg .plan-price{font-size:30px!important;white-space:nowrap}
 }
+
+/* bigger tap targets for small text links on phones */
+@media (max-width:720px){
+  .pg footer a,.pg .linkbtn,.pg .sec-head a,.pg a.seeall{display:inline-flex;align-items:center;min-height:44px}
+}

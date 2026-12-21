@@ -45,7 +45,7 @@ export function NotificationList({ initial }: { initial: Notif[] }) {
           <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, marginTop: 6, flex: '0 0 auto', background: n.read_at ? 'transparent' : 'var(--action, #00C2A8)' }} />
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: 'block', fontWeight: n.read_at ? 500 : 800 }}>{knownType(n.type) ? t(`types.${n.type}`) : t('types.other')}</span>
-            {n.body && <span className="help" style={{ display: 'block', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{n.body}</span>}
+            {n.body && <span className="help" style={{ display: 'block', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{/^pay_(pending|ok|failed)$/.test(n.body) ? t(`bodies.${n.body}`) : n.body}</span>}
             <span className="help" suppressHydrationWarning style={{ display: 'block', margin: 0, fontSize: 12 }}>{f.relativeTime(new Date(n.created_at), now)}</span>
           </span>
         </button>))}

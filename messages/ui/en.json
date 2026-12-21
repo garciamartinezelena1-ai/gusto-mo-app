@@ -109,7 +109,8 @@
     "locationHint": "Only your town is shown to others — never your exact address.",
     "finish": "Done",
     "nameShort": "Name needs at least 2 characters.",
-    "error": "Could not save your profile. Please try again."
+    "error": "Could not save your profile. Please try again.",
+    "photoErr": "We couldn't upload the photo. Try again or continue without a photo."
   },
   "location": {
     "title": "Choose a place",
@@ -364,7 +365,9 @@
     "resendMail": "Resend email",
     "mailSent": "Email sent. Check your inbox and spam.",
     "mailErr": "Could not send right now. Try again in a few minutes.",
-    "prohibitedItem": "This listing contains a word for something we do not allow (protected wildlife, corals, weapons, drugs, counterfeits or adult services). Please change the title or description."
+    "prohibitedItem": "This listing contains a word for something we do not allow (protected wildlife, corals, weapons, drugs, counterfeits or adult services). Please change the title or description.",
+    "setupGo": "Complete my profile",
+    "signInGo": "Sign in"
   },
   "listing": {
     "status": {
@@ -385,7 +388,8 @@
     "signInFav": "Sign in to save",
     "notFound": "We could not find this listing.",
     "chatSoon": "Chat: coming in the next version",
-    "copied": "Link copied"
+    "copied": "Link copied",
+    "flaggedNote": "This listing is hidden from the public because it was reported several times. An admin will review it."
   },
   "deletion": {
     "title": "Delete your account",
@@ -681,6 +685,11 @@
       "other": "Notification",
       "offer_expired": "Your offer expired",
       "new_review": "New review"
+    },
+    "bodies": {
+      "pay_pending": "A manual payment is waiting for confirmation.",
+      "pay_ok": "We received your payment. Your plan is now active. Thank you!",
+      "pay_failed": "We couldn't confirm your payment. Check the reference and try again."
     }
   },
   "plans": {
@@ -944,7 +953,8 @@
     "edit": "Edit listing",
     "anywhere": "Anywhere in Palawan",
     "town": "Location",
-    "seller": "Seller"
+    "seller": "Seller",
+    "more": "Show more"
   },
   "map": {
     "title": "Map",

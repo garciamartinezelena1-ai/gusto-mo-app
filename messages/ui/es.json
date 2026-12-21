@@ -109,7 +109,8 @@
     "locationHint": "Solo se muestra tu municipio a los demás, nunca tu dirección exacta.",
     "finish": "Listo",
     "nameShort": "El nombre necesita al menos 2 caracteres.",
-    "error": "No se pudo guardar tu perfil. Inténtalo de nuevo."
+    "error": "No se pudo guardar tu perfil. Inténtalo de nuevo.",
+    "photoErr": "No se pudo subir la foto. Inténtalo de nuevo o continúa sin foto."
   },
   "location": {
     "title": "Elige un lugar",
@@ -364,7 +365,9 @@
     "resendMail": "Reenviar correo",
     "mailSent": "Correo enviado. Revisa tu bandeja y el spam.",
     "mailErr": "No se pudo enviar ahora. Inténtalo en unos minutos.",
-    "prohibitedItem": "Este anuncio contiene una palabra de algo que no permitimos (fauna protegida, corales, armas, drogas, falsificaciones o servicios para adultos). Cambia el título o la descripción."
+    "prohibitedItem": "Este anuncio contiene una palabra de algo que no permitimos (fauna protegida, corales, armas, drogas, falsificaciones o servicios para adultos). Cambia el título o la descripción.",
+    "setupGo": "Completar mi perfil",
+    "signInGo": "Iniciar sesión"
   },
   "listing": {
     "status": {
@@ -385,7 +388,8 @@
     "signInFav": "Inicia sesión para guardar",
     "notFound": "No encontramos este anuncio.",
     "chatSoon": "Chat: disponible en la próxima versión",
-    "copied": "Enlace copiado"
+    "copied": "Enlace copiado",
+    "flaggedNote": "Este anuncio está oculto al público porque recibió varios reportes. Un administrador lo revisará."
   },
   "deletion": {
     "title": "Elimina tu cuenta",
@@ -681,6 +685,11 @@
       "other": "Notificación",
       "offer_expired": "Tu oferta caducó",
       "new_review": "Nueva reseña"
+    },
+    "bodies": {
+      "pay_pending": "Hay un pago manual esperando confirmación.",
+      "pay_ok": "Recibimos tu pago. Tu plan ya está activo. ¡Gracias!",
+      "pay_failed": "No pudimos confirmar tu pago. Revisa la referencia y vuelve a intentarlo."
     }
   },
   "plans": {
@@ -944,7 +953,8 @@
     "edit": "Editar anuncio",
     "anywhere": "Cualquier lugar de Palawan",
     "town": "Ubicación",
-    "seller": "Vendedor"
+    "seller": "Vendedor",
+    "more": "Ver más"
   },
   "map": {
     "title": "Mapa",

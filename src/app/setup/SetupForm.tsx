@@ -36,7 +36,8 @@ export function SetupForm({ initialName, userId }: { initialName: string; userId
       const blob = await reencode(photo, 512);
       const path = `${userId}/avatar-${Date.now()}.jpg`;
       const up = await supabase.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg', upsert: true, cacheControl: '31536000' });
-      if (!up.error) avatar_path = path;
+      if (up.error) { setBusy(false); return setErr(t('photoErr')); }
+      avatar_path = path;
     }
     // Resolve place names to DB ids (public reference data, read-only for clients).
     let town_id: number | null = null, barangay_id: number | null = null;

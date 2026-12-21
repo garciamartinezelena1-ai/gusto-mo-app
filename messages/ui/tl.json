@@ -109,7 +109,8 @@
     "locationHint": "Bayan lang ang ipapakita sa iba — hindi ang eksaktong address mo.",
     "finish": "Tapos na",
     "nameShort": "Kahit 2 letra ang pangalan.",
-    "error": "Hindi ma-save ang profile mo. Subukan ulit."
+    "error": "Hindi ma-save ang profile mo. Subukan ulit.",
+    "photoErr": "Hindi ma-upload ang larawan. Subukan ulit o magpatuloy nang walang larawan."
   },
   "location": {
     "title": "Pumili ng lugar",
@@ -364,7 +365,9 @@
     "resendMail": "Ipadala ulit ang email",
     "mailSent": "Naipadala na ang email. Tingnan ang inbox at spam.",
     "mailErr": "Hindi maipadala ngayon. Subukan ulit pagkalipas ng ilang minuto.",
-    "prohibitedItem": "May salita ang listing na ito na tumutukoy sa hindi namin pinapayagan (protektadong hayop, korales, armas, droga, peke o serbisyong pang-adult). Palitan ang pamagat o paglalarawan."
+    "prohibitedItem": "May salita ang listing na ito na tumutukoy sa hindi namin pinapayagan (protektadong hayop, korales, armas, droga, peke o serbisyong pang-adult). Palitan ang pamagat o paglalarawan.",
+    "setupGo": "Kumpletuhin ang profile",
+    "signInGo": "Mag-sign in"
   },
   "listing": {
     "status": {
@@ -385,7 +388,8 @@
     "signInFav": "Mag-sign in para mag-save",
     "notFound": "Hindi mahanap ang listing na ito.",
     "chatSoon": "Chat: darating sa susunod na bersyon",
-    "copied": "Na-copy ang link"
+    "copied": "Na-copy ang link",
+    "flaggedNote": "Nakatago sa publiko ang listing na ito dahil maraming nag-report. Rerepasuhin ito ng admin."
   },
   "deletion": {
     "title": "Burahin ang account",
@@ -681,6 +685,11 @@
       "other": "Abiso",
       "offer_expired": "Nag-expire ang offer mo",
       "new_review": "Bagong review"
+    },
+    "bodies": {
+      "pay_pending": "May manual na bayad na naghihintay ng kumpirmasyon.",
+      "pay_ok": "Natanggap namin ang bayad mo. Aktibo na ang plan mo. Salamat!",
+      "pay_failed": "Hindi namin makumpirma ang bayad mo. Tingnan ang reference at subukan ulit."
     }
   },
   "plans": {
@@ -944,7 +953,8 @@
     "edit": "I-edit ang listing",
     "anywhere": "Kahit saan sa Palawan",
     "town": "Lokasyon",
-    "seller": "Seller"
+    "seller": "Seller",
+    "more": "Magpakita pa"
   },
   "map": {
     "title": "Mapa",

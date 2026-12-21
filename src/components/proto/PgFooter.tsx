@@ -11,7 +11,7 @@ export async function PgFooter({ chatUnread = 0 }: { chatUnread?: number }) {
       <footer>
         <div className="wrap fg">
           <div><PgLogo size={34} /><p className="muted" style={{ maxWidth: 300, fontSize: 14 }}>{t('fTag')}</p></div>
-          <div><b>{t('fCompany')}</b><Link href="/plans" style={a}>{t('fAbout')}</Link><Link href="/search" style={a}>{t('shops')}</Link></div>
+          <div><b>{t('fCompany')}</b><Link href="/help" style={a}>{t('fAbout')}</Link></div>
           <div><b>{t('fHelp')}</b><Link href="/help" style={a}>{t('fHelpCentre')}</Link><Link href="/help" style={a}>{t('fSafety')}</Link><Link href="/terms" style={a}>{t('fTerms')}</Link><Link href="/privacy" style={a}>{t('fPrivacy')}</Link></div>
           <div><b>{t('fTowns')}</b><Link href="/place/el-nido" style={a}>El Nido</Link><Link href="/place/port-barton" style={a}>Port Barton</Link></div>
           <div><b>{t('fMe')}</b><Link href="/sell" style={a}>{t('sell')}</Link><Link href="/inbox" style={a}>{t('fMessages')}</Link><Link href="/me/listings" style={a}>{t('fMyListings')}</Link></div>

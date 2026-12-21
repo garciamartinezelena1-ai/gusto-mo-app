@@ -104,6 +104,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
               </div>
             )}
             {!isOwner && (l.status === 'available' || l.status === 'reserved') && <p className="muted" style={{ margin: 0, fontSize: 13 }}>{tch('howItWorks')}</p>}
+            {isOwner && l.flagged && <p className="error" role="status" data-testid="flagged-note" style={{ margin: 0 }}>{t('flaggedNote')}</p>}
             {isOwner && <div style={{ display: 'flex', gap: 10 }}><ListingActions listingId={id} signedIn={!!user} fav={fav} title={l.title} sellerId={seller.id} sellerName={seller.display_name ?? ''} isOwner /></div>}
             <div className="box" style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
               <Avatar path={seller.avatar_path} name={seller.display_name} size={54} />

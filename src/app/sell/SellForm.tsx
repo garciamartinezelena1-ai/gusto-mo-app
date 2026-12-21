@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
@@ -52,6 +52,7 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
 
   const subs = cats.find((c) => c.id === cat)?.subs ?? [];
   const pesos = Number(price);
+  const newId = useRef(crypto.randomUUID());
   const valid = title.trim().length >= 3 && pesos >= 0 && price !== '' && cat && sub && place?.town;
 
   const submit = async () => {
@@ -63,8 +64,11 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
     if (pesos > 10_000_000) return setErr(t('priceMax'));
     setBusy(true); setErr('');
     const supabase = createClient();
-    const id = initial?.id ?? crypto.randomUUID();
+    const id = initial?.id ?? newId.current;
+    let created = false;
     try {
+      // encode every photo first: if that fails nothing has been written yet
+      const blobs = await Promise.all(files.map((f) => reencode(f)));
       const { data: m } = await supabase.from('places').select('id').eq('level', 'municipality').eq('name', place.town).single();
       if (!m) throw new Error('place');
       let barangay_id: number | null = null;
@@ -75,9 +79,12 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
         category_id: cat, subcategory_id: sub, condition: cond || null, town_id: m.id, barangay_id,
         pickup_available: pickup, seller_delivery: delivery, is_lot: lot,
       };
-      const { error } = initial
+      let { error } = initial
         ? await supabase.from('listings').update(fields).eq('id', id)
         : await supabase.from('listings').insert({ id, seller_id: userId, ...fields });
+      // a retry after a partial failure re-sends the same id: update the row we already created
+      if (error && !initial && error.code === '23505') ({ error } = await supabase.from('listings').update(fields).eq('id', id));
+      if (!error && !initial) created = true;
       if (error) { setBusy(false); return setErr(error.message.includes('prohibited_item') ? t('prohibitedItem') : error.message.includes('listing_limit_reached') ? t('limit') : /price_centavos|out of range/.test(error.message) ? t('priceMax') : t('error')); }
 
       if (initial) {
@@ -92,7 +99,7 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
       const rows = [];
       for (let i = 0; i < files.length; i++) {
         const path = `${userId}/${id}/${editing ? `${stamp}-` : ''}${i}.jpg`;
-        const up = await supabase.storage.from('listing-photos').upload(path, await reencode(files[i]), { contentType: 'image/jpeg', cacheControl: '31536000' }); // unique file names: safe to cache for a year
+        const up = await supabase.storage.from('listing-photos').upload(path, blobs[i], { upsert: true, contentType: 'image/jpeg', cacheControl: '31536000' }); // unique file names: safe to cache for a year
         if (!up.error) rows.push({ listing_id: id, path, position: start + i });
       }
       const ins = rows.length ? await supabase.from('listing_photos').insert(rows) : null;
@@ -103,7 +110,10 @@ export function SellForm({ userId, initial }: { userId: string; initial?: EditIn
       }
       fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); // refresh the cached public feed
       router.replace(`/listing/${id}`); router.refresh();
-    } catch { setBusy(false); setErr(t('error')); }
+    } catch {
+      setBusy(false); setErr(t('error'));
+      if (created) router.replace(`/listing/${id}/edit`); // the listing exists: finish it there instead of creating a duplicate
+    }
   };
 
   // Live preview of the card as buyers will see it. Local object URLs only; revoked when the photo changes.

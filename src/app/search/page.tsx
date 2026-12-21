@@ -7,6 +7,7 @@ import { PgCard } from '@/components/proto/PgCards';
 import { fetchListings } from '@/lib/listings';
 import { activeFilterCount, hasAnyCriteria, parseSearch } from '@/lib/search';
 import { PgSide } from './PgSide';
+export async function generateMetadata() { const t = await getTranslations('pg'); return { title: t('search') }; }
 
 export default async function Search({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const f = parseSearch(await searchParams);

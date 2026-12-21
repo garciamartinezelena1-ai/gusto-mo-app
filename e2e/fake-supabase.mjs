@@ -144,7 +144,7 @@ const table = (name, req, url) => {
     case 'plans': return [{ code: 'free', price_centavos: 0, monthly_credits: 0, listing_limit: 7, has_storefront: false }, { code: 'plus', price_centavos: 14900, monthly_credits: 2, listing_limit: 20, has_storefront: false }, { code: 'business', price_centavos: 89900, monthly_credits: 4, listing_limit: 30, has_storefront: true }];
     case 'places': return pick([{ id: 1 }]);
     case 'profiles': return pick([s.profiles[id] ?? s.profiles[BUYER]]);
-    case 'messages': return s.messages;
+    case 'messages': return /order=created_at\.desc/.test(url) ? [...s.messages].reverse() : s.messages;
     case 'offers': return s.offers;
     case 'meetups': return s.meetups;
     case 'blocks': return s.blocks;

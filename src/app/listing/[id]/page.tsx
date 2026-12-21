@@ -16,6 +16,19 @@ import { ContactButton } from './ContactButton';
 import Link from 'next/link';
 import { Avatar } from '@/components/Avatar';
 import { wasPrice } from '@/lib/mylistings';
+import { ratingSummary } from '@/lib/profile';
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !process.env.NEXT_PUBLIC_SUPABASE_URL) return {};
+  const supabase = await createClient();
+  const { data: l } = await supabase.from('listings').select('title,description,price_centavos,listing_photos(path,position)').eq('id', id).maybeSingle();
+  if (!l) return {};
+  const first = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position)[0];
+  const img = photoUrl(first?.path ?? null);
+  const price = `₱${Math.round(l.price_centavos / 100).toLocaleString('en-US')}`;
+  return { title: `${l.title} · ${price}`, description: l.description?.slice(0, 160) ?? undefined, openGraph: { title: `${l.title} · ${price}`, images: img ? [img] : undefined } };
+}
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -38,6 +51,9 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   const level = levelFor(seller.sold_count);
   const { data: shop } = await supabase.from('shops').select('id,name').eq('owner_id', seller.id).maybeSingle();
   const tsh = await getTranslations('shop');
+  const tprof = await getTranslations('profile');
+  const { data: rv } = await supabase.from('reviews').select('stars').eq('subject_user_id', seller.id).limit(200);
+  const rating = ratingSummary((rv ?? []).map((r) => ({ stars: r.stars as number })));
   const tp = await getTranslations('pgs');
   const tcond = await getTranslations('sell');
   const cat = cats.find((c) => c.id === l.category_id);
@@ -93,7 +109,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
               <Avatar path={seller.avatar_path} name={seller.display_name} size={54} />
               <span style={{ flex: 1 }}>
                 <Link href={`/u/${seller.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'inherit', textDecoration: 'none' }}>{seller.display_name}</Link>
-                <br /><span className="muted" style={{ fontSize: 13 }}>{lv(level.key)} · {seller.sold_count} · {tp('noReviews')}</span>
+                <br /><span className="muted" style={{ fontSize: 13 }}>{lv(level.key)} · {seller.sold_count} · {rating ? tprof('rating', { avg: rating.average, n: rating.count }) : tp('noReviews')}</span>
                 {shop && <><br /><Link href={`/shop/${shop.id}`} style={{ fontWeight: 700, color: 'var(--b)', textDecoration: 'none', fontSize: 14 }}>{tsh('visit', { name: shop.name })}</Link></>}
               </span>
             </div>

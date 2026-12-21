@@ -3,6 +3,8 @@ import { PgPage } from '@/components/proto/PgPage';
 import { createClient } from '@/lib/supabase/server';
 import { safeNext } from '@/lib/safe-next';
 import { SignInForm } from './SignInForm';
+import { getTranslations } from 'next-intl/server';
+export async function generateMetadata() { const t = await getTranslations('auth'); return { title: t('title') }; }
 
 export default async function SignIn({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const sp = await searchParams;

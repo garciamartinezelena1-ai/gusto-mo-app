@@ -47,7 +47,7 @@ export function ChatRoom(props: {
 
   const refresh = useCallback(async () => {
     const [m, o, mt, l] = await Promise.all([
-      supabase.from('messages').select('*').eq('conversation_id', convId).order('created_at', { ascending: true }).limit(300),
+      supabase.from('messages').select('*').eq('conversation_id', convId).order('created_at', { ascending: false }).limit(300),
       supabase.from('offers').select('*').eq('conversation_id', convId).order('created_at', { ascending: true }),
       supabase.from('meetups').select('*').eq('conversation_id', convId).order('created_at', { ascending: true }),
       supabase.from('listings').select('id,title,price_centavos,status,seller_id,sold_to').eq('id', props.listing.id).maybeSingle(),

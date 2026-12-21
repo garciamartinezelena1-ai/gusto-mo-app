@@ -1,6 +1,6 @@
 -- pgTAP: banned words at publishing + automatic hiding after 3 different reporters.
 begin;
-select plan(8);
+select plan(9);
 create function public.t_raises(q text, state text) returns boolean language plpgsql as $$
 begin execute q; return false;
 exception when others then return sqlstate = state or (state is null); end $$;
@@ -35,6 +35,9 @@ insert into public.reports (reporter_id, target_type, target_id, reason) values 
 select is((select count(*) from public.listings where id = 'e8000000-0000-0000-0000-0000000000e1')::int, 0, 'hidden from other people after 3 reports');
 
 select ok(not has_table_privilege('authenticated','public.public_entitlements','INSERT,UPDATE,DELETE') and not has_table_privilege('authenticated','public.active_promotions','INSERT,UPDATE,DELETE'), 'public views are read-only');
+
+select public.t_as('a8000000-0000-0000-0000-0000000000a8');
+select ok(public.t_raises($$update public.profiles set display_name = 'Shabu seller' where id = 'a8000000-0000-0000-0000-0000000000a8'$$, 'P0001'), 'banned words are refused in profile names');
 
 select * from finish();
 rollback;

@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { PgPage } from '@/components/proto/PgPage';
+export async function generateMetadata() { const t = await getTranslations('help'); return { title: t('title') }; }
 
 export default async function HelpPage() {
   const t = await getTranslations('help');

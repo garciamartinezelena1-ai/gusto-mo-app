@@ -20,7 +20,7 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
   const [listingRes, otherRes, msgRes, offerRes, meetRes] = await Promise.all([
     supabase.from('listings').select('id,title,price_centavos,status,seller_id,sold_to,listing_photos(path,position)').eq('id', conv.listing_id).maybeSingle(),
     supabase.from('profiles').select('display_name').eq('id', otherId).maybeSingle(),
-    supabase.from('messages').select('*').eq('conversation_id', id).order('created_at', { ascending: true }).limit(300),
+    supabase.from('messages').select('*').eq('conversation_id', id).order('created_at', { ascending: false }).limit(300),
     supabase.from('offers').select('*').eq('conversation_id', id).order('created_at', { ascending: true }),
     supabase.from('meetups').select('*').eq('conversation_id', id).order('created_at', { ascending: true }),
   ]);
@@ -40,7 +40,7 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
       key={id}
       me={user.id} convId={id} role={user.id === conv.seller_id ? 'seller' : 'buyer'} otherId={otherId} otherName={otherRes.data?.display_name ?? ''}
       listing={{ id: l.id, title: l.title, price_centavos: l.price_centavos, status: l.status, seller_id: l.seller_id, sold_to: l.sold_to, photo: photoUrl(photos[0]?.path ?? null) }}
-      initial={{ messages: (msgRes.data ?? []) as Message[], offers: (offerRes.data ?? []) as Offer[], meetups: (meetRes.data ?? []) as Meetup[] }}
+      initial={{ messages: [...((msgRes.data ?? []) as Message[])].reverse(), offers: (offerRes.data ?? []) as Offer[], meetups: (meetRes.data ?? []) as Meetup[] }}
       reviewed={reviewed}
     />
     </div>

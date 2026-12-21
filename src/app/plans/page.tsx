@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { PgShell } from '@/components/proto/PgShell';
 import { createClient } from '@/lib/supabase/server';
 import { Plans } from './Plans';
+export async function generateMetadata() { const t = await getTranslations('plans'); return { title: t('title') }; }
 
 export type PlanRow = { code: 'free' | 'plus' | 'business'; price_centavos: number; monthly_credits: number; listing_limit: number; has_storefront: boolean };
 

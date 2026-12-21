@@ -8,9 +8,11 @@ import { FEED_CACHE_TAG, FEED_REVALIDATE_SECONDS, canUseSharedCache, hasSessionC
 export type ListingCard = {
   id: string; title: string; price_centavos: number; status: string; category_id: string; created_at: string; was?: number | null;
   town: string | null; photo: string | null;
+  /** barangay when set (e.g. Port Barton), else the municipality */
+  place?: string | null;
 };
 
-const SELECT = 'id,title,price_centavos,previous_price_centavos,status,category_id,created_at,town:places!listings_town_id_fkey(name),listing_photos(path,position)';
+const SELECT = 'id,title,price_centavos,previous_price_centavos,status,category_id,created_at,town:places!listings_town_id_fkey(name),barangay:places!listings_barangay_id_fkey(name),listing_photos(path,position)';
 
 export function photoUrl(path: string | null) {
   return path ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/listing-photos/${path}` : null;
@@ -24,8 +26,9 @@ function mapRows(data: Record<string, unknown>[]): ListingCard[] {
   return data.map((r) => {
     const photos = ((r.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position);
     const town = r.town as { name: string } | null;
+    const bar = r.barangay as { name: string } | null;
     return { id: r.id as string, title: r.title as string, price_centavos: r.price_centavos as number, status: r.status as string,
-      category_id: r.category_id as string, created_at: r.created_at as string, was: (r.previous_price_centavos as number | null) ?? null, town: town?.name ?? null, photo: photoUrl(photos[0]?.path ?? null) };
+      category_id: r.category_id as string, created_at: r.created_at as string, was: (r.previous_price_centavos as number | null) ?? null, town: town?.name ?? null, place: bar?.name ?? town?.name ?? null, photo: photoUrl(photos[0]?.path ?? null) };
   });
 }
 

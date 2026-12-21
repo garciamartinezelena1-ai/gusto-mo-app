@@ -38,9 +38,9 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
     if (!hasSupabase()) return setErr(t('notConfigured'));
     setBusy(true); setErr('');
     const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOtp({ email: id.value, options: { shouldCreateUser: true, emailRedirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(next)}` } });
+    const { error } = await supabase.auth.signInWithOtp({ email: id.value, options: { shouldCreateUser: false, emailRedirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(next)}` } });
     setBusy(false);
-    if (error) return setErr(t('error'));
+    if (error) return setErr(/signups? not allowed|not found/i.test(error.message) ? t('noAccountFound') : /rate/i.test(error.message) ? t('rateLimit') : t('error'));
     setIdent(id); setStep('code'); setCool(45); setReset((n) => n + 1);
   };
 
@@ -161,7 +161,12 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
                   <p className="help" style={{ textAlign: 'center' }}>{t('noAccount')} <button type="button" className="linkbtn" onClick={() => { setSignup(true); setErr(''); }} style={{ background: 'none', border: 0, color: 'var(--b)', fontWeight: 700 }}>{t('createAccount')}</button></p>
                 </>
               )
-            ) : <button className="btn" disabled={busy || !raw.trim()}>{t('sendCode')}</button>}
+            ) : (
+              <>
+                <button className="btn" disabled={busy || !raw.trim()}>{t('sendCode')}</button>
+                <p className="help" style={{ textAlign: 'center' }}>{t('noAccount')} <button type="button" className="linkbtn" onClick={() => { setMode('password'); setSignup(true); setErr(''); }} style={{ background: 'none', border: 0, color: 'var(--b)', fontWeight: 700 }}>{t('createAccount')}</button></p>
+              </>
+            )}
             {process.env.NEXT_PUBLIC_GOOGLE_LOGIN !== 'off' && (
               <>
             <p className="help" style={{ textAlign: 'center' }}>{c('or')}</p>

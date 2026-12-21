@@ -95,7 +95,8 @@
     "alreadyExists": "Ya existe una cuenta con ese email. Inicia sesión con tu contraseña.",
     "resendConfirm": "Reenviar el email de confirmación",
     "confirmedLogin": "Ya lo confirmé, iniciar sesión",
-    "resent": "Te lo hemos vuelto a enviar. Mira también la carpeta de spam."
+    "resent": "Te lo hemos vuelto a enviar. Mira también la carpeta de spam.",
+    "noAccountFound": "No hemos encontrado ninguna cuenta con ese email. Revísalo por si hay un error, o pulsa \"Crear cuenta\" si eres nuevo."
   },
   "setup": {
     "title": "Configura tu perfil",

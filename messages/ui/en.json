@@ -95,7 +95,8 @@
     "alreadyExists": "An account with that email already exists. Sign in with your password.",
     "resendConfirm": "Resend confirmation email",
     "confirmedLogin": "I confirmed it, sign in",
-    "resent": "We sent it again. Check your spam folder too."
+    "resent": "We sent it again. Check your spam folder too.",
+    "noAccountFound": "We could not find an account with that email. Check it for typos, or tap \"Create account\" if you are new."
   },
   "setup": {
     "title": "Set up your profile",

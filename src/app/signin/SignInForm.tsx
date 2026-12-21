@@ -162,7 +162,7 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
                 </>
               )
             ) : <button className="btn" disabled={busy || !raw.trim()}>{t('sendCode')}</button>}
-            {process.env.NEXT_PUBLIC_GOOGLE_LOGIN === 'on' && (
+            {process.env.NEXT_PUBLIC_GOOGLE_LOGIN !== 'off' && (
               <>
             <p className="help" style={{ textAlign: 'center' }}>{c('or')}</p>
             <button type="button" className="btn ghost" onClick={google}>

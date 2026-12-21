@@ -179,6 +179,9 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
             <p className="help" style={{ textAlign: 'center' }}>
               {t.rich('terms', { terms: (chunks) => <Link href="/terms">{chunks}</Link>, privacy: (chunks) => <Link href="/privacy">{chunks}</Link> })}
             </p>
+            {process.env.NEXT_PUBLIC_SUPPORT_EMAIL && (
+              <p className="help" style={{ textAlign: 'center' }}>{t('troubleHelp')} <a href={`mailto:${process.env.NEXT_PUBLIC_SUPPORT_EMAIL}`}>{process.env.NEXT_PUBLIC_SUPPORT_EMAIL}</a></p>
+            )}
           </form>
         ) : step === 'confirm' || step === 'reset' ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

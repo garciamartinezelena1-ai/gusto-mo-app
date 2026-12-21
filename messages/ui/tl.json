@@ -96,7 +96,8 @@
     "resendConfirm": "Ipadala ulit ang confirmation email",
     "confirmedLogin": "Na-confirm ko na, mag-sign in",
     "resent": "Ipinadala ulit namin. Tingnan din ang spam folder.",
-    "noAccountFound": "Walang account na may ganyang email. Tingnan kung may mali, o pindutin ang \"Gumawa ng account\" kung bago ka."
+    "noAccountFound": "Walang account na may ganyang email. Tingnan kung may mali, o pindutin ang \"Gumawa ng account\" kung bago ka.",
+    "troubleHelp": "May problema sa pag-login? Sumulat sa"
   },
   "setup": {
     "title": "I-set up ang profile mo",

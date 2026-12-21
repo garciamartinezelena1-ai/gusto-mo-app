@@ -17,6 +17,8 @@ const securityHeaders = [
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // public support address (Cloudflare Email Routing forwards it); can be overridden from Vercel
+  env: { NEXT_PUBLIC_SUPPORT_EMAIL: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'soporte@gustomoph.com' },
   images: { remotePatterns: [{ protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/**' }] },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

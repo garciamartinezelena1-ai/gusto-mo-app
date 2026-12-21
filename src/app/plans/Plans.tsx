@@ -39,7 +39,7 @@ export function Plans({ plans, current, signedIn }: { plans: PlanRow[]; current:
                 <h2 className="disp" style={{ fontSize: 22, flex: 1 }}>{t(`names.${p.code}`)}</h2>
                 {p.code === current && <span className="st ok">{t('yourPlan')}</span>}
               </div>
-              <div><b className="disp" style={{ fontSize: 40 }}>{p.price_centavos === 0 ? t('free') : t('perMonth', { price: f.number(p.price_centavos / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 }) })}</b></div>
+              <div><b className="disp plan-price" style={{ fontSize: 40 }}>{p.price_centavos === 0 ? t('free') : t('perMonth', { price: f.number(p.price_centavos / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 }) })}</b></div>
               <div style={{ background: L.bg, borderRadius: 16, padding: '14px 16px' }}>
                 <b className="disp" style={{ fontSize: 20, color: L.fg }}>“{t(`ph.${p.code}`)}”</b>
                 <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>{t(`de.${p.code}`)}</div>

@@ -31,7 +31,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<R
           {!searching ? (
             <>
               <p className="muted" style={{ marginTop: 0 }}>{t('pick')}</p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 14 }}>
+              <div className="catpick" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: 14 }}>
                 {cats.map((c) => (
                   <Link key={c.id} href={`/search?cat=${c.id}`} className="catc" style={{ ['--tb' as string]: c.color, ['--tf' as string]: c.color2, minHeight: 150, textDecoration: 'none' }}>
                     <span className="ci"><Icon name={c.icon as IconName} size={22} /></span>

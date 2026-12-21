@@ -82,7 +82,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                 <p className="muted" style={{ margin: '10px 0 0', fontSize: 14 }}>{tch('ownListing')}</p>
               </div>
             ) : (
-              <div style={{ display: 'flex', gap: 10 }}>
+              <div className="pdp-actions" style={{ display: 'flex', gap: 10 }}>
                 {l.status === 'available' || l.status === 'reserved' ? <ContactButton listingId={id} signedIn={!!user} /> : <button className="btn" style={{ flex: 1 }} disabled>{t('status.sold')}</button>}
                 <ListingActions listingId={id} signedIn={!!user} fav={fav} title={l.title} sellerId={seller.id} sellerName={seller.display_name ?? ''} isOwner={false} />
               </div>

@@ -831,3 +831,13 @@
   /* an open conversation needs the screen: drop the search bar from the top there */
   .pg:has(.chat) .hdr .sbox{display:none}
 }
+@media (max-width:700px){
+  /* listing page: "Contact the seller" gets the full width, share/favourite/report sit below it */
+  .pg .pdp-actions{flex-wrap:wrap}
+  .pg .pdp-actions > div:first-child{flex:1 1 100%!important}
+}
+@media (max-width:700px){
+  .pg .catpick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .pg .catpick .catc{min-height:112px!important;padding:14px!important}
+  .pg .plan-price{font-size:30px!important;white-space:nowrap}
+}

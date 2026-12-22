@@ -719,7 +719,8 @@
     "delete": "Eliminar",
     "deleteConfirm": "¿Eliminar este mensaje para los dos?",
     "deleted": "Mensaje eliminado",
-    "errLimit": "Ya tienes el máximo de anuncios activos de tu plan."
+    "errLimit": "Ya tienes el máximo de anuncios activos de tu plan.",
+    "viewProfile": "Ver perfil y valoraciones"
   },
   "safety": {
     "menuTitle": "Denunciar o bloquear",

@@ -719,7 +719,8 @@
     "delete": "Burahin",
     "deleteConfirm": "Burahin ang mensaheng ito para sa inyong dalawa?",
     "deleted": "Binura ang mensahe",
-    "errLimit": "Naabot mo na ang pinakamaraming aktibong listing ng plano mo."
+    "errLimit": "Naabot mo na ang pinakamaraming aktibong listing ng plano mo.",
+    "viewProfile": "Tingnan ang profile at review"
   },
   "safety": {
     "menuTitle": "Mag-report o mag-block",

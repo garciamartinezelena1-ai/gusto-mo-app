@@ -23,7 +23,7 @@ type Sheets = null | 'offer' | 'counter' | 'meetup' | 'sold' | 'rate' | 'first';
  * action the screen refetches, so it stays correct even when the realtime socket drops (a poll also runs while it is down).
  */
 export function ChatRoom(props: {
-  me: string; convId: string; role: Role; otherId: string; otherName: string; listing: Listing; reviewed: boolean;
+  me: string; convId: string; role: Role; otherId: string; otherName: string; otherAvatar?: string | null; listing: Listing; reviewed: boolean;
   initial: { messages: Message[]; offers: Offer[]; meetups: Meetup[] };
 }) {
   const { me, convId, role, otherName } = props;
@@ -142,7 +142,7 @@ export function ChatRoom(props: {
 
   return (
     <div className="chat">
-      <TopBar title={otherName} fallbackHref="/inbox" right={<SafetyMenu listingId={props.listing.id} userId={props.otherId} userName={otherName} onBlocked={() => router.push('/inbox')} />} />
+      <TopBar title={otherName} titleHref={`/u/${props.otherId}`} titleAvatar={props.otherAvatar} titleHint={t('viewProfile')} fallbackHref="/inbox" right={<SafetyMenu listingId={props.listing.id} userId={props.otherId} userName={otherName} onBlocked={() => router.push('/inbox')} />} />
       {!live && <p className="help" role="status" style={{ textAlign: 'center', padding: '4px 0', background: 'var(--bg-bot)' }}>{t('offline')}</p>}
       <div className="strip">
         <Link href={`/listing/${listing.id}`} className="thumb" aria-hidden tabIndex={-1}>

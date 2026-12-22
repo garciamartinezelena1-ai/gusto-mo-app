@@ -719,7 +719,8 @@
     "delete": "Delete",
     "deleteConfirm": "Delete this message for both of you?",
     "deleted": "Message deleted",
-    "errLimit": "You already have the maximum number of active listings for your plan."
+    "errLimit": "You already have the maximum number of active listings for your plan.",
+    "viewProfile": "View profile and reviews"
   },
   "safety": {
     "menuTitle": "Report or block",

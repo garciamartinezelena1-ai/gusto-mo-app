@@ -34,7 +34,8 @@ test('buyer and seller: quick replies, offer, counter, accept, meetup, mark sold
 
   // --- buyer opens the chat: listing strip, buyer quick replies, no seller replies
   await buyer.goto(CHAT);
-  await expect(buyer.getByRole('heading', { level: 1, name: 'Seller Ben' })).toBeVisible();
+  await expect(buyer.getByRole('heading', { level: 1, name: /Seller Ben/ })).toBeVisible();
+  await expect(buyer.getByTestId('chat-profile-link')).toHaveAttribute('href', /^\/u\/[0-9a-f-]{36}$/); // name opens the other person's profile (their listings and reviews)
   await expect(buyer.locator('.strip').getByText('Scooter 125cc')).toBeVisible();
   for (const q of ['Available pa po?', 'Last price po?', 'Pwede GCash?']) await expect(buyer.getByRole('button', { name: q, exact: true })).toBeVisible();
   await expect(buyer.getByRole('button', { name: 'Fixed price na po' })).toHaveCount(0);

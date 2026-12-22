@@ -8,24 +8,24 @@ Mentir en estos formularios es motivo de retirada de la app.
 
 | Tipo de dato | Recogido | Compartido con terceros* | Para qué | Opcional |
 |---|---|---|---|---|
-| Número de teléfono | Sí | No | Cuenta / inicio de sesión | Sí (o email) |
-| Correo electrónico | Sí | No | Cuenta / inicio de sesión | Sí (o teléfono) |
+| Correo electrónico | Sí | No | Cuenta / inicio de sesión | No (es obligatorio) |
+| Número de teléfono | **No se recoge** (la verificación es por email confirmado) | - | - | - |
 | Nombre | Sí | No | Funciones de la app (perfil público) | No |
-| Fotos | Sí | No | Funciones de la app (fotos de anuncios) | Sí |
+| Fotos | Sí (anuncios, perfil y chat) | No | Funciones de la app (fotos de anuncios, avatar y chat) | Sí |
 | Mensajes (chat) | Sí | No | Funciones de la app | Sí |
 | Ubicación aproximada | **No se recoge** (se calcula el pueblo en el móvil, las coordenadas no se envían ni guardan) | - | - | - |
 | Identificadores de dispositivo (token de notificaciones) | Sí | No | Funciones de la app (notificaciones) | Sí |
 | Contenido generado por el usuario (anuncios, reseñas, reportes) | Sí | No | Funciones de la app | Sí |
 
-*Los proveedores que tratan datos solo para dar el servicio (Supabase, Vercel, Firebase, proveedor de SMS) se declaran como "procesadores de servicio", que Google NO cuenta como compartir. Confirma con su política vigente.
+*Los proveedores que tratan datos solo para dar el servicio (Supabase, Vercel, Resend, Cloudflare, Firebase, Google al iniciar sesión) se declaran como "procesadores de servicio", que Google NO cuenta como compartir. Confirma con su política vigente.
 - **Publicidad / analítica:** ninguna hoy. Si añades alguna, actualiza esto.
-- **Compras:** la app no cobra todavía (pagos cerrados).
+- **Compras:** la app nativa NO muestra ni vende planes (se ocultan en las apps); los planes se pagan manualmente en la web. Por eso no se usa Google Play Billing. Si algún día se venden planes dentro de la app, hará falta Play Billing.
 - **Contenido generado por usuarios:** sí, con reportar, bloquear y moderación (necesario para la política UGC).
 - **Público objetivo:** 18+ (coherente con los Términos).
 
 ## Apple · Etiquetas de privacidad (App Privacy)
 **Datos vinculados a la identidad del usuario, usados para "Funcionalidad de la app"** (ninguno para seguimiento/tracking, ninguno para publicidad):
-- Información de contacto: correo, número de teléfono, nombre.
+- Información de contacto: correo y nombre (no se recoge teléfono).
 - Contenido del usuario: fotos, mensajes, otro contenido (anuncios, reseñas).
 - Identificadores: ID de usuario, token de dispositivo (notificaciones).
 No se declara "Ubicación" mientras la app no envíe coordenadas al servidor. **No usa el seguimiento** (sin ATT).
@@ -41,6 +41,5 @@ No se declara "Ubicación" mientras la app no envíe coordenadas al servidor. **
 Contenido generado por usuarios, sin violencia ni contenido adulto propio. Probable clasificación Everyone/12+ (Play) y 12+ o 17+ en Apple según su cuestionario por UGC sin filtrar: responde con honestidad.
 
 ## Capturas de pantalla
-No las he generado: la app aún no tiene anuncios reales con fotos y unas capturas con datos de prueba y fotos vacías darían mala imagen (y las tiendas no quieren datos falsos engañosos).
-Cuando tengas 6 a 8 anuncios reales con buenas fotos: haz capturas desde un móvil real o un emulador de: portada, un anuncio, el chat con una oferta, Mis anuncios, buscar con filtros y el perfil.
+Solo hay una lista para usar: `store/play/screenshots/01-home.png` (portada real, 1080x1920). Las demás deben hacerse desde un móvil real con anuncios reales con buenas fotos: un anuncio, el chat con una oferta, buscar con filtros y el perfil. No pongas datos falsos ni capturas con fotos vacías. No muestres la pantalla de planes (no existe en la app).
 Tamaños: Google Play entre 320 y 3840 px, relación máxima 2:1 (mín. 2 capturas); Apple exige 6,9" (1290x2796) y 6,5" (1284x2778).

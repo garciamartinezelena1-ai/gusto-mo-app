@@ -77,7 +77,7 @@ Sin emojis (norma de marca). Límites: Google Play nombre 30, descripción corta
 
 ## Notas para el revisor (pegar en App Store Connect y Play Console)
 Gusto Mo is a local classifieds marketplace for El Nido and Port Barton (Philippines). Users sign in with an email address.
-Test account: [escribe aquí el número de prueba y su código fijo, ver docs/PUBLICAR_ANDROID_IOS.md sección 6].
+Test account: sign in with the email and password given in the access field of the console (a dedicated review account, already onboarded). Core flows to try: browse and search listings, open a listing, contact the seller (chat), post an item with a photo, report or block a user, Me > Delete my account (deletion works in-app). Paid plans are not sold inside the app.
 Native features: camera and photo picker for listing photos, approximate location to suggest the nearest town (never stored as coordinates), push notifications for messages and offers.
 User-generated content: users can report and block other users and listings; reports are reviewed by the moderation team. Accounts can be deleted from Me > Delete my account.
 Payments are not enabled in this version.

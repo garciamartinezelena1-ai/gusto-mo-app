@@ -7,7 +7,7 @@ on:
     inputs:
       server_url:
         description: Public https URL of the web app the app will load
-        default: https://gusto-mo-app.vercel.app
+        default: https://gustomoph.com
 jobs:
   android:
     runs-on: ubuntu-latest

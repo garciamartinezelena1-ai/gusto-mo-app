@@ -32,7 +32,7 @@ jobs:
         if: ${{ env.KS != '' }}
         working-directory: android
         run: |
-          echo "$KS" | base64 -d > upload.jks
+          echo "$KS" | base64 -d > app/upload.jks
           cat > keystore.properties <<P
           storeFile=upload.jks
           storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}

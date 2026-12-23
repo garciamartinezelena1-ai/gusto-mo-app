@@ -1133,7 +1133,8 @@
     "menu": "Menú",
     "help": "Ayuda",
     "signUp": "Regístrate",
-    "logIn": "Inicia sesión"
+    "logIn": "Inicia sesión",
+    "signOut": "Cerrar sesión"
   },
   "pgs": {
     "category": "Categoría",

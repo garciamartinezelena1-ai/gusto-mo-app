@@ -1133,7 +1133,8 @@
     "menu": "Menu",
     "help": "Tulong",
     "signUp": "Mag-sign up",
-    "logIn": "Mag-log in"
+    "logIn": "Mag-log in",
+    "signOut": "Mag-sign out"
   },
   "pgs": {
     "category": "Kategorya",

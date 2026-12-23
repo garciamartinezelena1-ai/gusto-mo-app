@@ -7,6 +7,7 @@ import { setLocale } from '@/app/actions';
 import { Icon } from '../Icon';
 import { Flag } from '../Flag';
 import { PgLogo } from './PgLogo';
+import { signOutNow } from '@/lib/signout';
 
 const LANGS = ['tl', 'en', 'es'] as const;
 
@@ -88,6 +89,8 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
                 <hr />
                 <Link role="menuitem" href="/categories" onClick={() => setOpen(false)}>{t('categories')}</Link>
                 <Link role="menuitem" href="/help" onClick={() => setOpen(false)}>{t('help')}</Link>
+                <hr />
+                <button type="button" role="menuitem" className="hsignout" onClick={() => { setOpen(false); void signOutNow(); }}>{t('signOut')}</button>
               </div>)}
           </span>)}
         </div>

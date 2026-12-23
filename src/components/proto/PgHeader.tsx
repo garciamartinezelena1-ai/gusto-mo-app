@@ -90,7 +90,7 @@ export function PgHeader({ signedIn, initial, avatar, unread, chatUnread, town, 
                 <Link role="menuitem" href="/categories" onClick={() => setOpen(false)}>{t('categories')}</Link>
                 <Link role="menuitem" href="/help" onClick={() => setOpen(false)}>{t('help')}</Link>
                 <hr />
-                <button type="button" role="menuitem" className="hsignout" onClick={() => { setOpen(false); void signOutNow(); }}>{t('signOut')}</button>
+                <button type="button" role="menuitem" className="hsignout" onClick={() => { setOpen(false); void signOutNow(); }}><span style={{ flex: 1 }}>{t('signOut')}</span><Icon name="logout" size={20} /></button>
               </div>)}
           </span>)}
         </div>

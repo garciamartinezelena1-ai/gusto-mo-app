@@ -741,8 +741,9 @@
 .pg .hdr .hsign:hover{background:var(--l)}
 .pg .hdr .hpanel{position:absolute;right:0;top:54px;min-width:230px;background:#fff;border:1px solid #D4E6E0;border-radius:16px;box-shadow:0 18px 40px rgba(16,40,35,.16);padding:6px;z-index:60;display:flex;flex-direction:column}
 .pg .hdr .hpanel a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-weight:600;font-size:15px;color:var(--t)}
-.pg .hdr .hpanel a:hover,.pg .hdr .hpanel .hsignout:hover{background:var(--l2)}
-.pg .hdr .hpanel .hsignout{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;background:none;border-radius:10px;font:inherit;font-weight:600;font-size:15px;color:var(--t);text-align:left;cursor:pointer}
+.pg .hdr .hpanel a:hover{background:var(--l2)}
+.pg .hdr .hpanel .hsignout:hover{background:#FDECEA}
+.pg .hdr .hpanel .hsignout{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;background:none;border-radius:10px;font:inherit;font-weight:600;font-size:15px;color:#C62828;text-align:left;cursor:pointer}
 .pg .hdr .hpanel hr{border:0;border-top:1px solid #E3F4EF;margin:6px 4px}
 .pg .hdr .hlang{display:flex;gap:4px;padding:2px}
 .pg .hdr .hlang button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;border-radius:10px;padding:9px 4px;font-weight:700;font-size:13px;color:var(--t);cursor:pointer}

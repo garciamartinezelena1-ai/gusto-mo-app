@@ -1216,5 +1216,26 @@
     "aNoMethods": "Aún no has añadido ninguna cuenta: nadie podrá pagar hasta que añadas una.",
     "aLink": "Pagos",
     "addMine": "Eres administradora: añade tu cuenta de cobro (GCash o banco) aquí para abrir los pagos."
+  },
+  "app": {
+    "helloA": "¿Qué",
+    "helloEm": "quieres",
+    "helloB": "hoy?",
+    "search": "Buscar",
+    "searchPh": "¿Qué buscas?",
+    "favorites": "Favoritos",
+    "map": "Mapa",
+    "messages": "Mensajes",
+    "categories": "Categorías",
+    "shops": "Tiendas locales",
+    "recent": "Añadido recientemente",
+    "seeAll": "Ver todo",
+    "empty": "Aún no hay anuncios. Sé el primero en publicar.",
+    "notifications": "Notificaciones",
+    "navHome": "Inicio",
+    "navSearch": "Buscar",
+    "navSell": "Vender",
+    "navChat": "Chat",
+    "navMe": "Yo"
   }
 }

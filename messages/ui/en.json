@@ -1216,5 +1216,26 @@
     "aNoMethods": "You have not added any account yet: nobody can pay until you add one.",
     "aLink": "Payments",
     "addMine": "You are an admin: add your payment account (GCash or bank) here to open payments."
+  },
+  "app": {
+    "helloA": "What do you",
+    "helloEm": "want",
+    "helloB": "today?",
+    "search": "Search",
+    "searchPh": "What are you looking for?",
+    "favorites": "Favorites",
+    "map": "Map",
+    "messages": "Messages",
+    "categories": "Categories",
+    "shops": "Local shops",
+    "recent": "Recently added",
+    "seeAll": "See all",
+    "empty": "No listings yet. Be the first to post.",
+    "notifications": "Notifications",
+    "navHome": "Home",
+    "navSearch": "Search",
+    "navSell": "Sell",
+    "navChat": "Chat",
+    "navMe": "Me"
   }
 }

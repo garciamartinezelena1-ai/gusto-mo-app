@@ -1216,5 +1216,26 @@
     "aNoMethods": "Wala ka pang naidagdag na account: walang makakabayad hangga't wala.",
     "aLink": "Mga bayad",
     "addMine": "Admin ka: idagdag dito ang payment account mo (GCash o bangko) para mabuksan ang mga bayad."
+  },
+  "app": {
+    "helloA": "Ano ang",
+    "helloEm": "gusto mo",
+    "helloB": "ngayon?",
+    "search": "Hanapin",
+    "searchPh": "Ano'ng hanap mo?",
+    "favorites": "Mga paborito",
+    "map": "Mapa",
+    "messages": "Mga mensahe",
+    "categories": "Mga kategorya",
+    "shops": "Mga lokal na tindahan",
+    "recent": "Bagong dagdag",
+    "seeAll": "Tingnan lahat",
+    "empty": "Wala pang listing. Ikaw na ang mauna.",
+    "notifications": "Mga abiso",
+    "navHome": "Home",
+    "navSearch": "Hanap",
+    "navSell": "Magbenta",
+    "navChat": "Chat",
+    "navMe": "Ako"
   }
 }

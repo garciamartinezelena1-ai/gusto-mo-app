@@ -1,0 +1,18 @@
+# App (Android/iOS): diseño propio, separado de la web
+
+Decisión (2026-12-24): la app tiene un diseño distinto al de la web, basado en el prototipo "Gusto Mo · Opción B+".
+La web (`/`) no se modifica. La app vive en `/app/*` (mismo proyecto, misma base de datos y cuentas, pantallas propias).
+
+- CSS del prototipo, aislado bajo `.ga`: `src/app/app/app.css`. Las clases del prototipo no afectan a la web.
+- Pantallas: `src/app/app/**`. Barra inferior: `AppNav.tsx`.
+- Textos: `messages/ui/{tl,en,es}.json`, bloque `app`.
+
+## Fases
+1. HECHO: base `/app` (layout, barra inferior, Inicio con datos reales).
+2. Buscar, Anuncio, Tienda, Vendedor.
+3. Chat/bandeja, ofertas.
+4. Publicar, Mis anuncios, Perfil, Ajustes, Favoritos, Notificaciones.
+5. Mapa, Inicio de sesión (correo), Introducción.
+6. Cuando 2-5 estén completas: apuntar la envoltura a `https://gustomoph.com/app` (CAP_SERVER_URL), nueva versión (versionCode 2) y subirla al test cerrado.
+
+Del prototipo NO se porta (no existe en el producto o choca con decisiones): entrada por teléfono/OTP, monedero, pedidos y pago en la app, entrega, planes en la app (HIDE_PLAN_PURCHASE_IN_APPS).

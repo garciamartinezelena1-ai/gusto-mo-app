@@ -55,7 +55,7 @@ export default async function AppMe() {
             <Link href="/app/me/edit" className="btn ghost sm">{tp('edit')}</Link>
           </div>
         ) : (
-          <div className="empty"><b style={{ color: 'var(--t)', fontSize: 18 }}>{t('signedOutTitle')}</b><p>{t('signedOutText')}</p><Link href="/signin?next=/app/me" className="btn" style={{ marginTop: 12 }}>{t('signIn')}</Link></div>
+          <div className="empty"><b style={{ color: 'var(--t)', fontSize: 18 }}>{t('signedOutTitle')}</b><p>{t('signedOutText')}</p><Link href="/app/signin?next=/app/me" className="btn" style={{ marginTop: 12 }}>{t('signIn')}</Link></div>
         )}
         {signedIn && (
           <div className="menu">

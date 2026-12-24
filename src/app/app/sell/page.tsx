@@ -20,7 +20,7 @@ export default async function AppSell() {
     if (user) onboarded = Boolean((await supabase.from('profiles').select('onboarded').eq('id', user.id).single()).data?.onboarded);
   }
   const nav = <AppNav labels={{ home: ta('navHome'), search: ta('navSearch'), sell: ta('navSell'), chat: ta('navChat'), me: ta('navMe') }} />;
-  if (!user) return (<><div className="view scroll"><TopBar title={t('title')} /><div className="empty"><p>{t('signInNeeded')}</p><Link href="/signin?next=/app/sell" className="btn" style={{ marginTop: 12 }}>{t('signInGo')}</Link></div></div>{nav}</>);
+  if (!user) return (<><div className="view scroll"><TopBar title={t('title')} /><div className="empty"><p>{t('signInNeeded')}</p><Link href="/app/signin?next=/app/sell" className="btn" style={{ marginTop: 12 }}>{t('signInGo')}</Link></div></div>{nav}</>);
   if (!onboarded) return (<><div className="view scroll"><TopBar title={t('title')} /><div className="empty"><p>{t('setupFirst')}</p><Link href="/setup" className="btn" style={{ marginTop: 12 }}>{t('setupGo')}</Link></div></div>{nav}</>);
   if (!emailOk) return (<><div className="view scroll"><TopBar title={t('title')} /><AppConfirmEmail email={email} /></div>{nav}</>);
   return (<><div className="view scroll"><TopBar title="" back="/app" /><AppSellForm userId={user.id} /></div></>);

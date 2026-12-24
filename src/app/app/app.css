@@ -240,3 +240,7 @@
 .ga .list-item{width:100%;font:inherit;color:inherit;text-align:left;border:0;background:#fff}
 .ga .menu{margin:0 16px 14px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 10px rgba(0,60,50,.06)}
 .ga .menu>*:last-child{border-bottom:0}
+.ga .mapx-pin{background:none;border:0}
+.ga .mapx-pin .mp-dot{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #00A38C;box-shadow:0 3px 10px rgba(0,0,0,.3);display:grid;place-items:center;font:900 12px var(--font-nunito),sans-serif;color:#0F2830}
+.ga .mapx-pin .mp-dot.has{background:#FFD166;border-color:#fff}
+.ga .mapx-pin .mp-name{position:absolute;left:18px;top:-10px;white-space:nowrap;font:800 14px var(--font-nunito),sans-serif;color:#0F2830;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}

@@ -33,7 +33,7 @@ export default async function AppInbox({ searchParams }: { searchParams: Promise
           {tabs.map((x) => <Link key={x.k} role="tab" aria-selected={x.on} className={x.on ? 'on' : ''} href={x.href} style={{ flex: 1, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 11, fontWeight: 700, fontSize: 14, ...(x.on ? { background: '#fff', boxShadow: '0 1px 4px rgba(0,0,0,.08)' } : { color: 'var(--m)' }) }}>{t(x.k)}</Link>)}
         </div>
         {!signedIn ? (
-          <div className="empty"><p>{t('signInText')}</p><Link href="/signin?next=/app/inbox" className="btn" style={{ marginTop: 12 }}>{t('contactSignIn')}</Link></div>
+          <div className="empty"><p>{t('signInText')}</p><Link href="/app/signin?next=/app/inbox" className="btn" style={{ marginTop: 12 }}>{t('contactSignIn')}</Link></div>
         ) : shown.length === 0 ? (
           <div className="empty"><b style={{ color: 'var(--t)', fontSize: 18 }}>{t('inboxEmpty')}</b><p>{t('inboxEmptyText')}</p></div>
         ) : shown.map((r) => (

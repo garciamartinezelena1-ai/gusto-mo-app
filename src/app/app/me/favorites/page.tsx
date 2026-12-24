@@ -14,7 +14,7 @@ export default async function AppFavorites() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) redirect('/app/me');
   const supabase = await createClient();
   const user = (await supabase.auth.getUser()).data.user;
-  if (!user) redirect('/signin?next=/app/me/favorites');
+  if (!user) redirect('/app/signin?next=/app/me/favorites');
   const { data } = await supabase.from('favorites')
     .select('created_at,listing:listings!inner(id,title,price_centavos,status,category_id,created_at,town:places!listings_town_id_fkey(name),listing_photos(path,position))')
     .eq('user_id', user.id).order('created_at', { ascending: false }).limit(100);

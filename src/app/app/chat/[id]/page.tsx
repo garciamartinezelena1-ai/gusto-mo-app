@@ -11,7 +11,7 @@ export default async function AppChat({ params }: { params: Promise<{ id: string
   if (!/^[0-9a-f-]{36}$/i.test(id) || !process.env.NEXT_PUBLIC_SUPABASE_URL) notFound();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect(`/signin?next=${encodeURIComponent(`/app/chat/${id}`)}`);
+  if (!user) redirect(`/app/signin?next=${encodeURIComponent(`/app/chat/${id}`)}`);
 
   // Row-level security guarantees only the two people in the chat can read any of this.
   const { data: conv } = await supabase.from('conversations').select('id,listing_id,buyer_id,seller_id').eq('id', id).maybeSingle();

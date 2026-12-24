@@ -12,7 +12,7 @@ export default async function AppEditListing({ params }: { params: Promise<{ id:
   if (!/^[0-9a-f-]{36}$/i.test(id) || !process.env.NEXT_PUBLIC_SUPABASE_URL) notFound();
   const supabase = await createClient();
   const user = (await supabase.auth.getUser()).data.user;
-  if (!user) redirect(`/signin?next=/app/listing/${id}/edit`);
+  if (!user) redirect(`/app/signin?next=/app/listing/${id}/edit`);
   const { data: l } = await supabase.from('listings')
     .select('*, town:places!listings_town_id_fkey(name), barangay:places!listings_barangay_id_fkey(name), listing_photos(path,position)')
     .eq('id', id).maybeSingle();

@@ -39,7 +39,7 @@ export default async function AppNotifications() {
   }
   return (
     <><div className="view scroll"><TopBar title={t('title')} back="/app" />
-      {!user ? <div className="empty"><p>{t('signIn')}</p><Link href="/signin?next=/app/notifications" className="btn" style={{ textDecoration: 'none' }}>{t('signInCta')}</Link></div> : <AppNotificationList initial={rows} />}
+      {!user ? <div className="empty"><p>{t('signIn')}</p><Link href="/app/signin?next=/app/notifications" className="btn" style={{ textDecoration: 'none' }}>{t('signInCta')}</Link></div> : <AppNotificationList initial={rows} />}
       
     </div><AppNav labels={{ home: ta('navHome'), search: ta('navSearch'), sell: ta('navSell'), chat: ta('navChat'), me: ta('navMe') }} /></>
   );

@@ -13,7 +13,7 @@ export default async function AppMyListingsPage() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) redirect('/app/me');
   const supabase = await createClient();
   const user = (await supabase.auth.getUser()).data.user;
-  if (!user) redirect('/signin?next=/app/me/listings');
+  if (!user) redirect('/app/signin?next=/app/me/listings');
   const { data } = await supabase.from('listings')
     .select('id,title,price_centavos,previous_price_centavos,status,created_at,category_id,listing_photos(path,position)')
     .eq('seller_id', user.id).neq('status', 'removed').order('created_at', { ascending: false }).limit(200);

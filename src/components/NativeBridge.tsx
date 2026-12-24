@@ -13,7 +13,12 @@ import { isNative, nativePlatform } from '@/lib/native';
 export function NativeBridge() {
   // The 3-page intro is only for the installed apps (on the web it is skipped; it stays in Profile → "Ver introducción").
   useEffect(() => {
-    if (isNative() && window.location.pathname === '/' && !document.cookie.includes('gm_intro=')) window.location.replace('/welcome');
+    // The installed app lives under /app (its own design); the website keeps its own intro at /welcome.
+    const p = window.location.pathname;
+    if (isNative() && !document.cookie.includes('gm_intro=')) {
+      if (p === '/app') window.location.replace('/app/welcome');
+      else if (p === '/') window.location.replace('/welcome');
+    }
   }, []);
   useEffect(() => {
     if (!isNative() || !hasSupabase()) return;
@@ -34,9 +39,9 @@ export function NativeBridge() {
         await Browser.close().catch(() => {});
         if (code) {
           const { error } = await supabase.auth.exchangeCodeForSession(code);
-          if (!error) { window.location.assign('/setup'); return; }
+          if (!error) { window.location.assign(window.location.pathname.startsWith('/app') ? '/app/setup' : '/setup'); return; }
         }
-        window.location.assign('/signin?error=1');
+        window.location.assign(window.location.pathname.startsWith('/app') ? '/app/signin?error=1' : '/signin?error=1');
       });
       cleanups.push(() => urlL.remove());
 

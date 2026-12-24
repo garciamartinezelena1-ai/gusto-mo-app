@@ -11,7 +11,7 @@ export default async function AppBlockedUsers() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) redirect('/app/me');
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/signin?next=/app/me/blocked');
+  if (!user) redirect('/app/signin?next=/app/me/blocked');
   const rows = ((await supabase.rpc('my_blocked_users')).data as { user_id: string; display_name: string | null }[] | null) ?? [];
   return (
     <div className="view scroll"><TopBar title={t('blockedTitle')} back="/app/me" />

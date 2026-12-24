@@ -14,7 +14,7 @@ export function AppActions({ listingId, signedIn, fav, title, sellerId, sellerNa
   const [on, setOn] = useState(fav);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const next = `/signin?next=${encodeURIComponent(`/app/listing/${listingId}`)}`;
+  const next = `/app/signin?next=${encodeURIComponent(`/app/listing/${listingId}`)}`;
 
   const contact = async () => {
     if (!signedIn) return router.push(next);

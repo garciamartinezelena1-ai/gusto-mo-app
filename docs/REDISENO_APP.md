@@ -11,7 +11,7 @@ La web (`/`) no se modifica. La app vive en `/app/*` (mismo proyecto, misma base
 1. HECHO: base `/app` (layout, barra inferior, Inicio con datos reales).
 2. HECHO: Buscar (filtros), Anuncio (fotos, vendedor, chat, favorito, compartir, reportar), Tienda, Perfil del vendedor.
 
-3. Chat/bandeja, ofertas.
+3. HECHO: Mensajes (bandeja con pestañas) y Chat (mensajes, fotos, ofertas, contraoferta, quedadas, marcar vendido, valorar).
 4. Publicar, Mis anuncios, Perfil, Ajustes, Favoritos, Notificaciones.
 5. Mapa, Inicio de sesión (correo), Introducción.
 6. Cuando 2-5 estén completas: apuntar la envoltura a `https://gustomoph.com/app` (CAP_SERVER_URL), nueva versión (versionCode 2) y subirla al test cerrado.

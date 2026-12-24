@@ -209,3 +209,29 @@
 .ga .nav{padding-bottom:env(safe-area-inset-bottom,0px);height:calc(78px + env(safe-area-inset-bottom,0px))}
 .ga .scroll{min-height:0;-webkit-overflow-scrolling:touch}
 .ga .chip,.ga .chip svg{flex:none}
+/* chat */
+.ga .achat{flex:1;min-height:0;display:flex;flex-direction:column}
+.ga .achat .strip{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.ga .achat .strip .thumb{width:44px;height:44px;border-radius:12px;overflow:hidden;background:#DCE6E3;display:flex;align-items:center;justify-content:center;flex:none}
+.ga .achat .strip .thumb img{width:100%;height:100%;object-fit:cover}
+.ga .achat .strip .info{flex:1;min-width:0;display:grid;font-size:13px}
+.ga .achat .strip .info b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ga .achat .strip .info span{color:var(--m);font-size:12px}
+.ga .btn.sm{height:38px;width:auto;padding:0 14px;font-size:13px;border-radius:12px;flex:none}
+.ga .achat .msgs{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:14px 16px;overflow-y:auto}
+.ga .achat .msg small{display:block;font-size:10px;opacity:.7;margin-top:4px}
+.ga .achat .quick{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.ga .achat .acomposer{display:flex;align-items:flex-end;gap:6px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
+.ga .achat .acomposer textarea{min-height:44px;max-height:120px;border-radius:22px;padding:11px 16px}
+.ga .achat .asend{width:46px;height:46px;border-radius:50%;border:0;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ga .achat .asend:disabled{opacity:.4}
+.ga .achat .card-msg{max-width:84%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:6px}
+.ga .achat .card-msg.me{align-self:flex-end}.ga .achat .card-msg.them{align-self:flex-start}
+.ga .achat .card-msg .price{font-family:var(--font-unbounded),sans-serif;font-weight:700;font-size:20px}
+.ga .achat .card-msg .old{text-decoration:line-through;color:var(--m);margin-left:8px;font-size:13px}
+.ga .achat .card-msg .meta{font-size:12px;color:var(--m)}
+.ga .achat .card-msg .row{display:flex;gap:8px;flex-wrap:wrap;padding:0}
+.ga .achat .pillstat{justify-self:start;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#EEF4F2;color:var(--m);letter-spacing:.03em;text-transform:uppercase}
+.ga .achat .pillstat.ACCEPTED,.ga .achat .pillstat.accepted{background:var(--l);color:var(--bb)}
+.ga .achat .stars{display:flex;gap:6px;justify-content:center}
+.ga .achat .stars button{border:0;background:none;color:#CFDDD9;padding:2px}.ga .achat .stars button.on{color:#F2B01E}

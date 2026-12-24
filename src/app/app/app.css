@@ -208,3 +208,4 @@
 .ga button{font-family:inherit;cursor:pointer}
 .ga .nav{padding-bottom:env(safe-area-inset-bottom,0px);height:calc(78px + env(safe-area-inset-bottom,0px))}
 .ga .scroll{min-height:0;-webkit-overflow-scrolling:touch}
+.ga .chip,.ga .chip svg{flex:none}

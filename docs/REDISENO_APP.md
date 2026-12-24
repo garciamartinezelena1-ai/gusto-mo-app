@@ -9,7 +9,8 @@ La web (`/`) no se modifica. La app vive en `/app/*` (mismo proyecto, misma base
 
 ## Fases
 1. HECHO: base `/app` (layout, barra inferior, Inicio con datos reales).
-2. Buscar, Anuncio, Tienda, Vendedor.
+2. HECHO: Buscar (filtros), Anuncio (fotos, vendedor, chat, favorito, compartir, reportar), Tienda, Perfil del vendedor.
+
 3. Chat/bandeja, ofertas.
 4. Publicar, Mis anuncios, Perfil, Ajustes, Favoritos, Notificaciones.
 5. Mapa, Inicio de sesión (correo), Introducción.

@@ -1236,6 +1236,11 @@
     "navSearch": "Buscar",
     "navSell": "Vender",
     "navChat": "Chat",
-    "navMe": "Yo"
+    "navMe": "Yo",
+    "back": "Atrás",
+    "filters": "Filtros",
+    "apply": "Aplicar",
+    "clear": "Quitar",
+    "signInToContinue": "Inicia sesión para continuar"
   }
 }

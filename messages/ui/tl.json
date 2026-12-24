@@ -1236,6 +1236,11 @@
     "navSearch": "Hanap",
     "navSell": "Magbenta",
     "navChat": "Chat",
-    "navMe": "Ako"
+    "navMe": "Ako",
+    "back": "Bumalik",
+    "filters": "Mga filter",
+    "apply": "I-apply",
+    "clear": "I-clear",
+    "signInToContinue": "Mag-sign in para magpatuloy"
   }
 }

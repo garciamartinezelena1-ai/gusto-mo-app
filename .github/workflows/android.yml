@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       server_url:
-        description: Public https URL of the web app the app will load
-        default: https://gustomoph.com
+        description: https URL the app opens (the app design lives under /app)
+        default: https://gustomoph.com/app
 jobs:
   android:
     runs-on: ubuntu-latest

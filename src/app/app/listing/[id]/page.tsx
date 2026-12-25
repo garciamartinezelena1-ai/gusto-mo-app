@@ -1,99 +1,118 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getFormatter, getTranslations } from 'next-intl/server';
 import cats from '@/data/categories.json';
 import { Icon, type IconName } from '@/components/Icon';
-import { Avatar } from '@/components/Avatar';
+import { Av } from '../../_a/Av';
 import { createClient } from '@/lib/supabase/server';
-import { photoUrl, fetchListings } from '@/lib/listings';
+import { photoUrl } from '@/lib/listings';
 import { levelFor } from '@/lib/levels';
 import { wasPrice } from '@/lib/mylistings';
-import { ratingSummary } from '@/lib/profile';
-import { TopBar } from '../../TopBar';
-import { AppCard, appPrice } from '../../AppCard';
-import { AppActions } from './AppActions';
+import { CardGrid } from '../../_a/ACard';
+import { LEVEL_ICON, VerifiedMark, XIcon } from '../../_a/icons';
+import { CARD_SELECT, boostedSet, favsOf, plansOf, toCard, type Db } from '../../_a/data';
+import { ago } from '../../_a/util';
+import { AppActions, AskPrice, ReportRow } from './AppActions';
+import { Gallery } from './Gallery';
+import '../../_a/a.css';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AppListing({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id) || !process.env.NEXT_PUBLIC_SUPABASE_URL) notFound();
-  const supabase = await createClient();
+  const supabase = (await createClient()) as Db;
   const { data: l } = await supabase.from('listings')
     .select('*, town:places!listings_town_id_fkey(name), barangay:places!listings_barangay_id_fkey(name), listing_photos(path,position), seller:profiles!listings_seller_id_fkey(id,display_name,sold_count,avatar_path)')
     .eq('id', id).maybeSingle();
   if (!l) notFound();
   const t = await getTranslations('listing');
-  const lv = await getTranslations('levels');
+  const ta = await getTranslations('appSearch');
   const tc = await getTranslations('categories');
   const tp = await getTranslations('pgs');
   const tprof = await getTranslations('profile');
   const tsh = await getTranslations('shop');
   const tcond = await getTranslations('sell');
-  const tch = await getTranslations('chat');
+  const f = await getFormatter();
   const { data: { user } } = await supabase.auth.getUser();
   const photos = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position).map((p) => photoUrl(p.path)!).filter(Boolean);
   const seller = l.seller as { id: string; display_name: string | null; sold_count: number; avatar_path?: string | null };
-  const place = [(l.barangay as { name: string } | null)?.name, (l.town as { name: string } | null)?.name].filter(Boolean).join(', ');
+  const town = (l.town as { name: string } | null)?.name ?? null;
+  const place = [(l.barangay as { name: string } | null)?.name, town].filter(Boolean).join(', ');
   const level = levelFor(seller.sold_count);
   const cat = cats.find((c) => c.id === l.category_id);
-  const [{ data: shop }, { data: rv }, sim] = await Promise.all([
+  const [{ data: shop }, { data: rv }, sim, plans, boosted] = await Promise.all([
     supabase.from('shops').select('id,name').eq('owner_id', seller.id).maybeSingle(),
-    supabase.from('reviews').select('stars').eq('subject_user_id', seller.id).limit(200),
-    fetchListings({ cat: l.category_id, limit: 8 }),
+    supabase.from('reviews').select('stars').eq('subject_user_id', seller.id).limit(500),
+    supabase.from('listings').select(CARD_SELECT).eq('category_id', l.category_id).in('status', ['available', 'reserved']).neq('id', id).order('created_at', { ascending: false }).limit(6),
+    plansOf(supabase, [seller.id]),
+    boostedSet(supabase),
   ]);
-  const rating = ratingSummary((rv ?? []).map((r) => ({ stars: r.stars as number })));
-  const similar = sim.items.filter((i) => i.id !== id).slice(0, 6);
-  let fav = false;
-  if (user) fav = Boolean((await supabase.from('favorites').select('listing_id').eq('user_id', user.id).eq('listing_id', id).maybeSingle()).data);
+  const stars = ((rv ?? []) as { stars: number }[]).map((r) => r.stars);
+  const avg = stars.length ? Math.round((stars.reduce((a, b) => a + b, 0) / stars.length) * 10) / 10 : null;
+  const similar = ((sim.data ?? []) as unknown as Record<string, unknown>[]).map(toCard).filter((i) => i.id !== id);
+  const [simPlans, favs] = await Promise.all([plansOf(supabase, similar.map((s) => s.seller_id)), favsOf(supabase, user?.id ?? null, [id, ...similar.map((s) => s.id)])]);
   const was = wasPrice(l);
   const isOwner = user?.id === seller.id;
   const open = l.status === 'available' || l.status === 'reserved';
+  const price = (n: number) => f.number(n / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 });
+  const sellerPlan = plans.get(seller.id);
+  const mapHref = `/app/map?cat=${l.category_id}${town ? `&town=${encodeURIComponent(town)}` : ''}`;
+  const statusCls = l.status === 'available' ? 'paid' : l.status === 'reserved' ? 'pending' : 'failed';
+
   return (
     <>
-      <div className="view scroll" style={{ paddingBottom: 12 }}>
-        <TopBar title="" back="/app/search" />
-        <div style={{ display: 'flex', overflowX: 'auto', scrollSnapType: 'x mandatory', scrollbarWidth: 'none' }}>
-          {photos.length ? photos.map((u, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={u} src={u} alt={i === 0 ? l.title : ''} style={{ flex: '0 0 100%', scrollSnapAlign: 'start', height: 320, objectFit: 'cover', opacity: l.status === 'sold' ? 0.5 : 1 }} />
-          )) : <div className="art" style={{ flex: '0 0 100%', height: 260, background: cat ? `linear-gradient(140deg,${cat.color},${cat.color2})` : '#DCE6E3', color: '#fff' }}>{cat && <Icon name={cat.icon as IconName} size={90} stroke={1.4} />}</div>}
-        </div>
-        <div style={{ padding: '18px 16px 0' }}>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
-            <b className="disp" style={{ fontSize: 30 }}>{appPrice(l.price_centavos)}</b>
-            {was && <s className="muted" style={{ fontSize: 15 }}>{appPrice(was)}</s>}
-            <span className="chip" style={{ height: 28, marginLeft: 'auto' }}>{t(`status.${l.status}`)}</span>
+      <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+        <div className="scroll" style={{ paddingBottom: 0 }}>
+          <Gallery listingId={id} photos={photos} title={l.title} sold={l.status === 'sold'} art={cat ? { icon: cat.icon as IconName, c1: cat.color, c2: cat.color2 } : null} fav={favs.has(id)} signedIn={!!user} showFav={!isOwner} />
+          <div className="a-sheetbody">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <div className="disp" style={{ fontSize: 32 }}>{price(l.price_centavos)}</div>
+              {was && <s className="muted" style={{ fontSize: 15 }}>{price(was)}</s>}
+              <span className={`stt ${statusCls}`} style={{ marginLeft: 'auto' }}>{t(`status.${l.status}`)}</span>
+            </div>
+            {!isOwner && open && <AskPrice listingId={id} signedIn={!!user} />}
+            <h1 style={{ margin: 0, fontSize: 20 }}>{l.title}</h1>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {cat && <Link className="chip" href={`/app/search?cat=${l.category_id}`}><Icon name={cat.icon as IconName} size={16} />{tc(l.category_id)}</Link>}
+              {l.condition && <span className="chip">{tcond(l.condition as string)}</span>}
+              <span className="chip"><Icon name="pin" size={16} />{place || l.location_text}</span>
+              {town && <Link className="chip sel" href={mapHref}><Icon name="pin" size={16} />{ta('onMap')}</Link>}
+              {ago(l.created_at) && <span className="chip"><Icon name="clock" size={16} />{ago(l.created_at)}</span>}
+            </div>
+            {(l.pickup_available || l.seller_delivery) && (
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {l.pickup_available && <span className="chip"><Icon name="pin" size={16} />{ta('pickup')}</span>}
+                {l.seller_delivery && <span className="chip"><Icon name="truck" size={16} />{t('delivery')}</span>}
+              </div>)}
+            {l.status === 'sold' && <p className="error" role="status" style={{ margin: 0 }}>{t('soldNote')}</p>}
+            {isOwner && l.flagged && <p className="error" role="status" data-testid="flagged-note" style={{ margin: 0 }}>{t('flaggedNote')}</p>}
+            {l.description && <div className="box"><b style={{ fontSize: 14 }}>{tp('desc')}</b><p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.55, color: '#3E504C', whiteSpace: 'pre-wrap' }}>{l.description}</p></div>}
+            <Link href={`/app/u/${seller.id}`} className="box" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--t)' }}>
+              <Av path={seller.avatar_path} name={seller.display_name} size={48} seed={seller.id} />
+              <span style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                <b>{seller.display_name} <span className="a-lvl"><XIcon name={LEVEL_ICON[level.key]} size={10} stroke={2.2} />{ta(`lvl_${level.key}`)}</span>{sellerPlan && <> <span className={sellerPlan === 'business' ? 'bzb' : 'plb'}>{sellerPlan === 'business' ? 'BUSINESS' : '★ PLUS'}</span></>} <VerifiedMark label={ta('verifiedEmail')} /></b>
+                <span className="muted" style={{ fontSize: 12 }}><Icon name="star" size={14} /> {avg ? `${avg} (${stars.length})` : tp('noReviews')} · {tprof('sold', { n: seller.sold_count })}</span>
+              </span>
+              <Icon name="next" size={18} />
+            </Link>
+            {stars.length > 0 && <Link className="a-link" href={`/app/u/${seller.id}?tab=reviews`}><Icon name="star" size={18} />{ta('seeReviews', { n: stars.length })}</Link>}
+            {shop && <Link href={`/app/shop/${shop.id}`} className="btn ghost">{tsh('visit', { name: shop.name })}</Link>}
+            <div className="box" style={{ display: 'flex', alignItems: 'center', gap: 12, borderStyle: 'dashed', borderColor: '#9FC9C0' }}>
+              <Icon name="truck" size={24} />
+              <span style={{ flex: 1, fontSize: 14 }}><b>{ta('delivery')}</b><br /><span className="muted" style={{ fontSize: 12 }}>{ta('deliveryNote')}</span></span>
+              <span className="soon">{ta('soon')}</span>
+            </div>
+            {!isOwner && <div className="box" style={{ display: 'flex', gap: 10, background: '#FFF6E5', borderColor: '#F5DFB0', color: '#6B4A00', fontSize: 13 }}><Icon name="shield" size={20} /><span>{tp('meet')}</span></div>}
+            {!isOwner && <ReportRow listingId={id} sellerId={seller.id} sellerName={seller.display_name ?? ''} label={ta('reportListing')} />}
           </div>
-          <h1 className="disp" style={{ fontSize: 22, margin: '8px 0 12px' }}>{l.title}</h1>
-          <div className="row" style={{ padding: 0 }}>
-            {cat && <Link className="chip" href={`/app/search?cat=${l.category_id}`}><Icon name={cat.icon as IconName} size={16} />{tc(l.category_id)}</Link>}
-            {l.condition && <span className="chip">{tcond(l.condition as string)}</span>}
-            <span className="chip"><Icon name="pin" size={16} />{place || l.location_text}</span>
-            {l.pickup_available && <span className="chip"><Icon name="hand" size={16} />{t('pickup')}</span>}
-            {l.seller_delivery && <span className="chip"><Icon name="truck" size={16} />{t('delivery')}</span>}
-          </div>
-          {l.status === 'sold' && <p className="error" role="status" style={{ margin: '12px 0 0' }}>{t('soldNote')}</p>}
-          {isOwner && l.flagged && <p className="error" role="status" data-testid="flagged-note">{t('flaggedNote')}</p>}
-          {l.description && <div className="box" style={{ marginTop: 16 }}><h3 style={{ fontSize: 16, margin: '0 0 6px' }}>{tp('desc')}</h3><p style={{ margin: 0, lineHeight: 1.55, whiteSpace: 'pre-wrap', fontSize: 14 }}>{l.description}</p></div>}
-          <Link href={`/app/u/${seller.id}`} className="box" style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 12 }}>
-            <Avatar path={seller.avatar_path} name={seller.display_name} size={48} />
-            <span style={{ flex: 1 }}>
-              <b>{seller.display_name}</b><br />
-              <span className="muted" style={{ fontSize: 12 }}>{lv(level.key)} · {seller.sold_count} · {rating ? tprof('rating', { avg: rating.average, n: rating.count }) : tp('noReviews')}</span>
-            </span>
-            <Icon name="next" size={18} />
-          </Link>
-          {shop && <Link href={`/app/shop/${shop.id}`} className="btn ghost" style={{ marginTop: 10 }}>{tsh('visit', { name: shop.name })}</Link>}
-          {!isOwner && <div style={{ display: 'flex', gap: 10, fontSize: 12.5, color: 'var(--warn,#8A5A00)', background: 'var(--warn-l,#FFF3D6)', padding: '12px 14px', borderRadius: 14, marginTop: 12 }}><Icon name="shield" size={18} /><span>{tp('meet')}</span></div>}
-          {!isOwner && open && <p className="muted" style={{ margin: '10px 0 0', fontSize: 12 }}>{tch('howItWorks')}</p>}
+          {similar.length > 0 && <><h3 className="sec disp">{tp('similar')}</h3><CardGrid items={similar} plans={Object.fromEntries(simPlans)} boosted={[...boosted]} favs={[...favs]} signedIn={!!user} /></>}
+          <div style={{ height: 110 }} />
         </div>
-        {similar.length > 0 && <><h3 className="sec disp">{tp('similar')}</h3><div className="grid">{similar.map((it) => <AppCard key={it.id} it={it} />)}</div></>}
-        {isOwner && <div style={{ padding: 16 }}><Link href={`/listing/${id}/edit`} className="btn">{tp('edit')}</Link></div>}
+        {isOwner
+          ? <div className="a-bottom" style={{ alignItems: 'center' }}><b style={{ flex: 1 }}>{tp('yourListing')}</b>{['available', 'reserved', 'paused'].includes(l.status) && <Link href={`/app/listing/${id}/edit`} className="btn" style={{ width: 'auto', padding: '0 18px' }}>{tp('edit')}</Link>}</div>
+          : <AppActions listingId={id} signedIn={!!user} canContact={open} soldLabel={t('status.sold')} />}
       </div>
-      {isOwner
-        ? <div style={{ padding: '10px 16px calc(10px + env(safe-area-inset-bottom,0px))', background: 'rgba(255,255,255,.92)', borderTop: '1px solid var(--line)' }}><b>{tp('yourListing')}</b></div>
-        : <AppActions listingId={id} signedIn={!!user} fav={fav} title={l.title} sellerId={seller.id} sellerName={seller.display_name ?? ''} canContact={open} />}
     </>
   );
 }

@@ -59,7 +59,13 @@ export function AppSellForm({ userId, initial }: { userId: string; initial?: Edi
   const [attest, setAttest] = useState(Boolean(initial));
   const valid = title.trim().length >= 3 && pesos >= 0 && price !== '' && cat && sub && place?.town;
 
+  const sending = useRef(false); // a fast double tap must not publish (or upload the photos) twice
   const submit = async () => {
+    if (sending.current) return;
+    sending.current = true;
+    try { await submitInner(); } finally { sending.current = false; }
+  };
+  const submitInner = async () => {
     if (files.length + kept.length === 0) return setErr(t('needPhoto'));
     if (!attest) return setErr(t('attestNeeded'));
     if (!valid || !place?.town) {

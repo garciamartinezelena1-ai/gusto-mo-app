@@ -1,5 +1,5 @@
 'use client';
-import { safeNext } from '@/lib/safe-next';
+import { appNext } from '../_a/appNext';
 import { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -62,7 +62,7 @@ export function AppSetupForm({ initialName, userId }: { initialName: string; use
     setBusy(false);
     if (error) return setErr(error.message?.includes('prohibited_item') ? tau('prohibitedText') : t('error'));
     const next = new URLSearchParams(location.search).get('next');
-    router.replace(safeNext(next));
+    router.replace(appNext(next));
     router.refresh();
     } catch { setBusy(false); setErr(t('error')); }
   };

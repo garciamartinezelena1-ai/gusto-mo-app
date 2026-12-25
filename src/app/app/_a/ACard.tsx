@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -17,17 +17,21 @@ export function FavButton({ listingId, on: on0, signedIn, className = 'fav', siz
   const t = useTranslations('listing');
   const router = useRouter();
   const [on, setOn] = useState(on0);
+  const busy = useRef(false); // a fast double tap must not send two opposite requests that race
   const toggle = async (e: React.MouseEvent) => {
     e.preventDefault(); e.stopPropagation();
+    if (busy.current) return;
     if (!signedIn) return router.push(`/app/signin?next=${encodeURIComponent(location.pathname + location.search)}`);
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return router.push(`/app/signin?next=${encodeURIComponent(location.pathname + location.search)}`);
-    const v = !on; setOn(v);
-    const { error } = v
-      ? await supabase.from('favorites').insert({ user_id: user.id, listing_id: listingId })
-      : await supabase.from('favorites').delete().eq('user_id', user.id).eq('listing_id', listingId);
-    if (error && error.code !== '23505') setOn(!v);
+    const v = !on; setOn(v); busy.current = true;
+    try {
+      const { error } = v
+        ? await supabase.from('favorites').insert({ user_id: user.id, listing_id: listingId })
+        : await supabase.from('favorites').delete().eq('user_id', user.id).eq('listing_id', listingId);
+      if (error && error.code !== '23505') setOn(!v);
+    } catch { setOn(!v); } finally { busy.current = false; }
   };
   return (
     <button type="button" className={`${className}${on ? ' on' : ''}`} aria-pressed={on} aria-label={on ? t('unfavorite') : t('favorite')} onClick={toggle}

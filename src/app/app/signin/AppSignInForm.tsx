@@ -16,6 +16,7 @@ export function AppSignInForm({ next = '/app', linkFailed = false }: { next?: st
   const t = useTranslations('auth');
   const c = useTranslations('common');
   const a = useTranslations('appSell');
+  const au = useTranslations('appAudit');
   const router = useRouter();
   const [step, setStep] = useState<Step>('id');
   const [mode, setMode] = useState<Mode>('password');
@@ -192,7 +193,7 @@ export function AppSignInForm({ next = '/app', linkFailed = false }: { next?: st
             {info && <p className="muted" role="status">{info}</p>}
             {step === 'confirm' && <button className="btn" onClick={() => { setStep('id'); setSignup(false); setErr(''); setInfo(''); }}>{t('confirmedLogin')}</button>}
             {step === 'confirm' && <button className="btn ghost" disabled={cool > 0 || busy} onClick={resendConfirm}>{cool > 0 ? t('resendIn', { s: cool }) : t('resendConfirm')}</button>}
-            <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); setInfo(''); }}>{t('change')}</button>
+            <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); setInfo(''); }}>{au('changeEmail')}</button>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -205,7 +206,7 @@ export function AppSignInForm({ next = '/app', linkFailed = false }: { next?: st
               </>}
             {shownErr && <p className="error" role="alert">{shownErr}</p>}
             <button className="btn ghost" disabled={cool > 0 || busy} onClick={() => send(ident)}>{cool > 0 ? t('resendIn', { s: cool }) : t('resend')}</button>
-            <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); }}>{t('change')}</button>
+            <button className="btn ghost" onClick={() => { setStep('id'); setErr(''); }}>{au('changeEmail')}</button>
           </div>
         )}
       </div>

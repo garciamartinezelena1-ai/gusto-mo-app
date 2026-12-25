@@ -37,7 +37,8 @@ export default async function AppListing({ params }: { params: Promise<{ id: str
   const f = await getFormatter();
   const { data: { user } } = await supabase.auth.getUser();
   const photos = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position).map((p) => photoUrl(p.path)!).filter(Boolean);
-  const seller = l.seller as { id: string; display_name: string | null; sold_count: number; avatar_path?: string | null };
+  const seller = l.seller as { id: string; display_name: string | null; sold_count: number; avatar_path?: string | null } | null;
+  if (!seller) notFound(); // the seller's profile is gone: there is nothing to contact
   const town = (l.town as { name: string } | null)?.name ?? null;
   const place = [(l.barangay as { name: string } | null)?.name, town].filter(Boolean).join(', ');
   const level = levelFor(seller.sold_count);
@@ -113,7 +114,7 @@ export default async function AppListing({ params }: { params: Promise<{ id: str
         </div>
         {isOwner
           ? <div className="a-bottom" style={{ alignItems: 'center' }}><b style={{ flex: 1 }}>{tp('yourListing')}</b>{['available', 'reserved', 'paused'].includes(l.status) && <Link href={`/app/listing/${id}/edit`} className="btn" style={{ width: 'auto', padding: '0 18px' }}>{tp('edit')}</Link>}</div>
-          : <AppActions listingId={id} signedIn={!!user} canContact={open} soldLabel={t('status.sold')} />}
+          : <AppActions listingId={id} signedIn={!!user} canContact={open} soldLabel={t.has(`status.${l.status}`) ? t(`status.${l.status}`) : t('status.sold')} />}
       </div>
     </>
   );

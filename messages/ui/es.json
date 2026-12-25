@@ -1581,6 +1581,7 @@
   },
   "appAudit": {
     "quickReplies": "Respuestas rápidas",
-    "prohibitedText": "Tu texto contiene palabras que no están permitidas en Gusto Mo. Cámbialo e inténtalo de nuevo."
+    "prohibitedText": "Tu texto contiene palabras que no están permitidas en Gusto Mo. Cámbialo e inténtalo de nuevo.",
+    "changeEmail": "Cambiar el correo"
   }
 }

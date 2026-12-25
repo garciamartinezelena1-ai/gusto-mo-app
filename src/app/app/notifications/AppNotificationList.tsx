@@ -1,10 +1,11 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
-import { knownType, safeLink, unreadCount, type Notif } from '@/lib/notifications';
+import { knownType, unreadCount, type Notif } from '@/lib/notifications';
+import { appLink } from './appLink';
 import { Ico, type IcoName } from '../_b/Ico';
 
 type Row = Notif & { priority?: number | null };
@@ -19,20 +20,39 @@ export function AppNotificationList({ initial }: { initial: Row[] }) {
   const [err, setErr] = useState('');
   const unread = unreadCount(list);
   const stamp = () => new Date().toISOString();
+  // Browser Back restores this screen from the router cache with the old server data: remember what was read in this session.
+  const KEY = 'gm_notif_read';
+  const remember = (ids: string[], all = false) => {
+    try { const cur = JSON.parse(sessionStorage.getItem(KEY) ?? '{}') as { ids?: string[]; all?: string }; sessionStorage.setItem(KEY, JSON.stringify({ ids: [...(cur.ids ?? []), ...ids].slice(-200), all: all ? stamp() : cur.all })); } catch { /* storage unavailable */ }
+  };
+  useEffect(() => {
+    try {
+      const cur = JSON.parse(sessionStorage.getItem(KEY) ?? '{}') as { ids?: string[]; all?: string };
+      const ids = new Set(cur.ids ?? []);
+      setList((l) => l.map((x) => (!x.read_at && (ids.has(x.id) || (cur.all && x.created_at <= cur.all)) ? { ...x, read_at: stamp() } : x)));
+    } catch { /* storage unavailable */ }
+  }, []);
 
   const open = async (n: Row) => {
+    const to = appLink(n.link);
     if (!n.read_at) {
       setList((cur) => cur.map((x) => (x.id === n.id ? { ...x, read_at: stamp() } : x)));
-      await createClient().from('notifications').update({ read_at: stamp() }).eq('id', n.id); // best effort: navigating matters more
+      remember([n.id]);
+      // best effort, but give it a moment before leaving: coming back (browser Back) must not show it as unread again
+      await Promise.race([
+        Promise.resolve(createClient().from('notifications').update({ read_at: stamp() }).eq('id', n.id)).catch(() => {}),
+        new Promise((r) => setTimeout(r, 1200)),
+      ]);
+      router.refresh();
     }
-    const to = safeLink(n.link);
-    if (to) router.push(/^\/(chat|listing|u)\//.test(to) ? `/app${to}` : to);
+    if (to) router.push(to);
   };
   const readAll = async () => {
     setErr('');
     const { error } = await createClient().from('notifications').update({ read_at: stamp() }).is('read_at', null);
     if (error) return setErr(t('error'));
     setList((cur) => cur.map((x) => (x.read_at ? x : { ...x, read_at: stamp() })));
+    remember([], true);
   };
 
   const pri = list.filter((n) => (n.priority ?? 0) > 0);

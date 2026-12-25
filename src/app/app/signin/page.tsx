@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
-import { safeNext } from '@/lib/safe-next';
+import { appNext } from '../_a/appNext';
 import { TopBar } from '../TopBar';
 import { AppSignInForm } from './AppSignInForm';
 
@@ -10,7 +10,7 @@ export async function generateMetadata() { const t = await getTranslations('auth
 
 export default async function AppSignIn({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const sp = await searchParams;
-  const next = safeNext(sp.next, '/app');
+  const next = appNext(sp.next);
   if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
     const { data: { user } } = await (await createClient()).auth.getUser();
     if (user) redirect(next);

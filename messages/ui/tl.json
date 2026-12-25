@@ -1581,6 +1581,7 @@
   },
   "appAudit": {
     "quickReplies": "Mabilis na sagot",
-    "prohibitedText": "May mga salitang bawal sa Gusto Mo ang teksto mo. Palitan ito at subukan ulit."
+    "prohibitedText": "May mga salitang bawal sa Gusto Mo ang teksto mo. Palitan ito at subukan ulit.",
+    "changeEmail": "Palitan ang email"
   }
 }

@@ -18,7 +18,11 @@ export default async function AppNotifications() {
   if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
     const supabase = await createClient();
     user = (await supabase.auth.getUser()).data.user;
-    if (user) rows = ((await supabase.from('notifications').select('id,type,body,link,read_at,created_at,priority').order('created_at', { ascending: false }).limit(60)).data as Notif[] | null) ?? [];
+    if (user) {
+      const res = await supabase.from('notifications').select('id,type,body,link,read_at,created_at,priority').order('created_at', { ascending: false }).limit(60);
+      if (res.error) throw new Error('notifications'); // the app error screen (retry), not "nothing yet"
+      rows = (res.data as Notif[] | null) ?? [];
+    }
     // Picture for each notification (same as the website): the item's photo for chat / listing links, the person's avatar for profile links.
     const ids = (re: RegExp) => [...new Set(rows.map((n) => n.link?.match(re)?.[1]).filter((x): x is string => !!x))];
     const chatIds = ids(/^\/chat\/([0-9a-f-]{36})$/i); const profIds = ids(/^\/u\/([0-9a-f-]{36})$/i);

@@ -15,9 +15,10 @@ export default async function AppFavorites() {
   const supabase = await createClient();
   const user = (await supabase.auth.getUser()).data.user;
   if (!user) redirect('/app/signin?next=/app/me/favorites');
-  const { data } = await supabase.from('favorites')
+  const { data, error } = await supabase.from('favorites')
     .select('created_at,listing:listings!inner(id,title,price_centavos,status,category_id,created_at,town:places!listings_town_id_fkey(name),listing_photos(path,position))')
     .eq('user_id', user.id).order('created_at', { ascending: false }).limit(100);
+  if (error) throw new Error('favorites');
   const items: ListingCard[] = (data ?? []).flatMap((row) => {
     const r = row.listing as unknown as Record<string, unknown> | null;
     if (!r || !['available', 'reserved', 'sold'].includes(r.status as string)) return [];

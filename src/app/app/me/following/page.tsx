@@ -14,7 +14,8 @@ export default async function AppFollowing() {
   const supabase = await createClient();
   const user = (await supabase.auth.getUser()).data.user;
   if (!user) redirect('/app/signin?next=/app/me/following');
-  const { data } = await supabase.from('shop_follows').select('created_at,shop:shops(id,owner_id,name,logo_path,town:places!shops_town_id_fkey(name))').eq('user_id', user.id).order('created_at', { ascending: false }).limit(100);
+  const { data, error } = await supabase.from('shop_follows').select('created_at,shop:shops(id,owner_id,name,logo_path,town:places!shops_town_id_fkey(name))').eq('user_id', user.id).order('created_at', { ascending: false }).limit(100);
+  if (error) throw new Error('following');
   type Raw = { id: string; owner_id: string; name: string; logo_path: string | null; town: { name: string } | null };
   const shops = ((data ?? []) as unknown as { shop: Raw | null }[]).flatMap((r) => (r.shop && r.shop.id ? [r.shop] : []));
   const owners = shops.map((s) => s.owner_id);

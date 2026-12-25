@@ -109,12 +109,17 @@ export function AppChatRoom(props: {
     fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); router.refresh();
   };
 
+  const running = useRef(false); // one action at a time: a double tap on Accept / Send offer / Mark as sold must not run it twice
   const run = async (fn: () => PromiseLike<{ error: unknown }>) => {
+    if (running.current) return false;
+    running.current = true;
     setErr('');
-    const { error } = await fn();
-    if (error) { setErr(t('errAction')); return false; }
-    await refresh();
-    return true;
+    try {
+      const { error } = await fn();
+      if (error) { setErr(t('errAction')); return false; }
+      await refresh();
+      return true;
+    } catch { setErr(t('errAction')); return false; } finally { running.current = false; }
   };
 
   const sendText = async (body: string) => {

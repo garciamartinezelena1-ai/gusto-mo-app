@@ -98,7 +98,7 @@ export default async function AppSearch({ searchParams }: { searchParams: Promis
             {subs.map((s) => <Link replace scroll={false} key={s} className={`chip${sp.sub === s ? ' sel' : ''}`} style={{ height: 34, fontSize: 13 }} href={href({ ...sp, sub: s })}>{tsub(`${sp.cat}.${s}`)} <span className="muted" style={{ fontSize: 11 }}>{meta.subs[s] ?? 0}</span></Link>)}
           </div></div>)}
 
-        <div className="scroll" style={{ padding: '14px 0 20px' }}>
+        <div className="scroll" style={{ padding: '14px 0 96px' }}>
           {sp.st === 'products' && (landing ? <Cards counts={meta.counts} t={t} tc={tc} />
             : prod.error ? <div className="empty"><XIcon name="search" size={44} stroke={1.5} /><p>{t('loadError')}</p></div>
             : (<>

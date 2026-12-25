@@ -16,7 +16,11 @@ export default async function AppNotifications() {
   if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
     const supabase = await createClient();
     user = (await supabase.auth.getUser()).data.user;
-    if (user) rows = ((await supabase.from('notifications').select('id,type,body,link,read_at,created_at,priority').order('created_at', { ascending: false }).limit(60)).data as Notif[] | null) ?? [];
+    if (user) {
+      const res = await supabase.from('notifications').select('id,type,body,link,read_at,created_at,priority').order('created_at', { ascending: false }).limit(60);
+      if (res.error) throw new Error('notifications'); // the app error screen (retry), not "nothing yet"
+      rows = (res.data as Notif[] | null) ?? [];
+    }
   }
   return (
     <><div className="view scroll"><TopBar title={t('title')} back="/app" />

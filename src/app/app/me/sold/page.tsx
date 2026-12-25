@@ -16,7 +16,8 @@ export default async function AppMySold() {
   const supabase = await createClient();
   const user = (await supabase.auth.getUser()).data.user;
   if (!user) redirect('/app/signin?next=/app/me/sold');
-  const { data } = await supabase.from('listings').select('id,title,price_centavos,status,category_id,created_at,town:places!listings_town_id_fkey(name),listing_photos(path,position)').eq('seller_id', user.id).eq('status', 'sold').order('created_at', { ascending: false }).limit(100);
+  const { data, error } = await supabase.from('listings').select('id,title,price_centavos,status,category_id,created_at,town:places!listings_town_id_fkey(name),listing_photos(path,position)').eq('seller_id', user.id).eq('status', 'sold').order('created_at', { ascending: false }).limit(100);
+  if (error) throw new Error('sold');
   const items: ListingCard[] = (data ?? []).map((r) => {
     const ph = ((r.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position)[0];
     return { id: r.id, title: r.title, price_centavos: r.price_centavos, status: r.status, category_id: r.category_id, created_at: r.created_at, town: (r.town as unknown as { name: string } | null)?.name ?? null, photo: photoUrl(ph?.path ?? null) };

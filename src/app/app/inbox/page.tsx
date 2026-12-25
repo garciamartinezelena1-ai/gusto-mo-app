@@ -29,7 +29,9 @@ export default async function AppInbox({ searchParams }: { searchParams: Promise
     const user = (await supabase.auth.getUser()).data.user;
     signedIn = Boolean(user); uid = user?.id ?? '';
     if (user) {
-      rows = ((await supabase.rpc('my_inbox')).data as Row[] | null) ?? [];
+      const inbox = await supabase.rpc('my_inbox');
+      if (inbox.error) throw new Error('inbox'); // the app error screen (retry), not a fake "no conversations"
+      rows = (inbox.data as Row[] | null) ?? [];
       const ids = rows.map((r) => r.conversation_id);
       if (ids.length) {
         // Latest offer and latest sender of every chat (best effort: the list still works without them).

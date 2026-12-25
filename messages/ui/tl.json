@@ -1578,5 +1578,8 @@
     "delErr": "Hindi na-save. Subukan ulit mamaya.",
     "delLeave": "Umalis sa waitlist",
     "delPlace": "Lugar mo"
+  },
+  "appAudit": {
+    "changeEmail": "Palitan ang email"
   }
 }

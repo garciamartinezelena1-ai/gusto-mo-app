@@ -7,7 +7,8 @@ export default defineConfig({
     baseURL: 'http://localhost:3100', ...devices['Pixel 7'], locale: 'tl-PH',
     launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM, args: ['--no-sandbox'] } : {},
   },
-  webServer: [
+  // E2E_BASE: run against a server that is already up (e.g. `next dev -p 3211` + a fake on E2E_API) instead of building one.
+  webServer: process.env.E2E_BASE ? undefined : [
     // In-memory stand-in for Supabase (auth + the tables/functions the chat uses). See e2e/fake-supabase.mjs.
     { command: 'node e2e/fake-supabase.mjs', port: 54321, reuseExistingServer: !process.env.CI },
     {

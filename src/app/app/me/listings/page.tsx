@@ -14,9 +14,10 @@ export default async function AppMyListingsPage() {
   const supabase = await createClient();
   const user = (await supabase.auth.getUser()).data.user;
   if (!user) redirect('/app/signin?next=/app/me/listings');
-  const { data } = await supabase.from('listings')
+  const { data, error } = await supabase.from('listings')
     .select('id,title,price_centavos,previous_price_centavos,status,created_at,category_id,listing_photos(path,position)')
     .eq('seller_id', user.id).neq('status', 'removed').order('created_at', { ascending: false }).limit(200);
+  if (error) throw new Error('listings'); // the app error screen (retry), not an empty list
   const ent = (await supabase.rpc('my_entitlements')).data as { listing_limit: number; active_listings: number }[] | null;
   const rows: MyListing[] = (data ?? []).map((l) => {
     const ph = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position)[0];

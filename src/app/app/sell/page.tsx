@@ -22,7 +22,7 @@ export default async function AppSell() {
   }
   const nav = <AppNav labels={{ home: ta('navHome'), search: ta('navSearch'), sell: ta('navSell'), chat: ta('navChat'), me: ta('navMe') }} />;
   if (!user) return (<><div className="view scroll"><TopBar title={t('title')} /><div className="empty"><p>{t('signInNeeded')}</p><Link href="/app/signin?next=/app/sell" className="btn" style={{ marginTop: 12 }}>{t('signInGo')}</Link></div></div>{nav}</>);
-  if (!onboarded) return (<><div className="view scroll"><TopBar title={t('title')} /><div className="empty"><p>{t('setupFirst')}</p><Link href="/app/setup" className="btn" style={{ marginTop: 12 }}>{t('setupGo')}</Link></div></div>{nav}</>);
+  if (!onboarded) return (<><div className="view scroll"><TopBar title={t('title')} /><div className="empty"><p>{t('setupFirst')}</p><Link href="/app/setup?next=/app/sell" className="btn" style={{ marginTop: 12 }}>{t('setupGo')}</Link></div></div>{nav}</>);
   if (!emailOk) return (<><div className="view scroll"><TopBar title={t('title')} /><AppConfirmEmail email={email} /></div>{nav}</>);
   const ta2 = await getTranslations('appSell');
   return (<div className="view scroll sell-view"><TopBar title={ta2('sellTitle')} back="/app" /><AppSellForm userId={user.id} /></div>);

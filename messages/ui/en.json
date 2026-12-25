@@ -1578,5 +1578,8 @@
     "delErr": "Could not save. Try again later.",
     "delLeave": "Leave the waitlist",
     "delPlace": "Your area"
+  },
+  "appAudit": {
+    "changeEmail": "Change email"
   }
 }

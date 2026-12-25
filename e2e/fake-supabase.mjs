@@ -101,6 +101,8 @@ const rpc = {
     s.offers.filter((o) => o.status === 'PENDING').forEach((o) => (o.status = 'CANCELLED'));
     s.profiles[SELLER].sold_count += 1; return null;
   },
+  start_island_break: (me, a) => { (s.profiles[me] ??= { id: me }).vacation_until = a.p_until; return null; },
+  end_island_break: (me) => { (s.profiles[me] ??= { id: me }).vacation_until = null; return null; },
   is_admin: (me) => me === ADMIN,
   my_blocked_users: (me) => s.blocks.filter((b) => b.blocker_id === me).map((b) => ({ user_id: b.blocked_id, display_name: s.profiles[b.blocked_id]?.display_name ?? null, blocked_at: b.created_at })),
   admin_report_queue: (me) => {
@@ -153,26 +155,58 @@ const table = (name, req, url) => {
   }
 };
 
+
+// ---- additions for the /app audit (additive: nothing above this line changed) ----
+// A bigger catalogue for search ("ver más", filters, categories), favourites, listing inserts, profile edits.
+const catalog = () => {
+  if (s.catalog) return s.catalog;
+  const cats = [['gadgets', 'phones'], ['sports', 'surf'], ['vehicles', 'scooters']];
+  s.catalog = [s.listing, ...Array.from({ length: 44 }, (_, i) => {
+    const [c, sub] = cats[i % 3];
+    return { ...mk(`c${String(i).padStart(7, '0')}-0000-0000-0000-000000000000`, `Catalog item ${i + 1}`, (i + 1) * 100000, 'available', `2026-02-${String((i % 27) + 1).padStart(2, '0')}`), category_id: c, subcategory_id: sub, condition: i % 2 ? 'used' : 'brand_new' };
+  })];
+  return s.catalog;
+};
+const qs = (url) => new URL(url, 'http://x').searchParams;
+const searchListings = (url) => {
+  const p = qs(url); let rows = catalog().filter((l) => ['available', 'reserved'].includes(l.status));
+  const f = (k) => p.get(k);
+  if (f('category_id')?.startsWith('eq.')) rows = rows.filter((l) => l.category_id === f('category_id').slice(3));
+  if (f('subcategory_id')?.startsWith('eq.')) rows = rows.filter((l) => l.subcategory_id === f('subcategory_id').slice(3));
+  if (f('condition')?.startsWith('eq.')) rows = rows.filter((l) => l.condition === f('condition').slice(3));
+  if (f('price_centavos')?.startsWith('lte.')) rows = rows.filter((l) => l.price_centavos <= Number(f('price_centavos').slice(4)));
+  if (f('pickup_available') === 'eq.true') rows = rows.filter((l) => l.pickup_available);
+  if (f('seller_delivery') === 'eq.true') rows = rows.filter((l) => l.seller_delivery);
+  const t = f('title'); if (t?.startsWith('ilike.')) { const needle = t.slice(6).replace(/[%*]/g, '').replace(/\\/g, '').toLowerCase(); rows = rows.filter((l) => l.title.toLowerCase().includes(needle)); }
+  const ord = f('order') ?? 'created_at.desc';
+  const [col, dir] = ord.split('.'); rows = [...rows].sort((a, b) => (a[col] > b[col] ? 1 : a[col] < b[col] ? -1 : 0) * (dir === 'asc' ? 1 : -1));
+  const total = rows.length; return { rows: rows.slice(0, Number(f('limit') ?? 1000)), total };
+};
+
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '*';
   res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || '*'); res.setHeader('Access-Control-Allow-Methods', 'GET,HEAD,POST,PATCH,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || '*'); res.setHeader('Access-Control-Allow-Methods', 'GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS');
   res.setHeader('Access-Control-Expose-Headers', '*');
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
   const url = req.url; const me = actorOf(req);
   let body = ''; for await (const c of req) body += c;
-  const json = body ? JSON.parse(body) : {};
+  let json = {}; try { json = body ? JSON.parse(body) : {}; } catch { /* multipart (storage uploads) */ }
 
   if (url === '/__reset') { reset(); return ok(res, { ok: true }); }
   if (url === '/__state') return ok(res, s);
-  if (url.startsWith('/auth/v1/user')) return me ? ok(res, { id: me, aud: 'authenticated', role: 'authenticated', email: 'x@y.co' }) : bad(res, 401, 'no session');
+  if (url === '/__caps') return ok(res, { v: 2 });
+  if (url === '/__unconfirmed') { s.unconfirmed = json.ids ?? []; return ok(res, { ok: true }); }
+  if (url.startsWith('/auth/v1/user')) return me ? ok(res, { id: me, aud: 'authenticated', role: 'authenticated', email: 'x@y.co', ...(s.unconfirmed?.includes(me) ? {} : { email_confirmed_at: '2026-01-01T00:00:00Z' }) }) : bad(res, 401, 'no session');
   if (url.startsWith('/rest/v1/categories')) return ok(res, [{ id: 'gadgets' }]);
   if (url.startsWith('/rest/v1/rpc/')) {
     if (!me) return bad(res, 401, 'no session');
+    if (s.fail && (s.fail.includes('*') || s.fail.includes('rpc'))) return bad(res, 500, 'simulated outage', 'XX000');
     const fn = url.split('/rpc/')[1].split('?')[0];
     try { return ok(res, rpc[fn](me, json)); } catch (e) { return bad(res, 400, e.message); }
   }
   const m = /^\/rest\/v1\/([a-z_]+)/.exec(url);
+  if (m && s.fail && (s.fail.includes('*') || s.fail.includes(m[1])) && req.method !== 'OPTIONS') return bad(res, 500, 'simulated outage', 'XX000');
   if (m && req.method === 'HEAD' && m[1] === 'notifications') {
     const n = s.notifs.filter((x) => x.user_id === me && (!/read_at=is\.null/.test(url) || !x.read_at)).length;
     res.writeHead(200, { 'content-range': `*/${n}` }); return res.end();
@@ -183,6 +217,47 @@ const server = http.createServer(async (req, res) => {
     s.notifs.filter((x) => x.user_id === me && (nid ? x.id === nid : !x.read_at)).forEach((x) => { x.read_at = json.read_at; });
     return ok(res, undefined, 204);
   }
+  // ---- additions ----
+  if (m && req.method === 'GET' && m[1] === 'listings' && (req.headers.prefer ?? '').includes('count=exact') && /status=in\./.test(url) && !/seller_id=eq\./.test(url)) {
+    const { rows, total } = searchListings(url);
+    res.writeHead(200, { 'content-type': 'application/json', 'content-range': `0-${Math.max(0, rows.length - 1)}/${total}` }); return res.end(JSON.stringify(rows));
+  }
+  if (m && req.method === 'GET' && m[1] === 'shop_follows' && /shop(:|%3A)shops/i.test(url)) {
+    return ok(res, s.follows.filter((f) => f.user_id === me).map((f) => ({ created_at: now(), ...f, shop: { ...s.shop, town: s.shop.town } })));
+  }
+  if (m && req.method === 'GET' && m[1] === 'shops' && /limit=60/.test(url) && !/[?&]id=eq/.test(url)) return ok(res, [s.shop]); // search > Shops tab
+  if (m && m[1] === 'favorites') {
+    s.favs ??= [];
+    if (req.method === 'GET') {
+      const lid = /listing_id=in\.\(([^)]*)\)/.exec(decodeURIComponent(url))?.[1]?.split(',');
+      const eqLid = /listing_id=eq\.([0-9a-f-]+)/.exec(url)?.[1];
+      let rows = s.favs.filter((f) => f.user_id === me);
+      if (lid) rows = rows.filter((f) => lid.includes(f.listing_id));
+      if (eqLid) rows = rows.filter((f) => f.listing_id === eqLid);
+      return ok(res, rows.map((f) => ({ ...f, listing: [...catalog(), ...s.mine].find((l) => l.id === f.listing_id) })));
+    }
+    if (req.method === 'POST') { if (!me) return bad(res, 401, 'no session'); if (s.favs.some((f) => f.user_id === me && f.listing_id === json.listing_id)) return bad(res, 409, 'duplicate', '23505'); s.favs.push({ created_at: now(), ...json }); return ok(res, undefined, 201); }
+    if (req.method === 'DELETE') { const lid = /listing_id=eq\.([0-9a-f-]+)/.exec(url)?.[1]; s.favs = s.favs.filter((f) => !(f.user_id === me && f.listing_id === lid)); return ok(res, undefined, 204); }
+  }
+  if (m && req.method === 'POST' && m[1] === 'listings') {
+    if (!me) return bad(res, 401, 'no session');
+    if (s.mine.some((l) => l.id === json.id)) return bad(res, 409, 'duplicate key value', '23505');
+    if (/prohibited/i.test(json.title ?? '')) return bad(res, 400, 'prohibited_item', 'P0001');
+    if (activeMine() >= s.mineLimit) return bad(res, 400, 'listing_limit_reached', 'P0001');
+    s.mine.unshift({ ...mk(json.id, json.title, json.price_centavos, 'available', now()), ...json, seller_id: me, listing_photos: [] }); return ok(res, undefined, 201);
+  }
+  if (m && req.method === 'POST' && m[1] === 'listing_photos') {
+    const rows = Array.isArray(json) ? json : [json];
+    rows.forEach((r) => { const l = s.mine.find((x) => x.id === r.listing_id); if (l) l.listing_photos.push({ path: r.path, position: r.position }); });
+    return ok(res, undefined, 201);
+  }
+  if (m && req.method === 'PATCH' && m[1] === 'profiles') {
+    if (!me) return bad(res, 401, 'no session');
+    s.profiles[me] = { ...(s.profiles[me] ?? { id: me }), ...json }; return ok(res, undefined, 204);
+  }
+  if (url.startsWith('/storage/v1/') && ['POST', 'PUT'].includes(req.method)) { s.uploads = (s.uploads ?? 0) + 1; return ok(res, { Key: 'x', Id: 'x' }); }
+  if (url === '/__notif') { s.notifs.push({ id: randomUUID(), read_at: null, created_at: now(), ...json }); return ok(res, { ok: true }); }
+  if (url === '/__fail') { s.fail = json.on ? json.tables ?? ['*'] : null; return ok(res, { ok: true }); }
   if (m && req.method === 'GET') return ok(res, table(m[1], req, url));
   if (m && req.method === 'POST') {
     if (!me) return bad(res, 401, 'no session');
@@ -225,4 +300,5 @@ const server = http.createServer(async (req, res) => {
   if (m && req.method === 'DELETE' && m[1] === 'blocks') { const bid = /blocked_id=eq\.([0-9a-f-]+)/.exec(url)?.[1]; s.blocks = s.blocks.filter((b) => !(b.blocker_id === me && b.blocked_id === bid)); return ok(res, undefined, 204); }
   ok(res, {});
 });
-server.listen(54321, () => console.log('fake supabase on :54321'));
+const PORT = Number(process.env.FAKE_PORT ?? 54321);
+server.listen(PORT, () => console.log(`fake supabase on :${PORT}`));

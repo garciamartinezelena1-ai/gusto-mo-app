@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
@@ -14,11 +14,15 @@ export function FollowingList({ userId, initial: first }: { userId: string; init
   const list = first;
   const [off, setOff] = useState<Set<string>>(new Set());
   const [err, setErr] = useState('');
+  const busy = useRef(new Set<string>()); // a fast double tap must not send follow and unfollow at once
   const toggle = async (s: FollowedShop) => {
-    setErr('');
+    if (busy.current.has(s.id)) return;
+    busy.current.add(s.id); setErr('');
     const db = createClient();
     const following = !off.has(s.id);
-    const { error } = following ? await db.from('shop_follows').delete().eq('user_id', userId).eq('shop_id', s.id) : await db.from('shop_follows').insert({ user_id: userId, shop_id: s.id });
+    let error: unknown = null;
+    try { ({ error } = following ? await db.from('shop_follows').delete().eq('user_id', userId).eq('shop_id', s.id) : await db.from('shop_follows').insert({ user_id: userId, shop_id: s.id })); } catch (e) { error = e; }
+    busy.current.delete(s.id);
     if (error) return setErr(t('actionErr'));
     setOff((cur) => { const n = new Set(cur); if (following) n.add(s.id); else n.delete(s.id); return n; });
   };

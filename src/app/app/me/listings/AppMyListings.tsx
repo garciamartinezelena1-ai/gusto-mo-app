@@ -24,7 +24,7 @@ export function AppMyListings({ initial, limit }: { initial: MyListing[]; limit:
 
   const groups = useMemo(() => groupListings(list), [list]);
   const u = usage(groups.active.length, limit);
-  const money = (c: number) => f.number(c / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 });
+  const money = (c: number) => `₱${f.number(c / 100, { maximumFractionDigits: 0 })}`;
   const patch = (id: string, status: string) => setList((cur) => cur.map((l) => (l.id === id ? { ...l, status } : l)));
   const refreshFeed = () => { fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); };
 

@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { setLocale } from '@/app/actions';
-import { createClient } from '@/lib/supabase/client';
 import { Flag } from '@/components/Flag';
 import { Icon } from '@/components/Icon';
 
@@ -39,19 +38,11 @@ export function LangPill() {
 }
 
 /** "Delivery sa Gusto Mo — coming soon": one tap joins the waitlist (needs sign-in; stored per person in delivery_waitlist). */
-export function DeliveryCard({ userId, joined }: { userId: string | null; joined: boolean }) {
+export function DeliveryCard({ joined }: { userId?: string | null; joined: boolean }) {
   const t = useTranslations('app');
   const router = useRouter();
-  const [on, setOn] = useState(joined);
-  const [err, setErr] = useState('');
-  const tap = async () => {
-    if (!userId) return router.push('/app/signin?next=/app');
-    if (on) return;
-    setErr('');
-    const { error } = await createClient().from('delivery_waitlist').insert({ user_id: userId });
-    if (error && error.code !== '23505') return setErr(t('waitlistErr'));
-    setOn(true);
-  };
+  const on = joined;
+  const tap = () => router.push('/app/delivery');
   return (
     <div style={{ margin: '22px 16px 0' }}>
       <button type="button" onClick={tap} style={{ width: '100%', border: 0, padding: 18, borderRadius: 22, background: 'var(--t)', color: '#fff', display: 'flex', alignItems: 'center', gap: 14, textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
@@ -63,7 +54,6 @@ export function DeliveryCard({ userId, joined }: { userId: string | null; joined
           <span style={{ fontSize: 12, color: '#BFD9D3' }}>{on ? t('onWaitlist') : t('joinWaitlist')}</span>
         </span>
       </button>
-      {err && <p className="error" role="alert" style={{ margin: '6px 4px 0' }}>{err}</p>}
     </div>
   );
 }

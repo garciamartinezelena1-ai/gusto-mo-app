@@ -55,7 +55,7 @@ export default async function AppListing({ params }: { params: Promise<{ id: str
   const was = wasPrice(l);
   const isOwner = user?.id === seller.id;
   const open = l.status === 'available' || l.status === 'reserved';
-  const price = (n: number) => f.number(n / 100, { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 });
+  const price = (n: number) => `₱${f.number(n / 100, { maximumFractionDigits: 0 })}`;
   const sellerPlan = plans.get(seller.id);
   const mapHref = `/app/map?cat=${l.category_id}${town ? `&town=${encodeURIComponent(town)}` : ''}`;
   const statusCls = l.status === 'available' ? 'paid' : l.status === 'reserved' ? 'pending' : 'failed';
@@ -69,7 +69,7 @@ export default async function AppListing({ params }: { params: Promise<{ id: str
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <div className="disp" style={{ fontSize: 32 }}>{price(l.price_centavos)}</div>
               {was && <s className="muted" style={{ fontSize: 15 }}>{price(was)}</s>}
-              <span className={`stt ${statusCls}`} style={{ marginLeft: 'auto' }}>{t(`status.${l.status}`)}</span>
+              <span className={`stt ${statusCls}`} style={{ marginLeft: 'auto' }}>{t.has(`status.${l.status}`) ? t(`status.${l.status}`) : l.status}</span>
             </div>
             {!isOwner && open && <AskPrice listingId={id} signedIn={!!user} />}
             <h1 style={{ margin: 0, fontSize: 20 }}>{l.title}</h1>

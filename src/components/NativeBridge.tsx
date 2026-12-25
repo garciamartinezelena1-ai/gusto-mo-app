@@ -15,9 +15,13 @@ export function NativeBridge() {
   useEffect(() => {
     // The installed app lives under /app (its own design); the website keeps its own intro at /welcome.
     const p = window.location.pathname;
+    // Older installed versions (1.0/1.1) open the website: send the main screens to their app version so everyone sees the app design.
+    if (isNative() && (p === '/' || /^\/(search|map|inbox|notifications|me|sell|signin|setup|welcome|listing\/[^/]+|shop\/[^/]+|u\/[^/]+|chat\/[^/]+)\/?$/.test(p))) {
+      window.location.replace(`/app${p === '/' ? '' : p}${window.location.search}`);
+      return;
+    }
     if (isNative() && !document.cookie.includes('gm_intro=')) {
       if (p === '/app') window.location.replace('/app/welcome');
-      else if (p === '/') window.location.replace('/welcome');
     }
   }, []);
   useEffect(() => {

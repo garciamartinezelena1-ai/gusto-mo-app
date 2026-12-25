@@ -33,3 +33,7 @@
 /* chips keep the prototype look; their touch area grows to 44px without changing the layout */
 .ga button.chip,.ga a.chip{position:relative}
 .ga button.chip::after,.ga a.chip::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.ga .sk{background:linear-gradient(90deg,#E3ECE9 25%,#F1F7F5 50%,#E3ECE9 75%);background-size:200% 100%;animation:gsk 1.2s linear infinite}
+@keyframes gsk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.ga .sk{animation:none}}
+.ga .offline-bar{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;background:#12241F;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}

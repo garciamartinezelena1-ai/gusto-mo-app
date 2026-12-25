@@ -1582,6 +1582,7 @@
   "appAudit": {
     "quickReplies": "Quick replies",
     "prohibitedText": "Your text has words that are not allowed on Gusto Mo. Please change it and try again.",
-    "changeEmail": "Change email"
+    "changeEmail": "Change email",
+    "offline": "No connection. Showing what is already loaded."
   }
 }

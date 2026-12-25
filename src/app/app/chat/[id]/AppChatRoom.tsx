@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
-import { TopBar } from '../../TopBar';
+import { Ico } from '../../_b/Ico';
+import { initial, tint } from '../../_b/tint';
+import '../../_b/b.css';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { AppSheet as Sheet } from '../../AppSheet';
@@ -24,11 +26,12 @@ type Sheets = null | 'offer' | 'counter' | 'meetup' | 'sold' | 'rate' | 'first';
  * action the screen refetches, so it stays correct even when the realtime socket drops (a poll also runs while it is down).
  */
 export function AppChatRoom(props: {
-  me: string; convId: string; role: Role; otherId: string; otherName: string; otherAvatar?: string | null; listing: Listing; reviewed: boolean;
+  me: string; convId: string; role: Role; otherId: string; otherName: string; otherAvatar?: string | null; otherRating?: { avg: number; count: number } | null; otherPlace?: string | null; listing: Listing; reviewed: boolean;
   initial: { messages: Message[]; offers: Offer[]; meetups: Meetup[] };
 }) {
   const { me, convId, role, otherName } = props;
   const t = useTranslations('chat');
+  const tb = useTranslations('appMe');
   const fmt = useFormatter();
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
@@ -139,36 +142,60 @@ export function AppChatRoom(props: {
   const offerById = (id: string | null) => offers.find((o) => o.id === id);
   const meetById = (id: string | null) => meetups.find((m) => m.id === id);
   const time = (iso: string) => fmt.dateTime(new Date(iso), { hour: '2-digit', minute: '2-digit' });
+  const dayLabel = (iso: string) => fmt.dateTime(new Date(iso), { dateStyle: 'medium', timeStyle: 'short' });
   const respond = (offerId: string, action: 'accept' | 'decline' | 'cancel') => run(() => supabase.rpc('respond_to_offer', { p_offer: offerId, p_action: action }));
 
+  const pendingCounterTarget = offers.filter((o) => effectiveStatus(o) === 'PENDING' && offerActions(o, me).counter).at(-1);
+  const canRate = listing.status === 'sold' && listing.sold_to === me && !reviewed.current;
+  const stCls = listing.status === 'sold' ? 'failed' : listing.status === 'reserved' ? 'pending' : 'paid';
+  const sellerIsMe = role === 'seller';
   return (
     <div className="achat">
-      <TopBar title={otherName} back="/app/inbox"><Link href={`/app/u/${props.otherId}`} aria-label={t('viewProfile')}><Avatar path={props.otherAvatar} name={otherName} size={36} /></Link><SafetyMenu listingId={props.listing.id} userId={props.otherId} userName={otherName} onBlocked={() => router.push('/app/inbox')} /></TopBar>
-      {!live && <p className="muted" role="status" style={{ fontSize: 13, textAlign: 'center', padding: '4px 0', background: '#EEF4F2' }}>{t('offline')}</p>}
-      <div className="strip">
-        <Link href={`/app/listing/${listing.id}`} className="thumb" aria-hidden tabIndex={-1}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {listing.photo ? <img src={listing.photo} alt="" /> : <Icon name="list" size={22} />}
+      <header className="top">
+        <button type="button" className="ib" aria-label={tb('back')} onClick={() => (window.history.length > 1 ? router.back() : router.push('/app/inbox'))}><Icon name="back" size={22} /></button>
+        <Link href={`/app/u/${props.otherId}`} className="chead" aria-label={t('viewProfile')}>
+          {props.otherAvatar ? <Avatar path={props.otherAvatar} name={otherName} size={40} /> : <span className="av" style={{ background: tint(otherName), width: 40, height: 40, fontSize: 16 }}>{initial(otherName)}</span>}
+          <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+            <b className="ell">{otherName || tb('unnamed')}</b>
+            <span className="muted ell" style={{ fontSize: 12 }}>
+              {sellerIsMe ? tb('buyerInterested') : <>{props.otherRating ? <><Ico name="star" size={12} style={{ verticalAlign: -1 }} /> {props.otherRating.avg} ({props.otherRating.count})</> : tb('noRatingYet')}{props.otherPlace ? ` · ${props.otherPlace}` : ''}</>}
+            </span>
+          </span>
         </Link>
-        <Link href={`/app/listing/${listing.id}`} className="info"><b>{listing.title}</b><span>{price(listing.price_centavos)} · {t(`status.${listing.status}`)}</span></Link>
-        {open && role === 'buyer' && <button className="btn sm" onClick={() => setSheet('offer')}>{t('makeOffer')}</button>}
-        {open && role === 'seller' && <button className="btn ghost sm" disabled={reserving} onClick={toggleReserve}>{listing.status === 'reserved' ? t('unreserve') : t('reserve')}</button>}
-        {open && role === 'seller' && <button className="btn sm" onClick={() => setSheet('sold')}>{t('markSold')}</button>}
+        <SafetyMenu listingId={props.listing.id} userId={props.otherId} userName={otherName} onBlocked={() => router.push('/app/inbox')} />
+      </header>
+      {!live && <p className="muted" role="status" style={{ fontSize: 13, textAlign: 'center', padding: '4px 0', background: '#EEF4F2' }}>{t('offline')}</p>}
+      <div className="strip" style={{ background: 'none', border: 0, padding: '10px 12px 0', alignItems: 'stretch' }}>
+        <Link href={`/app/listing/${listing.id}`} className="ctx" style={{ flex: 1, margin: 0, minWidth: 0 }}>
+          <span style={{ width: 46, height: 46, borderRadius: 10, overflow: 'hidden', flexShrink: 0, background: '#DCE6E3', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {listing.photo ? <img src={listing.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Icon name="list" size={22} />}
+          </span>
+          <span style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+            <span className="ell" style={{ fontSize: 13 }}>{listing.title}</span>
+            <b className="disp">{price(listing.price_centavos)}</b>
+          </span>
+          <span className={`stt ${stCls}`}>{t(`status.${listing.status}`)}</span>
+        </Link>
+        {open && role === 'buyer' && <button className="btn" style={{ width: 88, height: 'auto', flexDirection: 'column', gap: 4, fontSize: 13, borderRadius: 16 }} onClick={() => setSheet('offer')}><Ico name="tag" size={20} />{t('makeOffer')}</button>}
       </div>
 
       <div className="msgs view scroll" role="log" aria-live="polite">
+        <div className="safe"><Icon name="shield" size={16} />{tb('safeNote')}</div>
+        {listing.status === 'sold' && <div className="sys" style={{ color: '#9B2C12', background: '#FDECE6' }}>{tb('itemSold')}</div>}
         {messages.map((m) => {
           const mine = m.sender_id === me;
           if (m.kind === 'offer') {
             const o = offerById(m.ref_id);
-            return o ? <OfferCard key={m.id} offer={o} mine={mine} me={me} t={t} price={price}
-              onAccept={() => respond(o.id, 'accept')} onDecline={() => respond(o.id, 'decline')} onCancel={() => respond(o.id, 'cancel')} onCounter={() => setSheet('counter')} /> : null;
+            return o ? <OfferCard key={m.id} offer={o} me={me} t={t} tb={tb} price={price} listing={listing} buyerName={sellerIsMe ? otherName : ''} when={dayLabel(o.expires_at)}
+              onAccept={() => respond(o.id, 'accept')} onDecline={() => respond(o.id, 'decline')} onCancel={() => respond(o.id, 'cancel')} onCounter={() => setSheet('counter')} onMeetup={() => setSheet('meetup')} /> : null;
           }
           if (m.kind === 'meetup') {
             const mt = meetById(m.ref_id);
-            return mt ? <MeetupCard key={m.id} meetup={mt} mine={mine} me={me} t={t} when={fmt.dateTime(new Date(mt.scheduled_at), { dateStyle: 'medium', timeStyle: 'short' })}
+            return mt ? <MeetupCard key={m.id} meetup={mt} mine={mine} me={me} t={t} when={dayLabel(mt.scheduled_at)}
               onAnswer={(a) => run(() => supabase.rpc('respond_meetup', { p_meetup: mt.id, p_action: a }))} /> : null;
           }
+          if (m.kind === 'system') return <div key={m.id} className="sys">{m.body}</div>;
           if (m.deleted_at) return <div key={m.id} className={`msg ${mine ? 'me' : 'them'}`} style={{ fontStyle: 'italic', opacity: 0.7 }}>{t('deleted')}</div>;
           return <div key={m.id} className={`msg ${mine ? 'me' : 'them'}`}>{m.image_path ? <ChatImage path={m.image_path} alt={t('photoAlt')} /> : m.body}<small>{time(m.created_at)}{mine && <> · <button type="button" data-testid="del-msg" onClick={() => { if (window.confirm(t('deleteConfirm'))) run(() => supabase.rpc('delete_message', { p_message: m.id })); }} style={{ background: 'none', border: 0, color: 'inherit', textDecoration: 'underline', font: 'inherit', padding: 0, cursor: 'pointer' }}>{t('delete')}</button></>}</small></div>;
         })}
@@ -178,27 +205,32 @@ export function AppChatRoom(props: {
       {err && <p className="error" role="alert" style={{ padding: '4px 14px' }}>{err}</p>}
       {open ? (
         <>
-          <div className="quick" aria-label="Quick replies">
+          <div className="row quick" aria-label="Quick replies" style={{ paddingBottom: 8 }}>
+            <button type="button" className="chip sel" onClick={() => setSheet('meetup')}><Ico name="cal" size={16} />{t('meetup')}</button>
+            {sellerIsMe && <button type="button" className="chip sel" onClick={() => setSheet('sold')}><Ico name="check" size={16} />{t('markSold')}</button>}
+            {sellerIsMe && <button type="button" className="chip" disabled={reserving} onClick={toggleReserve}>{listing.status === 'reserved' ? t('unreserve') : t('reserve')}</button>}
             {QUICK_REPLIES[role].map((q) => <button key={q} type="button" className="chip" onClick={() => sendText(q)} disabled={sending}>{q}</button>)}
           </div>
           <form className="acomposer" onSubmit={(e) => { e.preventDefault(); sendText(text); }}>
-            <button type="button" className="ib" onClick={() => setSheet('meetup')} aria-label={t('meetup')} style={{ flex: 'none' }}><Icon name="pin" /></button>
             <label className="ib" style={{ flex: 'none', cursor: 'pointer', opacity: photoBusy ? 0.5 : 1 }} aria-label={t('sendPhoto')}>
               <Icon name="cam" />
               <input type="file" accept="image/*" style={{ display: 'none' }} disabled={photoBusy} onChange={(e) => { sendPhoto(e.target.files?.[0]); e.target.value = ''; }} />
             </label>
-            <textarea value={text} onChange={(e) => setText(e.target.value)} rows={1} maxLength={2000} placeholder={t('placeholder')} aria-label={t('placeholder')}
-              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); sendText(text); } }} />
+            <input className="txt" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} placeholder={t('placeholder')} aria-label={t('placeholder')} enterKeyHint="send" autoComplete="off" />
             <button className="asend" disabled={sending || !text.trim()} aria-label={t('send')}><Icon name="send" size={20} /></button>
           </form>
         </>
-      ) : <p className="muted" style={{ textAlign: 'center', padding: 16 }}>{listing.status === 'sold' ? t('soldBanner') : t('unavailable')}</p>}
+      ) : (
+        <div style={{ padding: '10px 16px 16px', background: '#fff', borderTop: '1px solid var(--line)', display: 'grid', gap: 8 }}>
+          <p className="muted" style={{ textAlign: 'center', margin: 0 }}>{listing.status === 'sold' ? t('soldBanner') : t('unavailable')}</p>
+          {canRate && <button className="btn" onClick={() => setSheet('rate')}><Ico name="star" size={18} />{tb('gotIt')}</button>}
+        </div>
+      )}
 
-      <AmountSheet open={sheet === 'offer' || sheet === 'counter'} counter={sheet === 'counter'} listingPrice={listing.price_centavos} t={t} price={price} onClose={() => setSheet(null)}
+      <AmountSheet open={sheet === 'offer' || sheet === 'counter'} counter={sheet === 'counter'} listing={listing} base={pendingCounterTarget?.offer_price_centavos ?? 0} t={t} tb={tb} price={price} onClose={() => setSheet(null)}
         onSubmit={async (centavos, note) => {
-          const target = offers.filter((o) => effectiveStatus(o) === 'PENDING' && offerActions(o, me).counter).at(-1);
-          const ok = sheet === 'counter' && target
-            ? await run(() => supabase.rpc('respond_to_offer', { p_offer: target.id, p_action: 'counter', p_amount_centavos: centavos }))
+          const ok = sheet === 'counter' && pendingCounterTarget
+            ? await run(() => supabase.rpc('respond_to_offer', { p_offer: pendingCounterTarget.id, p_action: 'counter', p_amount_centavos: centavos }))
             : await run(() => supabase.rpc('create_offer', { p_listing: listing.id, p_amount_centavos: centavos, p_message: note || null }));
           if (ok) setSheet(null);
         }} />
@@ -217,7 +249,7 @@ export function AppChatRoom(props: {
       </Sheet>
       <Sheet open={sheet === 'first'} onClose={() => setSheet(null)} title={t('firstSaleTitle')}>
         <div style={{ display: 'grid', gap: 14, textAlign: 'center' }}>
-          <span style={{ justifySelf: 'center', width: 72, height: 72, borderRadius: 24, background: 'linear-gradient(145deg,var(--brand),var(--brand-deep))', color: '#fff', display: 'grid', placeItems: 'center' }}><Icon name="star" size={36} /></span>
+          <span style={{ justifySelf: 'center', width: 72, height: 72, borderRadius: 24, background: 'linear-gradient(145deg,var(--p),var(--b))', color: '#fff', display: 'grid', placeItems: 'center' }}><Icon name="star" size={36} /></span>
           <p>{t('firstSaleText')}</p><button className="btn" onClick={() => setSheet(null)}>{t('great')}</button>
         </div>
       </Sheet>
@@ -233,41 +265,63 @@ export function AppChatRoom(props: {
 
 /* ---------------------------------------------------------------- cards */
 type T = ReturnType<typeof useTranslations<'chat'>>;
+type TB = ReturnType<typeof useTranslations<'appMe'>>;
+const STT: Record<string, string> = { PENDING: 'pending', ACCEPTED: 'paid', DECLINED: 'failed', COUNTERED: 'credit', EXPIRED: 'refunded', CANCELLED: 'refunded' };
 
-function OfferCard({ offer, mine, me, t, price, onAccept, onDecline, onCancel, onCounter }: {
-  offer: Offer; mine: boolean; me: string; t: T; price: (c: number) => string; onAccept: () => void; onDecline: () => void; onCancel: () => void; onCounter: () => void;
+function OfferCard({ offer, me, t, tb, price, listing, buyerName, when, onAccept, onDecline, onCancel, onCounter, onMeetup }: {
+  offer: Offer; me: string; t: T; tb: TB; price: (c: number) => string; listing: Listing; buyerName: string; when: string;
+  onAccept: () => void; onDecline: () => void; onCancel: () => void; onCounter: () => void; onMeetup: () => void;
 }) {
   const status = effectiveStatus(offer);
   const act = offerActions(offer, me);
+  const iAmSeller = offer.seller_id === me;
+  const fromMe = (offer.made_by === 'buyer') !== iAmSeller;
+  const who = offer.made_by === 'seller' ? (iAmSeller ? tb('ofCounterMine') : tb('ofCounterSeller')) : iAmSeller ? tb('ofFromBuyer', { name: buyerName || tb('buyer') }) : tb('ofMine');
+  const soldOut = listing.status === 'sold' && status === 'PENDING';
   return (
-    <div className={`card-msg ${mine ? 'me' : 'them'}`} data-testid="offer-card">
-      <span className="meta">{t(`offerFrom.${offer.made_by}`)}</span>
-      <div><span className="price">{price(offer.offer_price_centavos)}</span><span className="old">{price(offer.original_price_centavos)}</span></div>
-      <span className="meta">{t('below', { n: discountPercent(offer.offer_price_centavos, offer.original_price_centavos) })}</span>
-      {offer.message && <span style={{ fontSize: 14 }}>{offer.message}</span>}
-      <span className={`pillstat ${status}`}>{t(`offerStatus.${status}`)}</span>
-      {status === 'ACCEPTED' && <span className="meta">{t('acceptedNote')}</span>}
-      {(act.accept || act.cancel) && (
-        <div className="row">
-          {act.accept && <button className="btn sm" onClick={onAccept}>{t('accept')}</button>}
-          {act.counter && <button className="btn ghost sm" onClick={onCounter}>{t('counter')}</button>}
-          {act.decline && <button className="btn ghost sm" onClick={onDecline}>{t('decline')}</button>}
-          {act.cancel && <button className="btn ghost sm" onClick={onCancel}>{t('cancelOffer')}</button>}
-        </div>
-      )}
+    <div className={`ocard ${fromMe ? 'me' : 'them'}${status === 'ACCEPTED' ? ' acc' : ''}`} data-testid="offer-card">
+      <div className="oh">
+        <span style={{ width: 40, height: 40, borderRadius: 10, overflow: 'hidden', flexShrink: 0, background: '#DCE6E3' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {listing.photo && <img src={listing.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+        </span>
+        <span style={{ flex: 1, minWidth: 0 }}><span className="ell" style={{ fontSize: 12, display: 'block' }}>{listing.title}</span><s className="muted" style={{ fontSize: 12 }}>{price(offer.original_price_centavos)}</s></span>
+        <span className={`stt ${STT[status] ?? 'refunded'}`}>{soldOut ? t('status.sold') : tb(`offerSt.${status}`)}</span>
+      </div>
+      <div className="ob">
+        <span className="muted" style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}><Ico name="tag" size={14} />{who}</span>
+        <b className="disp" style={{ fontSize: 26 }}>{price(offer.offer_price_centavos)}</b>
+        <span className="muted" style={{ fontSize: 12 }}>{t('below', { n: discountPercent(offer.offer_price_centavos, offer.original_price_centavos) })}</span>
+        {offer.message && <span style={{ fontSize: 13, color: '#3E504C' }}>“{offer.message}”</span>}
+        {status === 'PENDING' && !soldOut && <span className="muted" style={{ fontSize: 11 }}>{tb('expires', { when })}</span>}
+        {act.accept && (
+          <>
+            <button className="btn" onClick={onAccept}>{t('accept')} {price(offer.offer_price_centavos)}</button>
+            <div className="two"><button className="btn ghost" onClick={onDecline}>{t('decline')}</button><button className="btn ghost" onClick={onCounter}>{t('counter')}</button></div>
+          </>
+        )}
+        {act.cancel && <button className="chip" style={{ height: 36, fontSize: 13, justifyContent: 'center' }} onClick={onCancel}>{t('cancelOffer')}</button>}
+        {status === 'ACCEPTED' && (
+          <>
+            <div style={{ background: 'var(--l)', borderRadius: 10, padding: '8px 10px', fontSize: 12, color: 'var(--bb)' }}>{t('acceptedNote')}</div>
+            <button className="btn ghost" onClick={onMeetup}><Ico name="cal" size={16} />{t('meetup')}</button>
+          </>
+        )}
+      </div>
     </div>
   );
 }
 
 function MeetupCard({ meetup, mine, me, t, when, onAnswer }: { meetup: Meetup; mine: boolean; me: string; t: T; when: string; onAnswer: (a: 'accept' | 'decline' | 'cancel') => void }) {
   const pending = meetup.status === 'proposed';
+  const cls = meetup.status === 'accepted' ? 'paid' : meetup.status === 'proposed' ? 'pending' : 'refunded';
   return (
-    <div className={`card-msg ${mine ? 'me' : 'them'}`} data-testid="meetup-card">
-      <span className="meta"><Icon name="pin" size={14} /> {t('meetupCardTitle')}</span>
+    <div className={`mcard`} style={{ alignSelf: mine ? 'flex-end' : 'flex-start', borderColor: meetup.status === 'accepted' ? 'var(--p)' : undefined }} data-testid="meetup-card">
+      <span className="muted" style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}><Ico name="cal" size={14} />{t('meetupCardTitle')}</span>
       <b>{meetup.place_text}</b><span>{when}</span>
-      <span className={`pillstat ${meetup.status}`}>{t(`meetupStatus.${meetup.status}`)}</span>
+      <span className={`stt ${cls}`} style={{ justifySelf: 'start' }}>{t(`meetupStatus.${meetup.status}`)}</span>
       {pending && (
-        <div className="row">
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {meetup.proposed_by !== me ? <><button className="btn sm" onClick={() => onAnswer('accept')}>{t('accept')}</button><button className="btn ghost sm" onClick={() => onAnswer('decline')}>{t('decline')}</button></>
             : <button className="btn ghost sm" onClick={() => onAnswer('cancel')}>{t('cancelMeetup')}</button>}
         </div>
@@ -277,23 +331,46 @@ function MeetupCard({ meetup, mine, me, t, when, onAnswer }: { meetup: Meetup; m
 }
 
 /* ---------------------------------------------------------------- sheets */
-function AmountSheet({ open, counter, listingPrice, t, price, onClose, onSubmit }: {
-  open: boolean; counter: boolean; listingPrice: number; t: T; price: (c: number) => string; onClose: () => void; onSubmit: (centavos: number, note: string) => Promise<void>;
+function AmountSheet({ open, counter, listing, base, t, tb, price, onClose, onSubmit }: {
+  open: boolean; counter: boolean; listing: Listing; base: number; t: T; tb: TB; price: (c: number) => string; onClose: () => void; onSubmit: (centavos: number, note: string) => Promise<void>;
 }) {
+  const listingPrice = listing.price_centavos;
   const [v, setV] = useState(''); const [note, setNote] = useState(''); const [e, setE] = useState(''); const [busy, setBusy] = useState(false);
+  const suggest = counter && base ? Math.round((base + listingPrice) / 2 / 1000) * 10 : Math.round((listingPrice * 0.9) / 1000) * 10;
+  // pre-fill the suggestion each time the sheet opens
+  useEffect(() => { if (open) { setV(String(suggest)); setE(''); } }, [open, suggest]);
+  const parsed = parsePesos(v, listingPrice);
+  const pct = parsed.ok ? discountPercent(parsed.centavos, listingPrice) : 0;
   const submit = async () => {
     const r = parsePesos(v, listingPrice);
     if (!r.ok) return setE(r.reason === 'empty' ? t('errEmpty') : r.reason === 'invalid' ? t('errInvalid') : t('errHigh', { price: price(listingPrice) }));
-    setE(''); setBusy(true); await onSubmit(r.centavos, note.trim()); setBusy(false); setV(''); setNote('');
+    setE(''); setBusy(true); await onSubmit(r.centavos, note.trim()); setBusy(false); setNote('');
   };
   return (
     <Sheet open={open} onClose={onClose} title={counter ? t('counterTitle') : t('offerTitle')}>
-      <div style={{ display: 'grid', gap: 14 }}>
-        <p className="muted" style={{ fontSize: 13 }}>{t('offerHint', { price: price(listingPrice) })}</p>
-        <div className="field"><label htmlFor="amt">{t('amount')}</label><input id="amt"  inputMode="decimal" autoComplete="off" value={v} onChange={(x) => setV(x.target.value)} /></div>
-        {!counter && <div className="field"><label htmlFor="note">{t('offerNote')}</label><input id="note"  maxLength={200} value={note} onChange={(x) => setNote(x.target.value)} /></div>}
+      <div style={{ display: 'grid', gap: 12 }}>
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+          <span style={{ width: 52, height: 52, borderRadius: 12, overflow: 'hidden', flexShrink: 0, background: '#DCE6E3' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {listing.photo && <img src={listing.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+          </span>
+          <span style={{ flex: 1, minWidth: 0 }}><b className="ell" style={{ fontSize: 14, display: 'block' }}>{listing.title}</b><span className="muted" style={{ fontSize: 13 }}>{tb('priceLabel')} <b style={{ color: 'var(--t)' }}>{price(listingPrice)}</b></span></span>
+        </div>
+        {counter && base > 0 && <p className="muted" style={{ margin: 0, fontSize: 13 }}>{tb('buyerOffer')} <b style={{ color: 'var(--t)' }}>{price(base)}</b></p>}
+        <div className="field"><label htmlFor="amt">{counter ? t('counterTitle') : tb('yourOffer')}</label>
+          <div style={{ position: 'relative' }}><span style={{ position: 'absolute', left: 14, top: 13, font: "900 22px var(--font-jakarta),sans-serif" }}>₱</span>
+            <input id="amt" inputMode="decimal" autoComplete="off" value={v} onChange={(x) => setV(x.target.value)} style={{ paddingLeft: 36, fontWeight: 900, fontSize: 24, height: 56 }} /></div>
+        </div>
+        {!counter && parsed.ok && <div style={{ fontSize: 13 }}><b>{price(parsed.centavos)}</b> · {t('below', { n: pct })}{pct > 40 ? <span style={{ color: '#8A5A00' }}> · {tb('tooLow')}</span> : null}</div>}
+        {!counter && (
+          <div style={{ display: 'flex', gap: 8 }}>
+            {[5, 10, 15, 20].map((p) => <button key={p} type="button" className="chip" style={{ height: 36, fontSize: 13 }} onClick={() => setV(String(Math.round((listingPrice * (1 - p / 100)) / 1000) * 10))}>−{p}%</button>)}
+          </div>
+        )}
+        {!counter && <div className="field"><label htmlFor="note">{t('offerNote')}</label><textarea id="note" maxLength={200} placeholder={tb('notePh')} value={note} onChange={(x) => setNote(x.target.value)} style={{ minHeight: 70 }} /></div>}
         {e && <p className="error" role="alert">{e}</p>}
-        <button className="btn" onClick={submit} disabled={busy}>{counter ? t('counterSend') : t('offerSend')}</button>
+        <button className="btn" onClick={submit} disabled={busy}><Ico name="send" size={20} />{counter ? t('counterSend') : t('offerSend')}</button>
+        {!counter && <p className="muted" style={{ fontSize: 11, margin: 0, textAlign: 'center' }}>{tb('offerFine')}</p>}
       </div>
     </Sheet>
   );

@@ -1,16 +1,16 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { TopBar } from '../../TopBar';
-import { AppCard } from '../../AppCard';
-import { AppNav } from '../../AppNav';
+import { FavGrid } from './FavGrid';
+import '../../_b/b.css';
 import { createClient } from '@/lib/supabase/server';
 import { photoUrl, type ListingCard } from '@/lib/listings';
+import { Icon } from '@/components/Icon';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AppFavorites() {
   const t = await getTranslations('profile');
-  const ta = await getTranslations('app');
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) redirect('/app/me');
   const supabase = await createClient();
   const user = (await supabase.auth.getUser()).data.user;
@@ -26,6 +26,6 @@ export default async function AppFavorites() {
       created_at: r.created_at as string, town: (r.town as { name: string } | null)?.name ?? null, photo: photoUrl(ph?.path ?? null) }];
   });
   return (
-    <><div className="view scroll"><TopBar title={t('favorites')} back="/app/me" />{items.length ? <div className="grid">{items.map((it) => <AppCard key={it.id} it={it} />)}</div> : <div className="empty"><p>{t('noFavorites')}</p></div>}</div><AppNav labels={{ home: ta('navHome'), search: ta('navSearch'), sell: ta('navSell'), chat: ta('navChat'), me: ta('navMe') }} /></>
+    <div className="view scroll nonav"><TopBar title={t('favorites')} back="/app/me" />{items.length ? <div style={{ paddingTop: 14 }}><FavGrid userId={user.id} items={items} /></div> : <div className="empty"><Icon name="heart" size={44} stroke={1.5} /><p>{t('noFavorites')}</p></div>}</div>
   );
 }

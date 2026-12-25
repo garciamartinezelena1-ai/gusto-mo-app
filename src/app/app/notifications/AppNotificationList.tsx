@@ -1,21 +1,26 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { knownType, safeLink, unreadCount, type Notif } from '@/lib/notifications';
+import { Ico, type IcoName } from '../_b/Ico';
 
-export function AppNotificationList({ initial }: { initial: Notif[] }) {
+type Row = Notif & { priority?: number | null };
+const ICON: Record<string, IcoName> = { new_message: 'chat', new_offer: 'tag', offer_accepted: 'check', offer_declined: 'x', offer_expired: 'clock', counter_offer: 'tag', product_sold: 'bag', new_follower: 'user', shop_update: 'store', boost_expiring: 'bolt', meetup: 'cal', new_review: 'star' };
+
+export function AppNotificationList({ initial }: { initial: Row[] }) {
   const t = useTranslations('notifs');
+  const tb = useTranslations('appMe');
   const f = useFormatter();
   const router = useRouter();
   const [list, setList] = useState(initial);
   const [err, setErr] = useState('');
-  const [now] = useState(() => new Date());
   const unread = unreadCount(list);
   const stamp = () => new Date().toISOString();
 
-  const open = async (n: Notif) => {
+  const open = async (n: Row) => {
     if (!n.read_at) {
       setList((cur) => cur.map((x) => (x.id === n.id ? { ...x, read_at: stamp() } : x)));
       await createClient().from('notifications').update({ read_at: stamp() }).eq('id', n.id); // best effort: navigating matters more
@@ -30,25 +35,36 @@ export function AppNotificationList({ initial }: { initial: Notif[] }) {
     setList((cur) => cur.map((x) => (x.read_at ? x : { ...x, read_at: stamp() })));
   };
 
-  if (list.length === 0) return <div className="empty"><p>{t('empty')}</p></div>;
+  const pri = list.filter((n) => (n.priority ?? 0) > 0);
+  const rest = list.filter((n) => !((n.priority ?? 0) > 0));
+  const row = (n: Row) => {
+    const p = (n.priority ?? 0) > 0;
+    return (
+      <button key={n.id} className="list-item" data-testid="notif" data-unread={!n.read_at} onClick={() => open(n)} style={n.read_at ? undefined : { background: '#F2FBF8' }}>
+        <span style={{ width: 44, height: 44, borderRadius: 14, background: p ? '#FFF3DC' : 'var(--l)', color: p ? '#8A5A00' : 'var(--b)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Ico name={ICON[n.type] ?? 'bell'} /></span>
+        <span className="grow">
+          <b style={{ fontSize: 14, fontWeight: n.read_at ? 600 : 800 }}>{knownType(n.type) ? t(`types.${n.type}`) : t('types.other')}</b>
+          {n.body && <span className="muted ell" style={{ fontSize: 13 }}>{/^pay_(pending|ok|failed)$/.test(n.body) ? t(`bodies.${n.body}`) : n.body}</span>}
+          <span className="muted" suppressHydrationWarning style={{ fontSize: 11 }}>{f.dateTime(new Date(n.created_at), { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span>
+        </span>
+        {!n.read_at && <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--p)', flexShrink: 0 }} />}
+      </button>
+    );
+  };
+  const hd = (txt: string, color: string) => <p style={{ margin: '14px 16px 6px', fontSize: 12, fontWeight: 700, color, letterSpacing: '.04em', textTransform: 'uppercase' }}>{txt}</p>;
+
   return (
-    <div style={{ padding: 16, display: "grid", gap: 8 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <b style={{ flex: 1 }} data-testid="unread">{unread > 0 ? t('unread', { n: unread }) : t('allRead')}</b>
-        {unread > 0 && <button className="chip" onClick={readAll}>{t('markAll')}</button>}
-      </div>
-      {err && <p className="error" role="alert">{err}</p>}
-      {list.map((n) => (
-        <button key={n.id} className="list-item" data-testid="notif" data-unread={!n.read_at} onClick={() => open(n)} style={{ textAlign: 'left', alignItems: 'flex-start', gap: 10 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {n.img ? <img src={n.img} alt="" width={48} height={48} style={{ width: 48, height: 48, borderRadius: 10, objectFit: 'cover', flex: '0 0 auto' }} /> : null}
-          <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, marginTop: 6, flex: '0 0 auto', background: n.read_at ? 'transparent' : 'var(--action, #00C2A8)' }} />
-          <span style={{ flex: 1, minWidth: 0 }}>
-            <span style={{ display: 'block', fontWeight: n.read_at ? 500 : 800 }}>{knownType(n.type) ? t(`types.${n.type}`) : t('types.other')}</span>
-            {n.body && <span className="muted" style={{ display: 'block', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{/^pay_(pending|ok|failed)$/.test(n.body) ? t(`bodies.${n.body}`) : n.body}</span>}
-            <span className="muted" suppressHydrationWarning style={{ display: 'block', margin: 0, fontSize: 12 }}>{f.relativeTime(new Date(n.created_at), now)}</span>
-          </span>
-        </button>))}
+    <div>
+      <p className="sr" data-testid="unread" aria-live="polite">{unread > 0 ? t('unread', { n: unread }) : t('allRead')}</p>
+      {unread > 0 && <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '10px 16px 0' }}><button className="chip" style={{ height: 34, fontSize: 12 }} onClick={readAll}>{t('markAll')}</button></div>}
+      {err && <p className="error" role="alert" style={{ padding: '0 16px' }}>{err}</p>}
+      {list.length === 0 && <div className="empty"><Ico name="bell" size={44} stroke={1.5} /><p>{t('empty')}</p></div>}
+      {pri.length > 0 && <>{hd(tb('notifOffers'), '#8A5A00')}{pri.map(row)}</>}
+      {rest.length > 0 && <>{hd(tb('notifOther'), 'var(--m)')}{rest.map(row)}</>}
+      <Link href="/app" className="list-item" style={{ marginTop: 8 }}>
+        <span style={{ width: 44, height: 44, borderRadius: 14, background: '#EEF2F1', color: 'var(--m)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Ico name="truck" /></span>
+        <span className="grow"><b style={{ fontSize: 14 }}>{tb('deliverySoon')}</b><span className="muted" style={{ fontSize: 13 }}>{tb('deliverySoonSub')}</span></span>
+      </Link>
     </div>
   );
 }

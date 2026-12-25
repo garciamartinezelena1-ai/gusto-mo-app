@@ -1,0 +1,35 @@
+/* Zone B (inbox, chat, notifications, me): classes of the prototype that the shared app.css does not carry. */
+.ga .bar{height:10px;border-radius:5px;background:#EEF4F2;overflow:hidden}
+.ga .bar i{display:block;height:100%;background:var(--p)}
+.ga .stt{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;flex:none}
+.ga .stt.paid{background:#D9F7F2;color:#005C4F}.ga .stt.failed{background:#FDECE6;color:#9B2C12}.ga .stt.refunded{background:#EEF2F1;color:#3E504C}.ga .stt.credit{background:#E7ECFF;color:#2F4DB8}.ga .stt.pending{background:#FFF3DC;color:#6B4A00}
+.ga .li{display:flex;gap:10px;font-size:14px;line-height:1.35}.ga .li svg{flex-shrink:0;color:var(--b)}
+.ga .meback{position:absolute;top:12px;left:12px;z-index:3;width:42px;height:42px;border-radius:14px;border:0;background:rgba(255,255,255,.2);color:#fff;display:flex;align-items:center;justify-content:center}
+.ga .hd5{margin:18px 16px 6px;font-size:12px;font-weight:700;color:var(--m);letter-spacing:.05em;text-transform:uppercase}
+.ga .tgl{width:44px;height:26px;border-radius:13px;background:#CFDDD9;position:relative;flex:none;transition:background .15s}
+.ga .tgl i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.ga .tgl.on{background:var(--b)}.ga .tgl.on i{transform:translateX(18px)}
+.ga .tabs a{flex:1;height:40px;display:flex;align-items:center;justify-content:center;border-radius:11px;font-weight:600;font-size:14px;color:var(--m)}
+.ga .tabs a.on{background:#fff;color:var(--t);box-shadow:var(--sh1)}
+.ga .list-item .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ga .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ga .achat .chead{display:flex;gap:10px;align-items:center;flex:1;min-width:0;color:inherit}
+.ga .achat .ctx{margin:10px 12px 0;display:flex;align-items:center;gap:10px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--t)}
+.ga .achat .safe{align-self:center;display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:#FFF6E5;color:#6B4A00;font-size:12px;max-width:92%}
+.ga .achat .ocard{width:82%;background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.ga .achat .ocard.acc{border-color:var(--p)}
+.ga .achat .ocard.me{align-self:flex-end}.ga .achat .ocard.them{align-self:flex-start}
+.ga .achat .ocard .oh{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#F5F9F8;border-bottom:1px solid var(--line)}
+.ga .achat .ocard .ob{padding:12px;display:flex;flex-direction:column;gap:8px}
+.ga .achat .ocard .ob .btn{height:42px;font-size:14px}
+.ga .achat .ocard .ob .btn.ghost{height:40px;font-size:13px}
+.ga .achat .ocard .two{display:flex;gap:8px}
+.ga .achat .sys{align-self:center;font-size:12px;color:var(--m);background:#EEF4F2;padding:6px 12px;border-radius:999px}
+.ga .achat .quick .chip{flex:none}
+.ga .achat .acomposer{align-items:center}
+.ga .achat .acomposer input.txt{background:#F1F6F5!important;border-color:#F1F6F5!important;border-radius:16px!important;min-height:50px}
+.ga .achat .acomposer .asend{width:50px;height:50px;border-radius:14px}
+.ga .achat .mcard{max-width:84%;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:6px}
+.ga .mnu{display:flex;gap:12px;align-items:center;width:100%;padding:14px 4px;border:0;background:none;border-bottom:1px solid var(--line);font:inherit;color:var(--t);text-align:left}
+.ga .scroll.nonav{padding-bottom:24px}
+.ga .achat .msgs>*{flex-shrink:0}

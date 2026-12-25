@@ -244,3 +244,8 @@
 .ga .mapx-pin .mp-dot{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #00A38C;box-shadow:0 3px 10px rgba(0,0,0,.3);display:grid;place-items:center;font:900 12px var(--font-nunito),sans-serif;color:#0F2830}
 .ga .mapx-pin .mp-dot.has{background:#FFD166;border-color:#fff}
 .ga .mapx-pin .mp-name{position:absolute;left:18px;top:-10px;white-space:nowrap;font:800 14px var(--font-nunito),sans-serif;color:#0F2830;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
+/* home extras (from the prototype) */
+.ga .bzb{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:6px;background:#2F4DB8;color:#fff;font:800 10px var(--font-nunito),sans-serif;letter-spacing:.06em;vertical-align:2px}
+.ga .plb{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:6px;background:#12241F;color:#fff;font:800 10px var(--font-nunito),sans-serif;letter-spacing:.06em;vertical-align:2px}
+.ga .spn{display:inline-flex;padding:2px 8px;border-radius:6px;background:#EEF4F2;color:#3E504C;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.ga .mini{all:unset;cursor:pointer;width:148px;flex-shrink:0;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:block}

@@ -15,6 +15,7 @@ const LINK_FAILED = '\u0000link-failed';
 export function AppSignInForm({ next = '/app', linkFailed = false }: { next?: string; linkFailed?: boolean }) {
   const t = useTranslations('auth');
   const c = useTranslations('common');
+  const a = useTranslations('appSell');
   const router = useRouter();
   const [step, setStep] = useState<Step>('id');
   const [mode, setMode] = useState<Mode>('password');
@@ -120,11 +121,11 @@ export function AppSignInForm({ next = '/app', linkFailed = false }: { next?: st
   };
 
   return (
-    <div style={{ padding: 16 }}><div className="box">
+    <div style={{ padding: '10px 24px 24px' }}><div>
       <div style={{ gap: 20, display: 'flex', flexDirection: 'column' }}>
         {step === 'id' ? (
           <form onSubmit={(e) => { e.preventDefault(); if (mode === 'link') send(parseIdentifier(raw)); else if (signup) passwordSignUp(); else passwordLogin(); }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h1 style={{ fontSize: 26, fontWeight: 800 }}>{signup ? t('createTitle') : t('title')}</h1>
+            <h1 className="disp" style={{ fontSize: 27, margin: 0 }}>{signup ? t('createTitle') : a('signinTitle')}</h1>
             {!signup && <div className="tabs" role="tablist" aria-label={t('title')}>
               <button type="button" role="tab" aria-selected={mode === 'password'} className={mode === 'password' ? 'on' : ''} onClick={() => { setMode('password'); setErr(''); }}>{t('tabPassword')}</button>
               <button type="button" role="tab" aria-selected={mode === 'link'} className={mode === 'link' ? 'on' : ''} onClick={() => { setMode('link'); setErr(''); }}>{t('tabLink')}</button>
@@ -169,8 +170,8 @@ export function AppSignInForm({ next = '/app', linkFailed = false }: { next?: st
             )}
             {process.env.NEXT_PUBLIC_GOOGLE_LOGIN !== 'off' && (
               <>
-            <p className="muted" style={{ textAlign: 'center' }}>{c('or')}</p>
-            <button type="button" className="btn ghost" onClick={google}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--m)', fontSize: 13 }}><span style={{ flex: 1, height: 1, background: 'var(--line)' }} />{c('or')}<span style={{ flex: 1, height: 1, background: 'var(--line)' }} /></div>
+            <button type="button" className="btn ghost" onClick={google} style={{ color: 'var(--bb)' }}>
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.700 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.700l-3.500-2.700c-1 .7-2.200 1-3.800 1-2.900 0-5.400-2-6.300-4.600H2.100v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.700 14c-.2-.7-.4-1.300-.4-2s.1-1.400.4-2V7.200H2.100a11 11 0 0 0 0 9.600z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.700l3.100-3.100A11 11 0 0 0 2.100 7.200L5.700 10c.9-2.600 3.400-4.600 6.300-4.600z"/></svg>
               {t('google')}
             </button>
@@ -185,7 +186,7 @@ export function AppSignInForm({ next = '/app', linkFailed = false }: { next?: st
           </form>
         ) : step === 'confirm' || step === 'reset' ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h1 style={{ fontSize: 26, fontWeight: 800 }}>{t('emailTitle')}</h1>
+            <h1 className="disp" style={{ fontSize: 27, margin: 0 }}>{t('emailTitle')}</h1>
             <p className="muted" data-testid="email-link-note">{step === 'confirm' ? t('confirmText', { to: ident.kind === 'email' ? ident.value : '' }) : t('resetText', { to: ident.kind === 'email' ? ident.value : '' })}</p>
             {shownErr && <p className="error" role="alert">{shownErr}</p>}
             {info && <p className="muted" role="status">{info}</p>}
@@ -195,7 +196,7 @@ export function AppSignInForm({ next = '/app', linkFailed = false }: { next?: st
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h1 style={{ fontSize: 26, fontWeight: 800 }}>{ident.kind === 'email' ? t('emailTitle') : t('codeTitle')}</h1>
+            <h1 className="disp" style={{ fontSize: 27, margin: 0 }}>{ident.kind === 'email' ? t('emailTitle') : t('codeTitle')}</h1>
             {ident.kind === 'email'
               ? <p className="muted" data-testid="email-link-note">{t('emailText', { to: ident.value })}</p>
               : <>

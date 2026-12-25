@@ -1,4 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 import { TopBar } from '../../../TopBar';
 import { createClient } from '@/lib/supabase/server';
 import { photoUrl } from '@/lib/listings';
@@ -25,5 +26,6 @@ export default async function AppEditListing({ params }: { params: Promise<{ id:
     pickup: l.pickup_available, delivery: l.seller_delivery, lot: l.is_lot,
     photos: ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position).map((p) => ({ ...p, url: photoUrl(p.path)! })),
   };
-  return (<div className="view scroll"><TopBar title="" back={`/app/listing/${id}`} /><SellForm userId={user.id} initial={initial} /></div>);
+  const ta = await getTranslations('appSell');
+  return (<div className="view scroll sell-view"><TopBar title={ta('editTitle')} back={`/app/listing/${id}`} /><SellForm userId={user.id} initial={initial} /></div>);
 }

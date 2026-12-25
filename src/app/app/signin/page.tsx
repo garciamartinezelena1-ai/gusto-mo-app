@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import { safeNext } from '@/lib/safe-next';
-import { LogoMark } from '@/components/Logo';
+import { TopBar } from '../TopBar';
 import { AppSignInForm } from './AppSignInForm';
 
 export const dynamic = 'force-dynamic';
@@ -17,7 +17,7 @@ export default async function AppSignIn({ searchParams }: { searchParams: Promis
   }
   return (
     <div className="view scroll">
-      <div style={{ display: 'flex', justifyContent: 'center', padding: '28px 0 4px' }}><LogoMark size={56} /></div>
+      <TopBar title="" back="/app" />
       <AppSignInForm next={next} linkFailed={sp.error === '1'} />
     </div>
   );

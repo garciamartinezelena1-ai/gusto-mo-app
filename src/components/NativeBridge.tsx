@@ -51,7 +51,10 @@ export function NativeBridge() {
 
       // (2) push registration, once there is a session
       // Runs at every sign-in: the device token is (re)claimed for whoever is signed in now.
+      // Push needs Firebase (google-services.json inside the app). Without it, PushNotifications.register() crashes the Android app,
+      // so it stays off until NEXT_PUBLIC_PUSH=on is set together with a build that includes Firebase.
       const register = async () => {
+        if (process.env.NEXT_PUBLIC_PUSH !== 'on') return;
         if (!granted) {
           const perm = await PushNotifications.requestPermissions();
           if (perm.receive !== 'granted') return;

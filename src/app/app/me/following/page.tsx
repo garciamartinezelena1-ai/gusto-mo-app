@@ -19,8 +19,8 @@ export default async function AppFollowing() {
   const shops = ((data ?? []) as unknown as { shop: Raw | null }[]).flatMap((r) => (r.shop && r.shop.id ? [r.shop] : []));
   const owners = shops.map((s) => s.owner_id);
   const [own, rv] = owners.length ? await Promise.all([
-    supabase.from('listings').select('seller_id').in('seller_id', owners).in('status', ['available', 'reserved']),
-    supabase.from('reviews').select('subject_user_id,stars').in('subject_user_id', owners),
+    supabase.from('listings').select('seller_id').in('seller_id', owners).in('status', ['available', 'reserved']).limit(1000),
+    supabase.from('reviews').select('subject_user_id,stars').in('subject_user_id', owners).limit(2000),
   ]) : [{ data: [] }, { data: [] }];
   const items: FollowedShop[] = shops.map((s) => {
     const st = ((rv.data ?? []) as { subject_user_id: string; stars: number }[]).filter((x) => x.subject_user_id === s.owner_id);

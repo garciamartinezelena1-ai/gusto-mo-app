@@ -41,7 +41,10 @@ export function AppNotificationList({ initial }: { initial: Row[] }) {
     const p = (n.priority ?? 0) > 0;
     return (
       <button key={n.id} className="list-item" data-testid="notif" data-unread={!n.read_at} onClick={() => open(n)} style={n.read_at ? undefined : { background: '#F2FBF8' }}>
-        <span style={{ width: 44, height: 44, borderRadius: 14, background: p ? '#FFF3DC' : 'var(--l)', color: p ? '#8A5A00' : 'var(--b)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Ico name={ICON[n.type] ?? 'bell'} /></span>
+        {n.img
+          // eslint-disable-next-line @next/next/no-img-element
+          ? <img src={n.img} alt="" width={44} height={44} loading="lazy" style={{ width: 44, height: 44, borderRadius: 14, objectFit: 'cover', flexShrink: 0 }} />
+          : <span style={{ width: 44, height: 44, borderRadius: 14, background: p ? '#FFF3DC' : 'var(--l)', color: p ? '#8A5A00' : 'var(--b)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Ico name={ICON[n.type] ?? 'bell'} /></span>}
         <span className="grow">
           <b style={{ fontSize: 14, fontWeight: n.read_at ? 600 : 800 }}>{knownType(n.type) ? t(`types.${n.type}`) : t('types.other')}</b>
           {n.body && <span className="muted ell" style={{ fontSize: 13 }}>{/^pay_(pending|ok|failed)$/.test(n.body) ? t(`bodies.${n.body}`) : n.body}</span>}

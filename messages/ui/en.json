@@ -1578,5 +1578,9 @@
     "delErr": "Could not save. Try again later.",
     "delLeave": "Leave the waitlist",
     "delPlace": "Your area"
+  },
+  "appAudit": {
+    "quickReplies": "Quick replies",
+    "prohibitedText": "Your text has words that are not allowed on Gusto Mo. Please change it and try again."
   }
 }

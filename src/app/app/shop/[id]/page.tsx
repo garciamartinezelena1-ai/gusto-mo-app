@@ -15,6 +15,7 @@ import { tint } from '../../_a/util';
 import { CoverButtons, MessageBtn } from './ShopBits';
 import '../../_a/a.css';
 
+import { PageTitle } from '../../_a/PageTitle';
 export const dynamic = 'force-dynamic';
 
 export default async function AppShop({ params }: { params: Promise<{ id: string }> }) {
@@ -55,7 +56,7 @@ export default async function AppShop({ params }: { params: Promise<{ id: string
 
   return (
     <>
-      <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+      <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}><PageTitle title={s.name} />
         <div className="scroll">
           <div data-testid="shop-head" style={{ height: 170, position: 'relative', background: cover ? `url(${cover}) center/cover` : `linear-gradient(120deg,${c0},#1F2D2A)` }}>
             <CoverButtons title={s.name} />

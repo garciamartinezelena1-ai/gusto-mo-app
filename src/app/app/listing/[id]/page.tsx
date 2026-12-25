@@ -16,6 +16,7 @@ import { AppActions, AskPrice, ReportRow } from './AppActions';
 import { Gallery } from './Gallery';
 import '../../_a/a.css';
 
+import { PageTitle } from '../../_a/PageTitle';
 export const dynamic = 'force-dynamic';
 
 export default async function AppListing({ params }: { params: Promise<{ id: string }> }) {
@@ -62,7 +63,7 @@ export default async function AppListing({ params }: { params: Promise<{ id: str
 
   return (
     <>
-      <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+      <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}><PageTitle title={l.title} />
         <div className="scroll" style={{ paddingBottom: 0 }}>
           <Gallery listingId={id} photos={photos} title={l.title} sold={l.status === 'sold'} art={cat ? { icon: cat.icon as IconName, c1: cat.color, c2: cat.color2 } : null} fav={favs.has(id)} signedIn={!!user} showFav={!isOwner} />
           <div className="a-sheetbody">

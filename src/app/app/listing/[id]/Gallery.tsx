@@ -24,7 +24,7 @@ export function Gallery({ listingId, photos, title, sold, art, fav, signedIn, sh
       <div className="gal" ref={box} onScroll={(e) => { const el = e.currentTarget; setI(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }}>
         {photos.length ? photos.map((u, k) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={u} src={u} alt={k === 0 ? title : ''} style={{ opacity: sold ? 0.5 : 1 }} />
+          <img key={u} src={u} alt={k === 0 ? title : ''} width={600} height={450} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" style={{ opacity: sold ? 0.5 : 1 }} />
         )) : (
           <div className="art" style={{ background: art ? `linear-gradient(157deg,${art.c1},${art.c2})` : '#DCE6E3', color: '#fff', borderRadius: 0 }}>
             <span className="bub" style={{ width: 306, height: 306, left: -61, top: -119 }} /><span className="bub" style={{ width: 170, height: 170, right: -34, bottom: -51 }} />

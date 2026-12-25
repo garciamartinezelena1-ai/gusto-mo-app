@@ -1,0 +1,35 @@
+/* Mobile quality layer of the app: tap targets, visible focus, safe areas (notch / home bar), keyboard-aware chat. All scoped to .ga. */
+.ga :is(button,a,[role="tab"],summary,label.ib):focus-visible{outline:3px solid #00806E;outline-offset:2px;border-radius:12px}
+.ga .nav button:focus-visible{outline-offset:-2px}
+.ga input:focus-visible,.ga select:focus-visible,.ga textarea:focus-visible{outline:2px solid #00806E!important;outline-offset:1px}
+
+/* tap targets: at least 44px tall */
+.ga .tabs button,.ga .tabs a{min-height:44px;height:44px}
+.ga .fav{width:44px;height:44px}
+.ga .view .meback{width:44px;height:44px}
+.ga .achat .chead{min-height:44px}
+.ga .dot-hit{min-height:44px}
+.ga .sell-x::after{content:"";position:absolute;inset:-10px}
+.ga .faq-q,.ga [data-testid="faq"] button{min-height:44px}
+.ga h3.sec a,.ga h3.sec button,.ga .sec a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.ga .ga-lang{min-height:44px}
+
+/* safe areas: the floating bar and the bottom of every screen stay clear of the home indicator */
+.ga .nav{bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;padding-bottom:0!important;height:68px!important}
+.ga .scroll{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.ga .scroll.nonav{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.ga .sheet{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.ga{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+
+/* chat: the composer lifts above the on-screen keyboard (--kb is set from visualViewport) */
+.ga .achat{padding-bottom:var(--kb,0px)}
+.ga .achat .acomposer{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.ga .achat.kb .acomposer{padding-bottom:10px}
+
+/* big fonts: long words wrap instead of pushing the page sideways */
+.ga{overflow-wrap:anywhere}
+.ga .chip,.ga .btn{max-width:100%}
+
+/* chips keep the prototype look; their touch area grows to 44px without changing the layout */
+.ga button.chip,.ga a.chip{position:relative}
+.ga button.chip::after,.ga a.chip::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}

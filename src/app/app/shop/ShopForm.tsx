@@ -12,6 +12,7 @@ export type ShopInit = { id: string; name: string; description: string | null; l
 export function ShopForm({ shop }: { shop?: ShopInit }) {
   const t = useTranslations('shop');
   const a = useTranslations('appSell');
+  const tau = useTranslations('appAudit');
   const router = useRouter();
   const [v, setV] = useState({ name: shop?.name ?? '', description: shop?.description ?? '', location: shop?.location_text ?? '', hours: shop?.opening_hours ?? '', contact: shop?.contact ?? '' });
   const [busy, setBusy] = useState(false);
@@ -24,14 +25,14 @@ export function ShopForm({ shop }: { shop?: ShopInit }) {
     let id = shop?.id;
     if (!id) {
       const { data, error } = await supabase.rpc('create_shop', { p_name: v.name.trim() });
-      if (error || !data) { setBusy(false); return setErr(error?.message?.includes('plan_required') ? a('shopPlanNeeded') : t('error')); }
+      if (error || !data) { setBusy(false); return setErr(error?.message?.includes('plan_required') ? a('shopPlanNeeded') : error?.message?.includes('prohibited_item') ? tau('prohibitedText') : t('error')); }
       id = data as string;
     }
     const { error } = await supabase.from('shops').update({
       name: v.name.trim(), description: cleanShopText(v.description, SHOP_LIMITS.description), location_text: cleanShopText(v.location, SHOP_LIMITS.location),
       opening_hours: cleanShopText(v.hours, SHOP_LIMITS.hours), contact: cleanShopText(v.contact, SHOP_LIMITS.contact) }).eq('id', id);
     setBusy(false);
-    if (error) return setErr(t('error'));
+    if (error) return setErr(error.message?.includes('prohibited_item') ? tau('prohibitedText') : t('error'));
     router.replace(`/app/shop/${id}`); router.refresh();
   };
   return (

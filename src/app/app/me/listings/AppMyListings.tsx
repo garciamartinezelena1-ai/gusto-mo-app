@@ -51,7 +51,7 @@ export function AppMyListings({ initial, limit }: { initial: MyListing[]; limit:
     if (a === 'sold') {
       setMenu(null); setSoldFor(l); setBuyers(null);
       const db = createClient();
-      const { data: convs } = await db.from('conversations').select('buyer_id').eq('listing_id', l.id);
+      const { data: convs } = await db.from('conversations').select('buyer_id').eq('listing_id', l.id).limit(200);
       const ids = [...new Set((convs ?? []).map((c) => c.buyer_id as string))];
       const { data: profs } = ids.length ? await db.from('profiles').select('id,display_name').in('id', ids) : { data: [] };
       setBuyers(ids.map((id) => ({ id, name: (profs ?? []).find((p) => p.id === id)?.display_name ?? '—' })));

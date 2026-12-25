@@ -17,7 +17,7 @@ export function LangPill() {
   const choose = async (l: string) => { await setLocale(l); setOpen(false); router.refresh(); };
   return (
     <>
-      <button type="button" aria-label={t('app.langPill')} onClick={() => setOpen(true)} style={{ border: 0, background: 'rgba(255,255,255,.18)', color: '#fff', borderRadius: 999, height: 36, padding: '0 10px', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13 }}>
+      <button type="button" className="ga-lang" aria-label={t('app.langPill')} onClick={() => setOpen(true)} style={{ border: 0, background: 'rgba(255,255,255,.18)', color: '#fff', borderRadius: 999, minHeight: 44, padding: '0 12px', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13 }}>
         <Flag code={locale} size={20} />{locale.toUpperCase()} ▾
       </button>
       {open && (

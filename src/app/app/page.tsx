@@ -63,8 +63,8 @@ export default async function AppHome() {
     if (owners.length) {
       const [pl, own, rv] = await Promise.all([
         supabase.rpc('seller_plans', { p_users: owners }),
-        shops.length ? supabase.from('listings').select('seller_id').in('seller_id', shops.map((x) => x.owner_id)).in('status', ['available', 'reserved']) : Promise.resolve({ data: [] }),
-        shops.length ? supabase.from('reviews').select('subject_user_id,stars').in('subject_user_id', shops.map((x) => x.owner_id)) : Promise.resolve({ data: [] }),
+        shops.length ? supabase.from('listings').select('seller_id').in('seller_id', shops.map((x) => x.owner_id)).in('status', ['available', 'reserved']).limit(1000) : Promise.resolve({ data: [] }),
+        shops.length ? supabase.from('reviews').select('subject_user_id,stars').in('subject_user_id', shops.map((x) => x.owner_id)).limit(2000) : Promise.resolve({ data: [] }),
       ]);
       for (const r of (pl.data as { user_id: string; plan: string }[] | null) ?? []) if (r.plan === 'plus' || r.plan === 'business') plans.set(r.user_id, r.plan);
       for (const sh of shops) {

@@ -7,6 +7,7 @@ import { AppCard } from '../../AppCard';
 import { PostedActions } from './PostedActions';
 import '../sell.css';
 
+import { PageTitle } from '../../_a/PageTitle';
 export const dynamic = 'force-dynamic';
 
 const COLORS = ['#00C2A8', '#E89A1C', '#1F8FB8', '#C25586', '#7C5CD6', '#D2603A'];
@@ -27,7 +28,7 @@ export default async function AppPosted({ searchParams }: { searchParams: Promis
   const place = (l.barangay as unknown as { name: string } | null)?.name ?? town;
   const ph = ((l.listing_photos as { path: string; position: number }[]) ?? []).sort((a, b) => a.position - b.position)[0];
   return (
-    <div className="view scroll" style={{ paddingBottom: 0 }}>
+    <div className="view scroll" style={{ paddingBottom: 0 }}><PageTitle title={t('postedTitle')} />
       <div className="posted">
         {COLORS.flatMap((c, i) => [0, 1].map((j) => (
           <span key={`${i}-${j}`} className="confetti" aria-hidden style={{ left: `${(i * 2 + j) * 8 + 4}%`, background: c, animationDelay: `${(i * 2 + j) * 0.12}s` }} />)))}

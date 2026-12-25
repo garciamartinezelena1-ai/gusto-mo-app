@@ -9,6 +9,7 @@ import { reencode } from '@/lib/image';
 
 export function AppEditProfile({ userId, name: n0, about: a0, avatarPath }: { userId: string; name: string; about: string; avatarPath: string | null }) {
   const t = useTranslations('profile');
+  const tau = useTranslations('appAudit');
   const router = useRouter();
   const [name, setName] = useState(n0);
   const [about, setAbout] = useState(a0);
@@ -31,7 +32,7 @@ export function AppEditProfile({ userId, name: n0, about: a0, avatarPath }: { us
       }
       const { error } = await supabase.from('profiles').update({ display_name: name.trim(), about: cleanAbout(about) || null, ...(avatar_path ? { avatar_path } : {}) }).eq('id', userId);
       setBusy(false);
-      if (error) return setErr(t('error'));
+      if (error) return setErr(error.message?.includes('prohibited_item') ? tau('prohibitedText') : t('error'));
       router.replace(`/app/u/${userId}`); router.refresh();
     } catch { setBusy(false); setErr(t('photoErr')); }
   };

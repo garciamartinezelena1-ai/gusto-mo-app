@@ -10,6 +10,7 @@ import { Ico } from '../_b/Ico';
 import { initial, tint } from '../_b/tint';
 import '../_b/b.css';
 
+import { PageTitle } from '../_a/PageTitle';
 export const dynamic = 'force-dynamic';
 
 type Row = { conversation_id: string; listing_title: string; listing_status: string; other_name: string | null; last_body: string | null; last_kind: string | null; last_at: string; unread: number; other_avatar?: string | null; listing_photo?: string | null; i_am_seller?: boolean };
@@ -58,7 +59,7 @@ export default async function AppInbox({ searchParams }: { searchParams: Promise
   const tabs = [{ k: 'tabAll', href: '/app/inbox', on: !filter }, { k: 'tabBuy', href: '/app/inbox?f=buy', on: filter === 'buy' }, { k: 'tabSell', href: '/app/inbox?f=sell', on: filter === 'sell' }];
   return (
     <>
-      <div className="view scroll">
+      <div className="view scroll"><PageTitle title={tb('messages')} />
         <header className="top"><h2 className="disp" style={{ paddingLeft: 6 }}>{tb('messages')}</h2></header>
         <div className="tabs" role="tablist" style={{ marginTop: 12, marginBottom: 8 }}>
           {tabs.map((x) => <Link key={x.k} role="tab" aria-selected={x.on} className={x.on ? 'on' : ''} href={x.href}>{t(x.k)}</Link>)}

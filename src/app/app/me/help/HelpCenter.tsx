@@ -24,7 +24,7 @@ export function HelpCenter({ items, email }: { items: { h: string; p: string }[]
         const on = open === it.i || Boolean(needle);
         return (
           <div key={it.i} className="box" data-testid="faq">
-            <button type="button" aria-expanded={on} onClick={() => setOpen(open === it.i ? null : it.i)} style={{ all: 'unset', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, width: '100%', boxSizing: 'border-box' }}>
+            <button type="button" aria-expanded={on} onClick={() => setOpen(open === it.i ? null : it.i)} style={{ all: 'unset', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, width: '100%', minHeight: 44, boxSizing: 'border-box' }}>
               <b style={{ flex: 1 }}>{it.h}</b><span style={{ transform: on ? 'rotate(180deg)' : 'none', transition: 'transform .15s' }}><Ico name="chevd" size={20} /></span>
             </button>
             {on && <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.5 }}>{it.p}</p>}

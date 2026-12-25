@@ -42,6 +42,8 @@ test('app: welcome, sign-in, edit form, posted, delivery, shop', async ({ browse
   await expect(p.getByTestId('waitlist-join')).toContainText('Notify me');
   await p.goto('/app/shop/edit');
   await expect(p.locator('#sn')).toBeVisible();
+  // the seller is already onboarded (setup sends them on); the buyer in the fake database is not
+  await ctx.addCookies([{ name: 'sb-127-auth-token', value: cookie('b0000000-0000-0000-0000-00000000000b'), url: BASE }]);
   await p.goto('/app/setup');
   await expect(p.locator('#name')).toBeVisible();
   expect(errors).toEqual([]);

@@ -4,11 +4,13 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { Icon, type IconName } from '@/components/Icon';
+import { PageTitle } from '../_a/PageTitle';
 import { LogoMark } from '@/components/Logo';
 import { LocationPicker, placeText, type PickedPlace } from '@/components/LocationPicker';
 
 export function DeliverySoon({ userId, joined, title }: { userId: string | null; joined: boolean; title: string }) {
   const t = useTranslations('appSell');
+  const tc = useTranslations('common');
   const router = useRouter();
   const [on, setOn] = useState(joined);
   const [place, setPlace] = useState<PickedPlace | null>(null);
@@ -37,8 +39,8 @@ export function DeliverySoon({ userId, joined, title }: { userId: string | null;
   };
   const rows: [IconName, string][] = [['chat', t('delChat')], ['pin', t('delMeet')], ['truck', t('delSoon')]];
   return (
-    <div className="view scroll dl">
-      <header style={{ padding: '14px 16px' }}><button type="button" className="ib" aria-label="Back" onClick={() => (window.history.length > 1 ? router.back() : router.push('/app'))}><Icon name="back" size={22} /></button></header>
+    <div className="view scroll dl"><PageTitle title={title.replace(/\n/g, ' ')} />
+      <header style={{ padding: '14px 16px' }}><button type="button" className="ib" aria-label={tc('back')} onClick={() => (window.history.length > 1 ? router.back() : router.push('/app'))}><Icon name="back" size={22} /></button></header>
       <div className="dl-body">
         <div style={{ position: 'relative', width: 220, height: 200, marginTop: 10 }}>
           <span style={{ position: 'absolute', inset: 0, borderRadius: '50%', background: 'radial-gradient(circle,rgba(0,194,168,.35),transparent 70%)' }} />

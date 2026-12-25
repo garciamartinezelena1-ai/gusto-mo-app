@@ -15,6 +15,7 @@ import { filterCount, href, parseSP } from './params';
 import { searchProducts, searchShops } from './query';
 import '../_a/a.css';
 
+import { PageTitle } from '../_a/PageTitle';
 export const dynamic = 'force-dynamic';
 
 async function load(db: Db | null) {
@@ -76,7 +77,7 @@ export default async function AppSearch({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+      <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}><PageTitle title={ta('navSearch')} />
         <SearchHead sp={sp} deep={deep} barangays={meta.barangays} />
         <div className="a-band">
           <div className="tabs" style={{ margin: '0 16px 10px' }} role="tablist">

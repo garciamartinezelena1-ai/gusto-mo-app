@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import cats from '@/data/categories.json';
 import type { ListingCard } from '@/lib/listings';
 import { Icon, type IconName } from '@/components/Icon';
@@ -7,8 +8,9 @@ export const appPrice = (n: number) => `₱${Math.round(n / 100).toLocaleString(
 
 /** Listing card of the app (photo or category colour, price, title, place). */
 export function AppCard({ it, plan }: { it: ListingCard; plan?: 'plus' | 'business' | null }) {
+  const ta = useTranslations('appSearch');
   const c = cats.find((x) => x.id === it.category_id);
-  const off = it.status === 'sold' ? 'SOLD' : it.status === 'reserved' ? 'RESERVED' : null;
+  const off = it.status === 'sold' ? ta('sold') : it.status === 'reserved' ? ta('reserved') : null;
   return (
     <Link href={`/app/listing/${it.id}`} className="card">
       {off && <span className={`tag${it.status === 'sold' ? ' sold' : ''}`}>{off}</span>}

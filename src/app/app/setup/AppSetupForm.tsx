@@ -11,9 +11,11 @@ import { Icon } from '@/components/Icon';
 import { reencode } from '@/lib/image';
 import { LocationPicker, placeText, type PickedPlace } from '@/components/LocationPicker';
 
+import { PageTitle } from '../_a/PageTitle';
 export function AppSetupForm({ initialName, userId }: { initialName: string; userId: string }) {
   const t = useTranslations('setup');
   const a = useTranslations('appSell');
+  const tau = useTranslations('appAudit');
   const tl2 = useTranslations('languages');
   const locale = useLocale();
   const router = useRouter();
@@ -58,7 +60,7 @@ export function AppSetupForm({ initialName, userId }: { initialName: string; use
       ...(avatar_path ? { avatar_path } : {}),
     }).eq('id', userId);
     setBusy(false);
-    if (error) return setErr(t('error'));
+    if (error) return setErr(error.message?.includes('prohibited_item') ? tau('prohibitedText') : t('error'));
     const next = new URLSearchParams(location.search).get('next');
     router.replace(safeNext(next));
     router.refresh();
@@ -67,6 +69,7 @@ export function AppSetupForm({ initialName, userId }: { initialName: string; use
 
   return (
     <>
+      <PageTitle title={a('profileTitle')} />
       <header className="top"><h2 className="disp">{a('profileTitle')}</h2></header>
       <div style={{ padding: '20px 24px 24px', display: 'flex', flexDirection: 'column', gap: 18 }}>
         <label style={{ alignSelf: 'center', width: 110, height: 110, borderRadius: '50%', border: '2px dashed var(--p)', background: '#EFFBF8', color: 'var(--b)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, fontWeight: 700, fontSize: 12, overflow: 'hidden', cursor: 'pointer', position: 'relative' }}>

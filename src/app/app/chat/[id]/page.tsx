@@ -21,8 +21,8 @@ export default async function AppChat({ params }: { params: Promise<{ id: string
     supabase.from('listings').select('id,title,price_centavos,status,seller_id,sold_to,listing_photos(path,position)').eq('id', conv.listing_id).maybeSingle(),
     supabase.from('profiles').select('display_name,avatar_path,town_id').eq('id', otherId).maybeSingle(),
     supabase.from('messages').select('*').eq('conversation_id', id).order('created_at', { ascending: false }).limit(300),
-    supabase.from('offers').select('*').eq('conversation_id', id).order('created_at', { ascending: true }),
-    supabase.from('meetups').select('*').eq('conversation_id', id).order('created_at', { ascending: true }),
+    supabase.from('offers').select('*').eq('conversation_id', id).order('created_at', { ascending: true }).limit(200),
+    supabase.from('meetups').select('*').eq('conversation_id', id).order('created_at', { ascending: true }).limit(200),
   ]);
   const l = listingRes.data;
   if (!l) notFound();

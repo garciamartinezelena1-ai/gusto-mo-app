@@ -13,6 +13,7 @@ import { CARD_SELECT, boostedSet, favsOf, plansOf, toCard, type Db } from '../..
 import { LEVEL_ICON, VerifiedMark, XIcon } from '../../_a/icons';
 import '../../_a/a.css';
 
+import { PageTitle } from '../../_a/PageTitle';
 export const dynamic = 'force-dynamic';
 
 export default async function AppProfile({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> }) {
@@ -66,7 +67,7 @@ export default async function AppProfile({ params, searchParams }: { params: Pro
     // "My public profile" (prototype `myPublic`): how buyers see me.
     return (
       <>
-        <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+        <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}><PageTitle title={p.display_name ?? t('unnamed')} />
           <header className="top">
             <Link href="/app/me" className="ib" aria-label={tx('back')}><Icon name="back" size={22} /></Link>
             <h2 className="disp">{tx('myProfile')}</h2>
@@ -97,7 +98,7 @@ export default async function AppProfile({ params, searchParams }: { params: Pro
 
   return (
     <>
-      <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+      <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}><PageTitle title={p.display_name ?? t('unnamed')} />
         <header className="top">
           <Link href="/app/search" className="ib" aria-label={tx('back')} id="seller-back"><Icon name="back" size={22} /></Link>
           <h2 className="disp" />

@@ -10,6 +10,7 @@ import { Ico } from '../_b/Ico';
 import { IntroAgain, LogoutButton, MeTabs, Row, VacationRow } from '../_b/MeBits';
 import '../_b/b.css';
 
+import { PageTitle } from '../_a/PageTitle';
 export const dynamic = 'force-dynamic';
 
 export default async function AppMe() {
@@ -64,7 +65,7 @@ export default async function AppMe() {
   const name = profile?.display_name ?? t('unnamed');
   return (
     <>
-      <div className="view scroll">
+      <div className="view scroll"><PageTitle title={t('title')} />
         {signedIn ? (
           <>
             <div className="gm-hero" style={{ background: 'linear-gradient(170deg,#00C2A8,#00957F)', padding: '62px 20px 60px', color: '#fff', display: 'flex', alignItems: 'center', gap: 14, position: 'relative' }}>

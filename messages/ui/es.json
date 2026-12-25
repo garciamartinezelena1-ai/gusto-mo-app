@@ -1578,5 +1578,9 @@
     "delErr": "No se pudo guardar. Inténtalo más tarde.",
     "delLeave": "Salir de la lista de espera",
     "delPlace": "Tu zona"
+  },
+  "appAudit": {
+    "quickReplies": "Respuestas rápidas",
+    "prohibitedText": "Tu texto contiene palabras que no están permitidas en Gusto Mo. Cámbialo e inténtalo de nuevo."
   }
 }

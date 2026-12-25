@@ -13,6 +13,7 @@ import { AppSheet as Sheet } from '../../AppSheet';
 import { SafetyMenu } from '@/components/SafetyMenu';
 import { formatPeso } from '@/lib/money';
 import { reencode } from '@/lib/image';
+import { PageTitle } from '../../_a/PageTitle';
 import {
   QUICK_REPLIES, discountPercent, effectiveStatus, isOpenForChat, mergeById, offerActions, parsePesos,
   type Meetup, type Message, type Offer, type Role,
@@ -32,6 +33,20 @@ export function AppChatRoom(props: {
   const { me, convId, role, otherName } = props;
   const t = useTranslations('chat');
   const tb = useTranslations('appMe');
+  const ta = useTranslations('appAudit');
+  const rootRef = useRef<HTMLDivElement>(null);
+  // On-screen keyboard: lift the composer above it (the page itself never resizes inside the fixed app shell).
+  useEffect(() => {
+    const vv = window.visualViewport; const el = rootRef.current;
+    if (!vv || !el) return;
+    const fit = () => {
+      const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      el.style.setProperty('--kb', `${kb}px`); el.classList.toggle('kb', kb > 80);
+      if (kb > 80) window.requestAnimationFrame(() => document.querySelector('.achat .msgs')?.lastElementChild?.scrollIntoView({ block: 'end' }));
+    };
+    vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+    return () => { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); };
+  }, []);
   const fmt = useFormatter();
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
@@ -52,8 +67,8 @@ export function AppChatRoom(props: {
   const refresh = useCallback(async () => {
     const [m, o, mt, l] = await Promise.all([
       supabase.from('messages').select('*').eq('conversation_id', convId).order('created_at', { ascending: false }).limit(300),
-      supabase.from('offers').select('*').eq('conversation_id', convId).order('created_at', { ascending: true }),
-      supabase.from('meetups').select('*').eq('conversation_id', convId).order('created_at', { ascending: true }),
+      supabase.from('offers').select('*').eq('conversation_id', convId).order('created_at', { ascending: true }).limit(200),
+      supabase.from('meetups').select('*').eq('conversation_id', convId).order('created_at', { ascending: true }).limit(200),
       supabase.from('listings').select('id,title,price_centavos,status,seller_id,sold_to').eq('id', props.listing.id).maybeSingle(),
     ]);
     if (m.data) setMessages((cur) => mergeById(cur, m.data as Message[]));
@@ -150,7 +165,8 @@ export function AppChatRoom(props: {
   const stCls = listing.status === 'sold' ? 'failed' : listing.status === 'reserved' ? 'pending' : 'paid';
   const sellerIsMe = role === 'seller';
   return (
-    <div className="achat">
+    <div className="achat" ref={rootRef}>
+      <PageTitle title={otherName || props.listing.title} />
       <header className="top">
         <button type="button" className="ib" aria-label={tb('back')} onClick={() => (window.history.length > 1 ? router.back() : router.push('/app/inbox'))}><Icon name="back" size={22} /></button>
         <Link href={`/app/u/${props.otherId}`} className="chead" aria-label={t('viewProfile')}>
@@ -169,7 +185,7 @@ export function AppChatRoom(props: {
         <Link href={`/app/listing/${listing.id}`} className="ctx" style={{ flex: 1, margin: 0, minWidth: 0 }}>
           <span style={{ width: 46, height: 46, borderRadius: 10, overflow: 'hidden', flexShrink: 0, background: '#DCE6E3', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {listing.photo ? <img src={listing.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Icon name="list" size={22} />}
+            {listing.photo ? <img src={listing.photo} alt="" width={44} height={44} decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Icon name="list" size={22} />}
           </span>
           <span style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
             <span className="ell" style={{ fontSize: 13 }}>{listing.title}</span>
@@ -205,7 +221,7 @@ export function AppChatRoom(props: {
       {err && <p className="error" role="alert" style={{ padding: '4px 14px' }}>{err}</p>}
       {open ? (
         <>
-          <div className="row quick" aria-label="Quick replies" style={{ paddingBottom: 8 }}>
+          <div className="row quick" aria-label={ta('quickReplies')} style={{ paddingBottom: 8 }}>
             <button type="button" className="chip sel" onClick={() => setSheet('meetup')}><Ico name="cal" size={16} />{t('meetup')}</button>
             {sellerIsMe && <button type="button" className="chip sel" onClick={() => setSheet('sold')}><Ico name="check" size={16} />{t('markSold')}</button>}
             {sellerIsMe && <button type="button" className="chip" disabled={reserving} onClick={toggleReserve}>{listing.status === 'reserved' ? t('unreserve') : t('reserve')}</button>}
@@ -283,7 +299,7 @@ function OfferCard({ offer, me, t, tb, price, listing, buyerName, when, onAccept
       <div className="oh">
         <span style={{ width: 40, height: 40, borderRadius: 10, overflow: 'hidden', flexShrink: 0, background: '#DCE6E3' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {listing.photo && <img src={listing.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+          {listing.photo && <img src={listing.photo} alt="" width={44} height={44} decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
         </span>
         <span style={{ flex: 1, minWidth: 0 }}><span className="ell" style={{ fontSize: 12, display: 'block' }}>{listing.title}</span><s className="muted" style={{ fontSize: 12 }}>{price(offer.original_price_centavos)}</s></span>
         <span className={`stt ${STT[status] ?? 'refunded'}`}>{soldOut ? t('status.sold') : tb(`offerSt.${status}`)}</span>
@@ -352,7 +368,7 @@ function AmountSheet({ open, counter, listing, base, t, tb, price, onClose, onSu
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <span style={{ width: 52, height: 52, borderRadius: 12, overflow: 'hidden', flexShrink: 0, background: '#DCE6E3' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {listing.photo && <img src={listing.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+            {listing.photo && <img src={listing.photo} alt="" width={44} height={44} decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
           </span>
           <span style={{ flex: 1, minWidth: 0 }}><b className="ell" style={{ fontSize: 14, display: 'block' }}>{listing.title}</b><span className="muted" style={{ fontSize: 13 }}>{tb('priceLabel')} <b style={{ color: 'var(--t)' }}>{price(listingPrice)}</b></span></span>
         </div>
@@ -428,7 +444,7 @@ function ChatImage({ path, alt }: { path: string; alt: string }) {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt={alt} onClick={() => setBig(true)} style={{ display: 'block', maxWidth: 220, maxHeight: 280, borderRadius: 10, cursor: 'zoom-in' }} />
+      <img src={url} alt={alt} loading="lazy" decoding="async" onClick={() => setBig(true)} style={{ display: 'block', maxWidth: 220, maxHeight: 280, borderRadius: 10, cursor: 'zoom-in' }} />
       {big && (
         <div onClick={() => setBig(false)} role="dialog" aria-label={alt} style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(0,0,0,.85)', display: 'grid', placeItems: 'center', cursor: 'zoom-out' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

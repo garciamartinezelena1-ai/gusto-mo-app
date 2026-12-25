@@ -10,6 +10,7 @@ import { Icon, type IconName } from '@/components/Icon';
 import { AppSheet } from '../AppSheet';
 import { XIcon } from '../_a/icons';
 
+import { PageTitle } from '../_a/PageTitle';
 type Row = { id: string; title: string; price: number; was: number | null; photo: string | null; town: string | null; place: string | null; cat: string };
 // Only the TOWN of a listing is ever stored (privacy), so products are grouped on their town's centre.
 const TOWNS = [
@@ -95,6 +96,7 @@ export function AppMap({ items, error, initialCat, initialTown }: { items: Row[]
 
   return (
     <div className="view" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+      <PageTitle title={tx('mapTitle')} />
       <header className="top">
         <button type="button" className="ib" aria-label={tx('back')} onClick={() => (window.history.length > 1 ? router.back() : router.push('/app'))}><Icon name="back" size={22} /></button>
         <h2 className="disp">{tx('mapTitle')}</h2>

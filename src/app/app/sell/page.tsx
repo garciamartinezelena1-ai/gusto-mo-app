@@ -5,6 +5,7 @@ import { AppSellForm } from './AppSellForm';
 import { AppConfirmEmail } from './AppConfirmEmail';
 import { TopBar } from '../TopBar';
 import { AppNav } from '../AppNav';
+import './sell.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,5 +24,6 @@ export default async function AppSell() {
   if (!user) return (<><div className="view scroll"><TopBar title={t('title')} /><div className="empty"><p>{t('signInNeeded')}</p><Link href="/app/signin?next=/app/sell" className="btn" style={{ marginTop: 12 }}>{t('signInGo')}</Link></div></div>{nav}</>);
   if (!onboarded) return (<><div className="view scroll"><TopBar title={t('title')} /><div className="empty"><p>{t('setupFirst')}</p><Link href="/setup" className="btn" style={{ marginTop: 12 }}>{t('setupGo')}</Link></div></div>{nav}</>);
   if (!emailOk) return (<><div className="view scroll"><TopBar title={t('title')} /><AppConfirmEmail email={email} /></div>{nav}</>);
-  return (<><div className="view scroll"><TopBar title="" back="/app" /><AppSellForm userId={user.id} /></div></>);
+  const ta2 = await getTranslations('appSell');
+  return (<div className="view scroll sell-view"><TopBar title={ta2('sellTitle')} back="/app" /><AppSellForm userId={user.id} /></div>);
 }

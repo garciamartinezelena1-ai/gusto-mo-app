@@ -6,7 +6,9 @@ import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { toCentavos } from '@/lib/money';
 import { isNative, pickPhotos, takePhoto } from '@/lib/native';
-import { Icon } from '@/components/Icon';
+import { Icon, type IconName } from '@/components/Icon';
+import { AppCard } from '../AppCard';
+import './sell.css';
 import { LocationPicker, placeText, type PickedPlace } from '@/components/LocationPicker';
 import cats from '@/data/categories.json';
 
@@ -29,6 +31,7 @@ export type EditInitial = {
 
 export function AppSellForm({ userId, initial }: { userId: string; initial?: EditInitial }) {
   const t = useTranslations('sell');
+  const a = useTranslations('appSell');
   const tc = useTranslations('categories');
   const ts = useTranslations('subcategories');
   const ts2 = useTranslations('safety');
@@ -111,7 +114,8 @@ export function AppSellForm({ userId, initial }: { userId: string; initial?: Edi
         setBusy(false); return setErr(t('photoFail'));
       }
       fetch('/api/revalidate', { method: 'POST' }).catch(() => {}); // refresh the cached public feed
-      router.replace(`/app/listing/${id}`); router.refresh();
+      if (initial) router.replace(`/app/listing/${id}`); else router.replace(`/app/sell/posted?id=${id}`);
+      router.refresh();
     } catch {
       setBusy(false); setErr(t('error'));
       if (created) router.replace(`/app/listing/${id}/edit`); // the listing exists: finish it there instead of creating a duplicate
@@ -121,70 +125,82 @@ export function AppSellForm({ userId, initial }: { userId: string; initial?: Edi
   // Live preview of the card as buyers will see it. Local object URLs only; revoked when the photo changes.
   const urls = useMemo(() => files.map((f) => URL.createObjectURL(f)), [files]);
   useEffect(() => () => urls.forEach((u) => URL.revokeObjectURL(u)), [urls]);
+  const cover = kept[0]?.url ?? urls[0] ?? null;
+  const total = files.length + kept.length;
+  const addFiles = (fs: File[]) => setFiles((cur) => [...cur, ...fs].slice(0, 10 - kept.length));
+  const Toggle = ({ k, v, set, tt, ss }: { k: string; v: boolean; set: (b: boolean) => void; tt: string; ss: string }) => (
+    <button type="button" data-testid={`tg-${k}`} className="box sell-tg" role="switch" aria-checked={v} onClick={() => set(!v)}>
+      <span style={{ flex: 1, fontSize: 14 }}><b>{tt}</b><br /><span className="muted" style={{ fontSize: 12 }}>{ss}</span></span>
+      <span className={`toggle ${v ? 'on' : ''}`}><i /></span>
+    </button>);
 
   return (
-    <div style={{ padding: 16 }}>
-    <h1 className="disp" style={{ fontSize: 24, margin: '4px 0 14px' }}>{editing ? t('editTitle') : t('title')}</h1>
-    <div className="box" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      <div className="field">
-        <label>{t('photos')}</label>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {kept.map((p) => (
-            <button key={p.path} type="button" className="icon-btn" data-testid="kept-photo" style={{ background: `var(--bg-bot) center/cover url(${p.url})`, border: '1px solid var(--line)', width: 64, height: 64 }}
-              onClick={() => setKept(kept.filter((k) => k.path !== p.path))} aria-label={t('removePhoto')}><Icon name="x" /></button>
-          ))}
-          {files.map((f, i) => (
-            <button key={`${f.name}-${f.size}-${i}`} type="button" className="icon-btn" data-testid="new-photo" style={{ background: `var(--bg-bot) center/cover url(${urls[i] ?? ''})`, border: '1px solid var(--line)', width: 64, height: 64, color: '#fff' }}
-              onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={`${t('removePhoto')} ${i + 1}`}><span style={{ background: 'rgba(0,0,0,.55)', borderRadius: 10, display: 'grid', placeItems: 'center', width: 22, height: 22 }}><Icon name="x" size={14} /></span></button>
-          ))}
-          {files.length + kept.length < 10 && (isNative() ? (
+    <>
+    <div className="sell-body">
+      <div>
+        <div className="sell-head"><b>{a('photos')}</b><span className="muted">{a('photoCount', { n: total, max: 10 })}</span></div>
+        <div className="sell-photos">
+          {total < 10 && (isNative() ? (
             <>
-              <button type="button" className="chip" style={{ minHeight: 64 }} onClick={async () => { const f = await takePhoto(); if (f) setFiles((cur) => [...cur, f].slice(0, 10 - kept.length)); }}>
-                <Icon name="cam" size={20} />{t('camera')}</button>
-              <button type="button" className="chip" style={{ minHeight: 64 }} onClick={async () => { const fs = await pickPhotos(10 - files.length - kept.length); if (fs.length) setFiles((cur) => [...cur, ...fs].slice(0, 10 - kept.length)); }}>
-                <Icon name="plus" size={20} />{t('gallery')}</button>
+              <button type="button" className="sell-add" onClick={async () => { const f = await takePhoto(); if (f) addFiles([f]); }}><Icon name="cam" size={24} />{t('camera')}</button>
+              <button type="button" className="sell-add" onClick={async () => { const fs = await pickPhotos(10 - total); if (fs.length) addFiles(fs); }}><Icon name="plus" size={24} />{t('gallery')}</button>
             </>
           ) : (
-            <label className="chip" style={{ minHeight: 64, cursor: 'pointer' }}>
-              <Icon name="cam" size={20} />{t('addPhotos')}
-              <input type="file" accept="image/*" multiple style={{ display: 'none' }}
-                onChange={(e) => setFiles([...files, ...Array.from(e.target.files ?? [])].slice(0, 10 - kept.length))} />
-            </label>
+            <label className="sell-add"><Icon name="cam" size={24} />{a('add')}
+              <input type="file" accept="image/*" multiple hidden onChange={(e) => { addFiles(Array.from(e.target.files ?? [])); e.target.value = ''; }} /></label>
           ))}
+          {kept.map((p, i) => (
+            <div key={p.path} className="sell-ph" data-testid="kept-photo" style={{ background: `var(--bg) center/cover url(${p.url})` }}>
+              {i === 0 && <span className="tag" style={{ left: 4, top: 'auto', bottom: 4, fontSize: 9 }}>{a('cover')}</span>}
+              <button type="button" className="sell-x" onClick={() => setKept(kept.filter((k) => k.path !== p.path))} aria-label={t('removePhoto')}><Icon name="x" size={14} stroke={2.5} /></button>
+            </div>))}
+          {files.map((f, i) => (
+            <div key={`${f.name}-${f.size}-${i}`} className="sell-ph" data-testid="new-photo" style={{ background: `var(--bg) center/cover url(${urls[i] ?? ''})` }}>
+              {kept.length === 0 && i === 0 && <span className="tag" style={{ left: 4, top: 'auto', bottom: 4, fontSize: 9 }}>{a('cover')}</span>}
+              <button type="button" className="sell-x" onClick={() => setFiles(files.filter((_, j) => j !== i))} aria-label={`${t('removePhoto')} ${i + 1}`}><Icon name="x" size={14} stroke={2.5} /></button>
+            </div>))}
         </div>
+        <p className="muted" style={{ fontSize: 12, margin: '8px 0 0' }}>{a('tip')}</p>
       </div>
-      <div className="field"><label htmlFor="t">{t('itemTitle')}</label><input id="t"  maxLength={100} value={title} placeholder={t('itemTitlePh')} onChange={(e) => setTitle(e.target.value)} /></div>
-      <div className="field"><label htmlFor="d">{t('description')}</label><textarea id="d"  rows={4} maxLength={2000} value={desc} placeholder={t('descriptionPh')} onChange={(e) => setDesc(e.target.value)} /></div>
-      <div className="field"><label htmlFor="p">{t('price')}</label><input id="p"  inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value.replace(/[^\d.]/g, ''))} aria-describedby="pmax" /><span id="pmax" className="muted" style={{fontSize:12}}>≤ ₱10,000,000</span></div>
-      <div className="field"><label htmlFor="c">{t('category')}</label>
-        <select id="c"  value={cat} onChange={(e) => { setCat(e.target.value); setSub(''); }}>
-          <option value="">{t('pick')}</option>{cats.map((c) => <option key={c.id} value={c.id}>{tc(c.id)}</option>)}</select></div>
-      {cat && <div className="field"><label htmlFor="s">{t('subcategory')}</label>
-        <select id="s"  value={sub} onChange={(e) => setSub(e.target.value)}>
-          <option value="">{t('pick')}</option>{subs.map((s) => <option key={s} value={s}>{ts(`${cat}.${s}`)}</option>)}</select></div>}
-      <div className="field"><label>{t('condition')}</label>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {CONDITIONS.map((c) => <button key={c} type="button" className={`chip ${cond === c ? 'sel' : ''}`} aria-pressed={cond === c} onClick={() => setCond(c)}>{t(c)}</button>)}
-          <button type="button" className={`chip ${cond === '' ? 'sel' : ''}`} aria-pressed={cond === ''} onClick={() => setCond('')}>{t('noCondition')}</button>
-        </div></div>
-      <div className="field"><label htmlFor="pl">{t('place')}</label>
-        <button id="pl" type="button"  style={{ textAlign: 'left', display: 'flex', gap: 8, alignItems: 'center' }} onClick={() => setOpen(true)}>
-          <Icon name="pin" size={18} /><span style={{ flex: 1 }}>{place ? placeText(place) : t('pick')}</span></button></div>
-      {([['pickup', pickup, setPickup], ['delivery', delivery, setDelivery], ['lot', lot, setLot]] as const).map(([k, v, set]) => (
-        <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span>{t(k)}</span>
-          <button type="button" className={`toggle ${v ? 'on' : ''}`} role="switch" aria-checked={v} aria-label={t(k)} onClick={() => set(!v)}><i /></button></div>))}
-      <p className="muted" role="note">{ts2('prohibited')}</p>
-      {err && <p className="error" role="alert">{err}</p>}
+      <div className="field"><label htmlFor="t">{a('whatSell')}</label><input id="t" maxLength={100} value={title} placeholder={a('whatSellPh')} onChange={(e) => setTitle(e.target.value)} /></div>
+      <div className="field"><label>{a('category')}</label>
+        <div className="sell-chips">{cats.map((c) => (
+          <button key={c.id} type="button" className={`chip ${cat === c.id ? 'sel' : ''}`} aria-pressed={cat === c.id} onClick={() => { setCat(c.id); setSub(''); }}><Icon name={c.icon as IconName} size={16} />{tc(c.id)}</button>))}</div></div>
+      {cat && <div className="field"><label>{a('subcategory')}</label>
+        <div className="sell-chips">{subs.map((x) => (
+          <button key={x} type="button" className={`chip ${sub === x ? 'sel' : ''}`} aria-pressed={sub === x} onClick={() => setSub(x)}>{ts(`${cat}.${x}`)}</button>))}</div></div>}
+      <div className="field"><label htmlFor="p">{a('price')}</label>
+        <div style={{ position: 'relative' }}><span style={{ position: 'absolute', left: 14, top: 13, fontWeight: 700, fontSize: 17 }}>₱</span>
+          <input id="p" inputMode="decimal" placeholder="0" style={{ paddingLeft: 32 }} value={price} onChange={(e) => setPrice(e.target.value.replace(/[^\d.]/g, ''))} aria-describedby="pmax" /></div>
+        <span id="pmax" className="muted" style={{ fontSize: 12 }}>{a('priceMax')}</span></div>
+      <div className="field"><label>{a('condition')}</label>
+        <div className="sell-chips">{CONDITIONS.map((c) => <button key={c} type="button" className={`chip ${cond === c ? 'sel' : ''}`} aria-pressed={cond === c} onClick={() => setCond(cond === c ? '' : c)}>{t(c)}</button>)}</div></div>
+      <div className="field"><label htmlFor="d">{a('description')}</label><textarea id="d" rows={4} maxLength={2000} value={desc} placeholder={a('descPh')} onChange={(e) => setDesc(e.target.value)} /></div>
+      <div className="field"><label htmlFor="pl">{a('meetup')}</label>
+        <button id="pl" type="button" className="sell-sel" onClick={() => setOpen(true)}>
+          <Icon name="pin" size={18} /><span style={{ flex: 1, color: place ? 'var(--t)' : 'var(--m)' }}>{place ? placeText(place) : a('meetupPh')}</span><Icon name="down" size={18} /></button></div>
+      <Toggle k="pickup" v={pickup} set={setPickup} tt={a('pickupT')} ss={a('pickupS')} />
+      <Toggle k="delivery" v={delivery} set={setDelivery} tt={a('delivT')} ss={a('delivS')} />
+      <Toggle k="lot" v={lot} set={setLot} tt={a('lotT')} ss={a('lotS')} />
+      <div className="box" style={{ display: 'flex', alignItems: 'center', gap: 12, borderStyle: 'dashed', opacity: 0.8 }}>
+        <Icon name="truck" size={24} /><span style={{ flex: 1, fontSize: 14 }}><b>{a('gmDelT')}</b><br /><span className="muted" style={{ fontSize: 12 }}>{a('gmDelS')}</span></span><span className="soon">{a('soon')}</span></div>
+      {(title.trim() || cover) && (
+        <div className="field" data-testid="sell-preview"><label>{a('preview')}</label>
+          <div style={{ width: 200, pointerEvents: 'none' }} aria-hidden>
+            <AppCard it={{ id: 'preview', title: title.trim() || '…', price_centavos: toCentavos(Number.isFinite(pesos) ? pesos : 0), status: 'available', category_id: cat, created_at: '', town: place?.town ?? null, place: place ? placeText(place) : null, photo: cover }} />
+          </div>
+          <span className="muted" style={{ fontSize: 12 }}>{a('previewNote')}</span></div>)}
+      <p className="muted" role="note" style={{ fontSize: 12, margin: 0 }}>{ts2('prohibited')}</p>
       {!initial && (
-        <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14, lineHeight: 1.45 }}>
-          <input type="checkbox" data-testid="attest" checked={attest} onChange={(e) => { setAttest(e.target.checked); setErr(''); }} style={{ width: 20, height: 20, marginTop: 2, flex: '0 0 auto' }} />
+        <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 13, lineHeight: 1.45 }}>
+          <input type="checkbox" data-testid="attest" checked={attest} onChange={(e) => { setAttest(e.target.checked); setErr(''); }} style={{ width: 20, height: 20, minHeight: 0, marginTop: 2, flex: '0 0 auto', padding: 0 }} />
           <span>{t('attest')} <Link href="/prohibited" target="_blank">{t('attestLink')}</Link></span>
         </label>
       )}
-      <button className="btn" style={{ height: 54, fontSize: 16 }} disabled={busy} onClick={submit}>{busy ? (editing ? t('saving') : t('posting')) : (editing ? t('save') : t('post'))}</button>
-      <LocationPicker open={open} onClose={() => setOpen(false)} onPick={setPlace} />
+      {err && <p className="error" role="alert">{err}</p>}
     </div>
-    </div>
+    <div className="sell-bar"><button className="btn" disabled={busy} onClick={submit}>{busy ? (editing ? a('saving') : a('posting')) : (editing ? a('save') : a('post'))}</button></div>
+    <LocationPicker open={open} onClose={() => setOpen(false)} onPick={setPlace} />
+    </>
   );
 }

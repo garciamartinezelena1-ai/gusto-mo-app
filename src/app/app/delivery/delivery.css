@@ -1,0 +1,4 @@
+.ga .dl{min-height:100%;background:var(--t);color:#fff;display:flex;flex-direction:column;padding-bottom:0}
+.ga .dl .dl-body{padding:0 26px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.ga .dl .field label{color:#fff!important}
+.ga .dl .ib{color:#fff}

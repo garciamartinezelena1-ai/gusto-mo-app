@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { createClient, hasSupabase } from '@/lib/supabase/client';
 import { parseIdentifier, type Identifier } from '@/lib/identifier';
 import { OtpBoxes } from '@/components/OtpBoxes';
-import { OAUTH_REDIRECT, isNative } from '@/lib/native';
+import { isNative } from '@/lib/native';
 
 type Step = 'id' | 'code' | 'confirm' | 'reset';
 type Mode = 'password' | 'link';
@@ -109,7 +109,7 @@ export function SignInForm({ next = '/', linkFailed = false }: { next?: string; 
     const supabase = createClient();
     if (isNative()) {
       // Google blocks OAuth inside embedded WebViews: open the system browser and come back through the deep link.
-      const { data, error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: OAUTH_REDIRECT, skipBrowserRedirect: true } });
+      const { data, error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/auth/callback?native=1`, skipBrowserRedirect: true } });
       if (error || !data.url) return setErr(t('error'));
       const { Browser } = await import('@capacitor/browser');
       await Browser.open({ url: data.url });

@@ -67,7 +67,7 @@ export default async function AppInbox({ searchParams }: { searchParams: Promise
           {tabs.map((x) => <Link key={x.k} role="tab" aria-selected={x.on} className={x.on ? 'on' : ''} href={x.href}>{t(x.k)}</Link>)}
         </div>
         {!signedIn ? (
-          <div className="empty"><Icon name="chat" size={44} stroke={1.5} /><p>{t('signInText')}</p><Link href="/app/signin?next=/app/inbox" className="btn gm-cta" style={{ marginTop: 12 }}>{t('contactSignIn')}</Link></div>
+          <div className="empty"><Icon name="chat" size={44} stroke={1.5} /><p>{t('signInText')}</p><Link href="/app/signin?next=/app/inbox" className="btn gm-cta" style={{ marginTop: 12 }}>{(await getTranslations('notifs'))('signInCta')}</Link></div>
         ) : shown.length === 0 ? (
           <div className="empty"><Icon name="chat" size={44} stroke={1.5} /><p><b>{t('inboxEmpty')}</b></p><p className="muted" style={{ fontSize: 13 }}>{t('inboxEmptyText')}</p></div>
         ) : shown.map((r) => {

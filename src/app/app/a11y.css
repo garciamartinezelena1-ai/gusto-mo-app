@@ -37,3 +37,8 @@
 @keyframes gsk{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.ga .sk{animation:none}}
 .ga .offline-bar{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;background:#12241F;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
+/* Dark mode: the whole screen is inverted and turned back to the same hues; photos, videos and the map are inverted again so they look normal. */
+.ga[data-theme=dark]{filter:invert(1) hue-rotate(180deg);background:#fff}
+.ga[data-theme=dark] img,.ga[data-theme=dark] video,.ga[data-theme=dark] canvas,.ga[data-theme=dark] .leaflet-container,.ga[data-theme=dark] .keep-colors,.ga[data-theme=dark] .a-catcard,.ga[data-theme=dark] .cat .i{filter:invert(1) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){.ga[data-theme=auto]{filter:invert(1) hue-rotate(180deg);background:#fff}
+.ga[data-theme=auto] img,.ga[data-theme=auto] video,.ga[data-theme=auto] canvas,.ga[data-theme=auto] .leaflet-container,.ga[data-theme=auto] .keep-colors,.ga[data-theme=auto] .a-catcard,.ga[data-theme=auto] .cat .i{filter:invert(1) hue-rotate(180deg)}}

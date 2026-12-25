@@ -1583,6 +1583,10 @@
     "quickReplies": "Respuestas rápidas",
     "prohibitedText": "Tu texto contiene palabras que no están permitidas en Gusto Mo. Cámbialo e inténtalo de nuevo.",
     "changeEmail": "Cambiar el correo",
-    "offline": "Sin conexión. Se muestra lo ya cargado."
+    "offline": "Sin conexión. Se muestra lo ya cargado.",
+    "appearance": "Apariencia",
+    "theme_light": "Claro",
+    "theme_dark": "Oscuro",
+    "theme_auto": "Como el móvil"
   }
 }

@@ -1583,6 +1583,10 @@
     "quickReplies": "Quick replies",
     "prohibitedText": "Your text has words that are not allowed on Gusto Mo. Please change it and try again.",
     "changeEmail": "Change email",
-    "offline": "No connection. Showing what is already loaded."
+    "offline": "No connection. Showing what is already loaded.",
+    "appearance": "Appearance",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_auto": "Same as phone"
   }
 }

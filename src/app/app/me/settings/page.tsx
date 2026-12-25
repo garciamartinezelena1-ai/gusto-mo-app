@@ -5,11 +5,14 @@ import { DeleteAccount } from '@/app/me/DeleteAccount';
 import { Ico } from "../../_b/Ico";
 import { LangRow, LogoutButton, Row, VacationRow } from '../../_b/MeBits';
 import '../../_b/b.css';
+import { cookies } from 'next/headers';
+import { ThemeRow } from '../../ThemeRow';
 
 export const dynamic = 'force-dynamic';
 
 /** Settings with real destinations only: profile, password, Island Break, blocked users, language, help, legal, admin (web). */
 export default async function AppSettings() {
+  const themeCookie = (await cookies()).get('gm_theme')?.value;
   const t = await getTranslations('appMe');
   const tm = await getTranslations('me');
   const ts = await getTranslations('safety');
@@ -41,6 +44,7 @@ export default async function AppSettings() {
       </>}
       {hd(t('hdPrefs'))}
       <LangRow />
+      <ThemeRow initial={(() => { const v = themeCookie; return v === 'dark' || v === 'auto' ? v : 'light'; })()} />
       {hd(t('hdHelp'))}
       <Row href="/app/me/help" icon="help" label={t('helpCenter')} />
       <Row href="/community" icon="shield" label={t('safetyTips')} />

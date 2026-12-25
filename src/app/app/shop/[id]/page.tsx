@@ -88,7 +88,7 @@ export default async function AppShop({ params }: { params: Promise<{ id: string
               </div>)}
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               {mine
-                ? <Link href="/shop/edit" className="btn">{t('edit')}</Link>
+                ? <Link href="/app/shop/edit" className="btn">{t('edit')}</Link>
                 : (<>
                   <FollowBtn shopId={id} following={Boolean(fol.data)} signedIn={!!user} variant="big" />
                   {items[0] && <MessageBtn listingId={items[0].id} signedIn={!!user} />}

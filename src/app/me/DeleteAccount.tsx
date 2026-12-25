@@ -20,7 +20,7 @@ export function DeleteAccount() {
     const { error } = await supabase.functions.invoke('delete-account', { method: 'POST' });
     if (error) { setBusy(false); return setErr(t('deleteError')); }
     await supabase.auth.signOut();
-    router.replace('/');
+    router.replace(window.location.pathname.startsWith('/app') ? '/app' : '/');
     router.refresh();
   };
 

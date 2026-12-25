@@ -5,7 +5,7 @@ import { Icon } from '@/components/Icon';
 
 export function IntroAgain({ label }: { label: string }) {
   return (
-    <button type="button" className="list-row" onClick={() => { document.cookie = 'gm_intro=; path=/; max-age=0'; window.location.assign('/welcome'); }}>
+    <button type="button" className="list-row" onClick={() => { document.cookie = 'gm_intro=; path=/; max-age=0'; window.location.assign(window.location.pathname.startsWith('/app') ? '/app/welcome' : '/welcome'); }}>
       <Icon name="play" size={20} /><span style={{ flex: 1 }}>{label}</span>
     </button>
   );

@@ -1,6 +1,7 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { isNative } from '@/lib/native';
 import { useFormatter, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { Sheet } from '@/components/Sheet';
@@ -13,6 +14,8 @@ const TABS: TabKey[] = ['active', 'paused', 'sold'];
 export function AppMyListings({ initial, limit }: { initial: MyListing[]; limit: number }) {
   const t = useTranslations('mine');
   const f = useFormatter();
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => setInApp(isNative()), []);
   const [list, setList] = useState(initial);
   const [tab, setTab] = useState<TabKey>('active');
   const [menu, setMenu] = useState<MyListing | null>(null);
@@ -68,7 +71,7 @@ export function AppMyListings({ initial, limit }: { initial: MyListing[]; limit:
         <div style={{ height: 6, borderRadius: 3, background: 'var(--bg-bot)', marginTop: 8, overflow: 'hidden' }}>
           <div style={{ width: `${u.percent}%`, height: '100%', background: 'var(--accent, currentColor)' }} />
         </div>
-        {u.atLimit && <p className="muted" style={{ margin: '8px 0 0' }}>{t('limitHint')} <Link href="/plans">{t('upgrade')}</Link></p>}
+        {u.atLimit && <p className="muted" style={{ margin: '8px 0 0' }}>{t('limitHint')} {!inApp && <Link href="/plans">{t('upgrade')}</Link>}</p>}
       </div>
 
       <div style={{ display: 'flex', gap: 8 }}>

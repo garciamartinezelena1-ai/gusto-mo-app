@@ -125,7 +125,7 @@ export default async function AppSearch({ searchParams }: { searchParams: Promis
                     <FollowBtn shopId={s.id} following={followSet.has(s.id)} signedIn={!!user} />
                   </div>);
               })}
-              <Link href="/shop/new" className="box" style={{ display: 'flex', gap: 12, alignItems: 'center', borderStyle: 'dashed' }}>
+              <Link href="/app/shop/new" className="box" style={{ display: 'flex', gap: 12, alignItems: 'center', borderStyle: 'dashed' }}>
                 <Icon name="store" size={22} />
                 <span style={{ flex: 1, fontSize: 13 }}><b>{t('haveBiz')}</b><br /><span className="muted">{t('makeShop')}</span></span>
               </Link>

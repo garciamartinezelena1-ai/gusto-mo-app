@@ -104,6 +104,7 @@ export default async function AppListing({ params }: { params: Promise<{ id: str
               <span className="soon">{ta('soon')}</span>
             </div>
             {!isOwner && <div className="box" style={{ display: 'flex', gap: 10, background: '#FFF6E5', borderColor: '#F5DFB0', color: '#6B4A00', fontSize: 13 }}><Icon name="shield" size={20} /><span>{tp('meet')}</span></div>}
+            {!isOwner && open && <p className="muted" style={{ margin: '4px 0 0', fontSize: 12 }}>{(await getTranslations('chat'))('howItWorks')}</p>}
             {!isOwner && <ReportRow listingId={id} sellerId={seller.id} sellerName={seller.display_name ?? ''} label={ta('reportListing')} />}
           </div>
           {similar.length > 0 && <><h3 className="sec disp">{tp('similar')}</h3><CardGrid items={similar} plans={Object.fromEntries(simPlans)} boosted={[...boosted]} favs={[...favs]} signedIn={!!user} /></>}

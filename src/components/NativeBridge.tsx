@@ -68,7 +68,7 @@ export function NativeBridge() {
       // (3) tapped notification opens its screen (only same-app relative links)
       const tapL = await PushNotifications.addListener('pushNotificationActionPerformed', (n) => {
         const link = (n.notification.data as { link?: string } | undefined)?.link;
-        if (link && link.startsWith('/') && !link.startsWith('//')) window.location.assign(link);
+        if (link && link.startsWith('/') && !link.startsWith('//')) window.location.assign(window.location.pathname.startsWith('/app') && /^\/(chat|listing|u|inbox|notifications|me)(\/|$)/.test(link) ? `/app${link}` : link);
       });
       cleanups.push(() => tapL.remove());
     })();

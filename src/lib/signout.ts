@@ -9,5 +9,5 @@ export async function signOutNow() {
   } catch { /* best effort */ }
   try { await db.auth.signOut({ scope: 'local' }); } catch { /* an expired session still has to leave this browser */ }
   // full page load (not a client-side navigation): clears the router cache
-  window.location.assign('/');
+  window.location.assign(window.location.pathname.startsWith('/app') ? '/app' : '/');
 }

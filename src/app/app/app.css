@@ -249,3 +249,5 @@
 .ga .plb{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:6px;background:#12241F;color:#fff;font:800 10px var(--font-nunito),sans-serif;letter-spacing:.06em;vertical-align:2px}
 .ga .spn{display:inline-flex;padding:2px 8px;border-radius:6px;background:#EEF4F2;color:#3E504C;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .ga .mini{all:unset;cursor:pointer;width:148px;flex-shrink:0;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:block}
+/* on a computer the app keeps a phone-sized column instead of stretching across the screen */
+@media (min-width:700px){.ga{inset:0 auto 0 50%;width:430px;margin-left:-215px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 20px 60px rgba(0,40,35,.18)}body:has(.ga){background:#E9EEEC}}

@@ -19,7 +19,7 @@ export function AppPasswordForm() {
     setBusy(false);
     if (error) return setErr(error.message.toLowerCase().includes('different') ? t('pwSame') : t('error'));
     setDone(true); setPw(''); setPw2('');
-    setTimeout(() => window.location.assign('/me'), 1200); // password changed: take them to their profile
+    setTimeout(() => window.location.assign('/app/me'), 1200); // password changed: take them to their profile
   };
   return (
     <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

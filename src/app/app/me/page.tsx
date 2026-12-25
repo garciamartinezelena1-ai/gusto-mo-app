@@ -91,7 +91,7 @@ export default async function AppMe() {
               <Link href="/app/me/following" className="stat" style={{ borderLeft: '1px solid var(--line)' }}><b>{follows}</b><span>{tb('statFollowing')}</span></Link>
             </div>
             {(shopId || canOpenShop) && (
-              <Link href={shopId ? `/app/shop/${shopId}` : '/shop/new'} style={{ margin: '14px 16px 0', borderRadius: 18, padding: 16, background: 'linear-gradient(120deg,#2F4DB8,#1F2D2A)', color: '#fff', display: 'flex', gap: 12, alignItems: 'center', textAlign: 'left' }}>
+              <Link href={shopId ? `/app/shop/${shopId}` : '/app/shop/new'} style={{ margin: '14px 16px 0', borderRadius: 18, padding: 16, background: 'linear-gradient(120deg,#2F4DB8,#1F2D2A)', color: '#fff', display: 'flex', gap: 12, alignItems: 'center', textAlign: 'left' }}>
                 <span style={{ width: 46, height: 46, borderRadius: 14, background: 'rgba(255,255,255,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Ico name="store" size={24} /></span>
                 <span style={{ flex: 1 }}><b style={{ fontSize: 15 }}>{shopId ? tsh('mine') : tb('bizTitle')}</b><br /><span style={{ fontSize: 12, color: '#D6DEFF' }}>{shopId ? tb('bizManage') : tb('bizCreate')}</span></span>
                 <Ico name="chev" size={18} />

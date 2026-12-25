@@ -26,7 +26,7 @@ export function SafetyMenu({ listingId, userId, userName, onBlocked }: { listing
   const close = () => { setView(null); setTarget(null); setReason(null); setDetails(''); setMsg(null); };
   const requireUser = async () => {
     const { data: { user } } = await createClient().auth.getUser();
-    if (!user) router.push('/signin');
+    if (!user) router.push(typeof window !== 'undefined' && window.location.pathname.startsWith('/app') ? `/app/signin?next=${encodeURIComponent(window.location.pathname)}` : '/signin');
     return user;
   };
   const start = (type: 'listing' | 'user', id: string) => { setTarget({ type, id }); setReason(null); setDetails(''); setMsg(null); setView('report'); };

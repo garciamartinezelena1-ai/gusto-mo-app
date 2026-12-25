@@ -42,7 +42,10 @@ test('app: welcome, sign-in, edit form, posted, delivery, shop', async ({ browse
   await expect(p.getByTestId('waitlist-join')).toContainText('Notify me');
   await p.goto('/app/shop/edit');
   await expect(p.locator('#sn')).toBeVisible();
-  await p.goto('/app/setup');
+  await p.goto('/app/setup'); // the seller already finished the profile: back to the app home
+  await expect(p).toHaveURL(/\/app$/);
+  await ctx.clearCookies(); await ctx.addCookies([{ name: 'gm_locale', value: 'en', url: BASE }, { name: 'sb-127-auth-token', value: cookie('b0000000-0000-0000-0000-00000000000b'), url: BASE }]);
+  await p.goto('/app/setup'); // the buyer has not: the form
   await expect(p.locator('#name')).toBeVisible();
   expect(errors).toEqual([]);
 });

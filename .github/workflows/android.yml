@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      GS: ${{ secrets.GOOGLE_SERVICES_JSON }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +24,9 @@ jobs:
       - run: npm run assets:native || echo "assets step skipped"
       - run: npm run cap:sync
         env: { CAP_SERVER_URL: '${{ inputs.server_url }}' }
+      - name: Firebase config (only if the GOOGLE_SERVICES_JSON secret exists; needed for push notifications)
+        if: ${{ env.GS != '' }}
+        run: printf '%s' "$GS" > android/app/google-services.json
       - name: Debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
